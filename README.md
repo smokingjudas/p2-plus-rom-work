@@ -9,6 +9,7 @@ Offline, manifest-driven helpers for the Oukitel P2 Plus custom ROM workspace. T
 - Keep the original images read-only. Use a Linux-native, metadata-preserving workspace with enough free space; DrvFs extraction has not passed a complete EROFS round trip.
 - Every content script defaults to a dry run. `--apply` is required for changes. Backups are created outside the work tree.
 - `fs_config` and `file_contexts` must be supplied explicitly for every modified tree. Do not guess ownership, modes, capabilities, symlink targets, or SELinux labels.
+- Reuse original images verbatim for partitions that are not edited. Do not repack an untouched partition merely to make the workflow uniform.
 - Do not reuse sizes, UUIDs, or layout values from old chat scripts. Populate manifests from fresh inspection of the stock images.
 - The EROFS test round trip in the prior work preserved extracted file content but did not preserve the complete superblock/metadata state. Do not use that test image for a ROM.
 
@@ -64,6 +65,10 @@ Add `--apply` only after reviewing the dry-run plan and completing the stock/met
 | `docs/SUPER_LAYOUT.md` | Redacted stock LP geometry and imgkit listing discrepancy |
 | `docs/THOUGHTS_SYNTHESIS.md` | Privacy-safe technical synthesis; raw branch logs are not copied |
 | `docs/SCRIPT_REVIEW.md` | Corrections and remaining limitations |
+
+## Third-party notices
+
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for attribution and detected license status. The notice does not bundle or relicense third-party binaries.
 
 ## Collector
 
