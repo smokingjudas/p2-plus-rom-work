@@ -35,12 +35,15 @@
 - Reviewed CRB Kitchen and MIO-KITCHEN-SOURCE read-only: their workflows favor LP-aware extraction, explicit metadata/checksum capture, and root-preserved ownership, permissions, and contexts.
 - Handle imgkit_scuti slot-stripped output names such as `odm_dlkm.img` using isolated per-partition output directories and alias validation.
 - Added a dry-run upstream source-build environment for kernel EROFS utilities and Android command-line tools, with pinned refs, workspace-local outputs, and generated tool-path exports.
+- Added `scripts/gen_metadata.py` for strict metadata generation from extracted trees, including exact mount-relative paths, real ownership/modes, symlink handling, SELinux labels, and representable capabilities.
+- Made `CONFIG_SRC` optional reference input; without it, stock preparation generates configs after tree extraction instead of depending on another kitchen.
+- Removed implicit raw-stock path defaults and made `STOCK_ROM`/`SUPER_IMG` explicit requirements.
 
 ## Verification completed here
 
 - `bash -n` passed for all shell entry points and the payload shell script.
 - `python3 -m py_compile scripts/*.py` passed.
-- `python3 -m unittest discover -s tests -v` passed all 34 fixture tests.
+- `python3 -m unittest discover -s tests -v` passed all 40 fixture tests.
 - The repack fixtures use fake tools; they prove planner and transaction behavior, not imgkit_scuti or EROFS compatibility.
 - Debloat/install fixtures explicitly set `allow_unsupported_xattrs` because the sandbox `/tmp` filesystem does not support xattrs. ROM manifests default to strict xattr preservation.
 
@@ -58,7 +61,7 @@
 10. **The modified booted image is not available here.** The supplied hash matches the earlier stock image. A fresh dump of the modified image is still required before producing its repack manifest.
 11. **The ROM APK audit has not been run.** The static auditor is fixture-tested, but no ROM APK tree was available in the sandbox.
 12. **No Yandex Drive connector or verified multi-volume downloader is available.** A public link and a supported download method would be required; credentials should not be pasted into the conversation.
-13. **Stock preparation has not run on the real images.** The preparation fixtures prove planning and parsing only; real imgkit_scuti extraction, fsck.erofs metadata preservation, and the subsequent no-change round trip remain device-workspace checks.
+13. **Real stock extraction was reported successful on the user's WSL, but generated metadata has not been validated against a real image.** The preparation fixtures prove planning and parsing; the generated-config path, fsck.erofs metadata preservation, and the subsequent no-change round trip remain device-workspace checks.
 
 ## Review rules for the next iteration
 

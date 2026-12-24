@@ -15,10 +15,6 @@ export TMPDIR_P2="${TMPDIR_P2:-$W/tmp}"
 export APKSRC="${APKSRC:-}"
 export DUMP="${DUMP:-}"
 export SUPER_IMG="${SUPER_IMG:-}"
-if [[ -z "$SUPER_IMG" && -n "$DUMP" ]]; then
-    SUPER_IMG="$DUMP/super.img"
-fi
-export SUPER_IMG
 export IMG="${IMG:-}"
 if [[ -z "$IMG" ]] && command -v imgkit_scuti >/dev/null 2>&1; then
     IMG="$(command -v imgkit_scuti)"

@@ -128,10 +128,28 @@ class Installer:
                     raise PlanError(f"overlapping destinations: {destination} and {other}")
             destinations.add(destination)
             target = resolve_under(self.root, destination)
+            replace = item.get("replace", False)
+            if not isinstance(replace, bool):
+                raise PlanError(f"replace must be boolean for {destination}")
+            expected_existing = item.get("expected_existing_sha256")
+            if expected_existing is not None and (
+                not isinstance(expected_existing, str)
+                or not re.fullmatch(r"[0-9a-fA-F]{64}", expected_existing)
+            ):
+                raise PlanError(f"expected_existing_sha256 must be a SHA-256 or null for {destination}")
+            expected_existing = expected_existing.lower() if expected_existing else None
+            existing_hash = None
             if target.exists():
                 require_regular_file(target)
-                if sha256_file(target) != expected_hash.lower():
+                existing_hash = sha256_file(target)
+                if existing_hash != expected_hash.lower() and not replace:
                     raise PlanError(f"refusing to overwrite different file: {target}")
+                if existing_hash != expected_hash.lower() and (
+                    expected_existing is None or existing_hash != expected_existing
+                ):
+                    raise PlanError(f"refusing to replace unverified file: {target}")
+            elif expected_existing is not None:
+                raise PlanError(f"expected existing file is absent: {target}")
             uid = parse_owner(item.get("uid"), "uid")
             gid = parse_owner(item.get("gid"), "gid")
             mode = parse_mode(item.get("mode", 0o644), "mode")
@@ -144,6 +162,9 @@ class Installer:
                 "destination": destination,
                 "target": target,
                 "required": required_paths(destination),
+                "replace": replace,
+                "expected_existing_sha256": expected_existing,
+                "existing_sha256": existing_hash,
                 "uid": uid,
                 "gid": gid,
                 "mode": mode,
@@ -192,7 +213,8 @@ class Installer:
     def preflight(self):
         self.metadata_plan()
         for item in self.files:
-            print(f"install: {item['source']} -> {item['target']} sha256={item['sha256']}")
+            action = "replace" if item["existing_sha256"] not in (None, item["sha256"]) else "install"
+            print(f"{action}: {item['source']} -> {item['target']} sha256={item['sha256']}")
         if not self.args.apply:
             print("Dry run only; pass --apply to make these changes.")
 
@@ -205,16 +227,29 @@ class Installer:
             backup_file(self.fs_config, self.backup_root, "configs/fs_config", self.allow_unsupported_xattrs)
         if self.plan["fc_lines"] != self.plan["original_fc"]:
             backup_file(self.fc_config, self.backup_root, "configs/file_contexts", self.allow_unsupported_xattrs)
+        replaced = []
         for item in self.files:
-            if not item["target"].exists() and sha256_file(item["source"]) != item["sha256"]:
+            if sha256_file(item["source"]) != item["sha256"]:
                 raise PlanError(f"source changed after preflight: {item['source']}")
+            target = item["target"]
+            current_hash = sha256_file(target) if target.exists() else None
+            if current_hash != item["existing_sha256"]:
+                raise PlanError(f"target changed after preflight: {target}")
             item["target"].parent.mkdir(parents=True, exist_ok=True)
-            if not item["target"].exists():
+            if current_hash is None:
                 fs_path = join_prefix(self.fs_prefix, item["destination"])
-                copy_file_atomic(item["source"], item["target"], [self.plan["fs_by_path"][fs_path]], self.allow_unsupported_xattrs)
-                print(f"installed: {item['target']}")
+                copy_file_atomic(item["source"], target, [self.plan["fs_by_path"][fs_path]], self.allow_unsupported_xattrs)
+                print(f"installed: {target}")
+            elif current_hash == item["sha256"]:
+                print(f"identical file already present: {target}")
             else:
-                print(f"identical file already present: {item['target']}")
+                if not item["replace"]:
+                    raise PlanError(f"refusing to overwrite different file: {target}")
+                backup_file(target, self.backup_root, "root/" + item["destination"], self.allow_unsupported_xattrs)
+                fs_path = join_prefix(self.fs_prefix, item["destination"])
+                copy_file_atomic(item["source"], target, [self.plan["fs_by_path"][fs_path]], self.allow_unsupported_xattrs)
+                replaced.append(item["destination"])
+                print(f"replaced: {target}; backup={self.backup_root / 'root' / item['destination']}")
         if self.plan["fs_lines"] != self.plan["original_fs"]:
             save_fs(self.fs_config, self.plan["fs_lines"], self.allow_unsupported_xattrs)
         if self.plan["fc_lines"] != self.plan["original_fc"]:
@@ -223,7 +258,10 @@ class Installer:
             target = resolve_under(self.root, relative)
             fs_path = join_prefix(self.fs_prefix, relative)
             apply_fs_metadata(target, [self.plan["fs_by_path"][fs_path]])
-        print(json.dumps({"installed": [item["destination"] for item in self.files]}, sort_keys=True))
+        print(json.dumps({
+            "installed": [item["destination"] for item in self.files],
+            "replaced": replaced,
+        }, sort_keys=True))
 
 
 def main():

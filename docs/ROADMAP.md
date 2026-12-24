@@ -1,146 +1,156 @@
-# P2 Plus project roadmap and status
+# P2 Plus ROM Roadmap
 
-This is a reference snapshot, not a claim that a bootable ROM exists. Status labels distinguish repository-verified work, prior reported work, and unfinished device work.
+This roadmap is an execution plan for producing a reviewed, offline-built ROM for the Oukitel P2 Plus (MT6789, Android 16, VAB/dynamic partitions). It separates repository evidence from device results and does not claim that this repository already produces a bootable ROM.
 
 ## Project definition
 
-**Device:** Oukitel P2 Plus, MT6789, Android 16, A/B VAB dynamic partitions. The intended source is `P2Plus_StockRom`, described as pure stock. The running phone audit showed KernelSU and `ro.debuggable=1`; it must not be treated as pure stock.
+**Device:** Oukitel P2 Plus, MT6789, Android 16, A/B VAB dynamic partitions. The intended source is `P2Plus_StockRom`, described as pure stock. The running phone audit showed KernelSU and `ro.debuggable=1`; it is not a pure-stock baseline.
 
-**Goals, in priority order:**
+**Required outcome:**
 
-1. Logical cellular air-gap with WLAN retained: no RIL/modem/IMS/VoLTE/eSIM stack and no unnecessary native cellular services.
-2. Debloat and degoogle the product partition; install reviewed FOSS replacements for launcher, dialer, contacts, messages, camera, file manager and DocumentsUI provider, gallery, browser, and WebView where practical.
-3. Retain display, audio input/output, touch, charging, Wi-Fi, and cameras.
-4. Disable unnecessary native modules/services and remove unnecessary apps/overlays without breaking required hardware.
-5. Disable fileencryption/verity where feasible through a separately verified DFE/Ro2RW process.
-6. Preserve stock alignment, compression choices, UUIDs, ownership, modes, symlinks, SELinux labels, timestamps, and the original super layout.
-7. Optional later work: Samsung Tab S7 Lite spoofing, MAC randomization every 12 minutes, auditing VPN, fat hosts file, and an updated trusted certificate snapshot.
-8. Remove AndroidSetupWizard only after a clean-data boot test. Production images must remove KernelSU, always-on ADB, debug logging/factory modes, and vbmeta patches.
+- retain Wi-Fi, display, audio, touch, charging, and camera hardware;
+- remove or disable cellular RIL/modem/IMS/VoLTE/eSIM behavior while retaining WLAN;
+- debloat and de-google the product and reviewed system partitions;
+- install only reviewed FOSS replacements with exact metadata;
+- preserve stock partition, EROFS, UUID, ownership, mode, capability, symlink, xattr, SELinux, timestamp, and compression behavior except for documented changes;
+- pass clean-data boot, hardware, app, and cellular-air-gap verification; and
+- keep flashing and device mutation explicit and approval-gated.
 
-## Status at a glance
+## Status model
 
-| Area | Status | Evidence / boundary |
+| Label | Meaning |
+|---|---|
+| **Complete** | Implemented and covered by repository fixtures or verified workspace evidence. |
+| **In progress** | Tooling or evidence exists, but real-tree or real-device proof is incomplete. |
+| **Blocked** | Cannot proceed without a stock input, workspace result, or separate approval. |
+| **Not started** | No implementation or real-world verification exists. |
+
+## Current status
+
+| Workstream | Status | Evidence and boundary |
 |---|---|---|
-| Stock super listing and extraction | **Reported completed in prior work** | `imgkit_scuti` listed seven A-slot partitions and unpacked `super.img`; this repository does not rerun or modify those images. |
-| Stock system extraction | **Reported completed in prior work** | The prior session unpacked `system.img` to a DrvFs inspection tree; metadata preservation was not proven. |
-| Device audit collector | **Implemented in this repository** | `collect-radio-airgap.ps1` has explicit serial selection, timeouts, and read-only commands; no PowerShell parser was available for a parser test. |
-| Environment and setup wrappers | **Implemented and shell-parsed** | `envsetup.sh`, `00_env.sh`, `prepare_stock.sh`, and `setup_2nd.sh` are present; real workspace initialization and stock extraction have not been run by this repository. |
-| Airgap editor | **Implemented and fixture-tested** | Manifest-driven properties and init edits; no real tree was changed. Binary chmod and broad XML stripping are not implemented. |
-| Fstab editor | **Implemented and fixture-tested** | Exact option removal only. It does not disable AVB/verity or implement DFE/Ro2RW. |
-| Debloat/install planner | **Implemented and fixture-tested** | Hash, package, path, backup, metadata, and idempotence fixtures pass. No real APK tree was changed. |
-| Firstboot file installer | **Implemented and fixture-tested** | Hash-verified files and explicit metadata. Payload service is disabled and has no triggers; no firstboot runtime behavior is achieved. |
-| EROFS/super repack planner | **Implemented with fake-tool fixtures** | Staging, inspection, slot caps, group checks, and output replacement are tested with fake tools. No real repack has passed. |
-| UUID inventory | **Implemented** | Reports `file` and `dump.erofs` forms without automatic byte reversal. Raw UUID bytes remain a separate verification task. |
-| LP layout cross-check | **Implemented and fixture-tested** | `scripts/super_layout.py` validates JSON/text sizes, extents, groups, alignment, and imgkit listing omissions. The supplied stock geometry is documented in `docs/SUPER_LAYOUT.md`. |
-| Static APK audit | **Implemented and fixture-tested; not run on the ROM** | `scripts/apk_audit.py` performs offline ZIP/hash inspection with optional bounded `aapt` and `apksigner` parsing. No APK code is executed. |
-| Real EROFS round trip | **Not achieved** | The prior small test preserved file content but differed in block count, root NID, timestamp, features, and compression statistics. |
-| Real super rebuild | **Not achieved** | Original LP metadata and a verified pack path are not complete. |
-| Flash and boot test | **Not achieved and not approved** | No flashing, `fastboot -w`, vbmeta patching, or raw disk writes are included. |
-| Production air-gap/DFE/degoogle ROM | **Not achieved** | Real content changes, repack, clean-data boot, and runtime verification remain. |
+| Offline planning and fixture tests | **Complete** | Shell entry points, Python planners, and temporary-directory fixtures are present; 31 fixture tests pass. |
+| Stock provenance | **Blocked** | The stock super image hash is known, but provenance and a fresh image set must still be verified. |
+| Workspace and stock extraction | **In progress** | Planning and wrapper tooling exist; real Linux-native extraction and workspace checks have not run. |
+| Metadata-preserving no-change repack | **Blocked** | Fake-tool fixtures pass, but no real EROFS or super round trip passes. |
+| Cellular air-gap | **In progress** | Manifest-driven property and init edits are fixture-tested; no real stock service list or hardware review has passed. |
+| Fstab and DFE | **In progress** | Exact fstab option removal is fixture-tested; AVB/verity and DFE/Ro2RW implementation are incomplete. |
+| Debloat and FOSS replacement | **In progress** | Planner, backup, hash, package, metadata, and destination checks are fixture-tested; real APK and partition inventories are incomplete. |
+| Firstboot | **In progress** | Hash-verified file planning exists. The payload is intentionally disabled and has no activation trigger. |
+| Real image build | **Blocked** | Requires stock provenance, metadata-safe round trip, reviewed manifests, and successful offline inspection. |
+| Flash and boot verification | **Blocked** | Not approved and not automated in this repository. |
 
-## Phase 0 — Provenance and diagnosis
+## Phase 1 — Establish a trusted baseline
 
-**Achieved/reported:**
+**Goal:** create a read-only, proven stock baseline that every later manifest and build derives from.
 
-- A large device audit was collected and parsed in prior work, including properties, packages, services, init files, mounts, hardware inventory, and radio-related state.
-- The earlier softlock was diagnosed as a runtime state problem involving zygote/Bluetooth HAL/vtservice/persist properties. The encoded lesson is to avoid `stop zygote` for state changes and use a full reboot or a reviewed init change instead.
-- Stock `super.img` was listed and unpacked with `imgkit_scuti`; normal `lpunpack`/`lpmake` was not suitable for this image.
+**Exit criteria:**
 
-**Still required:**
+- Record SHA-256 hashes for every stock partition and `super.img`.
+- Preserve source ownership: stock images are separate from rooted-phone audits and modified work trees.
+- Capture fresh LP JSON/text, imgkit listing, partition inventory, UUID data, and stock EROFS metadata.
+- Confirm original LP metadata, slot sizes, populated partitions, groups, extents, offsets, alignment, and superblock fields.
+- Verify enough physical storage on a Linux-native filesystem. Do not rely on WSL/VHDX free-space estimates.
+- Document which stock partition images are reused unchanged.
 
-- Establish provenance for every stock image and preserve the original hashes.
-- Capture original LP/super metadata with a tool that understands this super; do not substitute values from the other LLM's status document.
-- Dump the exact modified booted image separately. The supplied `9eaaf1b7…` hash matches the earlier stock image and is not proof of the modified image's layout.
-- Keep the pure-stock source separate from the modified `P2Plus_Work` tree and from the rooted phone audit.
+**Gate:** no stock editing or real repack may begin until this phase passes.
 
-## Phase 1 — Workspace and tooling
+## Phase 2 — Prove metadata-preserving tooling
 
-**Implemented in this repository:**
+**Goal:** show that a real no-change extraction, edit-free repack, and re-extraction is indistinguishable in metadata that affects boot and device behavior.
 
-- Shared environment checks and a dry-run-by-default workspace initializer.
-- Explicit tool paths for `imgkit_scuti`, `file`, `dump.erofs`, Python, and optional `aapt`/`lpdump`.
-- Partition image inventory with both UUID display forms and lowercase `dump.erofs -s` superblock parsing.
+**Exit criteria:**
 
-**Still required:**
+- Complete a real no-change EROFS round trip on the Linux-native workspace.
+- Compare raw super and partition UUID bytes, not only display strings.
+- Compare xattrs, timestamps, ownership, modes, capabilities, symlink targets, SELinux labels, features, block counts, root NIDs, and compression layout.
+- Verify tool options from local `imgkit_scuti pack --help`; do not assume zstd, dedupe, clusters, or other flags.
+- Confirm staged output replacement, inspection, and super-listing checks.
+- Preserve `system_b`, DLKM images, and every unchanged partition as original images.
 
-- Verify current workspace cleanup and VHDX state read-only before any further cleanup or compaction.
-- Create a Linux-native ext4 workspace with sufficient physical space. Do not treat WSL's sparse VHDX free-space report as physical host free space.
-- Prove a no-change unpack → pack → unpack comparison on the chosen workspace before editing real trees.
+**Gate:** no real content script may run with `--apply`, and no real repack may run, until the no-change test passes.
 
-## Phase 2 — Content changes
+## Phase 3 — Review content changes
 
-### Air-gap
+**Goal:** turn stock inventory data into the smallest reviewed, deterministic, reversible change set.
 
-**Implemented:** manifest-driven build-property replacement and init-service `disabled`/start-comment edits, with backups and dry runs.
+### Cellular air-gap
 
-**Not achieved:**
+- Build and review explicit property changes and init-service decisions.
+- Review RIL, modem, IMS, VoLTE, eSIM, NFC, secure-element, Bluetooth, and GNSS residuals separately.
+- Do not infer keep/purge decisions from package names alone.
+- Preserve WLAN and classify every native module or service required for Wi-Fi.
+- Regress display, audio, touch, charging, cameras, and baseband-adjacent behavior after service changes.
 
-- No real service list has been validated against the stock init files.
-- The earlier script's binary `chmod` and broad telephony XML stripping are deliberately not reproduced as unsafe automatic actions.
-- Native RIL/IMS/VoLTE/NFC/secure-element/Bluetooth/GNSS service decisions still need a keep/purge review. APK removal alone is insufficient because native services were running.
-- Wi-Fi, audio, camera, display, touch, and charging must be regression-tested after any service change.
+### Fstab and DFE
 
-### Fstab / DFE
+- Use exact option removal and retain non-option fields and comments.
+- Separate fstab edits from AVB/DFE/Ro2RW work.
+- Document a DFE/Ro2RW method only after a separate, reviewed implementation has passed clean-data tests.
+- Do not claim DFE, verity removal, or encryption removal until device behavior proves it.
 
-**Implemented:** exact fstab option removal for explicitly listed options, preserving non-option fields and comments.
+### Debloat and FOSS replacement
 
-**Not achieved:** AVB/verity disabling, DFE/Ro2RW, clean-data validation, and any flash/boot test. `02_dfe.sh` is intentionally named and documented as a limited fstab helper.
-
-### Debloat and FOSS replacements
-
-**Implemented:** direct-child removal restrictions, removal backups, absolute reviewed sources, SHA-256 checks, `aapt` package verification, destination overwrite refusal, exact metadata planning, and idempotent apply.
-
-**Still required:**
-
-- Populate the actual keep/purge list and reviewed APK source hashes from the pure-stock tree.
-- Run `scripts/apk_audit.py` over the complete ROM APK set and review the resulting package, permission, native-library, and signature inventory.
-- Add the required FOSS apps and their exact fs_config/file_contexts entries. Do not assume a catch-all SELinux rule is sufficient.
-- Review system-partition Google/eUICC/IMS residual packages separately from product-partition debloat.
-- Verify FOSS app launch, default roles, launcher, dialer, messages, browser, WebView, camera, and DocumentsUI behavior on a device.
+- Generate the real package/path inventory with `scripts/apk_audit.py`.
+- Populate explicit keep/purge lists and exact reviewed APK hashes.
+- Review system-partition Google, eUICC, IMS, and telephony residuals separately from product debloat.
+- For every replacement, verify package name, signature, permissions, native libraries, destination metadata, and fs_config/file_contexts entries.
+- Test launcher, dialer, contacts, messages, browser, WebView, camera, gallery, file manager, and DocumentsUI.
 
 ### Firstboot
 
-**Implemented:** a hash-verified installer for `payload/firstboot_setup.sh` and `payload/firstboot_setup.rc`.
+- Keep the payload disabled until a clean-data boot and trigger review is complete.
+- If activated, specify every init/property trigger and test repeated boots, upgrades, setup, locale, timezone, IME, roles, appops, and SetupWizard behavior.
+- Remove AndroidSetupWizard only after that validation succeeds.
 
-**Not achieved:**
+**Gate:** run every content wrapper in dry-run mode and inspect planned paths and metadata. Apply only after explicit stock-by-stock review.
 
-- The payload service is `disabled` and has no `on property` triggers. Installing it does not run setup skipping, locale, timezone, role, IME, or appops commands.
-- Any runtime enablement requires separate review and a clean-data boot test. AndroidSetupWizard removal remains deferred until that test.
+## Phase 4 — Build offline images
 
-## Phase 3 — Metadata-safe EROFS and super repack
+**Goal:** create a staged, inspectable image set without changing the device.
 
-**Implemented in the planner:**
+**Exit criteria:**
 
-- Explicit source trees, configs, outputs, UUIDs, fixed LP slot sizes, packed-size caps, expected superblock fields, and group sizes.
-- Path traversal/symlink refusal and disjoint work/output/backup roots.
-- Staging in a private temporary directory, inspection before output replacement, and explicit super listing checks.
-- Zero-sized default-group support and explicit handling of imgkit listing omissions such as populated `system_b`.
-- Exact UUID argument passthrough with no automatic byte-order rewrite.
+- Use only reviewed manifests derived from the pristine stock inventory.
+- Preserve backups outside the work tree.
+- Recalculate LP sizes, extents, offsets, group headroom, slot sizes, and super metadata together.
+- Repack only partitions with reviewed edits.
+- Inspect every output image and verify the final super listing.
+- Replace final outputs transactionally.
+- Produce a build report with source hashes, tool versions, manifest hashes, and output hashes.
 
-**Still required:**
+**Gate:** delivery to a device is blocked until the full offline build report passes and a separate flashing plan is approved.
 
-- Run a real no-change round trip and compare raw UUID bytes, xattrs, timestamps, ownership, modes, symlink targets, SELinux labels, features, block count, root NID, and compression layout.
-- Verify local `imgkit_scuti pack --help` before specifying compression-level or other optional flags. Do not assume dedupe, large clusters, zstd, or Android fs-config support.
-- Recalculate partition sizes, extents, offsets, group headroom, and super metadata together. Raising a size-check constant is not an LP resize.
-- Obtain and verify the original super layout before producing `super_new.img`.
+## Phase 5 — Controlled flash and runtime verification
 
-## Phase 4 — Flash and runtime verification
+**Goal:** validate the image on a diagnostic or approved test device.
 
-**Not achieved:**
+Before any flash, select slots explicitly, state the receiving slot, document whether data will be wiped, separate DFE/clean-data decisions from the flash command, and prohibit automated `fastboot -w`, vbmeta patching, raw disk writes, and production key changes.
 
-- No flash or boot test has been performed or approved by this repository.
-- Required later sequence, only after a verified image exists: explicit fastboot slot selection, approved flashing, a deliberate clean-data decision for DFE, and runtime verification of properties, services, apps, hardware, and air-gap behavior.
-- Do not include `fastboot -w` or vbmeta/verity changes in an automated script.
+Required runtime checks include slot, boot, property, service, SELinux, mount, and partition health; Wi-Fi, audio, touch, charging, display, and cameras; launcher, dialer, contacts, messages, browser, WebView, gallery, file manager, DocumentsUI, and FOSS apps; telephony residue; repeated boot and clean-data behavior; KernelSU, ADB, debugging, factory modes, logging, and vbmeta state; and WLAN/MAC, VPN, and network behavior.
 
-## Phase 5 — Optional and production work
+**Gate:** each runtime failure returns to the affected content or metadata phase; a boot-only result is not completion.
 
-**Not started:**
+## Phase 6 — Production hardening
+
+**Not started.**
+
+- Remove rooted or modified boot components, including KernelSU.
+- Disable always-on ADB and debug/factory modes.
+- Remove debug logging and unnecessary native debug services.
+- Complete production verity/vbmeta work only with a reviewed, supported, and verified process.
+- Perform verified-boot and release validation.
+
+## Optional work
+
+Optional work is not on the critical path.
+
 
 - Samsung Tab S7 Lite spoofing.
-- Twelve-minute MAC rotation, hosts/DNS blocking, auditing VPN, and trusted certificate snapshot.
-- SetupWizard removal after clean-data validation.
-- Production removal of KernelSU, always-on ADB, debug logging/factory modes, and vbmeta patches, followed by release/verified-boot validation.
-
+- Twelve-minute MAC randomization.
+- Audited VPN configuration.
+- Expanded hosts/DNS blocking.
+- Trusted certificate snapshot and update procedure.
 ## Decision log
 
 | Decision | Rationale |
@@ -153,28 +163,24 @@ This is a reference snapshot, not a claim that a bootable ROM exists. Status lab
 | Staged repack outputs | A failed inspection must not replace a known-good final image. |
 | No flashing path | This repository is an offline planning and verification toolset. |
 
-## Next dependency-ordered steps
+## Dependency order
 
 ```text
-[required] verify stock provenance and original LP/super metadata
-   ├─ preserve hashes and read-only sources
-   └─ capture fresh partition sizes, groups, UUIDs, and EROFS metadata
-
-[required] establish a Linux-native metadata-preserving workspace
-   ├─ check physical space and current cleanup state read-only
-   └─ pass a no-change EROFS round trip, including raw metadata
-
-[parallel] populate reviewed manifests from the pristine trees
-   ├─ airgap service/property list
-   ├─ fstab exact option list
-   ├─ debloat keep/purge and APK hash/package list
-   └─ firstboot payload review with triggers still disabled
-
-[after the round trip passes] run dry runs for every content script
-   └─ resolve every metadata conflict explicitly
-
-[then] build offline images with 04_repack.sh --apply
-   └─ inspect every image and the super listing before any delivery
-
-[only with separate approval] flash and perform clean-data boot/runtime tests
+1. Verify stock provenance and original partition/super metadata
+   |
+2. Establish a Linux-native, metadata-preserving workspace
+   |
+3. Pass a real no-change EROFS and super round trip
+   |
+4. Build reviewed air-gap, fstab, debloat, and FOSS manifests
+   |
+5. Run every content script as a dry run and resolve metadata conflicts
+   |
+6. Build and inspect staged offline images
+   |
+7. Obtain separate approval for slot, data, flash, and boot testing
+   |
+8. Validate hardware, apps, repeated boot, and cellular air-gap behavior
+   |
+9. Production hardening and verified-boot validation
 ```

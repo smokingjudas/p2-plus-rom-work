@@ -21,6 +21,11 @@ No third-party binaries are bundled by this change. Each project remains under i
 | [OmcTextDecoder](https://github.com/fei-ke/OmcTextDecoder) | Apache-2.0 | Samsung CSC format reference; not required by the P2 Plus workflow |
 | [UY-Scuti](https://github.com/Kindness-Kismet/UY-Scuti) | Not detected | Reference inspection only; its binaries are not copied or relicensed here |
 | [ImgKit-Scuti](https://github.com/Kindness-Kismet/ImgKit-Scuti) | Not detected | Source and behavior reference; its binaries are not bundled here |
+| [StevenBlack/hosts](https://github.com/StevenBlack/hosts) | MIT | Pinned `payload/hosts` text payload and `payload/hosts.LICENSE`; commit `8066d290cd6a2e677e9f1540dc717a7f66a8ddf0` |
+
+## Bundled text payload
+
+`payload/hosts` is copied from the pinned StevenBlack/hosts commit above. Its SHA-256 is `28f17709a4aaa2de035dc7f8e33d7bb504c32364ef599ce0d1d2c87174571c1a`. The complete MIT copyright and permission notice is retained in `payload/hosts.LICENSE`. This is a text data payload, not a third-party executable.
 
 ## Warranty and review material
 

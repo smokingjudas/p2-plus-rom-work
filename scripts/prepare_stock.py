@@ -10,7 +10,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-from common import PlanError, absolute, disjoint, require_directory, require_executable, require_regular_file, reject_symlink_path, sha256_file, under
+from common import PlanError, absolute, disjoint, require_directory, require_executable, require_regular_file, reject_symlink_path, sha256_file, under, write_text_atomic
+from gen_metadata import generate_metadata
 from super_layout import LP_SECTOR_SIZE, analyze
 
 CONFIG_FILES = (
@@ -34,6 +35,12 @@ TREE_IMAGES = {
     "system": "system_a",
     "system_ext": "system_ext_a",
     "vendor": "vendor_a",
+}
+TREE_PACK_PATHS = {
+    "product": ("product", "/product"),
+    "system": ("system/system", "/system"),
+    "system_ext": ("system_ext", "/system_ext"),
+    "vendor": ("vendor", "/vendor"),
 }
 NAME_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*")
 LP_FALLBACK_PARTITIONS = {"system_b"}
@@ -184,12 +191,14 @@ class PrepareStock:
             raise PlanError("DUMP must be disjoint from STOCK_ROM")
         if self.dump.exists():
             raise PlanError(f"DUMP already exists; choose a new path: {self.dump}")
-        self.config_src = require_directory(absolute(args.config_src))
-        if not disjoint(self.config_src, self.dump):
-            raise PlanError("CONFIG_SRC and DUMP must be disjoint")
+        self.config_src = absolute(args.config_src) if args.config_src else None
         self.config_paths = {}
-        for filename in CONFIG_FILES:
-            self.config_paths[filename] = require_regular_file(self.config_src / filename)
+        if self.config_src is not None:
+            self.config_src = require_directory(self.config_src)
+            if not disjoint(self.config_src, self.dump):
+                raise PlanError("CONFIG_SRC and DUMP must be disjoint")
+            for filename in CONFIG_FILES:
+                self.config_paths[filename] = require_regular_file(self.config_src / filename)
         self.tool = executable(args.tool, "imgkit_scuti")
         self.lp_dump = executable(args.lp_dump, "lpdumps")
         self.fsck = executable(args.fsck_erofs, "fsck.erofs")
@@ -251,7 +260,7 @@ class PrepareStock:
         print(f"workspace={self.workspace}")
         print(f"stock_rom={self.stock}")
         print(f"dump={self.dump}")
-        print(f"config_src={self.config_src}")
+        print(f"config_src={self.config_src or 'generated-from-extracted-trees'}")
         for name in sorted(self.populated):
             print(f"partition {name}: {self.populated[name]['size']} bytes")
         print("base images:", ", ".join(BASE_IMAGES.values()))
@@ -320,14 +329,32 @@ class PrepareStock:
             if sha256_file(source) != sha256_file(destination):
                 raise PlanError(f"hash mismatch while copying {destination_name}")
 
-    def copy_configs(self, staging):
+    def prepare_configs(self, staging):
         destination_dir = staging / "config"
         destination_dir.mkdir()
-        for filename, source in self.config_paths.items():
-            destination = destination_dir / filename
-            shutil.copy2(source, destination)
-            if sha256_file(source) != sha256_file(destination):
-                raise PlanError(f"hash mismatch while copying {filename}")
+        if self.config_paths:
+            for filename, source in self.config_paths.items():
+                destination = destination_dir / filename
+                shutil.copy2(source, destination)
+                if sha256_file(source) != sha256_file(destination):
+                    raise PlanError(f"hash mismatch while copying {filename}")
+            return
+        for tree_name, (source_relative, mount_point) in TREE_PACK_PATHS.items():
+            source = staging / source_relative
+            if not source.is_dir():
+                raise PlanError(f"metadata source is missing for {tree_name}: {source}")
+            fs_text, fc_text, _ = generate_metadata(source, mount_point)
+            write_text_atomic(
+                destination_dir / f"{tree_name}_fs_config",
+                fs_text,
+                allow_unsupported_xattrs=True,
+            )
+            write_text_atomic(
+                destination_dir / f"{tree_name}_file_contexts",
+                fc_text,
+                allow_unsupported_xattrs=True,
+            )
+            print(f"generated metadata for {tree_name}: source={source_relative} mount={mount_point}")
 
     def extract_trees(self, staging, image_paths):
         inventory = []
@@ -382,8 +409,8 @@ class PrepareStock:
             self.write_logs(staging)
             image_paths = self.unpack_images(staging)
             self.copy_base_images(staging, image_paths)
-            self.copy_configs(staging)
             self.extract_trees(staging, image_paths)
+            self.prepare_configs(staging)
             (staging / "logs/stock_super.sha256").write_text(
                 f"{stock_hash}  {self.super_img.name}\n", encoding="utf-8"
             )
@@ -403,7 +430,7 @@ def main():
     parser.add_argument("--stock-rom", required=True)
     parser.add_argument("--super-img", required=True)
     parser.add_argument("--dump", required=True)
-    parser.add_argument("--config-src", required=True)
+    parser.add_argument("--config-src")
     parser.add_argument("--tool", required=True)
     parser.add_argument("--lp-dump", required=True)
     parser.add_argument("--fsck-erofs", required=True)

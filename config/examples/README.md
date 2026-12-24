@@ -10,6 +10,7 @@ These files are templates, not device-specific configuration. Replace every plac
 - `allow_regex_coverage` defaults to `false`. Enable it only after confirming that an existing file_contexts regex has the same label and that its ordering is correct for Android. Conflicting regexes are otherwise refused.
 - `allow_unsupported_xattrs` defaults to `false`. It is only for non-Android fixtures on filesystems without xattr support; never enable it for ROM work because xattrs or security metadata could be lost.
 - Backup roots must be disjoint from the work tree. Apply mode creates timestamp/PID backup directories; dry runs do not modify the work tree or configs.
+- File installation refuses to overwrite a different existing file by default. `"replace": true` additionally requires `expected_existing_sha256` to match that file; apply mode backs it up before replacement. An identical destination is accepted for idempotent reruns.
 
 ## Airgap
 
@@ -27,11 +28,17 @@ These files are templates, not device-specific configuration. Replace every plac
 
 `firstboot_manifest.json` shows installation of the two files in `payload/`. `root_fs_path` and `root_fc_path` are required so the installation root is not inferred. The payload init service is `disabled` and has no `on property` triggers. Installing it does not activate firstboot commands. Review the payload and enable triggers separately only after a clean-data boot test.
 
+## Hosts file
+
+`hosts_manifest.json` installs the pinned `payload/hosts` text file at `etc/hosts` below the explicit system root. Its source SHA-256 is already filled in; replace the absolute source path, UID/GID, SELinux label, and other stock-specific values before use. If the destination exists, set `expected_existing_sha256` to its verified SHA-256. The payload is StevenBlack/hosts at commit `8066d290cd6a2e677e9f1540dc717a7f66a8ddf0`, under MIT; see `payload/hosts.LICENSE` and `docs/CONTENT_TOOLS.md`.
+
 ## Repack
 
 `repack_manifest.json` shows the complete planner shape. `slot_size` is the fixed LP allocation used in the super partition spec. `max_size` is the maximum packed EROFS file size and cannot exceed `slot_size`. Base images use `size` for their fixed LP allocation. A source-backed super partition cannot override its source size; a partition without a source must have size zero.
 
 An untouched partition must be represented as a `base_images` entry and referenced by its super partition's `source`; it must not also be listed under `partitions` for EROFS repacking. This preserves the original image bytes instead of recompressing or rewriting metadata. Edited partitions are the only partitions that should be packed again.
+
+The stock preparation metadata generator uses these source/mount pairs so its rules match the files scanned by imgkit: `product` → `product` at `/product`, `system` → `system/system` at `/system`, `system_ext` → `system_ext` at `/system_ext`, and `vendor` → `vendor` at `/vendor`. A repack manifest for an edited tree must use the same source root and mount point. The generator emits exact paths, requires every SELinux xattr, and refuses unsupported xattrs rather than dropping them.
 
 Every EROFS partition requires `uuid` plus `expected.file_uuid`, `expected.dump_uuid`, `expected.block_size`, `expected.features`, and `expected.created`. Optional expected fields include `blocks`, `root_nid`, `inode_count`, `lz4_max_distance`, `sb_size`, and `magic`. UUID strings are passed to the packer exactly as manifested; the scripts do not reverse UUID bytes. Both `file` and lowercase `dump.erofs -s` are checked after packing. Raw UUID-byte and complete superblock equivalence still require a separate no-change round-trip verification.
 

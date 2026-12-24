@@ -15,21 +15,23 @@ Offline, manifest-driven helpers for the Oukitel P2 Plus custom ROM workspace. T
 
 ## Quickstart
 
-Set the workspace and read-only stock paths explicitly, then source the environment helper. No other kitchen's directory layout is required:
+Source the environment helper from this repository. The raw stock paths are deliberately required rather than inferred from another kitchen's workspace:
 
 ```bash
 export W=/home/end/work/p2_plus_2026
-export STOCK_ROM=/absolute/path/to/read-only/stock/images
+export STOCK_ROM=/absolute/path/to/raw/images
 export SUPER_IMG="$STOCK_ROM/super.img"
+source ./envsetup.sh
+p2_env_check
 export IMG=/absolute/path/to/imgkit_scuti
 export PYTHON=python3
 source ./envsetup.sh
 p2_env_check
 ```
 
-`STOCK_ROM` is the read-only raw image folder. `DUMP` is the separate prepared extraction directory expected by `setup_2nd.sh`; it must contain the extracted partition trees, `config/`, and base images before that script is applied. The helper does not unpack or copy anything.
+`STOCK_ROM` is the read-only raw image folder. `DUMP` defaults to `$W/stock_dump` and is the separate prepared extraction directory expected by `setup_2nd.sh`; it must contain the extracted partition trees, `config/`, and base images before that script is applied. The helper does not unpack or copy anything.
 
-Prepare the stock extraction directory first. The command is a dry run by default and uses the original config files from `CONFIG_SRC`; apply mode requires root, a Linux-native `W`/`DUMP`, and `P2_SPACE_CONFIRMED=1` after checking physical free space:
+Prepare the stock extraction directory first. The command is a dry run by default. With no `CONFIG_SRC`, it generates `fs_config` and `file_contexts` from the extracted trees using their actual metadata and the pack source/mount pairs. `CONFIG_SRC` is optional and is used only to copy reference configs for comparison. Apply mode requires root, a Linux-native `W`/`DUMP`, and `P2_SPACE_CONFIRMED=1` after checking physical free space:
 
 ```bash
 ./prepare_stock.sh
@@ -39,6 +41,8 @@ Prepare the stock extraction directory first. The command is a dry run by defaul
 ./02_dfe.sh --manifest /absolute/path/to/dfe_manifest.json
 ./03_debloat.sh --manifest /absolute/path/to/debloat_manifest.json
 ./03b_firstboot.sh --manifest /absolute/path/to/firstboot_manifest.json
+python3 scripts/content_inventory.py "$WORK/work" --aapt /absolute/path/to/aapt --output "$W/logs/content_inventory.json"
+./05_hosts.sh --manifest /absolute/path/to/hosts_manifest.json
 ./04_repack.sh --manifest /absolute/path/to/repack_manifest.json
 ```
 
@@ -50,18 +54,20 @@ Add `--apply` only after reviewing the dry-run plan and completing the stock/met
 |---|---|
 | `envsetup.sh` | Sourceable path defaults and raw-stock/prepared-dump separation |
 | `00_env.sh` | Shared environment and safety checks |
-| `prepare_stock.sh`, `scripts/prepare_stock.py` | Staged stock extraction with output-path inventory, LP checks, and validated `system_b` extent fallback |
+| `prepare_stock.sh`, `scripts/prepare_stock.py` | Staged stock extraction with output-path inventory, LP checks, validated `system_b` extent fallback, and optional reference configs |
+| `scripts/gen_metadata.py` | Strict generation of exact fs_config/file_contexts entries from extracted ownership, modes, symlinks, and xattrs |
 | `setup_2nd.sh` | Workspace initialization; dry run by default |
 | `setup_upstream_tools.sh`, `docs/UPSTREAM_TOOLS.md` | Dry-run upstream EROFS/Android-tools source build environment and generated tool paths |
 | `01_airgap.sh`, `scripts/airgap.py` | Explicit build-property and init-service edits |
 | `02_dfe.sh`, `scripts/fstab.py` | Fstab audit and exact option removal; not a complete DFE implementation |
 | `03_debloat.sh`, `scripts/debloat.py` | Hash- and package-verified product debloat/install planner |
-| `03b_firstboot.sh`, `scripts/install_files.py` | Reviewed-file installer with exact metadata |
-| `payload/` | Disabled firstboot payload template; no init triggers |
+| `03b_firstboot.sh`, `05_hosts.sh`, `scripts/install_files.py` | Reviewed-file installer with exact metadata and verified replacement backups |
+| `scripts/content_inventory.py` | Read-only APK, init-service, config, symlink, and package-reference inventory |
+| `payload/` | Disabled firstboot templates and the pinned StevenBlack hosts text payload with its MIT notice |
 | `04_repack.sh`, `scripts/repack.py` | Staged offline EROFS/super pack planner |
 | `extract_uuids.sh`, `scripts/image_info.py` | Partition inventory using both UUID display forms |
 | `scripts/super_layout.py` | Cross-check LP JSON/text extents, groups, alignment, and imgkit listing omissions |
-| `scripts/apk_audit.py` | Offline static APK inventory using ZIP parsing plus optional `aapt`/`apksigner` |
+| `scripts/apk_audit.py` | Offline static APK inventory using ZIP parsing, optional `aapt`/`apksigner`, and permission classes |
 | `collect-radio-airgap.ps1` | Read-only PowerShell 7 ADB collector |
 | `config/examples/` | Placeholder manifests and field guide |
 | `tests/` | Offline fixture tests |
@@ -69,6 +75,7 @@ Add `--apply` only after reviewing the dry-run plan and completing the stock/met
 | `docs/SUPER_LAYOUT.md` | Redacted stock LP geometry and imgkit listing discrepancy |
 | `docs/THOUGHTS_SYNTHESIS.md` | Privacy-safe technical synthesis; raw branch logs are not copied |
 | `docs/SCRIPT_REVIEW.md` | Corrections and remaining limitations |
+| `docs/CONTENT_TOOLS.md` | Offline content inventory, app/startup review, and pinned hosts workflow |
 
 ## Upstream toolchain
 
@@ -76,7 +83,7 @@ See [docs/UPSTREAM_TOOLS.md](docs/UPSTREAM_TOOLS.md) for the complete tool matri
 
 ## Third-party notices
 
-See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for attribution and detected license status. The notice does not bundle or relicense third-party binaries.
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for attribution and detected license status. The pinned hosts text payload and its MIT notice are included; no third-party binaries are bundled or relicensed.
 
 ## Collector
 
