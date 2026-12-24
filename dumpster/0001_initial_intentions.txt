@@ -1,0 +1,803 @@
+﻿<GhostLock explot от Tecno Camon 50Pro>
+<резервирование системных разделов>
+Read Information [adb]
+Brand: OUKITEL
+Model: P2 Plus
+Product: P2_Plus
+Boot mode: normal
+Hardware: MT6789
+Soc manufacturer: Mediatek
+Soc model: MT6789
+Serialno: P2PLUS000005117
+BTMAC: 20:23:22:58:89:D9
+WIFIMAC: 5E:FB:4E:E4:33:95
+Version: 16
+SdkVersion: 36
+Android Cpu: arm64-v8a
+Android platform: MT6789
+Board name: g2502tmc_v1_gb_yj_a7_b
+Security patch: 2026-08-05
+Software version: 2026361
+Time Zone: Europe/Moscow
+Selinux State: Permissive
+Root Access: allowed
+Root version: DFTSU:1.3(Kernel)
+IMEIA: 354558440102332
+IMEIB: 354558440102340
+FRP PST: /dev/block/by-name/frp
+Bootloader state: locked
+Crypto State: encrypted
+Activated slot: a
+Minutes since boot: 32.63
+Kernel version: 6.12.38-android16-5-gc3f2dd67c468-ab14194037-4k
+Running PTool: OK
+Backup Part list
+Read Partition: preloader:0
+Read Partition: preloader:1
+Read Partition: partition:2
+Read Partition: backup_partition:2
+Read Partition: misc
+Read Partition: vb
+Read Partition: para
+Read Partition: expdb
+Read Partition: frp
+Read Partition: nvcfg
+Read Partition: nvdata
+Read Partition: md_sec
+Read Partition: persist
+Read Partition: vbmeta_a
+Read Partition: vbmeta_system_a
+Read Partition: vbmeta_vendor_a
+Read Partition: vbmeta_b
+Read Partition: vbmeta_system_b
+Read Partition: vbmeta_vendor_b
+Read Partition: metadata
+Read Partition: protect1
+Read Partition: protect2
+Read Partition: seccfg
+Read Partition: otp
+Read Partition: pstore
+Read Partition: modem_a
+Read Partition: spmfw_a
+Read Partition: pi_img_a
+Read Partition: dpm_a
+Read Partition: scp_a
+Read Partition: sspm_a
+Read Partition: mcupm_a
+Read Partition: gz_a
+Read Partition: lk_a
+Read Partition: boot_a
+Read Partition: vendor_boot_a
+Read Partition: init_boot_a
+Read Partition: dtbo_a
+Read Partition: tee_a
+Read Partition: logo_a
+Read Partition: sec1
+Read Partition: proinfo
+Read Partition: nvram
+Read Partition: boot_para
+Read Partition: dram_para
+Read Partition: modem_b
+Read Partition: spmfw_b
+Read Partition: pi_img_b
+Read Partition: dpm_b
+Read Partition: scp_b
+Read Partition: sspm_b
+Read Partition: mcupm_b
+Read Partition: gz_b
+Read Partition: lk_b
+Read Partition: boot_b
+Read Partition: vendor_boot_b
+Read Partition: init_boot_b
+Read Partition: dtbo_b
+Read Partition: logo_b
+Read Partition: tee_b
+Read Partition: super
+Read Partition: flashinfo
+Saved: C:/_ejor/DFTPRO/Backup/g2502tmc_v1_gb_yj_a7_b(P2 Plus)2026_12_11_23_14_28.zip
+Operation time: 18:20
+Operation: Finish 9.0.2.0
+=======================================================
+
+
+# План аудита и зачистки OUKITEL P2 Plus (Android 16, MT6789)
+
+## Что важно знать до начала
+
+1. **Прошивку изменить нельзя, можно только скрыть компоненты.** Загрузчик заблокирован (`locked`), а `super` защищён AVB (`vbmeta`). Файлы из `/system`, `/product`, `/vendor` физически не удалить, и `rm` на них не сработает.
+   - Рабочий способ: `pm uninstall -k --user 0 <pkg>`. Он убирает пакет для пользователя 0, а APK остаётся на диске.
+   - Другой способ: `pm disable-user --user 0 <pkg>`. Это заморозка, и её легко отменить.
+   - Откат: `cmd package install-existing <pkg>`. Сброс до заводских настроек тоже вернёт всё как было.
+   - Это не «удаление с диска», но для приватности результат тот же: код не запускается.
+2. **MicroG на этой прошивке, скорее всего, не заработает.** Ему нужен signature spoofing, которого в стоковом Android 16 нет. Патчить framework при locked-загрузчике и AVB нельзя.
+   - Для набора «браузер, звонилка, камера, настройки» ни GMS, ни microG не нужны. Я бы microG вообще не ставил.
+   - Если он всё-таки нужен, придётся разблокировать загрузчик (это полный wipe) и ставить другую прошивку или GSI.
+3. **SELinux у вас в Permissive.** Это само по себе дыра в приватности и безопасности, потому что ничто не ограничивает приложения. Позже проверим, можно ли вернуть Enforcing (`setenforce 1`). Для этого у вас уже есть root.
+4. **Не удаляйте то, без чего нет интерфейса.** Это SystemUI, лаунчер, Settings, Telecom/Phone, Telephony, Contacts provider, WebView, клавиатура, PermissionController, PackageInstaller и Bluetooth/Wi-Fi-стек. Если убрать единственный лаунчер, вы получите чёрный экран. Сначала поставьте замену (например, Lawnchair или другой лаунчер без телеметрии), и только потом убирайте стоковый.
+5. **Не публикуйте сырые дампы.** В них есть IMEI, серийник и MAC-адреса. В вашем сообщении они уже есть, поэтому в будущем вычищайте их перед отправкой.
+
+## Фаза 1. Сбор данных (только чтение, ничего не ломает)
+
+Создайте `C:\_ejor\P2_Plus\audit.sh`. Сохраняйте его с переводами строк LF, а не CRLF, иначе `sh` на телефоне выдаст ошибки.
+
+```sh
+#!/system/bin/sh
+O=/data/local/tmp/audit
+rm -rf $O; mkdir -p $O/pkg $O/appops
+
+getprop                         > $O/getprop.txt
+getenforce                      > $O/selinux.txt
+for ns in system secure global; do settings list $ns > $O/settings_$ns.txt; done
+
+pm list packages -f -U -u --show-versioncode > $O/pkgs_all.txt
+pm list packages -s -f   > $O/pkgs_system.txt
+pm list packages -3 -f   > $O/pkgs_user.txt
+pm list packages -d      > $O/pkgs_disabled.txt
+pm list packages -i      > $O/pkgs_installer.txt
+pm list permissions -g -f > $O/perms_defined.txt
+pm list features         > $O/features.txt
+pm list libraries        > $O/libraries.txt
+cmd overlay list         > $O/overlays.txt 2>&1
+
+# Каталоги прошивки
+for d in /system/app /system/priv-app /system_ext/app /system_ext/priv-app \
+         /product/app /product/priv-app /vendor/app /vendor/priv-app /odm/app /odm/priv-app; do
+  echo "== $d"; ls -l $d 2>/dev/null
+done > $O/dirs_apk.txt
+
+# Роли, умолчания, привилегии
+dumpsys role                         > $O/roles.txt 2>&1
+cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME > $O/home.txt 2>&1
+cp -r /system/etc/permissions /product/etc/permissions $O/ 2>/dev/null
+ls -l /system/etc/default-permissions /product/etc/default-permissions /product/etc/sysconfig /system/etc/sysconfig 2>/dev/null > $O/sysconfig_ls.txt
+
+# Службы init и процессы
+getprop | grep 'init.svc' > $O/init_svc.txt
+ps -A -Z                 > $O/ps.txt
+cat /vendor/etc/init/*.rc /system/etc/init/*.rc 2>/dev/null > $O/init_rc.txt
+ss -tunap 2>/dev/null || netstat -tunap > $O/net.txt
+
+# По каждому пакету: права, активности, сервисы, appops
+for p in $(pm list packages -u | cut -d: -f2); do
+  dumpsys package $p > $O/pkg/$p.txt 2>&1
+  cmd appops get $p  > $O/appops/$p.txt 2>&1
+done
+
+dumpsys activity services  > $O/running_services.txt 2>&1
+dumpsys jobscheduler       > $O/jobs.txt 2>&1
+dumpsys location           > $O/location.txt 2>&1
+dumpsys notification       > $O/notif.txt 2>&1
+dumpsys netstats           > $O/netstats.txt 2>&1
+dumpsys device_config      > $O/device_config.txt 2>&1
+dumpsys deviceidle whitelist > $O/doze_wl.txt 2>&1
+echo done
+```
+
+Запуск из PowerShell:
+
+```powershell
+cd C:\_ejor\P2_Plus
+adb -d push audit.sh /data/local/tmp/audit.sh
+adb -d shell "su -c 'sh /data/local/tmp/audit.sh'"
+adb -d pull /data/local/tmp/audit .\audit
+```
+
+Это займёт несколько минут. После этого у вас на диске будет всё, что нужно для классификации.
+
+## Фаза 2. Классификация
+
+Я предлагаю такую таблицу `packages.csv`. Парсер на Python сделаю я, когда вы пришлёте `pkgs_all.txt`, `pkgs_system.txt` и `dirs_apk.txt` (можно без дампов по отдельным пакетам).
+
+| Поле | Источник |
+|---|---|
+| package, путь APK, system/priv/vendor | `pkgs_all`, `dirs_apk` |
+| versionCode, installer | `dumpsys package` |
+| requested и granted permissions | секция `requested permissions` / `runtime permissions` |
+| опасные права | LOCATION, READ_SMS, READ_CALL_LOG, READ_CONTACTS, READ_MEDIA\*, MANAGE_EXTERNAL_STORAGE, BIND_NOTIFICATION_LISTENER, READ_PHONE_STATE, PACKAGE_USAGE_STATS, INTERNET, RECORD_AUDIO, CAMERA |
+| компоненты | activities, services, receivers, providers (exported/нет) |
+| флаги | persistent, privileged, sharedUserId, defaultBrowser/dialer/home |
+| категория | ваши 5 групп (см. ниже) |
+| риск | 0–5, считается по правам и сети |
+
+**Ваши группы и как я буду их присваивать:**
+
+- **Нельзя удалять**:
+  - `android`, `com.android.systemui`, `com.android.settings`, `com.android.phone`, `com.android.server.telecom`, `com.android.providers.*` (settings, telephony, contacts, media, downloads), `com.android.permissioncontroller`, `com.android.packageinstaller`, `com.android.bluetooth`, `com.android.networkstack*`, `com.android.webview`, `com.android.shell`, `com.android.se`, `com.android.nfc`, APEX-модули.
+  - Из MTK: `com.mediatek.ims`, `com.mediatek.telephony`, `com.mediatek.location.lppe.main`, `com.mediatek.mdmlsample` (проверять по месту), а также HAL-сервисы.
+- **Можно удалить, но будет нестабильно**: Google Play Services/Store/GSF (иногда ломают Wi-Fi-captive, SetupWizard, часть системных диалогов), `com.android.vending`, `com.google.android.packageinstaller`, `permissioncontroller` в версии Google, Digital Wellbeing, `com.google.android.ext.services`, `com.android.carrierconfig`, `com.android.providers.partnerbookmarks`.
+- **Можно удалить, но нужна замена**: лаунчер, клавиатура (Gboard), галерея, файловый менеджер, SMS-приложение, часы/календарь (если нужны), WebView (Google WebView → AOSP/Bromite/Vanadium), стоковый браузер, камера (если переходите на Open Camera).
+- **Можно удалить**: музыка, видео, чат-боты, оффлайн-карты, Facebook/Netflix/Amazon/TikTok-превью, калькулятор, диктофон, FM-радио и подобное.
+- **Необходимо удалить**:
+  - Google: `com.google.android.gms`, `gsf`, `gms.location.history`, `apps.restore`, `partnersetup`, `onetimeinitializer`, `feedback`, `googlequicksearchbox`, `youtube`, `chrome`.
+  - Телеметрия OEM/MTK: `com.mediatek.mtklogger`, `com.debug.loggerui`, `com.mediatek.engineermode` (это инженерное меню, на нём сидит много телеметрии), `com.mediatek.mdmlsample`, `com.mediatek.batterywarning`, `com.mediatek.op*`.
+  - Рекламные и обновляющие сервисы, характерные для Oukitel/Chinese ODM: `com.adups.*`, `com.wingtech.*`, `com.ragentek.*`, `com.mediatek.gba`, `com.sprd.*`. Это типичные имена, точный список даст ваш дамп.
+  - Всё с `BIND_NOTIFICATION_LISTENER` и `READ_SMS`, если это не SMS-приложение, которое вы сами выбрали.
+
+## Фаза 3. Удаление
+
+1. Сначала только `disable-user` для группы «необходимо удалить».
+2. Перезагрузка и проверка работы звонков, камеры, Wi-Fi, SIM и настроек в течение дня или двух.
+3. Затем группа «можно удалить», потом «нужна замена» (после установки замены).
+4. Каждый пакет пишите в `removed.txt`, чтобы можно было откатить. Команда для пакета:
+
+```sh
+pm uninstall -k --user 0 com.google.android.gms
+```
+
+Если после перезагрузки возникнет bootloop, это лечится wipe/factory reset, и поэтому бэкап партиций (`nvdata`, `nvcfg`, `persist`, `proinfo`, `md_sec`) обязателен. В них лежат IMEI и калибровки радио. Сохраните их отдельно в нескольких копиях.
+
+## Фаза 4. Настройки и getprop
+
+Я разберу `settings_*.txt` и `getprop.txt` по трём группам:
+- Опасные: рекламный ID, `location_*`, `wifi_scan_always_enabled`, `ble_scan_always_enabled`, `captive_portal_*` (по умолчанию стучится на `connectivitycheck.gstatic.com`), `network_recommendations_enabled`, `usage_stats`, `adaptive_*`, `ntp_server`, `private_dns_mode`, `package_verifier_enable`, `adb_*`, `mtk.*`, `persist.vendor.mtklog*`, `persist.sys.*.log`.
+- Нужные: всё, что отвечает за аппаратуру, радио, кодеки, USB.
+- Безразличные.
+
+Конкретные рекомендации по значениям:
+- Captive portal: свой URL или `settings put global captive_portal_mode 0`. Режим 0 отключает проверку, но тогда Android не покажет «нет интернета» и не откроет страницу авторизации в публичных Wi-Fi.
+- Private DNS: DoT-резолвер с блокировкой трекеров.
+- NTP: не-Google сервер.
+- Отключить MTK-логирование: выставить `persist.vendor.mtklog.*` в 0 (по месту увидим точные ключи).
+
+## Фаза 5. Проверка результата
+
+- `dumpsys netstats` и `ss -tunap`: что ещё куда стучится.
+- Перехват трафика через PCAPdroid (в режиме VPN) или через ваш роутер, за сутки.
+- `ps -A` и `init_svc.txt`: какие демоны остались (например, MTK-логгеры на уровне vendor `.rc`, их APK-способом не убрать, придётся гасить через `setprop ctl.stop <svc>` на каждой загрузке из init.d-подобного скрипта, если root это позволяет).
+
+## Что нужно от вас дальше
+
+1. Выполнить Фазу 1 и прислать мне (после вычистки IMEI/MAC/серийника):
+   - `pkgs_all.txt`, `pkgs_system.txt`, `dirs_apk.txt`
+   - `getprop.txt`, `settings_global.txt`, `settings_secure.txt`, `settings_system.txt`
+   - `init_svc.txt`
+2. По мере необходимости я запрошу `pkg/<имя>.txt` по отдельным пакетам, которые неочевидны.
+3. Я верну вам размеченный `packages.csv`, скрипт `debloat.ps1` с группами и откатный `restore.ps1`, а также список настроек для `settings put` и `setprop`.
+
+Один уточняющий момент: какой лаунчер, клавиатуру и браузер вы планируете ставить в качестве замены? От этого зависит, что можно сразу убрать. Пока замен нет, стоковые лаунчер и клавиатуру я пометил бы как «нужна замена», а не «удалить».
+
+
+====================================================================
+
+# Что отправлять на анализ
+
+## Сначала проверьте полноту дампа
+
+В `pkg/` и `appops/` нет `com.google.android.gms`, `com.google.android.youtube` и нескольких других пакетов. YouTube у вас при этом запущен: он есть в `ss`, `android.youtube`, pid 5368. Список файлов у вас идёт по алфавиту и заканчивается на `com.trustonic…`. Я вижу два возможных объяснения:
+
+- Цикл был прерван (в консоли виден `^C`).
+- Часть пакетов не попала в `pm list packages -u`.
+
+Проверьте это на ПК:
+
+```powershell
+(Get-Content audit\audit\pkgs_all.txt).Count
+(Get-ChildItem audit\audit\pkg).Count
+Select-String -Path audit\audit\pkgs_all.txt -Pattern "gms|youtube"
+```
+
+Если разница заметная, перезапустите скрипт не вручную в интерактивной оболочке, а так:
+
+```powershell
+adb -d shell "sh /data/local/tmp/audit_shell.sh"
+```
+
+Скрипт должен дойти до строки `done`. Ошибки `rm: Permission denied` значат, что в `/data/local/tmp/audit/permissions` остались файлы с первого запуска под root. Перед повторным запуском выполните `adb -d shell "su -c 'rm -rf /data/local/tmp/audit'"`.
+
+## Что слать и в каком виде
+
+Объём `pkg/` (7 МБ) почти целиком состоит из служебных секций `dumpsys package` (Activity Resolver Table, Key Set, Dexopt и т. п.). Для классификации они не нужны. Нужны только блоки `Package [...]`, а их я прошу сжать локальным скриптом.
+
+| Приоритет | Файл | Размер | Зачем |
+|---|---|---|---|
+| 1 | `pkgs_all.txt`, `pkgs_system.txt`, `pkgs_disabled.txt`, `dirs_apk.txt` | ~70 КБ | Полный список, пути APK, разделение на system/priv/vendor/product |
+| 1 | `permissions/pms_sysapp_removable_system_list.txt` и `…_vendor_list.txt` | <1 КБ | Список пакетов, которые сам производитель считает безопасно удаляемыми. Это лучший источник для группы «можно удалить». |
+| 1 | `permissions/privapp-permissions-mediatek.xml`, `privapp-permissions-google-product.xml`, `com.oukitel.update.xml`, `privapp-permissions-phonemanager.xml`, `privapp-permissions-monitor-host.xml`, `privapp-permissions-meta.xml`, `product-permissions-mediatek.xml` | ~55 КБ | Какие привилегии выданы OEM- и Google-приложениям |
+| 1 | `sysconfig_ls.txt`, `roles.txt`, `home.txt` | ~9 КБ | Кто держит роли: лаунчер, звонилка, SMS, браузер |
+| 1 | `settings_global/secure/system.txt` | 20 КБ | Анализ настроек. Сначала замаскируйте `android_id` и `bluetooth_address` (скрипт ниже сделает это сам). |
+| 1 | `getprop.txt` | 94 КБ | Анализ свойств (маскирование серийника и IMEI тоже в скрипте) |
+| 2 | `summary.tsv` (из скрипта ниже) | ~250 КБ | Замена 7 МБ `pkg/`: права, флаги, версии, установщик |
+| 2 | `appops_all.txt` (из скрипта) | ~200 КБ | Разрешения app-ops по всем пакетам |
+| 2 | `services.txt` (из скрипта) | ~30 КБ | Сервисы из init `.rc` вместо 223 КБ целиком |
+| 2 | `init_svc.txt`, `ps.txt` | ~105 КБ | Что реально запущено |
+| 3 | `perms_defined.txt` | 352 КБ | Только если понадобится; пока пропускаем |
+
+Пропустите `platform.xml`, `privapp-permissions-platform.xml`, `android.test.*`, `javax.obex.xml` и подобное. Это стоковый AOSP.
+
+## Скрипт сжатия (Python, запускать на ПК)
+
+Я не видел реальный формат ваших дампов, поэтому разбор написан по типовому виду `dumpsys package`. Если какое-то поле окажется пустым, пришлите мне один файл, например `pkg/com.oukitel.update.txt`, и я поправлю.
+
+```python
+import re, sys, pathlib
+A = pathlib.Path(sys.argv[1])          # папка с audit (где pkg/, appops/ ...)
+OUT = A.parent / "send"; OUT.mkdir(exist_ok=True)
+
+def mask(s):
+    s = re.sub(r'P2PLUS\w+', '<SERIAL>', s)
+    s = re.sub(r'\b\d{15}\b', '<IMEI>', s)
+    s = re.sub(r'(?i)\b([0-9a-f]{2}:){5}[0-9a-f]{2}\b', '<MAC>', s)
+    s = re.sub(r'(?m)^(android_id=).*', r'\1<X>', s)
+    s = re.sub(r'(?m)^(bluetooth_address=).*', r'\1<X>', s)
+    return s
+
+# 1. копии с маскированием
+for n in ["getprop.txt","settings_global.txt","settings_secure.txt","settings_system.txt",
+          "pkgs_all.txt","pkgs_system.txt","pkgs_disabled.txt","dirs_apk.txt",
+          "roles.txt","home.txt","init_svc.txt","ps.txt","sysconfig_ls.txt"]:
+    p = A/n
+    if p.exists(): (OUT/n).write_text(mask(p.read_text(errors="ignore")), encoding="utf-8")
+
+# 2. per-package summary
+DANGER = ("LOCATION","SMS","CALL_LOG","CONTACTS","READ_MEDIA","EXTERNAL_STORAGE","READ_PHONE","CALL_PHONE",
+          "RECORD_AUDIO","CAMERA","USAGE_STATS","NOTIFICATION_LISTENER","ACCESSIBILITY","PACKAGE_USAGE",
+          "GET_ACCOUNTS","QUERY_ALL_PACKAGES","READ_LOGS","DUMP","INSTALL_PACKAGES","DEVICE_ADMIN",
+          "SYSTEM_ALERT_WINDOW","BIND_DEVICE_ADMIN","MANAGE_DEVICE","INTERNET","BLUETOOTH_SCAN","NEARBY","BODY_SENSORS","ACTIVITY_RECOGNITION")
+KEYS = ("versionName","versionCode","flags=","privateFlags","pkgFlags","codePath","installerPackageName",
+        "sharedUser","userId","enabled=","installed=","stopped=","lastUpdateTime")
+rows=[]
+for f in sorted((A/"pkg").glob("*.txt")):
+    pkg=f.stem; t=f.read_text(errors="ignore").splitlines()
+    st=next((i for i,l in enumerate(t) if l.strip()==f"Package [{pkg}] ({'' }") or l.strip().startswith(f"Package [{pkg}]")),None)
+    if st is None: rows.append((pkg,"NO_BLOCK")); continue
+    base=len(t[st])-len(t[st].lstrip()); blk=[]
+    for l in t[st+1:]:
+        if l.strip() and len(l)-len(l.lstrip())<=base: break
+        blk.append(l)
+    info={}; req=[]; granted=[]; sect=None
+    for l in blk:
+        s=l.strip()
+        if s.endswith("permissions:"): sect=s; continue
+        if sect and (len(l)-len(l.lstrip()))<=base+2 and not s.endswith("permissions:"): sect=None
+        if sect=="requested permissions:": req.append(s.split(":")[0])
+        elif sect in ("install permissions:","runtime permissions:") and "granted=true" in s: granted.append(s.split(":")[0])
+        else:
+            for k in KEYS:
+                if s.startswith(k): info.setdefault(k.rstrip("="), s[:160])
+    gd=[g.replace("android.permission.","a.p.") for g in granted if any(d in g for d in DANGER)]
+    rows.append((pkg, info.get("flags","")[:80], info.get("pkgFlags","")[:60], info.get("privateFlags","")[:60],
+                 info.get("versionName",""), info.get("installerPackageName",""), info.get("sharedUser",""),
+                 info.get("enabled",""), info.get("codePath",""), f"req={len(req)}", ";".join(gd)))
+(OUT/"summary.tsv").write_text(mask("\n".join("\t".join(map(str,r)) for r in rows)), encoding="utf-8")
+
+# 3. appops
+with open(OUT/"appops_all.txt","w",encoding="utf-8") as o:
+    for f in sorted((A/"appops").glob("*.txt")):
+        o.write(f"## {f.stem}\n"+f.read_text(errors="ignore")+"\n")
+
+# 4. init-сервисы
+svc=[]; cur=False
+for l in (A/"init_rc.txt").read_text(errors="ignore").splitlines():
+    if l.startswith("service "): svc.append(l); cur=True
+    elif cur and l.startswith((" ","\t")):
+        if l.strip().split(" ")[0] in ("class","user","group","disabled","oneshot","seclabel","capabilities"): svc.append("   "+l.strip())
+    else: cur=False
+(OUT/"services.txt").write_text("\n".join(svc),encoding="utf-8")
+print("ok ->",OUT)
+```
+
+Запуск:
+
+```powershell
+python squeeze.py C:\_ejor\p2_plus\audit\audit
+```
+
+В папке `send` будет около 1 МБ. Это можно слать двумя-тремя вложениями:
+
+1. `pkgs_*`, `dirs_apk`, `roles`, `home`, `pms_sysapp_removable_*` и XML с привилегиями.
+2. `summary.tsv` и `appops_all.txt`.
+3. `getprop`, `settings_*`, `services.txt`, `init_svc`, `ps`.
+
+## Что видно уже сейчас
+
+Первые кандидаты видны по одному списку имён (пока без анализа прав):
+
+- **Необходимо удалить (телеметрия, отладка, реклама, удалённое управление):**
+  - OEM и MTK: `com.easycontrol.collecter`, `com.oem.monitor.standalone`, `com.debug.loggerui`, `com.mediatek.engineermode`, `com.mediatek.mdmconfig`, `com.mediatek.mdmlsample`, `com.hxy.memory`, `com.android.hxyservice`, `com.android.hxyfactorytest`, `com.silead.factorytest`, `com.android.traceur`.
+  - Магазины, поиск и обновления: `com.mplanet.appmarket`, `com.oukitel.update`, `com.oukitel.phonemaster`, `com.oukitel.searchcenter`.
+  - Facebook и сторонние: `com.facebook.appmanager`, `com.facebook.services`, `com.hebs.tappic`, `com.block.juggle`, `com.instagram.android`, `com.linkedin.android`.
+  - Google: `com.google.android.odad`, `com.google.android.adservices.api`, `com.google.android.federatedcompute`, `com.google.android.ondevicepersonalization.services`, `com.google.android.apps.turbo`, `com.google.android.as.oss`, `com.google.android.feedback`, `com.google.android.partnersetup`, `com.google.android.onetimeinitializer`.
+- **Отдельно проверю `com.android.devicelockcontroller`.** Это компонент удалённой блокировки устройства в рассрочку. Нужно узнать, активен ли он, потому что при неудачном отключении он может заблокировать телефон.
+- **Нужна замена:** `com.google.android.dialer`, `com.google.android.apps.messaging`, `com.google.android.contacts`, `com.google.android.inputmethod.latin`, `com.android.launcher3` и `com.google.android.webview`.
+- **Осторожно:** `com.aiworks.faceidservice` и `com.oukitel.phonemanager` (сначала смотрю права), а также `com.mediatek.ims`, `com.mediatek.telephony`, `com.mediatek.capctrl.service`, `com.mediatek.datachannel.service`, `com.mediatek.simprocessor`, `com.mediatek.atci.service`. Часть из них связана с модемом, и без них могут пропасть связь или IMS.
+
+Это предварительная разметка по названиям. Окончательная будет после `summary.tsv`.
+
+Пришлите файлы из пунктов 1 и 2 (или хотя бы пункт 1 и `summary.tsv`), и я начну составлять `packages.csv`.
+
+
+
+===================предпочтительные замены заводскому ПО===========================
+fossify phone		https://f-droid.org/repo/org.fossify.phone_22.apk
+fossify contacts	https://f-droid.org/repo/org.fossify.contacts_13.apk
+fossify messages	https://f-droid.org/repo/org.fossify.messages_27.apk
+cromite			https://github.com/uazo/cromite/releases/download/v153.0.8010.37-11507ac1061b5ea227806f5e84db5a57df6ccf6a/arm64_ChromePublic.apk
+florisboard		https://f-droid.org/repo/dev.patrickgold.florisboard_117.apk
+lawnchair		https://github.com/Goooler/LawnchairRelease/releases/download/16.0.0-20261207/Lawnchair-16.0.0-202612070847-181f1c1.apk
+================================================
+пара циклов привена к незапуску телефона, был выполнен откат настроек "удалено/отключено" чтобы вновь запустить, был подготовлен сегментированный список (конвейер) приложений для отключения, из 9 сегментов, чтобы отключать поэтапно. так же заготовлена стратегия восстановления в одну команду, подробности в _кто_пи.md
+
+
+===================================================================
+# Разбор: где мы и почему застряли
+
+## 1. Диагноз по вашему `ls`
+
+```
+-rw------- 1 system system      0 2026-12-12 01:18 package-restrictions.xml
+-rw-rw---- 1 system system  97484 2026-12-12 00:56 package-restrictions-backup.xml
+```
+
+Вот причина bootloop, и она не в `sdksandbox`:
+
+- `package-restrictions.xml` **пустой (0 байт)**. PackageManagerService при старте парсит этот файл; на пустом потоке парсер бросает исключение → `system_server` падает → zygote перезапускается → цикл. В логе вы видите именно `Failure starting system services` без `Caused by`, потому что падение происходит на чтении XML до бизнес-логики.
+- Файл обнулился из-за цепочки: мой `fix.sh` делал `cp`/`sed`/`cp` поверх, а `rollback_full.ps1` делал `rm -f`. В момент, когда система писала состояние при выключении, запись оборвалась — остался 0 байт.
+- `package-restrictions-backup.xml` (97 КБ, 00:56) — это состояние **после wave1**, то есть там скорее всего есть и `sdksandbox inst="false"`, и остальные удаления. Восстанавливать его нельзя: получите тот же краш, только уже по `sdk sandbox package; found 0`.
+
+Правильный выход — **не восстанавливать, а удалить все варианты файла** и дать системе собрать состояние с нуля. Это сбросит только флаги «удалён/заморожен» для системных пакетов. Пользовательские приложения (`Fossify`, `Lawnchair`, `Cromite`, `FlorisBoard`) лежат в `/data/app` и не пострадают. Роли (`/data/system/roles/roles.xml`) тоже сохранятся.
+
+## 2. Второе, что нужно зафиксировать: `su` здесь без binder
+
+Из вашей же проверки:
+
+```
+adb -d shell "su -c 'id; service list | head -5'"
+uid=0(root) ... context=u:r:kernel:s0
+Found 0 services:
+```
+
+Это значит: **через `su` нельзя вызывать `pm`, `settings`, `cmd`, `dumpsys`** — они не находят `servicemanager`. Работают только файловые операции (`cp`, `rm`, `chmod`, `restorecon`, `ls`, `cat`). Все `pm uninstall` и `settings put` должны идти **обычным `adb shell` (uid 2000)**, без `su`. В скриптах ниже так и сделано.
+
+## 3. Почему `safe_batch.ps1` «молчал и не заканчивался»
+
+Две причины, обе в моём скрипте:
+
+1. `param([Parameter(Mandatory)][string]$List, ...)` — если запустить без `-List`, PowerShell в консоли **ждёт ввод обязательного параметра** и ничего не печатает. Внешне это выглядит как зависание.
+2. Первым делом шёл `Adb wait-for-device` без вывода, а `Read-Host "Proceed?"` в конце тоже ждёт ввода. При двойном клике по `.ps1` окно может закрыться раньше, чем вы увидите приглашение.
+
+В финальной версии: параметр не обязательный, есть usage и явный `exit`, весь вывод дублируется в файл через `Start-Transcript`, проверка `sys.boot_completed` до начала работы.
+
+---
+
+# Финальные скрипты
+
+Все три файла кладите в `C:\_ejor\P2_Plus`. Запуск — из `cmd` или PowerShell 5.1.
+
+## `00_rescue.ps1` — вывод из bootloop
+
+```powershell
+$ErrorActionPreference = 'Continue'
+$root = 'C:\_ejor\P2_Plus'
+$bk   = Join-Path $root 'backups'
+New-Item -ItemType Directory -Force $bk | Out-Null
+$log = Join-Path $root ("rescue_{0}.log" -f (Get-Date -Format yyyyMMdd_HHmmss))
+try { Start-Transcript -Path $log | Out-Null } catch {}
+function Say($m){ Write-Host ("[{0}] {1}" -f (Get-Date -Format HH:mm:ss), $m) }
+
+Say 'wait-for-device'
+adb -d wait-for-device
+
+Say 'pull current (broken) files for forensics'
+adb -d shell "su -c 'mkdir -p /data/local/tmp/rescue; cp -a /data/system/users/0/package-restrictions*.xml /data/local/tmp/rescue/ 2>/dev/null; chmod -R 644 /data/local/tmp/rescue'" | Out-Null
+adb -d pull /data/local/tmp/rescue (Join-Path $bk 'rescue') 2>$null | Out-Null
+
+Say 'removing user package state (system rebuilds defaults on boot)'
+adb -d shell "su -c 'rm -f /data/system/users/0/package-restrictions.xml /data/system/users/0/package-restrictions.xml.bak /data/system/users/0/package-restrictions.xml.reservecopy /data/system/users/0/package-restrictions-backup.xml'"
+Say 'remaining files:'
+adb -d shell "ls -l /data/system/users/0/package-restrictions*"
+
+Say 'reboot'
+adb -d reboot
+Start-Sleep 20
+adb -d wait-for-device
+$ok = $false
+for ($i=0; $i -lt 60; $i++) {
+  Start-Sleep 5
+  $b = (adb -d shell "getprop sys.boot_completed" 2>$null) -join ''
+  if ($b.Trim() -eq '1') { $ok = $true; break }
+}
+if ($ok) {
+  Say 'BOOT OK. System packages restored; user apps and roles intact.'
+  Say ('disabled now: ' + (((adb -d shell "pm list packages -d") -join ' ').Trim()))
+} else {
+  Say 'BOOT STILL FAILED — run: adb -d logcat -d -b crash | Select-String "FATAL|Caused by" -Context 0,30'
+}
+try { Stop-Transcript | Out-Null } catch {}
+```
+
+Запуск: `powershell -ExecutionPolicy Bypass -File 00_rescue.ps1`
+
+## `safe_batch.ps1` — финальная версия
+
+```powershell
+[CmdletBinding()]
+param(
+  [string]$List,
+  [switch]$Yes,
+  [switch]$NoReboot
+)
+$ErrorActionPreference = 'Stop'
+$root = 'C:\_ejor\P2_Plus'
+$bk   = Join-Path $root 'backups'
+$PR   = '/data/system/users/0/package-restrictions.xml'
+New-Item -ItemType Directory -Force $bk | Out-Null
+$stamp = Get-Date -Format yyyyMMdd_HHmmss
+try { Start-Transcript -Path (Join-Path $root "batch_$stamp.log") | Out-Null } catch {}
+function Say($m){ Write-Host ("[{0}] {1}" -f (Get-Date -Format HH:mm:ss), $m) }
+function Die($m){ Say "ERROR: $m"; try { Stop-Transcript | Out-Null } catch {}; exit 1 }
+
+if (-not $List) {
+  Say 'usage: powershell -ExecutionPolicy Bypass -File safe_batch.ps1 -List b1.txt [-Yes] [-NoReboot]'
+  try { Stop-Transcript | Out-Null } catch {}; exit 2
+}
+if (-not (Test-Path $List)) { $List = Join-Path $PSScriptRoot $List }
+if (-not (Test-Path $List)) { Die "list file not found: $List" }
+
+$pk = @(Get-Content $List | ForEach-Object { $_.Trim() } | Where-Object { $_ -and -not $_.StartsWith('#') })
+if ($pk.Count -eq 0) { Die 'empty list' }
+if ($pk.Count -gt 15) { Die "max 15 packages per batch, got $($pk.Count)" }
+
+Say 'wait-for-device'
+adb -d wait-for-device
+$bc = (adb -d shell "getprop sys.boot_completed" 2>$null) -join ''
+if ($bc.Trim() -ne '1') { Die 'device not booted (sys.boot_completed != 1). Run 00_rescue.ps1 first.' }
+
+$deny = @(
+ '^android$',
+ '^com\.android\.(systemui|settings|phone|server\.telecom|shell|se|nfc|bluetooth|keychain|certinstaller|credentialmanager|intentresolver|companiondevicemanager|vpndialogs|proxyhandler|pacprocessor|inputdevices|storagemanager|externalstorage|mtp|launcher3|cameraextensions|permissioncontroller|packageinstaller|webview|carrierconfig|carrierdefaultapp|ons|stk|mms\.service|simappdialog|imsserviceentitlement|emergency|cellbroadcast.*|providers\..*|cts\..*)$',
+ '^com\.android\.networkstack.*',
+ '^com\.google\.android\.(sdksandbox|permissioncontroller|packageinstaller|webview|networkstack.*|providers\.media\.module|rkpdapp|modulemetadata|ext\.services|ext\.shared|documentsui|photopicker|captiveportallogin|wifi\..*|hotspot2\..*|uwb\..*|safetycenter\..*|appsearch.*|adservices.*|cellbroadcast.*|euicc|connectivity.*|server\..*|overlay\..*)$',
+ '^com\.mediatek\.(telephony|ims|capctrl.*|datachannel.*|simprocessor|smartratswitch.*|gbaservice|camera|location\..*)$',
+ '^com\.trustonic\..*','^org\.fossify\..*','^app\.lawnchair$','^org\.cromite\..*','^dev\.patrickgold\..*',
+ '\.overlay$','\.overlay\.','resources$'
+)
+
+$todo = @()
+foreach ($p in $pk) {
+  if ($deny | Where-Object { $p -match $_ }) { Say "[DENY ] $p"; continue }
+  $path = (adb -d shell "pm path $p" 2>$null) -join ''
+  if ($path -notmatch 'package:') { Say "[skip ] $p (not installed)"; continue }
+  if ($path -match '/apex/') { Say "[APEX ] $p (skipped, module)"; continue }
+  $todo += $p
+}
+if ($todo.Count -eq 0) { Say 'nothing to do'; try { Stop-Transcript | Out-Null } catch {}; exit 0 }
+Say ('will remove: ' + ($todo -join ', '))
+if (-not $Yes) {
+  $a = Read-Host 'Proceed? (y/n)'
+  if ($a -ne 'y') { Say 'aborted'; try { Stop-Transcript | Out-Null } catch {}; exit 0 }
+}
+
+Say 'backup package-restrictions.xml'
+adb -d shell "su -c 'cp -a $PR /data/local/tmp/pr_$stamp.xml; chmod 644 /data/local/tmp/pr_$stamp.xml'" | Out-Null
+adb -d pull /data/local/tmp/pr_$stamp.xml (Join-Path $bk "pr_$stamp.xml") 2>$null | Out-Null
+$f = Get-Item (Join-Path $bk "pr_$stamp.xml") -ErrorAction SilentlyContinue
+if (-not $f -or $f.Length -lt 1000) { Die 'backup missing or too small — abort' }
+Say ("backup ok: {0} bytes -> {1}" -f $f.Length, (Join-Path $bk "pr_$stamp.xml"))
+
+$results = @()
+foreach ($p in $todo) {
+  $r = (adb -d shell "pm uninstall -k --user 0 $p" 2>$null) -join ''
+  if (-not $r) { $r = '(no output)' }
+  Say ("[$r] $p")
+  $results += ("{0}`t{1}" -f $p, $r)
+  Add-Content (Join-Path $root 'removed.log') ("{0}`t{1}`t{2}" -f $stamp, $p, $r)
+}
+$results | Set-Content (Join-Path $bk "result_$stamp.txt")
+
+if ($NoReboot) { Say 'done (no reboot)'; try { Stop-Transcript | Out-Null } catch {}; exit 0 }
+
+Say 'reboot'
+adb -d reboot
+Start-Sleep 20
+adb -d wait-for-device
+$ok = $false
+for ($i=0; $i -lt 60; $i++) {
+  Start-Sleep 5
+  $b = (adb -d shell "getprop sys.boot_completed" 2>$null) -join ''
+  if ($b.Trim() -eq '1') { $ok = $true; break }
+}
+if ($ok) {
+  Say 'BOOT OK — check call, SMS, camera, mobile data, Wi-Fi, keyboard. Then next batch.'
+  try { Stop-Transcript | Out-Null } catch {}; exit 0
+}
+
+Say 'BOOT FAILED — auto rollback from backup'
+adb -d shell "su -c 'cp -a /data/local/tmp/pr_$stamp.xml $PR; chown system:system $PR; chmod 600 $PR; restorecon $PR'"
+adb -d reboot
+Start-Sleep 20
+adb -d wait-for-device
+for ($i=0; $i -lt 60; $i++) {
+  Start-Sleep 5
+  $b = (adb -d shell "getprop sys.boot_completed" 2>$null) -join ''
+  if ($b.Trim() -eq '1') { Say 'rollback boot OK'; try { Stop-Transcript | Out-Null } catch {}; exit 1 }
+}
+Say 'rollback boot FAILED — run 00_rescue.ps1'
+try { Stop-Transcript | Out-Null } catch {}
+exit 1
+```
+
+Запуск партии: `powershell -ExecutionPolicy Bypass -File safe_batch.ps1 -List b1.txt -Yes`
+
+## `rollback.ps1` — ручной откат
+
+```powershell
+param([string]$File)
+$PR = '/data/system/users/0/package-restrictions.xml'
+$root = 'C:\_ejor\P2_Plus'
+try { Start-Transcript -Path (Join-Path $root ("rollback_{0}.log" -f (Get-Date -Format yyyyMMdd_HHmmss))) | Out-Null } catch {}
+adb -d wait-for-device
+if ($File) {
+  if (-not (Test-Path $File)) { $File = Join-Path $PSScriptRoot $File }
+  if (-not (Test-Path $File)) { Write-Host "not found: $File"; try { Stop-Transcript | Out-Null } catch {}; exit 1 }
+  Write-Host "restore from $File"
+  adb -d push $File /data/local/tmp/pr_restore.xml | Out-Null
+  adb -d shell "su -c 'cp -a /data/local/tmp/pr_restore.xml $PR; chown system:system $PR; chmod 600 $PR; restorecon $PR'"
+} else {
+  Write-Host 'full state reset (like 00_rescue)'
+  adb -d shell "su -c 'rm -f $PR $PR.bak $PR.reservecopy /data/system/users/0/package-restrictions-backup.xml'"
+}
+adb -d reboot
+try { Stop-Transcript | Out-Null } catch {}
+```
+
+---
+
+# Порядок работ
+
+1. **`00_rescue.ps1`** → телефон грузится, все системные пакеты на месте. Проверить, что Fossify/Lawnchair/Cromite/FlorisBoard стоят и роли на них:
+
+```powershell
+adb -d shell "pm list packages | findstr /i \"fossify lawnchair cromite florisboard\""
+adb -d shell "cmd role get-role-holders --user 0 android.app.role.DIALER"
+adb -d shell "cmd role get-role-holders --user 0 android.app.role.SMS"
+adb -d shell "cmd role get-role-holders --user 0 android.app.role.HOME"
+adb -d shell "cmd role get-role-holders --user 0 android.app.role.BROWSER"
+adb -d shell "settings get secure default_input_method"
+```
+
+Роли хранятся в `/data/system/roles/roles.xml` и при rescue не стираются, но проверить обязательно. Если слетели — назначьте заново.
+
+2. **Ваши `b1..b9.txt` уже готовы** (они в начале переписки) и корректно нарезаны по 15. Порядок безопасен: b1/b2 — OEM/отладка, b3/b4 — Google-приложения и телеметрия, b5 — apex-хвосты (будут пропущены фильтром `/apex/`), b6/b7 — AOSP-мелочь, b8 — заменённые Google-приложения (нужны установленные Fossify/Cromite/FlorisBoard), b9 — `gms`/`gsf`/`vending`/`quicksearchbox` последними.
+
+3. Запуск по одной, после каждой — перезагрузка и ручная проверка (звонок, SMS, камера, моб. данные, Wi-Fi, ввод текста):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File safe_batch.ps1 -List b1.txt -Yes
+powershell -ExecutionPolicy Bypass -File safe_batch.ps1 -List b2.txt -Yes
+# ... и так далее до b9.txt
+```
+
+4. Если какая-то партия не загрузилась — `safe_batch.ps1` сам вернёт бэкап и перезагрузит. Если и после отката не грузится — `00_rescue.ps1`. Если пакет вернул `Failure [...]` — он просто не удалился, это не повод останавливаться, пришлите `removed.log`.
+
+5. `b9` (gms/gsf/vending/quicksearchbox) — самая рискованная. После неё проверьте: не пропал ли captive portal (браузер не открывает страницу входа в Wi-Fi), работает ли Cromite, нет ли циклических ошибок в `adb -d logcat -d | Select-String "FATAL"`.
+
+## Что поменялось по сравнению с прошлой попыткой
+
+- `sdksandbox` и любые `/apex/`-пакеты больше не удаляются — фильтр по `pm path` и жёсткий deny-list.
+- Каждая партия ≤ 15, после каждой перезагрузка с проверкой `sys.boot_completed` (5 минут) и автоматическим откатом.
+- Бэкап `package-restrictions.xml` на ПК и в `/data/local/tmp`, проверяется размер (> 1000 байт).
+- `pm`/`settings`/`cmd` — только от `shell` (uid 2000). `su` — только файловые операции, потому что в этом окружении он в `u:r:kernel:s0` без binder.
+- Скрипт не виснет: нет обязательных параметров, есть usage, весь вывод в лог через `Start-Transcript`.
+
+Начните с `00_rescue.ps1`. Если после него `BOOT OK` — пришлите строку `disabled now:` из лога и вывод проверки ролей, и запускайте `b1`.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+========================================================
+удаленные:
+
+$inst = adb -d shell pm list packages | %{ $_ -replace '^package:','' } | Sort-Object
+$all  = adb -d shell pm list packages -u | %{ $_ -replace '^package:','' } | Sort-Object
+Compare-Object $inst $all | ?{ $_.SideIndicator -eq '=>' } | %{ $_.InputObject }
+com.aiworks.faceidservice
+com.android.bips
+com.android.deskclock
+com.android.devicediagnostics
+com.android.dreams.alwaysondisplay
+com.android.dreams.basic
+com.android.egg
+com.android.htmlviewer
+com.android.hxyfactorytest
+com.android.localtransport
+com.android.musicfx
+com.android.nfc.uidreader
+com.android.printspooler
+com.android.soundrecorder
+com.android.tool
+com.android.traceur
+com.block.juggle
+com.debug.loggerui
+com.easycontrol.collecter
+com.facebook.appmanager
+com.facebook.katana
+com.facebook.services
+com.facebook.system
+com.google.android.accessibility.switchaccess
+com.google.android.apps.adm
+com.google.android.apps.bard
+com.google.android.apps.docs
+com.google.android.apps.maps
+com.google.android.apps.nbu.files
+com.google.android.apps.photos
+com.google.android.apps.photosgo
+com.google.android.apps.restore
+com.google.android.apps.safetyhub
+com.google.android.apps.setupwizard.searchselector
+com.google.android.apps.tachyon
+com.google.android.apps.turbo
+com.google.android.apps.wellbeing
+com.google.android.apps.youtube.music
+com.google.android.as
+com.google.android.as.oss
+com.google.android.calculator
+com.google.android.calendar
+com.google.android.configupdater
+com.google.android.deskclock
+com.google.android.federatedcompute
+com.google.android.feedback
+com.google.android.gm
+com.google.android.gms.location.history
+com.google.android.gms.supervision
+com.google.android.gmsintegration
+com.google.android.health.connect.backuprestore
+com.google.android.healthconnect.controller
+com.google.android.keep
+com.google.android.marvin.talkback
+com.google.android.odad
+com.google.android.onetimeinitializer
+com.google.android.partnersetup
+com.google.android.printservice.recommendation
+com.google.android.projection.gearhead
+com.google.android.setupwizard
+com.google.android.tts
+com.google.android.videos
+com.google.android.youtube
+com.google.mainline.adservices
+com.google.mainline.telemetry
+com.hebs.tappic
+com.instagram.android
+com.linkedin.android
+com.mediatek.atmwifimeta
+com.mediatek.batterywarning
+com.mediatek.duraspeed
+com.mediatek.emsensor
+com.mediatek.engineermode
+com.mediatek.mdmconfig
+com.mediatek.mdmlsample
+com.mediatek.miravision.ui
+com.mediatek.voicecommand
+com.mediatek.voiceunlock
+com.mediatek.ygps
+com.mplanet.appmarket
+com.oem.monitor.standalone
+com.oukitel.gamecenter
+com.oukitel.phonemaster
+com.oukitel.searchcenter
+com.oukitel.update
+com.silead.factorytest
+========================================
+отключенные:
+package:com.android.chrome
+package:com.android.vending
+package:com.google.android.inputmethod.latin
+package:com.google.android.googlequicksearchbox
+package:com.google.android.dialer
+package:com.google.android.apps.messaging
+package:com.google.android.contacts
+package:com.android.virtualization.terminal
+==========================================
+
+доп тишина
+
+adb -d shell "settings put secure location_mode 0; settings put global wifi_scan_always_enabled 0; settings put global ble_scan_always_enabled 0; settings put global network_recommendations_enabled 0; settings put secure lock_screen_allow_private_notifications 0"
