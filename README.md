@@ -46,7 +46,7 @@ Add `--apply` only after reviewing the dry-run plan and completing the stock/met
 |---|---|
 | `envsetup.sh` | Sourceable path defaults and raw-stock/prepared-dump separation |
 | `00_env.sh` | Shared environment and safety checks |
-| `prepare_stock.sh`, `scripts/prepare_stock.py` | Staged stock super/EROFS extraction planner with LP checks and a validated `system_b` extent fallback |
+| `prepare_stock.sh`, `scripts/prepare_stock.py` | Staged stock extraction with output-path inventory, LP checks, and validated `system_b` extent fallback |
 | `setup_2nd.sh` | Workspace initialization; dry run by default |
 | `01_airgap.sh`, `scripts/airgap.py` | Explicit build-property and init-service edits |
 | `02_dfe.sh`, `scripts/fstab.py` | Fstab audit and exact option removal; not a complete DFE implementation |
