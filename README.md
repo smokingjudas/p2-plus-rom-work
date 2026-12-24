@@ -25,9 +25,10 @@ export PYTHON=python3
 
 `STOCK_ROM` is the read-only raw image folder. `DUMP` is the separate prepared extraction directory expected by `setup_2nd.sh`; it must contain the extracted partition trees, `config/`, and base images before that script is applied. The helper does not unpack or copy anything.
 
-Then, from this repository:
+Prepare the stock extraction directory first. The command is a dry run by default and uses the original config files from `CONFIG_SRC`; apply mode requires root, a Linux-native `W`/`DUMP`, and `P2_SPACE_CONFIRMED=1` after checking physical free space:
 
 ```bash
+./prepare_stock.sh
 ./setup_2nd.sh
 ./extract_uuids.sh
 ./01_airgap.sh --manifest /absolute/path/to/airgap_manifest.json
@@ -45,6 +46,7 @@ Add `--apply` only after reviewing the dry-run plan and completing the stock/met
 |---|---|
 | `envsetup.sh` | Sourceable path defaults and raw-stock/prepared-dump separation |
 | `00_env.sh` | Shared environment and safety checks |
+| `prepare_stock.sh`, `scripts/prepare_stock.py` | Staged stock super/EROFS extraction planner with LP and metadata checks |
 | `setup_2nd.sh` | Workspace initialization; dry run by default |
 | `01_airgap.sh`, `scripts/airgap.py` | Explicit build-property and init-service edits |
 | `02_dfe.sh`, `scripts/fstab.py` | Fstab audit and exact option removal; not a complete DFE implementation |
