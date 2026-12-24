@@ -52,12 +52,13 @@ Add `--apply` only after reviewing the dry-run plan and completing the stock/met
 
 | Path | Purpose |
 |---|---|
-| `envsetup.sh` | Sourceable path defaults and raw-stock/prepared-dump separation |
+| `envsetup.sh` | Sourceable path defaults, raw-stock/prepared-dump separation, and `P2_TOOLCHAIN=advisory` selection |
 | `00_env.sh` | Shared environment and safety checks |
 | `prepare_stock.sh`, `scripts/prepare_stock.py` | Staged stock extraction with output-path inventory, LP checks, validated `system_b` extent fallback, and optional reference configs |
 | `scripts/gen_metadata.py` | Strict generation of exact fs_config/file_contexts entries from extracted ownership, modes, symlinks, and xattrs |
 | `setup_2nd.sh` | Workspace initialization; dry run by default |
 | `setup_upstream_tools.sh`, `docs/UPSTREAM_TOOLS.md` | Dry-run upstream EROFS/Android-tools source build environment and generated tool paths |
+| `setup_advisory_tools.sh`, `docs/ADVISORY_TOOLS.md` | Opt-in, hash-pinned advisory EROFS/LP/ImgKit environment in `$W/advisory-tools` |
 | `01_airgap.sh`, `scripts/airgap.py` | Explicit build-property and init-service edits |
 | `02_dfe.sh`, `scripts/fstab.py` | Fstab audit and exact option removal; not a complete DFE implementation |
 | `03_debloat.sh`, `scripts/debloat.py` | Hash- and package-verified product debloat/install planner |
@@ -76,10 +77,13 @@ Add `--apply` only after reviewing the dry-run plan and completing the stock/met
 | `docs/THOUGHTS_SYNTHESIS.md` | Privacy-safe technical synthesis; raw branch logs are not copied |
 | `docs/SCRIPT_REVIEW.md` | Corrections and remaining limitations |
 | `docs/CONTENT_TOOLS.md` | Offline content inventory, app/startup review, and pinned hosts workflow |
+| `docs/ADVISORY_TOOLS.md` | Exact advisory release/commit pins, asset hashes, WSL setup, and compatibility limits |
 
 ## Upstream toolchain
 
 See [docs/UPSTREAM_TOOLS.md](docs/UPSTREAM_TOOLS.md) for the complete tool matrix, source pins, Ubuntu installation commands, license limits, and verification steps. The dry-run source-build environment builds generic upstream EROFS and Android command-line tools into `$W/upstream-tools`; AOSP `WITH_ANDROID` fs-config support remains a separate Soong build. ImgKit-Scuti is an external prerequisite with no detected license and is not bundled.
+
+For the requested advisory versions, use [docs/ADVISORY_TOOLS.md](docs/ADVISORY_TOOLS.md): `setup_advisory_tools.sh` installs hash-checked external artifacts into `$W/advisory-tools`, and `P2_TOOLCHAIN=advisory` selects them explicitly.
 
 ## Third-party notices
 

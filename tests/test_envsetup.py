@@ -19,6 +19,8 @@ p2_env_check
 printf 'DUMP=%s\\nSUPER_IMG=%s\\n' "$DUMP" "$SUPER_IMG"
 """
         environment = os.environ.copy()
+        for key in ("P2_TOOLCHAIN", "P2_ADVISORY_ENV"):
+            environment.pop(key, None)
         environment.update({
             "W": str(workspace),
             "STOCK_ROM": str(stock),
@@ -72,6 +74,53 @@ printf 'DUMP=%s\\nSUPER_IMG=%s\\n' "$DUMP" "$SUPER_IMG"
             result, _ = self.run_envsetup(root, stock, stock)
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("prepared extraction directory", result.stderr)
+
+    def test_advisory_toolchain_is_opt_in(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            stock = root / "stock"
+            stock.mkdir()
+            (stock / "super.img").write_bytes(b"stock")
+            advisory = root / "advisory-env.sh"
+            advisory.write_text("export IMG=/advisory/imgkit_scuti\nexport LPDUMP=/advisory/lpdump\n", encoding="utf-8")
+            environment = os.environ.copy()
+            environment.update({
+                "W": str(root / "workspace"),
+                "STOCK_ROM": str(stock),
+                "SUPER_IMG": str(stock / "super.img"),
+                "DUMP": str(root / "prepared"),
+                "P2_TOOLCHAIN": "advisory",
+                "P2_ADVISORY_ENV": str(advisory),
+            })
+            result = subprocess.run(
+                ["bash", "-c", f"source {shlex.quote(str(ROOT / 'envsetup.sh'))}; printf 'IMG=%s\\nLPDUMP=%s\\n' \"$IMG\" \"$LPDUMP\""],
+                env=environment,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("IMG=/advisory/imgkit_scuti", result.stdout)
+            self.assertIn("LPDUMP=/advisory/lpdump", result.stdout)
+
+    def test_advisory_environment_is_required_when_selected(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            environment = os.environ.copy()
+            environment.update({
+                "W": str(root / "workspace"),
+                "P2_TOOLCHAIN": "advisory",
+                "P2_ADVISORY_ENV": str(root / "missing.env"),
+            })
+            result = subprocess.run(
+                ["bash", "-c", f"source {shlex.quote(str(ROOT / 'envsetup.sh'))}"],
+                env=environment,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("advisory toolchain environment not found", result.stderr)
 
 
 if __name__ == "__main__":
