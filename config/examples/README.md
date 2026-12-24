@@ -33,6 +33,8 @@ These files are templates, not device-specific configuration. Replace every plac
 
 An untouched partition must be represented as a `base_images` entry and referenced by its super partition's `source`; it must not also be listed under `partitions` for EROFS repacking. This preserves the original image bytes instead of recompressing or rewriting metadata. Edited partitions are the only partitions that should be packed again.
 
+The stock preparation metadata generator uses these source/mount pairs so its rules match the files scanned by imgkit: `product` → `product` at `/product`, `system` → `system/system` at `/system`, `system_ext` → `system_ext` at `/system_ext`, and `vendor` → `vendor` at `/vendor`. A repack manifest for an edited tree must use the same source root and mount point. The generator emits exact paths, requires every SELinux xattr, and refuses unsupported xattrs rather than dropping them.
+
 Every EROFS partition requires `uuid` plus `expected.file_uuid`, `expected.dump_uuid`, `expected.block_size`, `expected.features`, and `expected.created`. Optional expected fields include `blocks`, `root_nid`, `inode_count`, `lz4_max_distance`, `sb_size`, and `magic`. UUID strings are passed to the packer exactly as manifested; the scripts do not reverse UUID bytes. Both `file` and lowercase `dump.erofs -s` are checked after packing. Raw UUID-byte and complete superblock equivalence still require a separate no-change round-trip verification.
 
 `erofs.extra_args` and `super.extra_args` are explicit argument arrays. Verify all tool-specific option names against the local `imgkit_scuti pack --help`; the scripts do not assume support for compression levels, dedupe, zstd, or other optional flags.

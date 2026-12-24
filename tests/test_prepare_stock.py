@@ -5,11 +5,12 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from prepare_stock import CONFIG_FILES, copy_lp_extent, is_drvfs, locate_image, parse_superblock
+from prepare_stock import CONFIG_FILES, TREE_PACK_PATHS, PrepareStock, copy_lp_extent, is_drvfs, locate_image, parse_superblock
 from common import PlanError, require_executable
 from super_layout import analyze
 
@@ -158,6 +159,22 @@ Filesystem blocks:                            10
             expected = payload[10 * 512:12 * 512] + payload[20 * 512:22 * 512]
             self.assertEqual(destination.read_bytes(), expected)
 
+    def test_generated_configs_use_pack_source_and_mount(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            staging = Path(temporary) / "staging"
+            staging.mkdir()
+            for source_relative, _ in TREE_PACK_PATHS.values():
+                (staging / source_relative).mkdir(parents=True, exist_ok=True)
+            plan = PrepareStock.__new__(PrepareStock)
+            plan.config_paths = {}
+            with patch("prepare_stock.generate_metadata", return_value=("# fs\\n", "# fc\\n", [])) as generate:
+                plan.prepare_configs(staging)
+            self.assertEqual(generate.call_count, len(TREE_PACK_PATHS))
+            for tree_name, (source_relative, mount_point) in TREE_PACK_PATHS.items():
+                generate.assert_any_call(staging / source_relative, mount_point)
+                self.assertEqual((staging / "config" / f"{tree_name}_fs_config").read_text(), "# fs\\n")
+                self.assertEqual((staging / "config" / f"{tree_name}_file_contexts").read_text(), "# fc\\n")
+
     def test_full_dry_run_plan(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -212,6 +229,13 @@ Filesystem blocks:                            10
             self.assertIn("Dry run only", result.stdout)
             self.assertIn("system_b", result.stdout)
             self.assertFalse(dump.exists())
+            generated_command = command.copy()
+            config_index = generated_command.index("--config-src")
+            del generated_command[config_index:config_index + 2]
+            generated_command[generated_command.index("--dump") + 1] = str(root / "generated-prepared")
+            generated_result = subprocess.run(generated_command, capture_output=True, text=True, check=False)
+            self.assertEqual(generated_result.returncode, 0, generated_result.stderr)
+            self.assertIn("generated-from-extracted-trees", generated_result.stdout)
 
 
 if __name__ == "__main__":

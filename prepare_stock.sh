@@ -4,7 +4,7 @@ cd "$(dirname "$0")"
 source ./envsetup.sh
 
 APPLY=0
-CONFIG_SRC="${CONFIG_SRC:-/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/config}"
+CONFIG_SRC="${CONFIG_SRC:-}"
 if [[ -z "$LPDUMP" ]] && command -v lpdumps >/dev/null 2>&1; then
     LPDUMP="$(command -v lpdumps)"
     export LPDUMP
@@ -32,17 +32,20 @@ while [[ $# -gt 0 ]]; do
 done
 
 p2_require_workspace
+p2_env_check
 p2_require_cmd "$PYTHON"
 ARGS=(
     --workspace "$W"
     --stock-rom "$STOCK_ROM"
     --super-img "$SUPER_IMG"
     --dump "$DUMP"
-    --config-src "$CONFIG_SRC"
     --tool "$IMG"
     --lp-dump "$LPDUMP"
     --fsck-erofs "$FSCK_EROFS"
     --dump-erofs "$DUMP_EROFS"
 )
+if [[ -n "$CONFIG_SRC" ]]; then
+    ARGS+=(--config-src "$CONFIG_SRC")
+fi
 [[ $APPLY -eq 1 ]] && ARGS+=(--apply)
 "$PYTHON" "$P2_REPO_ROOT/scripts/prepare_stock.py" "${ARGS[@]}"

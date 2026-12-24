@@ -47,6 +47,22 @@ printf 'DUMP=%s\\nSUPER_IMG=%s\\n' "$DUMP" "$SUPER_IMG"
             self.assertFalse(workspace.exists())
             self.assertFalse(dump.exists())
 
+    def test_stock_paths_are_required(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            environment = os.environ.copy()
+            for key in ("STOCK_ROM", "SUPER_IMG", "DUMP"):
+                environment.pop(key, None)
+            environment["W"] = str(Path(temporary) / "workspace")
+            result = subprocess.run(
+                ["bash", "-c", f"source {shlex.quote(str(ROOT / 'envsetup.sh'))}; p2_env_check"],
+                env=environment,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("STOCK_ROM must", result.stderr)
+
     def test_raw_stock_cannot_be_used_as_prepared_dump(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
