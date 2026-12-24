@@ -1,9 +1,8 @@
 {
-  "product_tree": "product",
+  "layout": "auto",
+  "product_tree": "/product",
   "fs_config": "/absolute/path/to/cfg/product_fs_config",
   "file_contexts": "/absolute/path/to/cfg/product_file_contexts",
-  "fs_prefix": "product/",
-  "fc_prefix": "/product",
   "aapt": "/absolute/path/to/aapt",
   "allow_regex_coverage": false,
   "allow_unsupported_xattrs": false,

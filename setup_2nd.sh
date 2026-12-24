@@ -56,6 +56,13 @@ for config in "${CONFIGS[@]}"; do
         [[ $APPLY -eq 1 ]] && cp -a -- "$DUMP/config/$config" "$CFG/$config"
     fi
 done
+if [[ -f "$DUMP/config/layout.json" ]]; then
+    [[ ! -L "$DUMP/config/layout.json" && ! -L "$CFG/layout.json" ]] || p2_die "symlink layout path refused"
+    if [[ ! -f "$CFG/layout.json" ]]; then
+        printf 'copy %s -> %s\n' "$DUMP/config/layout.json" "$CFG/layout.json"
+        [[ $APPLY -eq 1 ]] && cp -a -- "$DUMP/config/layout.json" "$CFG/layout.json"
+    fi
+fi
 for image in "${BASE_IMAGE_LIST[@]}"; do
     [[ ! -L "$DUMP/$image" && ! -L "$BASE/$image" ]] || p2_die "symlink image path refused: $image"
     if [[ ! -f "$BASE/$image" ]]; then

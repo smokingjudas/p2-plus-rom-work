@@ -14,6 +14,7 @@ from common import (
     resolve_under,
     write_text_atomic,
 )
+from layout import layout_from_manifest, layout_request
 
 
 def service_block(lines, service):
@@ -71,6 +72,17 @@ def run(args):
     services = manifest.get("services", [])
     if not isinstance(properties, list) or not isinstance(services, list):
         raise PlanError("properties and services must be arrays")
+    _layout_value, layout_requested = layout_request(manifest, getattr(args, "layout", None))
+    layout = None
+    if layout_requested:
+        layout = layout_from_manifest(work_root, manifest, getattr(args, "layout", None))
+    else:
+        candidates = [item.get("file") for item in properties if isinstance(item, dict)]
+        for item in services:
+            if isinstance(item, dict) and isinstance(item.get("files"), list):
+                candidates.extend(item["files"])
+        if any(isinstance(value, str) and value.startswith("/") for value in candidates):
+            layout = layout_from_manifest(work_root, manifest, None)
 
     originals = {}
     texts = {}
@@ -78,7 +90,7 @@ def run(args):
     def get_file(relative, label):
         if not isinstance(relative, str):
             raise PlanError(f"{label} path must be a string")
-        path = resolve_under(work_root, relative)
+        path = layout.resolve(relative) if layout is not None else resolve_under(work_root, relative)
         require_regular_file(path)
         if path not in texts:
             originals[path] = read_text_file(path)
@@ -116,7 +128,7 @@ def run(args):
     for path in changes:
         print(f"{'UPDATE' if args.apply else 'WOULD UPDATE'}: {path}")
         if args.apply:
-            relative = path.relative_to(work_root).as_posix()
+            relative = layout.workspace_relative(path) if layout is not None else path.relative_to(work_root).as_posix()
             backup_file(path, backup_root, relative)
             write_text_atomic(path, texts[path])
     if not changes:
@@ -130,6 +142,7 @@ def main():
     parser.add_argument("--manifest", required=True)
     parser.add_argument("--work-root", required=True)
     parser.add_argument("--backup-root", required=True)
+    parser.add_argument("--layout", help="layout JSON file, or auto/flat/nested/sar")
     parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()
     try:

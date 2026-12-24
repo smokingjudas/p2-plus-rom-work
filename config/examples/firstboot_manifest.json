@@ -1,11 +1,8 @@
 {
-  "root": "system/system",
+  "layout": "auto",
+  "root": "/system",
   "fs_config": "/absolute/path/to/cfg/system_fs_config",
   "file_contexts": "/absolute/path/to/cfg/system_file_contexts",
-  "fs_prefix": "system/system/",
-  "fc_prefix": "/system",
-  "root_fs_path": "system/system",
-  "root_fc_path": "/system/system",
   "allow_regex_coverage": false,
   "allow_unsupported_xattrs": false,
   "files": [

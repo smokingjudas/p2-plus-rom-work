@@ -1,6 +1,7 @@
 {
+  "layout": "auto",
   "files": [
-    "vendor/etc/fstab.REPLACE_WITH_EXACT_NAME"
+    "/vendor/etc/fstab.REPLACE_WITH_EXACT_NAME"
   ],
   "remove_options": [
     "fileencryption",

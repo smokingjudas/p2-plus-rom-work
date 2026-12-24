@@ -17,7 +17,16 @@ python3 scripts/content_inventory.py "$WORK/work" \
 
 `--apksigner /absolute/path/to/apksigner` can be added for signature verification. Without `aapt`, ZIP structure and hashes are still reported, but Android package names and permission-based references are not inferred from binary manifests. The scanner uses Python's standard library and does not execute APK code or contact the network.
 
-The JSON report contains:
+For an air-gap manifest, generate service entries with absolute Android paths instead of manually stripping the extracted prefix:
+
+```bash
+python3 scripts/init_manifest.py --work-root "$WORK/work" \
+  --output "$W/cfg/init_services.json"
+```
+
+Use `--layout /absolute/path/to/layout.json` if automatic detection reports an ambiguous SAR layout. The generated `files` values retain paths such as `/vendor/etc/init/mtkrild.rc` and `/system_ext/etc/init/init.vtservice.rc`; they are inputs for review, not an apply instruction.
+
+The inventory JSON report contains:
 
 - APK paths, sizes, SHA-256 hashes, ZIP contents, native ABIs, optional `aapt`/`apksigner` results, and background-network/any-network/telemetry-suspect permission classes;
 - `.rc` service names, executables, `disabled` state, options, and `on` trigger commands;
@@ -60,10 +69,10 @@ Review the list before use. It is an optional content input, not a claim that ev
 Copy `config/examples/hosts_manifest.json` to the workspace config directory and replace every placeholder. In particular, set the absolute payload path, exact UID/GID and SELinux label from the stock metadata, and the existing stock hosts SHA-256 when a file is already present:
 
 ```bash
-sha256sum "$WORK/system/system/etc/hosts"
+sha256sum /verified/extracted/path/to/system/etc/hosts
 ```
 
-Use the actual extracted path if it differs. The example's `expected_existing_sha256` is `null` for a new destination; it must be replaced with the verified old hash before replacing an existing file.
+The host path depends on whether the extraction is flat, legacy nested, or SAR; use the path reported by the selected layout rather than assuming `system/system/etc/hosts`. The example's `expected_existing_sha256` is `null` for a new destination; it must be replaced with the verified old hash before replacing an existing file.
 
 Run the planner first:
 
