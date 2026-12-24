@@ -70,6 +70,7 @@ Add `--apply` only after reviewing the dry-run plan and completing the stock/met
 | `scripts/content_inventory.py` | Read-only APK, init-service, config, symlink, and package-reference inventory |
 | `payload/` | Disabled firstboot templates and the pinned StevenBlack hosts text payload with its MIT notice |
 | `04_repack.sh`, `scripts/repack.py` | Staged offline EROFS/super pack planner |
+| `04_repack_android.sh`, `scripts/repack_android.py` | Direct Android `mkfs.erofs` packing with mandatory metadata inputs and strict repack validation |
 | `generate_repack_manifest.sh`, `scripts/repack_manifest.py` | Generate and validate a repack manifest from prepared stock inventories |
 | `extract_uuids.sh`, `scripts/image_info.py` | Partition inventory using both UUID display forms |
 | `scripts/super_layout.py` | Cross-check LP JSON/text extents, groups, alignment, and imgkit listing omissions |
