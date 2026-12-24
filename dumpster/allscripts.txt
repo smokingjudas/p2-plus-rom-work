@@ -1,0 +1,2413 @@
+%build_and_stage_super.sh -- 2026-12-23 16:32:40
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd /home/end/work_oukitel_p2
+
+# Check available RAM + swap before packing EROFS (imgkit_scuti OOM-killed at 23:14)
+free -h
+swapon --show
+
+rm -f new/product_a.img
+imgkit_scuti pack \
+  -t erofs \
+  -s trees/product_a/product_a.fs \
+  -o new/product_a.img \
+  --file-contexts new/product_a_root.file_contexts \
+  --fs-config new/product_a_root.fs_config \
+  --compress lz4 \
+  -l 1
+
+test -s new/product_a.img
+
+S_PROD=$(stat -c %s new/product_a.img)
+S_SYS=$(stat -c %s new/system_a.img)
+S_SEXT=$(stat -c %s new/system_ext_a.img)
+S_VEND=$(stat -c %s new/vendor_a.img)
+
+mkdir -p super
+rm -f super/super_new.img
+lpmake \
+  --metadata-size=65536 \
+  --super-name=super \
+  --metadata-slots=3 \
+  --virtual-ab \
+  --device=super:12884901888 \
+  --group=main_a:9661579264 \
+  --group=main_b:9661579264 \
+  --partition=odm_dlkm_a:readonly:348160:main_a --image=odm_dlkm_a=extracted/odm_dlkm_a.img \
+  --partition=product_a:readonly:${S_PROD}:main_a --image=product_a=new/product_a.img \
+  --partition=system_a:readonly:${S_SYS}:main_a --image=system_a=new/system_a.img \
+  --partition=system_dlkm_a:readonly:8069120:main_a --image=system_dlkm_a=extracted/system_dlkm_a.img \
+  --partition=system_ext_a:readonly:${S_SEXT}:main_a --image=system_ext_a=new/system_ext_a.img \
+  --partition=vendor_a:readonly:${S_VEND}:main_a --image=vendor_a=new/vendor_a.img \
+  --partition=vendor_dlkm_a:readonly:14565376:main_a --image=vendor_dlkm_a=extracted/vendor_dlkm_a.img \
+  --partition=odm_dlkm_b:readonly:0:main_b \
+  --partition=product_b:readonly:0:main_b \
+  --partition=system_b:readonly:580173824:main_b --image=system_b=extracted/system_b.img \
+  --partition=system_dlkm_b:readonly:0:main_b \
+  --partition=system_ext_b:readonly:0:main_b \
+  --partition=vendor_b:readonly:0:main_b \
+  --partition=vendor_dlkm_b:readonly:0:main_b \
+  --output=super/super_new.img
+
+# Stage to F: via a fresh filename first to avoid 9P stale handles / Windows locks
+OUT_DIR="/mnt/f/_ejor/p2_plus/flash_out"
+mkdir -p "$OUT_DIR"
+STAMP=$(date +%Y%m%d_%H%M%S)
+STAGE_FILE="$OUT_DIR/super_new_${STAMP}.img"
+
+cp -f super/super_new.img "$STAGE_FILE"
+ls -lh super/super_new.img "$STAGE_FILE"
+
+%build_product_a.sh -- 2026-12-23 16:32:40
+#!/usr/bin/env bash
+set -euo pipefail
+
+WORK="/home/end/work_oukitel_p2"
+SRC_CLEAN="$WORK/product_a_clean"
+STAGE="$WORK/product_a_stage"
+PROD="$STAGE/product_a"
+CFG="$STAGE/config"
+OUT_IMG="$WORK/out_product/product_a.img"
+WIN="/mnt/f/_ejor/p2_plus"
+IMGKIT="/home/end/android-tools/bin/imgkit_scuti"
+MAX_BYTES=1704591360
+USE_MG="${USE_MG:-0}"
+
+rm -rf "$STAGE"
+mkdir -p "$WORK/out_product"
+cp -a "$SRC_CLEAN" "$STAGE"
+
+# 1. Safe debloat: product_a/app
+for d in CalculatorGoogle CalendarGoogle Chrome64 DeskClockGoogle Drive \
+         FindMyDevice Gemini Gmail2 GoogleContacts GoogleLocationHistory \
+         Keep LatinImeGoogle Maps Meet OukitelFotaApp Photos \
+         SpeechServicesByGoogle SwitchAccess Videos YTMusic YouTube \
+         phonemaster talkback; do
+  rm -rf "$PROD/app/$d"
+done
+
+# 2. Safe debloat: product_a/priv-app
+for d in AndroidAutoStub AndroidDeveloperVerifier AndroidSystemIntelligence \
+         FamilyLinkParentalControls FilesGoogle GoogleDialer \
+         GoogleOneTimeInitializer GooglePartnerSetup GoogleRestore \
+         Messages OdadPrebuilt PersonalSafety PrivateComputeServices \
+         SearchSelector Turbo Velvet Wellbeing phonemanager; do
+  rm -rf "$PROD/priv-app/$d"
+done
+rm -f "$PROD/etc/permissions/privapp-permissions-phonemanager.xml"
+rm -rf "$PROD/app/AppManager" "$PROD/priv-app/AppManager"
+rm -f "$PROD/etc/permissions/privapp-permissions-appmanager.xml"
+
+# 3. Include prebuilt Provision.apk if present in build_provision/
+PROV_APK="$(find "$WORK/build_provision" -maxdepth 3 -iname "*.apk" 2>/dev/null | head -n 1 || true)"
+if [ -n "$PROV_APK" ]; then
+  echo "Including Provision APK: $PROV_APK"
+  mkdir -p "$PROD/priv-app/Provision"
+  cp -f "$PROV_APK" "$PROD/priv-app/Provision/Provision.apk"
+  chmod 0644 "$PROD/priv-app/Provision/Provision.apk"
+fi
+
+# 4. Optional microG_no_sigspoof swap (set USE_MG=1 once verified)
+if [ "$USE_MG" = "1" ]; then
+  rm -rf "$PROD/priv-app/GmsCore" "$PROD/priv-app/Phonesky" "$PROD/priv-app/GsfProxy"
+  mkdir -p "$PROD/priv-app/GmsCore" "$PROD/priv-app/Phonesky" "$PROD/priv-app/GsfProxy"
+  cp -f "$WIN/apk/GmsCoreMG.apk" "$PROD/priv-app/GmsCore/GmsCore.apk"
+  cp -f "$WIN/apk/PhoneskyMG.apk" "$PROD/priv-app/Phonesky/Phonesky.apk"
+  cp -f "$WIN/apk/GoogleServicesFrameworkMG.apk" "$PROD/priv-app/GsfProxy/GsfProxy.apk"
+  chmod 0644 "$PROD/priv-app/GmsCore/GmsCore.apk" "$PROD/priv-app/Phonesky/Phonesky.apk" "$PROD/priv-app/GsfProxy/GsfProxy.apk"
+fi
+
+# 5. System-type replacements -> priv-app
+mkdir -p "$PROD/priv-app/Cromite" "$PROD/priv-app/FlorisBoard" \
+         "$PROD/priv-app/FossifyGallery" "$PROD/priv-app/FossifyPhone"
+cp -f "$WIN/cromite_153.apk" "$PROD/priv-app/Cromite/Cromite.apk"
+cp -f "$WIN/dev.patrickgold.florisboard_117.apk" "$PROD/priv-app/FlorisBoard/FlorisBoard.apk"
+cp -f "$WIN/org.fossify.gallery_50.apk" "$PROD/priv-app/FossifyGallery/FossifyGallery.apk"
+cp -f "$WIN/org.fossify.phone_22.apk" "$PROD/priv-app/FossifyPhone/FossifyPhone.apk"
+chmod 0644 "$PROD/priv-app/"{Cromite,FlorisBoard,FossifyGallery,FossifyPhone}/*.apk
+
+# 6. Other apps -> app
+mkdir -p "$PROD/app/FossifyContacts" "$PROD/app/FossifyMessages" \
+         "$PROD/app/FossifyFileManager" "$PROD/app/AuroraStore" \
+         "$PROD/app/Happ" "$PROD/app/Throne"
+cp -f "$WIN/fossify.contacts_13.apk" "$PROD/app/FossifyContacts/FossifyContacts.apk"
+cp -f "$WIN/fossify.messages_13.apk" "$PROD/app/FossifyMessages/FossifyMessages.apk"
+cp -f "$WIN/org.fossify.filemanager_17.apk" "$PROD/app/FossifyFileManager/FossifyFileManager.apk"
+cp -f "$WIN/aurora_store.apk" "$PROD/app/AuroraStore/AuroraStore.apk"
+cp -f "$WIN/Happ.apk" "$PROD/app/Happ/Happ.apk"
+cp -f "$WIN/Throne-2.1.2-arm64-v8a.apk" "$PROD/app/Throne/Throne.apk"
+chmod 0644 "$PROD/app/"{FossifyContacts,FossifyMessages,FossifyFileManager,AuroraStore,Happ,Throne}/*.apk
+
+# 7. Preload AppManager as user app (avoids single-installer system crash)
+mkdir -p "$PROD/preload"
+cp -f "$WIN/AppManager_v4.1.1.apk" "$PROD/preload/AppManager.apk"
+chmod 0644 "$PROD/preload/AppManager.apk"
+
+# 8. Default Russian locale & Moscow timezone in product build.prop
+sed -i '/^persist\.sys\.locale=/d; /^persist\.sys\.timezone=/d; /^ro\.product\.locale=/d' "$PROD/etc/build.prop"
+cat << 'PROP' >> "$PROD/etc/build.prop"
+ro.product.locale=ru-RU
+persist.sys.locale=ru-RU
+persist.sys.timezone=Europe/Moscow
+PROP
+
+# 9. First-boot script + init rc (runs once after boot_completed)
+mkdir -p "$PROD/bin" "$PROD/etc/init"
+cat << 'SH' > "$PROD/bin/p2_firstboot.sh"
+#!/system/bin/sh
+STAMP="/data/local/tmp/.p2_firstboot_v1"
+[ -f "$STAMP" ] && exit 0
+
+# Ensure device is marked provisioned (SetupWizard removed)
+settings put global device_provisioned 1
+settings put secure user_setup_complete 1
+settings put secure user_setup_personalization_state 10
+
+# Install AppManager as normal user app on /data
+if [ -f /product/preload/AppManager.apk ]; then
+  pm install -r /product/preload/AppManager.apk >/dev/null 2>&1 || true
+fi
+
+# Default browser (Cromite) & keyboard (FlorisBoard)
+cmd role add-role-holder android.app.role.BROWSER org.cromite.cromite >/dev/null 2>&1 || true
+ime enable dev.patrickgold.florisboard/.FlorisImeService >/dev/null 2>&1 || true
+ime set dev.patrickgold.florisboard/.FlorisImeService >/dev/null 2>&1 || true
+
+# Allow broad appops for baked system-type replacements
+for pkg in org.cromite.cromite dev.patrickgold.florisboard org.fossify.gallery org.fossify.phone \
+           org.fossify.contacts org.fossify.messages org.fossify.filemanager; do
+  cmd appops set "$pkg" RUN_IN_BACKGROUND allow >/dev/null 2>&1 || true
+  cmd appops set "$pkg" RUN_ANY_IN_BACKGROUND allow >/dev/null 2>&1 || true
+done
+
+# Cleaned tweaks
+settings put global window_animation_scale 0.5
+settings put global transition_animation_scale 0.5
+settings put global animator_duration_scale 0.5
+setprop debug.hwui.renderer skiagl
+settings put global disable_hw_overlays 1
+
+settings put system peak_refresh_rate 60.0
+settings put system min_refresh_rate 60.0
+settings put secure user_refresh_rate 60
+
+settings put global app_standby_enabled 1
+settings put global adaptive_battery_management_enabled 0
+settings put global always_finish_activities 0
+settings put global doze_always_on 0
+settings put global cached_apps_freezer enabled
+settings put global accessibility_reduce_transparency 1
+settings put global disable_window_blurs 1
+settings put global network_recommendations_enabled 0
+settings put global network_scoring_ui_enabled 0
+settings put global wifi_power_save 1
+settings put global ble_scan_always_enabled 0
+settings put global private_dns_mode hostname
+settings put global private_dns_specifier family.dot.dns.yandex.net
+settings put global app_restriction_enabled true
+settings put global automatic_power_save_mode 0
+settings put global low_power 0
+settings put global dynamic_power_savings_enabled 0
+
+settings put system haptic_feedback_enabled 0
+settings put system sound_effects_enabled 0
+settings put secure charging_vibration_enabled 0
+settings put secure charging_sounds_enabled 0
+
+for pkg in com.whatsapp com.telegram.messenger org.telegram.messenger com.viber.voip \
+           com.spotify.music com.google.android.apps.maps com.yandex.browser \
+           com.google.android.youtube com.google.android.apps.youtube.music; do
+  cmd appops set "$pkg" RUN_IN_BACKGROUND allow >/dev/null 2>&1 || true
+done
+cmd appops set com.whatsapp RUN_ANY_IN_BACKGROUND allow >/dev/null 2>&1 || true
+
+for comp in \
+  com.google.android.gms/.ads.AdRequestBrokerService \
+  com.google.android.gms/.ads.social.GcmSchedulerWakeupService \
+  com.google.android.gms/.analytics.AnalyticsService \
+  com.google.android.gms/.analytics.AnalyticsReceiver \
+  com.google.android.gms/.firebase.init.FirebaseInitService \
+  com.google.android.gms/.update.SystemUpdateService \
+  com.google.android.finsky/.dailyhygiene.DailyHygiene \
+  com.google.android.finsky/.systemupdateactivity.SystemUpdateService \
+  com.facebook.appmanager com.facebook.services com.facebook.system; do
+  pm disable-user --user 0 "$comp" >/dev/null 2>&1 || true
+done
+
+touch "$STAMP"
+SH
+chmod 0755 "$PROD/bin/p2_firstboot.sh"
+
+cat << 'RC' > "$PROD/etc/init/p2_firstboot.rc"
+on property:sys.boot_completed=1
+    exec_background u:r:shell:s0 root root -- /system/bin/sh /product/bin/p2_firstboot.sh
+RC
+chmod 0644 "$PROD/etc/init/p2_firstboot.rc"
+
+# 10. Sync fs_config & file_contexts preserving imgkit_scuti headers
+python3 - << 'PY'
+import os, re
+stage_prod = "/home/end/work_oukitel_p2/product_a_stage/product_a"
+fs_cfg_path = "/home/end/work_oukitel_p2/product_a_stage/config/product_a_fs_config"
+fc_path = "/home/end/work_oukitel_p2/product_a_stage/config/product_a_file_contexts"
+
+existing_fs = {}
+prefix = "product_a"
+with open(fs_cfg_path, "r") as f:
+    for line in f:
+        line = line.strip()
+        if not line:
+            continue
+        parts = line.split()
+        existing_fs[parts[0]] = line
+
+existing_fc = {}
+with open(fc_path, "r") as f:
+    for line in f:
+        line = line.strip()
+        if not line:
+            continue
+        parts = line.split()
+        if len(parts) >= 2:
+            existing_fc[parts[0]] = parts[1]
+
+def escape_fc(p):
+    return re.sub(r'([.^$*+?{}\[\]|()])', r'\\\1', p)
+
+new_fs = ["/ 0 0 0755", f"{prefix}/ 0 0 0755"]
+new_fc = ["/ u:object_r:system_file:s0", f"/{prefix}(/.*)? u:object_r:system_file:s0"]
+
+for root, dirs, files in os.walk(stage_prod):
+    dirs.sort()
+    files.sort()
+    rel_dir = os.path.relpath(root, stage_prod)
+    if rel_dir != ".":
+        key_dir = f"{prefix}/{rel_dir}"
+        new_fs.append(existing_fs.get(key_dir, f"{key_dir} 0 0 0755"))
+        fc_dir = "/" + key_dir
+        esc_dir = escape_fc(fc_dir)
+        ctx = existing_fc.get(fc_dir) or existing_fc.get(esc_dir) or "u:object_r:system_file:s0"
+        new_fc.append(f"{esc_dir} {ctx}")
+
+    for fn in files:
+        rel_f = os.path.relpath(os.path.join(root, fn), stage_prod)
+        key_f = f"{prefix}/{rel_f}"
+        if key_f in existing_fs:
+            new_fs.append(existing_fs[key_f])
+        else:
+            mode = "0755" if rel_f == "bin/p2_firstboot.sh" else "0644"
+            new_fs.append(f"{key_f} 0 0 {mode}")
+        fc_f = "/" + key_f
+        esc_f = escape_fc(fc_f)
+        ctx = existing_fc.get(fc_f) or existing_fc.get(esc_f) or "u:object_r:system_file:s0"
+        new_fc.append(f"{esc_f} {ctx}")
+
+with open(fs_cfg_path, "w") as f:
+    f.write("\n".join(new_fs) + "\n")
+with open(fc_path, "w") as f:
+    f.write("\n".join(new_fc) + "\n")
+print(f"Synced fs_config ({len(new_fs)} entries) & file_contexts ({len(new_fc)} entries)")
+PY
+
+# 11. Pack EROFS using imgkit_scuti with exact stock superblock parameters
+"$IMGKIT" pack --type erofs \
+  -s "$PROD" \
+  -o "$OUT_IMG" \
+  -m /product \
+  --fs-config "$CFG/product_a_fs_config" \
+  --file-contexts "$CFG/product_a_file_contexts" \
+  -b 4096 \
+  --compress lz4 \
+  --timestamp 1230768000 \
+  --uuid 0cbe1101-cf1f-5a5f-b7d3-b71d0c7e9e6c
+
+SIZE=$(stat -c%s "$OUT_IMG")
+echo "Output: $OUT_IMG ($SIZE bytes / max $MAX_BYTES bytes)"
+if [ "$SIZE" -gt "$MAX_BYTES" ]; then
+  echo "ERROR: product_a.img exceeds super allocation!"
+  exit 1
+fi
+sha256sum "$OUT_IMG"
+
+%del.sh -- 2026-12-23 16:32:40
+cd /home/end/work_oukitel_p2
+
+python3 - << 'EOF'
+import os, pathlib, shutil, zipfile
+
+root = pathlib.Path("/home/end/work_oukitel_p2")
+prod = root / "trees/product_a/product_a.fs"
+src_dir = pathlib.Path("/mnt/f/_ejor/p2_plus")
+
+def ensure_dir(p):
+    p.mkdir(parents=True, exist_ok=True)
+    os.chmod(p, 0o755)
+
+# 1. Russian locale from frame 1 (build.prop)
+bp = prod / "etc/build.prop"
+bp_txt = bp.read_text() if bp.exists() else ""
+for k, v in [("ro.product.locale", "ru-RU"), ("persist.sys.locale", "ru-RU")]:
+    lines = [l for l in bp_txt.splitlines() if not l.startswith(k + "=")]
+    lines.append(f"{k}={v}")
+    bp_txt = "\n".join(lines) + "\n"
+bp.write_text(bp_txt)
+os.chmod(bp, 0o644)
+
+# 2. microG battery/data allowlist
+sys_dir = prod / "etc/sysconfig"
+ensure_dir(sys_dir)
+mg_xml = sys_dir / "microg-allowlist.xml"
+mg_xml.write_text("""<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <allow-in-power-save package="com.google.android.gms" />
+    <allow-in-power-save-except-idle package="com.google.android.gms" />
+    <allow-in-data-usage-save package="com.google.android.gms" />
+</config>
+""")
+os.chmod(mg_xml, 0o644)
+
+# 3. Lawnchair default runtime permissions
+dp_dir = prod / "etc/default-permissions"
+ensure_dir(dp_dir)
+lc_xml = dp_dir / "default-permissions-lawnchair.xml"
+lc_xml.write_text("""<?xml version="1.0" encoding="utf-8"?>
+<exceptions>
+    <exception package="app.lawnchair">
+        <permission name="android.permission.POST_NOTIFICATIONS" fixed="false"/>
+        <permission name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" fixed="false"/>
+        <permission name="android.permission.READ_EXTERNAL_STORAGE" fixed="false"/>
+        <permission name="android.permission.CALL_PHONE" fixed="false"/>
+        <permission name="android.permission.READ_MEDIA_IMAGES" fixed="false"/>
+        <permission name="android.permission.READ_MEDIA_AUDIO" fixed="false"/>
+        <permission name="android.permission.READ_MEDIA_VIDEO" fixed="false"/>
+        <permission name="android.permission.READ_CONTACTS" fixed="false"/>
+    </exception>
+</exceptions>
+""")
+os.chmod(lc_xml, 0o644)
+
+# 4. Wallpaper diet.png
+wp_dir = prod / "media/wallpaper"
+ensure_dir(wp_dir)
+wp_out = wp_dir / "diet.png"
+shutil.copy2(src_dir / "diet.png", wp_out)
+os.chmod(wp_out, 0o644)
+
+# Track all added paths for fs_config + file_contexts
+added_dirs = [sys_dir, dp_dir, prod / "media", wp_dir]
+added_files = [bp, mg_xml, lc_xml, wp_out]
+
+def extract_compressed_sos(apk_path, app_dir):
+    lib_root = app_dir / "lib"
+    lib_dir = lib_root / "arm64"
+    with zipfile.ZipFile(apk_path) as zf:
+        sos = [i for i in zf.infolist()
+               if i.filename.startswith("lib/arm64-v8a/")
+               and i.filename.endswith(".so")
+               and i.compress_type != 0]
+        if not sos:
+            return
+        ensure_dir(lib_root)
+        ensure_dir(lib_dir)
+        added_dirs.extend([lib_root, lib_dir])
+        for info in sos:
+            out = lib_dir / os.path.basename(info.filename)
+            out.write_bytes(zf.read(info.filename))
+            os.chmod(out, 0o644)
+            added_files.append(out)
+
+# 5. Single APKs
+singles = {
+    "Happ": "Happ.apk",
+    "Throne": "Throne-2.1.2-arm64-v8a.apk",
+    "AppManager": "AppManager_v4.1.1.apk",
+}
+for name, fname in singles.items():
+    app_dir = prod / "app" / name
+    ensure_dir(app_dir)
+    out = app_dir / f"{name}.apk"
+    shutil.copy2(src_dir / fname, out)
+    os.chmod(out, 0o644)
+    added_dirs.append(app_dir)
+    added_files.append(out)
+    extract_compressed_sos(out, app_dir)
+    print(f"Installed single APK: {name}")
+
+# 6. APKM bundles (base + arm64_v8a + ru/en + best DPI)
+apkms = {
+    "Reddit": "com.reddit.frontpage_2026.50.0-2650001_3arch_6dpi_23lang_6463e123ef517db5d56b9e1fe4e1a054_apkmirror.com.apkm",
+    "Twitter": "com.twitter.android_12.52.0-prod.01-312520001_2arch_6dpi_24lang_22ec059e130cbf51c2122405016b773d_apkmirror.com.apkm",
+}
+dpi_pref = ["xxxhdpi", "xxhdpi", "xhdpi", "hdpi", "nodpi", "tvdpi", "mdpi"]
+for name, fname in apkms.items():
+    app_dir = prod / "app" / name
+    if app_dir.exists():
+        shutil.rmtree(app_dir)
+    ensure_dir(app_dir)
+    added_dirs.append(app_dir)
+    with zipfile.ZipFile(src_dir / fname) as zf:
+        apks = [n for n in zf.namelist() if n.endswith(".apk")]
+        keep = []
+        dpi_pick = None
+        for a in apks:
+            low = a.lower()
+            if low == "base.apk" or "arm64_v8a" in low:
+                keep.append(a)
+            elif low.endswith(("config.ru.apk", "config.en.apk")):
+                keep.append(a)
+        for d in dpi_pref:
+            match = next((a for a in apks if f"config.{d}.apk" in a.lower()), None)
+            if match:
+                dpi_pick = match
+                keep.append(match)
+                break
+        for a in sorted(set(keep)):
+            out = app_dir / os.path.basename(a)
+            out.write_bytes(zf.read(a))
+            os.chmod(out, 0o644)
+            added_files.append(out)
+            extract_compressed_sos(out, app_dir)
+        print(f"Installed APKM {name}: {[os.path.basename(k) for k in sorted(set(keep))]}")
+
+# 7. Register all new paths in new/product_a_root.fs_config & file_contexts
+fs_cfg = root / "new/product_a_root.fs_config"
+fs_lines = fs_cfg.read_text().splitlines()
+fs_seen = {l.split()[0] for l in fs_lines if l.strip()}
+sample = next((l.split()[0] for l in fs_lines if "KernelSUNext.apk" in l), "app/KernelSUNext/KernelSUNext.apk")
+pfx = ""
+if sample.startswith("/product/"):
+    pfx = "/product/"
+elif sample.startswith("product_a.fs/"):
+    pfx = "product_a.fs/"
+elif sample.startswith("product_a/"):
+    pfx = "product_a/"
+
+new_fs = []
+for d in dict.fromkeys(added_dirs):
+    rel = pfx + str(d.relative_to(prod)).replace("\\", "/")
+    if rel not in fs_seen:
+        new_fs.append(f"{rel} 0 0 0755")
+        fs_seen.add(rel)
+for f in dict.fromkeys(added_files):
+    rel = pfx + str(f.relative_to(prod)).replace("\\", "/")
+    if rel not in fs_seen:
+        new_fs.append(f"{rel} 0 0 0644")
+        fs_seen.add(rel)
+if new_fs:
+    fs_lines.extend(new_fs)
+    fs_cfg.write_text("\n".join(fs_lines) + "\n")
+print("Added to fs_config:", len(new_fs))
+
+fc = root / "new/product_a_root.file_contexts"
+fc_lines = fc.read_text().splitlines()
+fc_set = {l.split()[0] for l in fc_lines if l.strip()}
+new_fc = []
+for item in list(dict.fromkeys(added_dirs)) + list(dict.fromkeys(added_files)):
+    rel = "/product/" + str(item.relative_to(prod)).replace("\\", "/")
+    esc = rel.replace(".", r"\.")
+    if esc not in fc_set:
+        new_fc.append(f"{esc} u:object_r:system_file:s0")
+        fc_set.add(esc)
+if new_fc:
+    fc_lines.extend(new_fc)
+    fc.write_text("\n".join(fc_lines) + "\n")
+print("Added to file_contexts:", len(new_fc))
+EOF
+
+%del2.sh -- 2026-12-23 16:32:40
+cd /home/end/work_oukitel_p2
+export ANDROID_HOME=/opt/android-sdk
+BT=$(ls -d "$ANDROID_HOME/build-tools"/36* | sort -V | tail -n 1)
+JAR="$ANDROID_HOME/platforms/android-36/android.jar"
+W=/home/end/work_oukitel_p2/build_provision
+
+# 1. Update privapp-permissions-provision.xml (adds INSTALL_PACKAGES)
+cat > trees/product_a/product_a.fs/etc/permissions/privapp-permissions-provision.xml << 'EOF'
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+    <privapp-permissions package="com.android.provision">
+        <permission name="android.permission.WRITE_SECURE_SETTINGS"/>
+        <permission name="android.permission.WRITE_SETTINGS"/>
+        <permission name="android.permission.CHANGE_COMPONENT_ENABLED_STATE"/>
+        <permission name="android.permission.MANAGE_ROLE_HOLDERS"/>
+        <permission name="android.permission.INSTALL_PACKAGES"/>
+    </privapp-permissions>
+</permissions>
+EOF
+chmod 0644 trees/product_a/product_a.fs/etc/permissions/privapp-permissions-provision.xml
+
+# 2. Ensure AndroidManifest.xml declares INSTALL_PACKAGES + SET_WALLPAPER
+python3 - << 'EOF'
+import pathlib
+p = pathlib.Path("/home/end/work_oukitel_p2/build_provision/AndroidManifest.xml")
+t = p.read_text()
+for perm in ["android.permission.INSTALL_PACKAGES", "android.permission.SET_WALLPAPER"]:
+    tag = f'<uses-permission android:name="{perm}" />'
+    if perm not in t:
+        t = t.replace("<application", f"    {tag}\n    <application", 1)
+p.write_text(t)
+print("Manifest updated")
+EOF
+
+# 3. Patch DefaultActivity.java with KSU /data/app/ install, Google Search disable, wallpaper, direct Lawnchair launch
+python3 - << 'EOF'
+import pathlib
+p = pathlib.Path("/home/end/work_oukitel_p2/build_provision/src/com/android/provision/DefaultActivity.java")
+src = p.read_text()
+
+# Ensure required imports exist
+for imp in [
+    "import android.app.WallpaperManager;",
+    "import android.app.PendingIntent;",
+    "import android.content.pm.PackageInstaller;",
+    "import android.content.pm.ApplicationInfo;",
+    "import java.io.File;",
+    "import java.io.FileInputStream;",
+    "import java.io.OutputStream;",
+]:
+    if imp not in src:
+        src = src.replace("package com.android.provision;", "package com.android.provision;\n" + imp, 1)
+
+# Insert helper calls right before finish(); if not already added
+marker = "// P2_EXTRA_SETUP_V2"
+if marker not in src:
+    helper = """
+        // P2_EXTRA_SETUP_V2
+        // Disable Google Search app safely
+        try {
+            getPackageManager().setApplicationEnabledSetting(
+                "com.google.android.googlequicksearchbox",
+                android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER,
+                0
+            );
+        } catch (Throwable ignored) {}
+
+        // Set home + lock wallpaper
+        try {
+            File wp = new File("/product/media/wallpaper/diet.png");
+            if (wp.exists()) {
+                WallpaperManager wm = WallpaperManager.getInstance(this);
+                try (FileInputStream fis = new FileInputStream(wp)) {
+                    wm.setStream(fis, null, true,
+                        WallpaperManager.FLAG_SYSTEM | WallpaperManager.FLAG_LOCK);
+                }
+            }
+        } catch (Throwable ignored) {}
+
+        // Silently install KernelSU-Next into /data/app/ so throne_tracker sees it
+        try {
+            File ksu = new File("/product/app/KernelSUNext/KernelSUNext.apk");
+            boolean inData = false;
+            try {
+                ApplicationInfo ai = getPackageManager()
+                    .getApplicationInfo("waqnwn.fkchdg.tsjldc", 0);
+                inData = ai.sourceDir != null && ai.sourceDir.startsWith("/data/app/");
+            } catch (Throwable ignored) {}
+            if (ksu.exists() && !inData) {
+                PackageInstaller pi = getPackageManager().getPackageInstaller();
+                PackageInstaller.SessionParams sp = new PackageInstaller.SessionParams(
+                    PackageInstaller.SessionParams.MODE_FULL_INSTALL);
+                int sid = pi.createSession(sp);
+                try (PackageInstaller.Session s = pi.openSession(sid)) {
+                    try (FileInputStream in = new FileInputStream(ksu);
+                         OutputStream out = s.openWrite("base.apk", 0, ksu.length())) {
+                        byte[] buf = new byte[65536];
+                        int n;
+                        while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                        s.fsync(out);
+                    }
+                    android.content.Intent bi = new android.content.Intent("com.android.provision.KSU_INSTALLED");
+                    bi.setPackage(getPackageName());
+                    PendingIntent piIntent = PendingIntent.getBroadcast(
+                        this, 0, bi, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_MUTABLE);
+                    s.commit(piIntent.getIntentSender());
+                }
+            }
+        } catch (Throwable ignored) {}
+
+        // Launch Lawnchair directly to skip QuickStep chooser on first boot
+        try {
+            android.content.Intent home = getPackageManager().getLaunchIntentForPackage("app.lawnchair");
+            if (home != null) {
+                home.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(home);
+            }
+        } catch (Throwable ignored) {}
+"""
+    idx = src.rfind("finish();")
+    if idx != -1:
+        src = src[:idx] + helper + "\n        " + src[idx:]
+p.write_text(src)
+print("DefaultActivity.java patched")
+EOF
+
+# 4. Recompile, link manifest/resources, dex, align, sign, verify, and copy
+rm -rf "$W/obj" "$W/dex"
+mkdir -p "$W/obj" "$W/dex"
+"$BT/aapt2" link -I "$JAR" --manifest "$W/AndroidManifest.xml" \
+  -o "$W/unaligned.apk" --java "$W/gen" "$W/res.zip" 2>/dev/null \
+  || "$BT/aapt2" link -I "$JAR" --manifest "$W/AndroidManifest.xml" \
+  -o "$W/unaligned.apk" --java "$W/gen"
+javac -source 11 -target 11 -cp "$JAR" -d "$W/obj" \
+  "$W/src/com/android/provision/DefaultActivity.java" \
+  "$W/gen/com/android/provision/R.java"
+"$BT/d8" --lib "$JAR" --output "$W/dex" $(find "$W/obj" -name "*.class")
+cp -f "$W/unaligned.apk" "$W/with_dex.apk"
+(cd "$W/dex" && zip -uj "$W/with_dex.apk" classes.dex)
+"$BT/zipalign" -f 4 "$W/with_dex.apk" "$W/aligned.apk"
+"$BT/apksigner" sign --ks "$W/provision.jks" \
+  --ks-key-alias provision --ks-pass pass:android --key-pass pass:android \
+  --out "$W/Provision.apk" "$W/aligned.apk"
+"$BT/apksigner" verify "$W/Provision.apk" && echo "Provision.apk verified OK"
+cp -f "$W/Provision.apk" trees/product_a/product_a.fs/priv-app/Provision/Provision.apk
+chmod 0644 trees/product_a/product_a.fs/priv-app/Provision/Provision.apk
+
+%del3.sh -- 2026-12-23 16:32:40
+cd /home/end/work_oukitel_p2
+
+# 1. Locate Provision source / DefaultActivity.java
+PROV_JAVA=$(find /home/end -maxdepth 6 -name "DefaultActivity.java" 2>/dev/null | head -n 1)
+echo "Found DefaultActivity.java: ${PROV_JAVA:-NONE}"
+
+if [ -n "$PROV_JAVA" ]; then
+  cp -f "$PROV_JAVA" "${PROV_JAVA}.bak"
+  python3 - "$PROV_JAVA" << 'EOF'
+import sys, pathlib
+
+p = pathlib.Path(sys.argv[1])
+src = p.read_text()
+
+block = '''
+        // --- Auto-generated Provision tuning (FOSS apps, dialer, home, battery/appops) ---
+        try {
+            android.content.ContentResolver cr = getContentResolver();
+            android.provider.Settings.Global.putInt(cr, android.provider.Settings.Global.DEVICE_PROVISIONED, 1);
+            android.provider.Settings.Secure.putInt(cr, "user_setup_complete", 1);
+
+            android.provider.Settings.Global.putString(cr, "window_animation_scale", "0.5");
+            android.provider.Settings.Global.putString(cr, "transition_animation_scale", "0.5");
+            android.provider.Settings.Global.putString(cr, "animator_duration_scale", "0.5");
+            android.provider.Settings.Global.putString(cr, "debug.hwui.renderer", "skiagl");
+            android.provider.Settings.Global.putInt(cr, "disable_hw_overlays", 1);
+
+            android.provider.Settings.System.putString(cr, "peak_refresh_rate", "60.0");
+            android.provider.Settings.System.putString(cr, "min_refresh_rate", "60.0");
+            android.provider.Settings.Secure.putInt(cr, "user_refresh_rate", 60);
+
+            android.provider.Settings.Global.putInt(cr, "app_standby_enabled", 1);
+            android.provider.Settings.Global.putInt(cr, "adaptive_battery_management_enabled", 0);
+            android.provider.Settings.Global.putInt(cr, "always_finish_activities", 0);
+            android.provider.Settings.Global.putInt(cr, "doze_always_on", 0);
+            android.provider.Settings.Global.putString(cr, "cached_apps_freezer", "enabled");
+            android.provider.Settings.Global.putInt(cr, "accessibility_reduce_transparency", 1);
+            android.provider.Settings.Global.putInt(cr, "disable_window_blurs", 1);
+            android.provider.Settings.Global.putInt(cr, "network_recommendations_enabled", 0);
+            android.provider.Settings.Global.putInt(cr, "network_scoring_ui_enabled", 0);
+            android.provider.Settings.Global.putInt(cr, "wifi_power_save", 1);
+            android.provider.Settings.Global.putInt(cr, "ble_scan_always_enabled", 0);
+            android.provider.Settings.Global.putInt(cr, "sem_enhanced_cpu_responsiveness", 1);
+            android.provider.Settings.Global.putString(cr, "app_restriction_enabled", "true");
+            android.provider.Settings.Global.putInt(cr, "automatic_power_save_mode", 0);
+            android.provider.Settings.Global.putInt(cr, "low_power", 0);
+            android.provider.Settings.Global.putInt(cr, "dynamic_power_savings_enabled", 0);
+
+            android.provider.Settings.System.putInt(cr, "haptic_feedback_enabled", 0);
+            android.provider.Settings.System.putInt(cr, "sound_effects_enabled", 0);
+            android.provider.Settings.Secure.putInt(cr, "charging_vibration_enabled", 0);
+            android.provider.Settings.Secure.putInt(cr, "charging_sounds_enabled", 0);
+            android.provider.Settings.Secure.putString(cr, "location_providers_allowed", "network,wifi");
+
+            String[] fossPkgs = {
+                "org.fossify.phone",
+                "org.fossify.contacts",
+                "org.fossify.messages",
+                "org.fossify.gallery",
+                "org.fossify.filemanager",
+                "org.fossify.clock",
+                "org.fossify.calculator",
+                "org.fossify.camera",
+                "org.fossify.notes",
+                "dev.patrickgold.florisboard",
+                "org.bromite.cromite",
+                "org.microg.gms.droidguard",
+                "com.google.android.gms",
+                "com.android.vending",
+                "app.lawnchair"
+            };
+
+            String[] cmds = {
+                "cmd role add-role-holder android.app.role.HOME app.lawnchair 0",
+                "cmd role add-role-holder android.app.role.DIALER org.fossify.phone 0",
+                "cmd appops set com.whatsapp RUN_IN_BACKGROUND allow",
+                "cmd appops set com.whatsapp RUN_ANY_IN_BACKGROUND allow",
+                "cmd appops set com.telegram.messenger RUN_IN_BACKGROUND allow",
+                "cmd appops set org.telegram.messenger RUN_IN_BACKGROUND allow",
+                "cmd appops set com.viber.voip RUN_IN_BACKGROUND allow",
+                "cmd appops set com.spotify.music RUN_IN_BACKGROUND allow",
+                "cmd appops set com.google.android.apps.maps RUN_IN_BACKGROUND allow",
+                "cmd appops set com.yandex.browser RUN_IN_BACKGROUND allow",
+                "cmd appops set com.google.android.youtube RUN_IN_BACKGROUND allow",
+                "cmd appops set com.google.android.apps.youtube.music RUN_IN_BACKGROUND allow"
+            };
+            for (String c : cmds) {
+                try { Runtime.getRuntime().exec(new String[]{"sh", "-c", c}).waitFor(); } catch (Exception ignored) {}
+            }
+            for (String pkg : fossPkgs) {
+                String[] pcmds = {
+                    "cmd appops set " + pkg + " RUN_IN_BACKGROUND allow",
+                    "cmd appops set " + pkg + " RUN_ANY_IN_BACKGROUND allow",
+                    "cmd appops set " + pkg + " WAKE_LOCK allow",
+                    "dumpsys deviceidle whitelist +" + pkg
+                };
+                for (String c : pcmds) {
+                    try { Runtime.getRuntime().exec(new String[]{"sh", "-c", c}).waitFor(); } catch (Exception ignored) {}
+                }
+            }
+        } catch (Throwable ignored) {}
+'''
+
+marker = "// --- Auto-generated Provision tuning"
+if marker not in src:
+    idx = src.find("finish();")
+    if idx != -1:
+        src = src[:idx] + block + "\n        " + src[idx:]
+    else:
+        src = src.rstrip()
+        last_brace = src.rfind("}")
+        if last_brace != -1:
+            src = src[:last_brace] + block + "\n}\n"
+    p.write_text(src)
+    print("Patched DefaultActivity.java")
+else:
+    print("Already patched")
+EOF
+fi
+
+# 2. Rebuild Provision if a helper script exists in workspace
+BUILD_SH=$(find /home/end/work_oukitel_p2 -maxdepth 3 -name "*provision*.sh" -o -name "del2.sh" 2>/dev/null | head -n 1)
+if [ -n "$BUILD_SH" ]; then
+  echo "Running $BUILD_SH"
+  bash "$BUILD_SH" || true
+fi
+
+# 3. Repack product_a.img & super/super_new.img
+swapon --show
+rm -f new/product_a.img
+imgkit_scuti pack \
+  -t erofs \
+  -s trees/product_a/product_a.fs \
+  -o new/product_a.img \
+  --file-contexts new/product_a_root.file_contexts \
+  --fs-config new/product_a_root.fs_config \
+  --compress lz4 \
+  -l 1
+
+S_PROD=$(stat -c %s new/product_a.img)
+S_SYS=$(stat -c %s new/system_a.img)
+S_SEXT=$(stat -c %s new/system_ext_a.img)
+S_VEND=$(stat -c %s new/vendor_a.img)
+
+rm -f super/super_new.img
+lpmake \
+  --metadata-size=65536 \
+  --super-name=super \
+  --metadata-slots=3 \
+  --virtual-ab \
+  --device=super:12884901888 \
+  --group=main_a:9661579264 \
+  --group=main_b:9661579264 \
+  --partition=odm_dlkm_a:readonly:348160:main_a --image=odm_dlkm_a=extracted/odm_dlkm_a.img \
+  --partition=product_a:readonly:${S_PROD}:main_a --image=product_a=new/product_a.img \
+  --partition=system_a:readonly:${S_SYS}:main_a --image=system_a=new/system_a.img \
+  --partition=system_dlkm_a:readonly:8069120:main_a --image=system_dlkm_a=extracted/system_dlkm_a.img \
+  --partition=system_ext_a:readonly:${S_SEXT}:main_a --image=system_ext_a=new/system_ext_a.img \
+  --partition=vendor_a:readonly:${S_VEND}:main_a --image=vendor_a=new/vendor_a.img \
+  --partition=vendor_dlkm_a:readonly:14565376:main_a --image=vendor_dlkm_a=extracted/vendor_dlkm_a.img \
+  --partition=odm_dlkm_b:readonly:0:main_b \
+  --partition=product_b:readonly:0:main_b \
+  --partition=system_b:readonly:580173824:main_b --image=system_b=extracted/system_b.img \
+  --partition=system_dlkm_b:readonly:0:main_b \
+  --partition=system_ext_b:readonly:0:main_b \
+  --partition=vendor_b:readonly:0:main_b \
+  --partition=vendor_dlkm_b:readonly:0:main_b \
+  --output=super/super_new.img
+
+mkdir -p /mnt/f/_ejor/p2_plus/flash_out
+cp -f super/super_new.img /mnt/f/_ejor/p2_plus/flash_out/super.img
+ls -lh super/super_new.img /mnt/f/_ejor/p2_plus/flash_out/super.img
+
+%del4.sh -- 2026-12-23 16:32:41
+cd /home/end/work_oukitel_p2
+swapon --show
+
+PRELOAD_DIR="trees/product_a/product_a.fs/etc/preloads"
+mkdir -p "$PRELOAD_DIR"
+
+# 1. Create apply_foss_tuning.sh
+cat << 'EOF' > "$PRELOAD_DIR/apply_foss_tuning.sh"
+#!/system/bin/sh
+
+FOSS_PKGS="
+org.fossify.phone
+org.fossify.contacts
+org.fossify.messages
+org.fossify.gallery
+org.fossify.filemanager
+org.fossify.clock
+org.fossify.calculator
+org.fossify.camera
+org.fossify.notes
+dev.patrickgold.florisboard
+org.bromite.cromite
+org.microg.gms.droidguard
+com.google.android.gms
+com.android.vending
+app.lawnchair
+"
+
+# Wait briefly for system services on first boot
+i=0
+while [ "$(getprop sys.boot_completed 2>/dev/null)" != "1" ] && [ "$i" -lt 60 ]; do
+    sleep 1
+    i=$((i + 1))
+done
+sleep 3
+
+cmd role add-role-holder android.app.role.HOME app.lawnchair 0 2>/dev/null || true
+cmd role add-role-holder android.app.role.DIALER org.fossify.phone 0 2>/dev/null || true
+
+for pkg in $FOSS_PKGS; do
+    cmd appops set "$pkg" RUN_IN_BACKGROUND allow 2>/dev/null || true
+    cmd appops set "$pkg" RUN_ANY_IN_BACKGROUND allow 2>/dev/null || true
+    cmd appops set "$pkg" WAKE_LOCK allow 2>/dev/null || true
+    dumpsys deviceidle whitelist +"$pkg" 2>/dev/null || true
+done
+
+for pkg in \
+    com.whatsapp \
+    com.telegram.messenger \
+    org.telegram.messenger \
+    com.viber.voip \
+    com.spotify.music \
+    com.google.android.apps.maps \
+    com.yandex.browser \
+    com.google.android.youtube \
+    com.google.android.apps.youtube.music
+do
+    cmd appops set "$pkg" RUN_IN_BACKGROUND allow 2>/dev/null || true
+    cmd appops set "$pkg" RUN_ANY_IN_BACKGROUND allow 2>/dev/null || true
+done
+EOF
+chmod 0755 "$PRELOAD_DIR/apply_foss_tuning.sh"
+
+# 2. Register in fs_config & file_contexts
+python3 - << 'EOF'
+import pathlib
+
+cfg = pathlib.Path("trees/product_a/config/product_a.fs_fs_config")
+fc = pathlib.Path("new/product_a_root.file_contexts")
+
+c_line = "product_a.fs/etc/preloads/apply_foss_tuning.sh 0 0 0755"
+f_line = "/product/etc/preloads/apply_foss_tuning\\.sh u:object_r:system_file:s0"
+
+c_lines = cfg.read_text().splitlines()
+if c_line not in c_lines:
+    c_lines.append(c_line)
+    cfg.write_text("\n".join(c_lines) + "\n")
+
+f_lines = fc.read_text().splitlines()
+if f_line not in f_lines:
+    f_lines.append(f_line)
+    fc.write_text("\n".join(f_lines) + "\n")
+print("Registered apply_foss_tuning.sh")
+EOF
+
+# 3. Hook into restore_preloads.sh (if present)
+RESTORE_SH="$PRELOAD_DIR/restore_preloads.sh"
+if [ -f "$RESTORE_SH" ]; then
+  if ! grep -q "apply_foss_tuning.sh" "$RESTORE_SH"; then
+    cat << 'EOF' >> "$RESTORE_SH"
+
+# Apply FOSS roles, appops & doze whitelist
+sh /product/etc/preloads/apply_foss_tuning.sh 2>/dev/null || true
+EOF
+  fi
+fi
+
+# 4. Repack product_a.img & super/super_new.img
+rm -f new/product_a.img
+imgkit_scuti pack \
+  -t erofs \
+  -s trees/product_a/product_a.fs \
+  -o new/product_a.img \
+  --file-contexts new/product_a_root.file_contexts \
+  --fs-config new/product_a_root.fs_config \
+  --compress lz4 \
+  -l 1
+
+S_PROD=$(stat -c %s new/product_a.img)
+S_SYS=$(stat -c %s new/system_a.img)
+S_SEXT=$(stat -c %s new/system_ext_a.img)
+S_VEND=$(stat -c %s new/vendor_a.img)
+
+rm -f super/super_new.img
+lpmake \
+  --metadata-size=65536 \
+  --super-name=super \
+  --metadata-slots=3 \
+  --virtual-ab \
+  --device=super:12884901888 \
+  --group=main_a:9661579264 \
+  --group=main_b:9661579264 \
+  --partition=odm_dlkm_a:readonly:348160:main_a --image=odm_dlkm_a=extracted/odm_dlkm_a.img \
+  --partition=product_a:readonly:${S_PROD}:main_a --image=product_a=new/product_a.img \
+  --partition=system_a:readonly:${S_SYS}:main_a --image=system_a=new/system_a.img \
+  --partition=system_dlkm_a:readonly:8069120:main_a --image=system_dlkm_a=extracted/system_dlkm_a.img \
+  --partition=system_ext_a:readonly:${S_SEXT}:main_a --image=system_ext_a=new/system_ext_a.img \
+  --partition=vendor_a:readonly:${S_VEND}:main_a --image=vendor_a=new/vendor_a.img \
+  --partition=vendor_dlkm_a:readonly:14565376:main_a --image=vendor_dlkm_a=extracted/vendor_dlkm_a.img \
+  --partition=odm_dlkm_b:readonly:0:main_b \
+  --partition=product_b:readonly:0:main_b \
+  --partition=system_b:readonly:580173824:main_b --image=system_b=extracted/system_b.img \
+  --partition=system_dlkm_b:readonly:0:main_b \
+  --partition=system_ext_b:readonly:0:main_b \
+  --partition=vendor_b:readonly:0:main_b \
+  --partition=vendor_dlkm_b:readonly:0:main_b \
+  --output=super/super_new.img
+
+# 5. Safe copy to F: (handles stale 9P inode on super.img)
+OUT_DIR="/mnt/f/_ejor/p2_plus/flash_out"
+mkdir -p "$OUT_DIR"
+if cp -f super/super_new.img "$OUT_DIR/super.img.tmp" && mv -f "$OUT_DIR/super.img.tmp" "$OUT_DIR/super.img"; then
+  ls -lh super/super_new.img "$OUT_DIR/super.img"
+else
+  echo "9P stale handle on super.img, writing super_new_foss.img instead"
+  cp -f super/super_new.img "$OUT_DIR/super_new_foss.img"
+  ls -lh super/super_new.img "$OUT_DIR/super_new_foss.img"
+fi
+
+%delme.sh -- 2026-12-23 16:32:41
+cd /home/end/work_oukitel_p2
+
+# 1. Создаём сам скрипт первого запуска в /system/bin/firstboot_setup.sh
+cat << 'EOF' > trees/system_a/system_a.fs/system/bin/firstboot_setup.sh
+#!/system/bin/sh
+
+FLAG_FILE="/data/local/tmp/.firstboot_done"
+[ -f "$FLAG_FILE" ] && exit 0
+
+# Ждём, пока поднимется PackageManager и SettingsProvider
+i=0
+while [ "$i" -lt 60 ]; do
+  if pm path android >/dev/null 2>&1 && settings get global device_provisioned >/dev/null 2>&1; then
+    break
+  fi
+  sleep 2
+  i=$((i + 1))
+done
+
+# 1. Флаги завершения первичной настройки и снятия FRP-блокировок в Настройках
+settings put secure secure_frp_mode 0 2>/dev/null || true
+settings put global secure_frp_mode 0 2>/dev/null || true
+settings put global device_provisioned 1 2>/dev/null || true
+settings put secure user_setup_complete 1 2>/dev/null || true
+settings put global user_setup_complete 1 2>/dev/null || true
+settings put secure do_setup_complete 1 2>/dev/null || true
+settings put secure setup_skipped 1 2>/dev/null || true
+settings put secure onboarding_finish 1 2>/dev/null || true
+settings put global do_setup_complete 1 2>/dev/null || true
+settings put global setup_skipped 1 2>/dev/null || true
+settings put global onboarding_finish 1 2>/dev/null || true
+
+# 2. Языки и часовой пояс
+settings put system system_locales ru-RU,en-US 2>/dev/null || true
+cmd locale set-locales ru-RU,en-US 2>/dev/null || true
+service call alarm 3 s16 "Europe/Moscow" >/dev/null 2>&1 || true
+
+# 3. Навигация: жесты вместо 3 кнопок
+cmd overlay enable com.android.internal.systemui.navbar.gestural 2>/dev/null || true
+cmd overlay disable com.android.internal.systemui.navbar.threebutton 2>/dev/null || true
+settings put secure navigation_mode 2 2>/dev/null || true
+
+# 4. Отключаем заменённые / лишние стоковые пакеты (FakeStore оставляем включённым для microG)
+for p in com.android.chrome com.google.android.apps.messaging \
+         com.google.android.contacts com.google.android.dialer \
+         com.google.android.googlequicksearchbox com.google.android.inputmethod.latin \
+         com.google.android.adservices.api com.google.android.ondevicepersonalization.services \
+         com.google.android.federatedcompute com.google.android.sdksandbox; do
+  pm disable-user --user 0 "$p" 2>/dev/null || true
+done
+
+# 5. Клавиатура, ассистент, автозаполнение и роли по умолчанию
+ime enable dev.patrickgold.florisboard/.FlorisImeService 2>/dev/null || true
+ime set dev.patrickgold.florisboard/.FlorisImeService 2>/dev/null || true
+settings put secure enabled_input_methods dev.patrickgold.florisboard/.FlorisImeService 2>/dev/null || true
+settings put secure default_input_method dev.patrickgold.florisboard/.FlorisImeService 2>/dev/null || true
+settings put secure assistant "" 2>/dev/null || true
+settings put secure autofill_service null 2>/dev/null || true
+settings put secure credential_service_primary null 2>/dev/null || true
+settings put secure credential_service "" 2>/dev/null || true
+settings put secure default_voice_input_method "" 2>/dev/null || true
+settings put secure voice_interaction_service "" 2>/dev/null || true
+settings put secure voice_recognition_service "" 2>/dev/null || true
+settings put secure selected_spell_checker "" 2>/dev/null || true
+
+cmd package set-home-activity app.lawnchair/.LawnchairLauncher 2>/dev/null || true
+cmd role add-role-holder --user 0 android.app.role.HOME app.lawnchair 2>/dev/null || true
+cmd role add-role-holder --user 0 android.app.role.DIALER org.fossify.phone 2>/dev/null || true
+cmd role add-role-holder --user 0 android.app.role.SMS org.fossify.messages 2>/dev/null || true
+cmd role add-role-holder --user 0 android.app.role.BROWSER org.cromite.cromite 2>/dev/null || true
+
+mkdir -p /data/local/tmp
+echo "done" > "$FLAG_FILE"
+chmod 0644 "$FLAG_FILE"
+exit 0
+EOF
+chmod 0755 trees/system_a/system_a.fs/system/bin/firstboot_setup.sh
+
+# 2. Создаём init-юнит для запуска после полной загрузки
+cat << 'EOF' > trees/system_a/system_a.fs/system/etc/init/firstboot_setup.rc
+service firstboot_setup /system/bin/firstboot_setup.sh
+    class late_start
+    user root
+    group root system shell
+    oneshot
+    disabled
+    seclabel u:r:init:s0
+
+on property:sys.boot_completed=1
+    start firstboot_setup
+EOF
+chmod 0644 trees/system_a/system_a.fs/system/etc/init/firstboot_setup.rc
+
+# 3. Прописываем оба файла в нормализованные fs_config и file_contexts (если их там ещё нет)
+python3 - << 'EOF'
+import pathlib
+
+for cfg_name, entries in [
+    ("new/system_a_root.fs_config", [
+        "system/bin/firstboot_setup.sh 0 2000 0755",
+        "system/etc/init/firstboot_setup.rc 0 0 0644",
+    ]),
+    ("new/system_a_root.file_contexts", [
+        "/system/bin/firstboot_setup\\.sh u:object_r:system_file:s0",
+        "/system/etc/init/firstboot_setup\\.rc u:object_r:system_file:s0",
+    ]),
+]:
+    p = pathlib.Path(cfg_name)
+    lines = p.read_text().splitlines()
+    s = set(lines)
+    for e in entries:
+        if e not in s:
+            lines.append(e)
+            s.add(e)
+    p.write_text("\n".join(lines) + "\n")
+print("Registered firstboot_setup files in fs_config and file_contexts")
+EOF
+
+
+%dip5.sh -- 2026-12-23 16:32:41
+cat << 'SCRIPT' > /home/end/work_oukitel_p2/pack_super_with_gsi.sh
+#!/usr/bin/env bash
+set -euo pipefail
+cd /home/end/work_oukitel_p2
+
+IMG=/home/end/android-tools/bin/imgkit_scuti
+UNPACK=/home/end/work_oukitel_p2/super_new_unpacked
+TREE=/home/end/work_oukitel_p2/product_a_work/product
+FS=/home/end/work_oukitel_p2/product_a_work/config/product_fs_config
+FC=/home/end/work_oukitel_p2/product_a_work/config/product_file_contexts
+GSI="/mnt/f/_ejor/LineageOS-23.2-20260524-VANILLA-EROFS-GSI/LineageOS-23.2-20260524-VANILLA-EROFS-GSI.img"
+GSI_SZ=1782611968
+
+echo ">>> 1. Verify inputs"
+for f in "$TREE" "$FS" "$FC" "$GSI" "$UNPACK/product.img" "$UNPACK/system_dlkm.img"; do
+  [ -e "$f" ] || { echo "FATAL: missing $f"; exit 1; }
+done
+file "$GSI" | grep -qi 'EROFS' || { echo "FATAL: GSI not EROFS"; exit 1; }
+gsize=$(stat -c%s "$GSI")
+[ "$gsize" = "$GSI_SZ" ] || { echo "FATAL: GSI size $gsize != $GSI_SZ"; exit 1; }
+echo "GSI ok: $gsize bytes"
+
+echo ">>> 2. Purge remaining superuser remnants from product tree"
+find "$TREE" \( -iname '*kernelsu*' -o -iname '*resukisu*' -o -iname '*magisk*' \) -print
+find "$TREE" \( -iname '*kernelsu*' -o -iname '*resukisu*' -o -iname '*magisk*' \) -exec rm -rf {} + 2>/dev/null || true
+rmdir --ignore-fail-on-non-empty "$TREE/etc/preloads" 2>/dev/null || true
+
+echo ">>> 3. Regenerate fs_config / file_contexts (product/ prefix)"
+TREE="$TREE" FS="$FS" FC="$FC" python3 - << 'PY'
+import os, re
+TREE=os.environ['TREE']; FS=os.environ['FS']; FC=os.environ['FC']
+PREFIX="product"
+def esc(p): return re.sub(r'([.^$*+?{}\[\]|()])', r'\\\1', p)
+
+old_fs={}
+with open(FS) as f:
+    for line in f:
+        s=line.strip()
+        if s: old_fs[s.split()[0]]=s
+
+fs_lines=["/ 0 0 0755", f"{PREFIX}/ 0 0 0755"]
+fc_lines=["/ u:object_r:system_file:s0", f"/{PREFIX}(/.*)? u:object_r:system_file:s0"]
+
+for root,dirs,files in os.walk(TREE):
+    dirs.sort(); files.sort()
+    rel=os.path.relpath(root,TREE)
+    if rel!=".":
+        k=f"{PREFIX}/{rel}"
+        fs_lines.append(old_fs.get(k, f"{k} 0 0 0755"))
+        fc_lines.append(f"{esc(f'/{PREFIX}/{rel}')} u:object_r:system_file:s0")
+    for fn in files:
+        relf=os.path.relpath(os.path.join(root,fn),TREE)
+        kf=f"{PREFIX}/{relf}"
+        if kf in old_fs: fs_lines.append(old_fs[kf])
+        else:
+            mode="0755" if relf=="bin/p2_firstboot.sh" else "0644"
+            fs_lines.append(f"{kf} 0 0 {mode}")
+        fc_lines.append(f"{esc(f'/{PREFIX}/{relf}')} u:object_r:system_file:s0")
+
+with open(FS,"w") as f: f.write("\n".join(fs_lines)+"\n")
+with open(FC,"w") as f: f.write("\n".join(fc_lines)+"\n")
+print(f"fs_config: {len(fs_lines)}, file_contexts: {len(fc_lines)}")
+PY
+
+echo ">>> 4. Assert no superuser remnants, AppManager only at preload/"
+grep -iE 'kernelsu|resukisu|magisk' "$FS" "$FC" && { echo "FATAL: superuser in metadata"; exit 1; } || true
+AM_BAD=$(grep -i 'AppManager' "$FS" "$FC" | grep -v 'preload/AppManager' || true)
+[ -n "$AM_BAD" ] && { echo "FATAL: AppManager outside preload:"; echo "$AM_BAD"; exit 1; } || true
+echo "metadata clean"
+
+echo ">>> 5. Pack fixed product_a.img"
+mkdir -p /home/end/work_oukitel_p2/out_product
+"$IMG" pack --type erofs \
+  -s "$TREE" \
+  -o /home/end/work_oukitel_p2/out_product/product_a.img \
+  -m /product \
+  --fs-config "$FS" \
+  --file-contexts "$FC" \
+  -b 4096 --compress lz4 --timestamp 1230768000 \
+  --uuid 0cbe1101-cf1f-5a5f-b7d3-b71d0c7e9e6c
+PSIZE=$(stat -c%s /home/end/work_oukitel_p2/out_product/product_a.img)
+echo "fixed product_a.img: $PSIZE bytes"
+[ "$PSIZE" -le 1608712192 ] || { echo "FATAL: product exceeds blueprint slot"; exit 1; }
+
+echo ">>> 6. Extract system_b.img from super_new.img if missing"
+if [ ! -f "$UNPACK/system_b.img" ]; then
+  SRC=/home/end/work_oukitel_p2/super/super_new.img
+  if file "$SRC" | grep -qi sparse; then
+    /home/end/android-tools/bin/simg2img "$SRC" /tmp/super_new_raw.img
+    SRC=/tmp/super_new_raw.img
+  fi
+  # system_b extent: sector 9418752, length 1133152
+  dd if="$SRC" of="$UNPACK/system_b.img" bs=512 skip=9418752 count=1133152 status=progress
+  [ "$SRC" = "/tmp/super_new_raw.img" ] && rm -f "$SRC"
+fi
+file "$UNPACK/system_b.img" | grep -qi 'EROFS' || { echo "FATAL: system_b extract failed"; exit 1; }
+
+echo ">>> 7. Pack sparse super: GSI as system_a, fixed product, everything else stock"
+mkdir -p /home/end/work_oukitel_p2/out_super
+OUT=/home/end/work_oukitel_p2/out_super/super_sparse_gsi.img
+
+"$IMG" pack --type super \
+  -o "$OUT" \
+  -d 12884901888 \
+  -g main_a:9661579264 \
+  -g main_b:9661579264 \
+  -p odm_dlkm_a:readonly:348160:main_a \
+  -p product_a:readonly:$PSIZE:main_a \
+  -p system_a:readonly:1782611968:main_a \
+  -p system_dlkm_a:readonly:8069120:main_a \
+  -p system_ext_a:readonly:856616960:main_a \
+  -p vendor_a:readonly:920432640:main_a \
+  -p vendor_dlkm_a:readonly:14565376:main_a \
+  -p system_b:readonly:580173824:main_b \
+  -i odm_dlkm_a="$UNPACK/odm_dlkm.img" \
+  -i product_a="/home/end/work_oukitel_p2/out_product/product_a.img" \
+  -i system_a="$GSI" \
+  -i system_dlkm_a="$UNPACK/system_dlkm.img" \
+  -i system_ext_a="$UNPACK/system_ext.img" \
+  -i vendor_a="$UNPACK/vendor.img" \
+  -i vendor_dlkm_a="$UNPACK/vendor_dlkm.img" \
+  -i system_b="$UNPACK/system_b.img" \
+  -S
+
+echo ">>> 8. Verify sparse super"
+file "$OUT"
+ls -lh "$OUT"
+"$IMG" unpack -i "$OUT" --list
+
+echo ""
+echo "=== DONE ==="
+echo "Flash:"
+echo "  fastboot --set-active=a"
+echo "  fastboot flash super $OUT"
+echo "  fastboot reboot"
+SCRIPT
+chmod +x /home/end/work_oukitel_p2/pack_super_with_gsi.sh
+/home/end/work_oukitel_p2/pack_super_with_gsi.sh
+
+%pack_super_with_gsi.sh -- 2026-12-23 16:32:41
+#!/usr/bin/env bash
+set -euo pipefail
+cd /home/end/work_oukitel_p2
+
+IMG=/home/end/android-tools/bin/imgkit_scuti
+UNPACK=/home/end/work_oukitel_p2/super_new_unpacked
+TREE=/home/end/work_oukitel_p2/product_a_work/product
+FS=/home/end/work_oukitel_p2/product_a_work/config/product_fs_config
+FC=/home/end/work_oukitel_p2/product_a_work/config/product_file_contexts
+GSI="/mnt/f/_ejor/LineageOS-23.2-20260524-VANILLA-EROFS-GSI/LineageOS-23.2-20260524-VANILLA-EROFS-GSI.img"
+GSI_SZ=1782611968
+
+echo ">>> 1. Verify inputs"
+for f in "$TREE" "$FS" "$FC" "$GSI" "$UNPACK/product.img" "$UNPACK/system_dlkm.img"; do
+  [ -e "$f" ] || { echo "FATAL: missing $f"; exit 1; }
+done
+file "$GSI" | grep -qi 'EROFS' || { echo "FATAL: GSI not EROFS"; exit 1; }
+gsize=$(stat -c%s "$GSI")
+[ "$gsize" = "$GSI_SZ" ] || { echo "FATAL: GSI size $gsize != $GSI_SZ"; exit 1; }
+echo "GSI ok: $gsize bytes"
+
+echo ">>> 2. Purge remaining superuser remnants from product tree"
+find "$TREE" \( -iname '*kernelsu*' -o -iname '*resukisu*' -o -iname '*magisk*' \) -print
+find "$TREE" \( -iname '*kernelsu*' -o -iname '*resukisu*' -o -iname '*magisk*' \) -exec rm -rf {} + 2>/dev/null || true
+rmdir --ignore-fail-on-non-empty "$TREE/etc/preloads" 2>/dev/null || true
+
+echo ">>> 3. Regenerate fs_config / file_contexts (product/ prefix)"
+TREE="$TREE" FS="$FS" FC="$FC" python3 - << 'PY'
+import os, re
+TREE=os.environ['TREE']; FS=os.environ['FS']; FC=os.environ['FC']
+PREFIX="product"
+def esc(p): return re.sub(r'([.^$*+?{}\[\]|()])', r'\\\1', p)
+
+old_fs={}
+with open(FS) as f:
+    for line in f:
+        s=line.strip()
+        if s: old_fs[s.split()[0]]=s
+
+fs_lines=["/ 0 0 0755", f"{PREFIX}/ 0 0 0755"]
+fc_lines=["/ u:object_r:system_file:s0", f"/{PREFIX}(/.*)? u:object_r:system_file:s0"]
+
+for root,dirs,files in os.walk(TREE):
+    dirs.sort(); files.sort()
+    rel=os.path.relpath(root,TREE)
+    if rel!=".":
+        k=f"{PREFIX}/{rel}"
+        fs_lines.append(old_fs.get(k, f"{k} 0 0 0755"))
+        fc_lines.append(f"{esc(f'/{PREFIX}/{rel}')} u:object_r:system_file:s0")
+    for fn in files:
+        relf=os.path.relpath(os.path.join(root,fn),TREE)
+        kf=f"{PREFIX}/{relf}"
+        if kf in old_fs: fs_lines.append(old_fs[kf])
+        else:
+            mode="0755" if relf=="bin/p2_firstboot.sh" else "0644"
+            fs_lines.append(f"{kf} 0 0 {mode}")
+        fc_lines.append(f"{esc(f'/{PREFIX}/{relf}')} u:object_r:system_file:s0")
+
+with open(FS,"w") as f: f.write("\n".join(fs_lines)+"\n")
+with open(FC,"w") as f: f.write("\n".join(fc_lines)+"\n")
+print(f"fs_config: {len(fs_lines)}, file_contexts: {len(fc_lines)}")
+PY
+
+echo ">>> 4. Assert no superuser remnants, AppManager only at preload/"
+grep -iE 'kernelsu|resukisu|magisk' "$FS" "$FC" && { echo "FATAL: superuser in metadata"; exit 1; } || true
+AM_BAD=$(grep -i 'AppManager' "$FS" "$FC" | grep -v 'preload/AppManager' || true)
+[ -n "$AM_BAD" ] && { echo "FATAL: AppManager outside preload:"; echo "$AM_BAD"; exit 1; } || true
+echo "metadata clean"
+
+echo ">>> 5. Pack fixed product_a.img"
+mkdir -p /home/end/work_oukitel_p2/out_product
+"$IMG" pack --type erofs \
+  -s "$TREE" \
+  -o /home/end/work_oukitel_p2/out_product/product_a.img \
+  -m /product \
+  --fs-config "$FS" \
+  --file-contexts "$FC" \
+  -b 4096 --compress lz4 --timestamp 1230768000 \
+  --uuid 0cbe1101-cf1f-5a5f-b7d3-b71d0c7e9e6c
+PSIZE=$(stat -c%s /home/end/work_oukitel_p2/out_product/product_a.img)
+echo "fixed product_a.img: $PSIZE bytes"
+[ "$PSIZE" -le 1608712192 ] || { echo "FATAL: product exceeds blueprint slot"; exit 1; }
+
+echo ">>> 6. Extract system_b.img from super_new.img if missing"
+if [ ! -f "$UNPACK/system_b.img" ]; then
+  SRC=/home/end/work_oukitel_p2/super/super_new.img
+  if file "$SRC" | grep -qi sparse; then
+    /home/end/android-tools/bin/simg2img "$SRC" /tmp/super_new_raw.img
+    SRC=/tmp/super_new_raw.img
+  fi
+  # system_b extent: sector 9418752, length 1133152
+  dd if="$SRC" of="$UNPACK/system_b.img" bs=512 skip=9418752 count=1133152 status=progress
+  [ "$SRC" = "/tmp/super_new_raw.img" ] && rm -f "$SRC"
+fi
+file "$UNPACK/system_b.img" | grep -qi 'EROFS' || { echo "FATAL: system_b extract failed"; exit 1; }
+
+echo ">>> 7. Pack sparse super: GSI as system_a, fixed product, everything else stock"
+mkdir -p /home/end/work_oukitel_p2/out_super
+OUT=/home/end/work_oukitel_p2/out_super/super_sparse_gsi.img
+
+"$IMG" pack --type super \
+  -o "$OUT" \
+  -d 12884901888 \
+  -g main_a:9661579264 \
+  -g main_b:9661579264 \
+  -p odm_dlkm_a:readonly:348160:main_a \
+  -p product_a:readonly:$PSIZE:main_a \
+  -p system_a:readonly:1782611968:main_a \
+  -p system_dlkm_a:readonly:8069120:main_a \
+  -p system_ext_a:readonly:856616960:main_a \
+  -p vendor_a:readonly:920432640:main_a \
+  -p vendor_dlkm_a:readonly:14565376:main_a \
+  -p system_b:readonly:580173824:main_b \
+  -i odm_dlkm_a="$UNPACK/odm_dlkm.img" \
+  -i product_a="/home/end/work_oukitel_p2/out_product/product_a.img" \
+  -i system_a="$GSI" \
+  -i system_dlkm_a="$UNPACK/system_dlkm.img" \
+  -i system_ext_a="$UNPACK/system_ext.img" \
+  -i vendor_a="$UNPACK/vendor.img" \
+  -i vendor_dlkm_a="$UNPACK/vendor_dlkm.img" \
+  -i system_b="$UNPACK/system_b.img" \
+  -S
+
+echo ">>> 8. Verify sparse super"
+file "$OUT"
+ls -lh "$OUT"
+"$IMG" unpack -i "$OUT" --list
+
+echo ""
+echo "=== DONE ==="
+echo "Flash:"
+echo "  fastboot --set-active=a"
+echo "  fastboot flash super $OUT"
+echo "  fastboot reboot"
+
+%prep_product_tree.sh -- 2026-12-23 16:32:41
+#!/usr/bin/env bash
+set -euo pipefail
+
+WORKDIR="/home/end/work_oukitel_p2"
+PROD_FS="$WORKDIR/trees/product_a/product_a.fs"
+CFG="$WORKDIR/trees/product_a/config/product_a.fs_fs_config"
+FC="$WORKDIR/new/product_a_root.file_contexts"
+BACKUP_DIR="$WORKDIR/meta/orig_backups/prep_$(date +%Y%m%d_%H%M%S)"
+
+# --- Configure these if you have them staged ---
+GALLERY_APK="${GALLERY_APK:-}"              # e.g. /home/end/work_oukitel_p2/preloads/FossifyGallery.apk
+AM_APK="${AM_APK:-}"                        # e.g. /home/end/work_oukitel_p2/preloads/AppManager.apk
+AM_IN_PRIVAPP="${AM_IN_PRIVAPP:-0}"          # 0 = product/app (safer), 1 = product/priv-app (needs privapp xml)
+ORIG_WEBVIEW_DIR="${ORIG_WEBVIEW_DIR:-}"    # optional backup dir containing original WebView APK folder
+QUICKSTEP_PKG="${QUICKSTEP_PKG:-com.android.launcher3}"
+
+mkdir -p "$BACKUP_DIR"
+cp -a "$CFG" "$FC" "$BACKUP_DIR/" 2>/dev/null || true
+
+# 1. Remove Lawnchair tree & default-permissions XML
+rm -rf "$PROD_FS/app/Lawnchair" "$PROD_FS/priv-app/Lawnchair"
+rm -f "$PROD_FS/etc/default-permissions/default-permissions-lawnchair.xml"
+
+# 2. Optional: restore original WebView folder if you have it staged
+if [ -n "$ORIG_WEBVIEW_DIR" ] && [ -d "$ORIG_WEBVIEW_DIR" ]; then
+  cp -a "$ORIG_WEBVIEW_DIR" "$PROD_FS/app/"
+fi
+
+# 3. Embed Fossify Gallery into product/app/FossifyGallery
+if [ -n "$GALLERY_APK" ]; then
+  [ -f "$GALLERY_APK" ] || { echo "Missing GALLERY_APK: $GALLERY_APK" >&2; exit 1; }
+  mkdir -p "$PROD_FS/app/FossifyGallery"
+  cp -f "$GALLERY_APK" "$PROD_FS/app/FossifyGallery/FossifyGallery.apk"
+  chmod 0755 "$PROD_FS/app/FossifyGallery"
+  chmod 0644 "$PROD_FS/app/FossifyGallery/FossifyGallery.apk"
+else
+  echo "WARN: GALLERY_APK not set; skipping FossifyGallery copy"
+fi
+
+# 4. Embed AppManager (default app/ first; priv-app/ only if AM_IN_PRIVAPP=1)
+rm -rf "$PROD_FS/app/AppManager" "$PROD_FS/priv-app/AppManager"
+if [ -n "$AM_APK" ]; then
+  [ -f "$AM_APK" ] || { echo "Missing AM_APK: $AM_APK" >&2; exit 1; }
+  if [ "$AM_IN_PRIVAPP" = "1" ]; then
+    AM_DEST="$PROD_FS/priv-app/AppManager"
+    cat << 'EOF' > "$PROD_FS/etc/permissions/privapp-permissions-appmanager.xml"
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+    <privapp-permissions package="io.github.muntashirakon.AppManager">
+        <!-- Populate with exact signature|privileged permissions from aapt2/dumpsys before priv-app boot -->
+    </privapp-permissions>
+</permissions>
+EOF
+    chmod 0644 "$PROD_FS/etc/permissions/privapp-permissions-appmanager.xml"
+  else
+    AM_DEST="$PROD_FS/app/AppManager"
+    rm -f "$PROD_FS/etc/permissions/privapp-permissions-appmanager.xml"
+  fi
+  mkdir -p "$AM_DEST"
+  cp -f "$AM_APK" "$AM_DEST/AppManager.apk"
+  chmod 0755 "$AM_DEST"
+  chmod 0644 "$AM_DEST/AppManager.apk"
+else
+  echo "WARN: AM_APK not set; skipping AppManager copy"
+fi
+
+# 5. Write apply_foss_tuning.sh (no app.lawnchair, includes gallery + AppManager + appops)
+PRELOAD_DIR="$PROD_FS/etc/preloads"
+mkdir -p "$PRELOAD_DIR"
+cat << EOF > "$PRELOAD_DIR/apply_foss_tuning.sh"
+#!/system/bin/sh
+
+TARGET_PKGS="
+org.fossify.phone
+org.fossify.contacts
+org.fossify.messages
+org.fossify.gallery
+org.fossify.filemanager
+org.fossify.clock
+org.fossify.calculator
+org.fossify.camera
+org.fossify.notes
+io.github.muntashirakon.AppManager
+dev.patrickgold.florisboard
+org.bromite.cromite
+org.microg.gms.droidguard
+com.google.android.gms
+com.android.vending
+"
+
+OPS="
+RUN_IN_BACKGROUND
+RUN_ANY_IN_BACKGROUND
+WAKE_LOCK
+WRITE_SETTINGS
+SYSTEM_ALERT_WINDOW
+REQUEST_INSTALL_PACKAGES
+MANAGE_EXTERNAL_STORAGE
+READ_MEDIA_IMAGES
+READ_MEDIA_VIDEO
+READ_MEDIA_AUDIO
+WRITE_MEDIA_IMAGES
+WRITE_MEDIA_VIDEO
+WRITE_MEDIA_AUDIO
+ACCESS_MEDIA_LOCATION
+LEGACY_STORAGE
+NO_ISOLATED_STORAGE
+START_FOREGROUND
+"
+
+i=0
+while [ "\$(getprop sys.boot_completed 2>/dev/null)" != "1" ] && [ "\$i" -lt 60 ]; do
+    sleep 1
+    i=\$((i + 1))
+done
+sleep 3
+
+cmd role add-role-holder android.app.role.HOME "$QUICKSTEP_PKG" 0 2>/dev/null || true
+cmd role add-role-holder android.app.role.DIALER org.fossify.phone 0 2>/dev/null || true
+
+for pkg in \$TARGET_PKGS; do
+    dumpsys deviceidle whitelist +"\$pkg" 2>/dev/null || true
+    for op in \$OPS; do
+        cmd appops set "\$pkg" "\$op" allow 2>/dev/null || true
+    done
+done
+EOF
+chmod 0755 "$PRELOAD_DIR/apply_foss_tuning.sh"
+
+# 6. Prune stale Lawnchair/WebViewGoogle64 lines & sync fs_config / file_contexts for new files
+python3 - << 'PYEOF'
+import pathlib, os
+
+workdir = pathlib.Path("/home/end/work_oukitel_p2")
+prod_fs = workdir / "trees/product_a/product_a.fs"
+cfg_path = workdir / "trees/product_a/config/product_a.fs_fs_config"
+fc_path = workdir / "new/product_a_root.file_contexts"
+
+drop_tokens = ("Lawnchair", "WebViewGoogle64", "default-permissions-lawnchair.xml")
+
+for p in (cfg_path, fc_path):
+    if p.exists():
+        lines = [ln for ln in p.read_text().splitlines() if not any(t in ln for t in drop_tokens)]
+        p.write_text("\n".join(lines) + "\n")
+
+def ensure_entry(rel_path: str, mode: str, ctx: str):
+    cfg_entry = f"{rel_path} 0 0 {mode}"
+    fc_path_esc = "/product/" + rel_path.removeprefix("product_a.fs/").replace(".", "\\.")
+    fc_entry = f"{fc_path_esc} {ctx}"
+
+    cfg_lines = cfg_path.read_text().splitlines()
+    if cfg_entry not in cfg_lines:
+        cfg_lines.append(cfg_entry)
+        cfg_path.write_text("\n".join(cfg_lines) + "\n")
+
+    fc_lines = fc_path.read_text().splitlines()
+    if fc_entry not in fc_lines:
+        fc_lines.append(fc_entry)
+        fc_path.write_text("\n".join(fc_lines) + "\n")
+
+add_targets = [
+    ("product_a.fs/etc/preloads/apply_foss_tuning.sh", "0755", "u:object_r:system_file:s0"),
+]
+for sub in ("app/FossifyGallery", "app/AppManager", "priv-app/AppManager"):
+    d = prod_fs / sub
+    if d.exists():
+        add_targets.append((f"product_a.fs/{sub}", "0755", "u:object_r:system_file:s0"))
+        for f in sorted(d.rglob("*")):
+            if f.is_file():
+                rel = "product_a.fs/" + f.relative_to(prod_fs).as_posix()
+                add_targets.append((rel, "0644", "u:object_r:system_file:s0"))
+
+priv_xml = prod_fs / "etc/permissions/privapp-permissions-appmanager.xml"
+if priv_xml.exists():
+    add_targets.append(("product_a.fs/etc/permissions/privapp-permissions-appmanager.xml", "0644", "u:object_r:system_file:s0"))
+
+for rel, mode, ctx in add_targets:
+    ensure_entry(rel, mode, ctx)
+
+print("Updated fs_config and file_contexts cleanly.")
+PYEOF
+
+# 7. Sanity check remaining WebView / Trichrome packages
+ls -la "$PROD_FS/app" | grep -iE "webview|trichrome|fossify|appmanager|lawnchair|launcher" || true
+
+%rebuild_from_blueprint.sh -- 2026-12-23 16:32:41
+#!/usr/bin/env bash
+set -euo pipefail
+cd /home/end/work_oukitel_p2
+
+IMG=/home/end/android-tools/bin/imgkit_scuti
+UNPACK=/home/end/work_oukitel_p2/super_new_unpacked
+WORK=/home/end/work_oukitel_p2/product_a_work
+
+echo ">>> 1. Verify blueprint state"
+ls -la "$UNPACK/"
+file "$UNPACK/product.img"
+
+echo ">>> 2. Unpack product.img into work tree"
+rm -rf "$WORK"
+"$IMG" unpack -i "$UNPACK/product.img" -o "$WORK" --clean
+
+echo ">>> 3. Detect tree dir and config files"
+TREE=$(ls "$WORK" | grep -v '^config$' | head -1)
+[ -z "$TREE" ] && { echo "FATAL: no tree dir in $WORK"; ls "$WORK"; exit 1; }
+TREE_PATH="$WORK/$TREE"
+FS_CFG=$(find "$WORK/config" -maxdepth 1 -name '*fs_config' | head -1)
+FC_CFG=$(find "$WORK/config" -maxdepth 1 -name '*file_contexts' | head -1)
+echo "TREE_PATH=$TREE_PATH"
+echo "FS_CFG=$FS_CFG"
+echo "FC_CFG=$FC_CFG"
+[ -z "$FS_CFG" ] || [ -z "$FC_CFG" ] && { echo "FATAL: config missing"; exit 1; }
+
+echo ">>> 4. Offending APKs in tree (before removal)"
+find "$TREE_PATH" -maxdepth 2 \( -iname '*AppManager*' -o -iname '*KernelSU*' -o -iname '*resukisu*' \) || true
+
+echo ">>> 5. Preserve AppManager.apk into /product/preload/"
+AM_APK=""
+for d in "$TREE_PATH/app/AppManager" "$TREE_PATH/priv-app/AppManager"; do
+  if [ -d "$d" ]; then
+    AM_APK=$(find "$d" -maxdepth 1 -name '*.apk' | head -1 || true)
+    [ -n "$AM_APK" ] && break
+  fi
+done
+mkdir -p "$TREE_PATH/preload"
+if [ -n "$AM_APK" ]; then
+  cp -f "$AM_APK" "$TREE_PATH/preload/AppManager.apk"
+  echo "Saved from tree: $AM_APK"
+elif [ -f /mnt/f/_ejor/p2_plus/AppManager_v4.1.1.apk ]; then
+  cp -f /mnt/f/_ejor/p2_plus/AppManager_v4.1.1.apk "$TREE_PATH/preload/AppManager.apk"
+  echo "Saved from F:"
+else
+  echo "WARN: no AppManager.apk source; preload skipped"
+fi
+[ -f "$TREE_PATH/preload/AppManager.apk" ] && chmod 0644 "$TREE_PATH/preload/AppManager.apk"
+
+echo ">>> 6. Remove AppManager and superuser APKs"
+rm -rf "$TREE_PATH/app/AppManager" \
+       "$TREE_PATH/priv-app/AppManager" \
+       "$TREE_PATH/app/KernelSUNext" \
+       "$TREE_PATH/app/resukisu" \
+       "$TREE_PATH/priv-app/KernelSUNext" \
+       "$TREE_PATH/priv-app/resukisu"
+rm -f "$TREE_PATH/etc/permissions/privapp-permissions-appmanager.xml" \
+      "$TREE_PATH/etc/permissions/privapp-permissions-kernelsu"*.xml
+
+echo ">>> 7. Ensure firstboot script + rc exist"
+mkdir -p "$TREE_PATH/bin" "$TREE_PATH/etc/init"
+if [ ! -f "$TREE_PATH/bin/p2_firstboot.sh" ]; then
+  cat << 'EOF' > "$TREE_PATH/bin/p2_firstboot.sh"
+#!/system/bin/sh
+STAMP="/data/local/tmp/.p2_firstboot_v3"
+[ -f "$STAMP" ] && exit 0
+
+settings put global device_provisioned 1
+settings put secure user_setup_complete 1
+settings put secure user_setup_personalization_state 10
+
+if [ -f /product/preload/AppManager.apk ]; then
+  pm install -r /product/preload/AppManager.apk >/dev/null 2>&1 || true
+fi
+
+touch "$STAMP"
+EOF
+  chmod 0755 "$TREE_PATH/bin/p2_firstboot.sh"
+  echo "Created p2_firstboot.sh"
+fi
+if [ ! -f "$TREE_PATH/etc/init/p2_firstboot.rc" ]; then
+  cat << 'EOF' > "$TREE_PATH/etc/init/p2_firstboot.rc"
+on property:sys.boot_completed=1
+    exec_background u:r:shell:s0 root root -- /system/bin/sh /product/bin/p2_firstboot.sh
+EOF
+  chmod 0644 "$TREE_PATH/etc/init/p2_firstboot.rc"
+  echo "Created p2_firstboot.rc"
+fi
+
+echo ">>> 8. Rewrite fs_config and file_contexts to product/ prefix"
+TREE_PATH="$TREE_PATH" FS_CFG="$FS_CFG" FC_CFG="$FC_CFG" python3 - << 'PYEOF'
+import os, re
+TREE = os.environ['TREE_PATH']
+FS   = os.environ['FS_CFG']
+FC   = os.environ['FC_CFG']
+PREFIX = "product"
+
+old_fs = {}
+with open(FS) as f:
+    for line in f:
+        line = line.strip()
+        if not line: continue
+        parts = line.split()
+        key = parts[0]
+        if key.startswith("product_a/"):
+            new_key = "product/" + key[len("product_a/"):]
+        elif key.rstrip("/") == "product_a":
+            new_key = "product/"
+        else:
+            new_key = key
+        old_fs[new_key] = line.replace(parts[0], new_key, 1)
+
+def esc(p):
+    return re.sub(r'([.^$*+?{}\[\]|()])', r'\\\1', p)
+
+fs_lines = ["/ 0 0 0755", f"{PREFIX}/ 0 0 0755"]
+fc_lines = ["/ u:object_r:system_file:s0", f"/{PREFIX}(/.*)? u:object_r:system_file:s0"]
+
+for root, dirs, files in os.walk(TREE):
+    dirs.sort(); files.sort()
+    rel = os.path.relpath(root, TREE)
+    if rel != ".":
+        key = f"{PREFIX}/{rel}"
+        fs_lines.append(old_fs.get(key, f"{key} 0 0 0755"))
+        fc_lines.append(f"{esc(f'/{PREFIX}/{rel}')} u:object_r:system_file:s0")
+    for fn in files:
+        relf = os.path.relpath(os.path.join(root, fn), TREE)
+        keyf = f"{PREFIX}/{relf}"
+        if keyf in old_fs:
+            fs_lines.append(old_fs[keyf])
+        else:
+            mode = "0755" if (relf == "bin/p2_firstboot.sh") else "0644"
+            fs_lines.append(f"{keyf} 0 0 {mode}")
+        fc_lines.append(f"{esc(f'/{PREFIX}/{relf}')} u:object_r:system_file:s0")
+
+with open(FS, "w") as f:
+    f.write("\n".join(fs_lines) + "\n")
+with open(FC, "w") as f:
+    f.write("\n".join(fc_lines) + "\n")
+print(f"fs_config: {len(fs_lines)} entries, prefix '{PREFIX}/'")
+print(f"file_contexts: {len(fc_lines)} entries, prefix '/{PREFIX}/'")
+PYEOF
+
+echo ">>> 9. Confirm no stale AppManager/KernelSU entries in configs"
+if grep -iE 'AppManager|KernelSU|resukisu' "$FS_CFG" "$FC_CFG" 2>/dev/null; then
+  echo "FATAL: stale entries remain in config"
+  exit 1
+fi
+echo "Clean"
+
+echo ">>> 10. Pack product_a.img (EROFS)"
+mkdir -p /home/end/work_oukitel_p2/out_product
+"$IMG" pack --type erofs \
+  -s "$TREE_PATH" \
+  -o /home/end/work_oukitel_p2/out_product/product_a.img \
+  -m /product \
+  --fs-config "$FS_CFG" \
+  --file-contexts "$FC_CFG" \
+  -b 4096 \
+  --compress lz4 \
+  --timestamp 1230768000 \
+  --uuid 0cbe1101-cf1f-5a5f-b7d3-b71d0c7e9e6c
+
+SIZE=$(stat -c%s /home/end/work_oukitel_p2/out_product/product_a.img)
+echo "product_a.img: $SIZE bytes (limit 1608712192)"
+[ "$SIZE" -le 1608712192 ] || { echo "FATAL: exceeds blueprint product_a size"; exit 1; }
+
+echo ">>> 11. Replace product.img in unpacked super"
+cp -f /home/end/work_oukitel_p2/out_product/product_a.img "$UNPACK/product.img"
+
+echo ">>> 12. Extract system_b.img if missing"
+if [ ! -f "$UNPACK/system_b.img" ]; then
+  SRC=/home/end/work_oukitel_p2/super/super_new.img
+  if file "$SRC" | grep -qi sparse; then
+    /home/end/android-tools/bin/simg2img "$SRC" /tmp/super_new_raw.img
+    SRC=/tmp/super_new_raw.img
+  fi
+  dd if="$SRC" of="$UNPACK/system_b.img" bs=512 skip=9418752 count=1133152 status=progress
+  [ "$SRC" = "/tmp/super_new_raw.img" ] && rm -f "$SRC"
+fi
+file "$UNPACK/system_b.img"
+
+echo ">>> 13. Pack sparse super with blueprint layout"
+mkdir -p /home/end/work_oukitel_p2/out_super
+"$IMG" pack --type super \
+  -o /home/end/work_oukitel_p2/out_super/super_sparse.img \
+  -d 12884901888 \
+  -g main_a:9661579264 \
+  -g main_b:9661579264 \
+  -p odm_dlkm_a:readonly:348160:main_a \
+  -p product_a:readonly:1608712192:main_a \
+  -p system_a:readonly:1410301952:main_a \
+  -p system_dlkm_a:readonly:8069120:main_a \
+  -p system_ext_a:readonly:856616960:main_a \
+  -p vendor_a:readonly:920432640:main_a \
+  -p vendor_dlkm_a:readonly:14565376:main_a \
+  -p system_b:readonly:580173824:main_b \
+  -i odm_dlkm_a="$UNPACK/odm_dlkm.img" \
+  -i product_a="$UNPACK/product.img" \
+  -i system_a="$UNPACK/system.img" \
+  -i system_dlkm_a="$UNPACK/system_dlkm.img" \
+  -i system_ext_a="$UNPACK/system_ext.img" \
+  -i vendor_a="$UNPACK/vendor.img" \
+  -i vendor_dlkm_a="$UNPACK/vendor_dlkm.img" \
+  -i system_b="$UNPACK/system_b.img" \
+  -S
+
+echo ">>> 14. Verify sparse super"
+file /home/end/work_oukitel_p2/out_super/super_sparse.img
+ls -lh /home/end/work_oukitel_p2/out_super/super_sparse.img
+"$IMG" unpack -i /home/end/work_oukitel_p2/out_super/super_sparse.img --list
+
+echo ""
+echo "=== DONE ==="
+echo "Flash:"
+echo "  fastboot --set-active=a"
+echo "  fastboot flash super /home/end/work_oukitel_p2/out_super/super_sparse.img"
+echo "  fastboot reboot"
+
+%sipd2.sh -- 2026-12-23 16:32:41
+cd /home/end/work_oukitel_p2
+TREE=product_a_work/product
+FS=product_a_work/config/product_fs_config
+FC=product_a_work/config/product_file_contexts
+
+# 1. Remove the leftover kernelsu preload (and any other superuser-related files at any depth)
+find "$TREE" \( -iname '*kernelsu*' -o -iname '*resukisu*' -o -iname '*magisk*' \) -print
+find "$TREE" \( -iname '*kernelsu*' -o -iname '*resukisu*' -o -iname '*magisk*' \) -exec rm -rf {} + 2>/dev/null || true
+rmdir --ignore-fail-on-non-empty "$TREE/etc/preloads" 2>/dev/null || true
+
+# 2. Confirm nothing superuser-related remains (must print nothing)
+find "$TREE" \( -iname '*kernelsu*' -o -iname '*resukisu*' -o -iname '*magisk*' \) -print
+
+# 3. Regenerate fs_config and file_contexts from the current tree
+TREE="$TREE" FS="$FS" FC="$FC" python3 - << 'PY'
+import os, re
+TREE = os.environ['TREE']; FS = os.environ['FS']; FC = os.environ['FC']
+PREFIX = "product"
+
+def esc(p): return re.sub(r'([.^$*+?{}\[\]|()])', r'\\\1', p)
+
+old_fs = {}
+with open(FS) as f:
+    for line in f:
+        line = line.strip()
+        if not line: continue
+        p = line.split()[0]
+        old_fs[p] = line
+
+fs_lines = ["/ 0 0 0755", f"{PREFIX}/ 0 0 0755"]
+fc_lines = ["/ u:object_r:system_file:s0", f"/{PREFIX}(/.*)? u:object_r:system_file:s0"]
+
+for root, dirs, files in os.walk(TREE):
+    dirs.sort(); files.sort()
+    rel = os.path.relpath(root, TREE)
+    if rel != ".":
+        k = f"{PREFIX}/{rel}"
+        fs_lines.append(old_fs.get(k, f"{k} 0 0 0755"))
+        fc_lines.append(f"{esc(f'/{PREFIX}/{rel}')} u:object_r:system_file:s0")
+    for fn in files:
+        relf = os.path.relpath(os.path.join(root, fn), TREE)
+        kf = f"{PREFIX}/{relf}"
+        if kf in old_fs: fs_lines.append(old_fs[kf])
+        else:
+            mode = "0755" if relf == "bin/p2_firstboot.sh" else "0644"
+            fs_lines.append(f"{kf} 0 0 {mode}")
+        fc_lines.append(f"{esc(f'/{PREFIX}/{relf}')} u:object_r:system_file:s0")
+
+with open(FS, "w") as f: f.write("\n".join(fs_lines) + "\n")
+with open(FC, "w") as f: f.write("\n".join(fc_lines) + "\n")
+print(f"fs_config: {len(fs_lines)}, file_contexts: {len(fc_lines)}")
+PY
+
+# 4. Correct verification: no KernelSU/resukisu anywhere; AppManager ONLY in /product/preload/
+echo "=== KernelSU/resukisu (must be empty) ==="
+grep -iE 'kernelsu|resukisu|magisk' "$FS" "$FC" || true
+echo "=== AppManager occurrences (must be ONLY preload/AppManager.apk) ==="
+grep -i 'AppManager' "$FS" "$FC" || true
+
+%sipd3.sh -- 2026-12-23 16:32:41
+cd /home/end/work_oukitel_p2
+IMG=/home/end/android-tools/bin/imgkit_scuti
+UNPACK=/home/end/work_oukitel_p2/super_new_unpacked
+
+# 10. Pack product_a.img
+mkdir -p out_product
+"$IMG" pack --type erofs \
+  -s /home/end/work_oukitel_p2/product_a_work/product \
+  -o out_product/product_a.img \
+  -m /product \
+  --fs-config /home/end/work_oukitel_p2/product_a_work/config/product_fs_config \
+  --file-contexts /home/end/work_oukitel_p2/product_a_work/config/product_file_contexts \
+  -b 4096 --compress lz4 --timestamp 1230768000 \
+  --uuid 0cbe1101-cf1f-5a5f-b7d3-b71d0c7e9e6c
+
+SIZE=$(stat -c%s out_product/product_a.img)
+echo "product_a.img: $SIZE bytes (limit 1608712192)"
+[ "$SIZE" -le 1608712192 ] || { echo "FATAL: too big"; exit 1; }
+
+# 11. Replace product.img
+cp -f out_product/product_a.img "$UNPACK/product.img"
+
+# 12. Extract system_b.img if missing
+if [ ! -f "$UNPACK/system_b.img" ]; then
+  SRC=/home/end/work_oukitel_p2/super/super_new.img
+  file "$SRC" | grep -qi sparse && { /home/end/android-tools/bin/simg2img "$SRC" /tmp/super_new_raw.img; SRC=/tmp/super_new_raw.img; }
+  dd if="$SRC" of="$UNPACK/system_b.img" bs=512 skip=9418752 count=1133152 status=progress
+  [ "$SRC" = "/tmp/super_new_raw.img" ] && rm -f "$SRC"
+fi
+file "$UNPACK/system_b.img"
+
+# 13. Pack sparse super
+mkdir -p out_super
+"$IMG" pack --type super \
+  -o out_super/super_sparse.img \
+  -d 12884901888 \
+  -g main_a:9661579264 \
+  -g main_b:9661579264 \
+  -p odm_dlkm_a:readonly:348160:main_a \
+  -p product_a:readonly:1608712192:main_a \
+  -p system_a:readonly:1410301952:main_a \
+  -p system_dlkm_a:readonly:8069120:main_a \
+  -p system_ext_a:readonly:856616960:main_a \
+  -p vendor_a:readonly:920432640:main_a \
+  -p vendor_dlkm_a:readonly:14565376:main_a \
+  -p system_b:readonly:580173824:main_b \
+  -i odm_dlkm_a="$UNPACK/odm_dlkm.img" \
+  -i product_a="$UNPACK/product.img" \
+  -i system_a="$UNPACK/system.img" \
+  -i system_dlkm_a="$UNPACK/system_dlkm.img" \
+  -i system_ext_a="$UNPACK/system_ext.img" \
+  -i vendor_a="$UNPACK/vendor.img" \
+  -i vendor_dlkm_a="$UNPACK/vendor_dlkm.img" \
+  -i system_b="$UNPACK/system_b.img" \
+  -S
+
+# 14. Verify
+file out_super/super_sparse.img
+ls -lh out_super/super_sparse.img
+"$IMG" unpack -i out_super/super_sparse.img --list
+
+%sipdick.sh -- 2026-12-23 16:32:41
+cat << 'SCRIPT' > /home/end/work_oukitel_p2/rebuild_from_blueprint.sh
+#!/usr/bin/env bash
+set -euo pipefail
+cd /home/end/work_oukitel_p2
+
+IMG=/home/end/android-tools/bin/imgkit_scuti
+UNPACK=/home/end/work_oukitel_p2/super_new_unpacked
+WORK=/home/end/work_oukitel_p2/product_a_work
+
+echo ">>> 1. Verify blueprint state"
+ls -la "$UNPACK/"
+file "$UNPACK/product.img"
+
+echo ">>> 2. Unpack product.img into work tree"
+rm -rf "$WORK"
+"$IMG" unpack -i "$UNPACK/product.img" -o "$WORK" --clean
+
+echo ">>> 3. Detect tree dir and config files"
+TREE=$(ls "$WORK" | grep -v '^config$' | head -1)
+[ -z "$TREE" ] && { echo "FATAL: no tree dir in $WORK"; ls "$WORK"; exit 1; }
+TREE_PATH="$WORK/$TREE"
+FS_CFG=$(find "$WORK/config" -maxdepth 1 -name '*fs_config' | head -1)
+FC_CFG=$(find "$WORK/config" -maxdepth 1 -name '*file_contexts' | head -1)
+echo "TREE_PATH=$TREE_PATH"
+echo "FS_CFG=$FS_CFG"
+echo "FC_CFG=$FC_CFG"
+[ -z "$FS_CFG" ] || [ -z "$FC_CFG" ] && { echo "FATAL: config missing"; exit 1; }
+
+echo ">>> 4. Offending APKs in tree (before removal)"
+find "$TREE_PATH" -maxdepth 2 \( -iname '*AppManager*' -o -iname '*KernelSU*' -o -iname '*resukisu*' \) || true
+
+echo ">>> 5. Preserve AppManager.apk into /product/preload/"
+AM_APK=""
+for d in "$TREE_PATH/app/AppManager" "$TREE_PATH/priv-app/AppManager"; do
+  if [ -d "$d" ]; then
+    AM_APK=$(find "$d" -maxdepth 1 -name '*.apk' | head -1 || true)
+    [ -n "$AM_APK" ] && break
+  fi
+done
+mkdir -p "$TREE_PATH/preload"
+if [ -n "$AM_APK" ]; then
+  cp -f "$AM_APK" "$TREE_PATH/preload/AppManager.apk"
+  echo "Saved from tree: $AM_APK"
+elif [ -f /mnt/f/_ejor/p2_plus/AppManager_v4.1.1.apk ]; then
+  cp -f /mnt/f/_ejor/p2_plus/AppManager_v4.1.1.apk "$TREE_PATH/preload/AppManager.apk"
+  echo "Saved from F:"
+else
+  echo "WARN: no AppManager.apk source; preload skipped"
+fi
+[ -f "$TREE_PATH/preload/AppManager.apk" ] && chmod 0644 "$TREE_PATH/preload/AppManager.apk"
+
+echo ">>> 6. Remove AppManager and superuser APKs"
+rm -rf "$TREE_PATH/app/AppManager" \
+       "$TREE_PATH/priv-app/AppManager" \
+       "$TREE_PATH/app/KernelSUNext" \
+       "$TREE_PATH/app/resukisu" \
+       "$TREE_PATH/priv-app/KernelSUNext" \
+       "$TREE_PATH/priv-app/resukisu"
+rm -f "$TREE_PATH/etc/permissions/privapp-permissions-appmanager.xml" \
+      "$TREE_PATH/etc/permissions/privapp-permissions-kernelsu"*.xml
+
+echo ">>> 7. Ensure firstboot script + rc exist"
+mkdir -p "$TREE_PATH/bin" "$TREE_PATH/etc/init"
+if [ ! -f "$TREE_PATH/bin/p2_firstboot.sh" ]; then
+  cat << 'EOF' > "$TREE_PATH/bin/p2_firstboot.sh"
+#!/system/bin/sh
+STAMP="/data/local/tmp/.p2_firstboot_v3"
+[ -f "$STAMP" ] && exit 0
+
+settings put global device_provisioned 1
+settings put secure user_setup_complete 1
+settings put secure user_setup_personalization_state 10
+
+if [ -f /product/preload/AppManager.apk ]; then
+  pm install -r /product/preload/AppManager.apk >/dev/null 2>&1 || true
+fi
+
+touch "$STAMP"
+EOF
+  chmod 0755 "$TREE_PATH/bin/p2_firstboot.sh"
+  echo "Created p2_firstboot.sh"
+fi
+if [ ! -f "$TREE_PATH/etc/init/p2_firstboot.rc" ]; then
+  cat << 'EOF' > "$TREE_PATH/etc/init/p2_firstboot.rc"
+on property:sys.boot_completed=1
+    exec_background u:r:shell:s0 root root -- /system/bin/sh /product/bin/p2_firstboot.sh
+EOF
+  chmod 0644 "$TREE_PATH/etc/init/p2_firstboot.rc"
+  echo "Created p2_firstboot.rc"
+fi
+
+echo ">>> 8. Rewrite fs_config and file_contexts to product/ prefix"
+TREE_PATH="$TREE_PATH" FS_CFG="$FS_CFG" FC_CFG="$FC_CFG" python3 - << 'PYEOF'
+import os, re
+TREE = os.environ['TREE_PATH']
+FS   = os.environ['FS_CFG']
+FC   = os.environ['FC_CFG']
+PREFIX = "product"
+
+old_fs = {}
+with open(FS) as f:
+    for line in f:
+        line = line.strip()
+        if not line: continue
+        parts = line.split()
+        key = parts[0]
+        if key.startswith("product_a/"):
+            new_key = "product/" + key[len("product_a/"):]
+        elif key.rstrip("/") == "product_a":
+            new_key = "product/"
+        else:
+            new_key = key
+        old_fs[new_key] = line.replace(parts[0], new_key, 1)
+
+def esc(p):
+    return re.sub(r'([.^$*+?{}\[\]|()])', r'\\\1', p)
+
+fs_lines = ["/ 0 0 0755", f"{PREFIX}/ 0 0 0755"]
+fc_lines = ["/ u:object_r:system_file:s0", f"/{PREFIX}(/.*)? u:object_r:system_file:s0"]
+
+for root, dirs, files in os.walk(TREE):
+    dirs.sort(); files.sort()
+    rel = os.path.relpath(root, TREE)
+    if rel != ".":
+        key = f"{PREFIX}/{rel}"
+        fs_lines.append(old_fs.get(key, f"{key} 0 0 0755"))
+        fc_lines.append(f"{esc(f'/{PREFIX}/{rel}')} u:object_r:system_file:s0")
+    for fn in files:
+        relf = os.path.relpath(os.path.join(root, fn), TREE)
+        keyf = f"{PREFIX}/{relf}"
+        if keyf in old_fs:
+            fs_lines.append(old_fs[keyf])
+        else:
+            mode = "0755" if (relf == "bin/p2_firstboot.sh") else "0644"
+            fs_lines.append(f"{keyf} 0 0 {mode}")
+        fc_lines.append(f"{esc(f'/{PREFIX}/{relf}')} u:object_r:system_file:s0")
+
+with open(FS, "w") as f:
+    f.write("\n".join(fs_lines) + "\n")
+with open(FC, "w") as f:
+    f.write("\n".join(fc_lines) + "\n")
+print(f"fs_config: {len(fs_lines)} entries, prefix '{PREFIX}/'")
+print(f"file_contexts: {len(fc_lines)} entries, prefix '/{PREFIX}/'")
+PYEOF
+
+echo ">>> 9. Confirm no stale AppManager/KernelSU entries in configs"
+if grep -iE 'AppManager|KernelSU|resukisu' "$FS_CFG" "$FC_CFG" 2>/dev/null; then
+  echo "FATAL: stale entries remain in config"
+  exit 1
+fi
+echo "Clean"
+
+echo ">>> 10. Pack product_a.img (EROFS)"
+mkdir -p /home/end/work_oukitel_p2/out_product
+"$IMG" pack --type erofs \
+  -s "$TREE_PATH" \
+  -o /home/end/work_oukitel_p2/out_product/product_a.img \
+  -m /product \
+  --fs-config "$FS_CFG" \
+  --file-contexts "$FC_CFG" \
+  -b 4096 \
+  --compress lz4 \
+  --timestamp 1230768000 \
+  --uuid 0cbe1101-cf1f-5a5f-b7d3-b71d0c7e9e6c
+
+SIZE=$(stat -c%s /home/end/work_oukitel_p2/out_product/product_a.img)
+echo "product_a.img: $SIZE bytes (limit 1608712192)"
+[ "$SIZE" -le 1608712192 ] || { echo "FATAL: exceeds blueprint product_a size"; exit 1; }
+
+echo ">>> 11. Replace product.img in unpacked super"
+cp -f /home/end/work_oukitel_p2/out_product/product_a.img "$UNPACK/product.img"
+
+echo ">>> 12. Extract system_b.img if missing"
+if [ ! -f "$UNPACK/system_b.img" ]; then
+  SRC=/home/end/work_oukitel_p2/super/super_new.img
+  if file "$SRC" | grep -qi sparse; then
+    /home/end/android-tools/bin/simg2img "$SRC" /tmp/super_new_raw.img
+    SRC=/tmp/super_new_raw.img
+  fi
+  dd if="$SRC" of="$UNPACK/system_b.img" bs=512 skip=9418752 count=1133152 status=progress
+  [ "$SRC" = "/tmp/super_new_raw.img" ] && rm -f "$SRC"
+fi
+file "$UNPACK/system_b.img"
+
+echo ">>> 13. Pack sparse super with blueprint layout"
+mkdir -p /home/end/work_oukitel_p2/out_super
+"$IMG" pack --type super \
+  -o /home/end/work_oukitel_p2/out_super/super_sparse.img \
+  -d 12884901888 \
+  -g main_a:9661579264 \
+  -g main_b:9661579264 \
+  -p odm_dlkm_a:readonly:348160:main_a \
+  -p product_a:readonly:1608712192:main_a \
+  -p system_a:readonly:1410301952:main_a \
+  -p system_dlkm_a:readonly:8069120:main_a \
+  -p system_ext_a:readonly:856616960:main_a \
+  -p vendor_a:readonly:920432640:main_a \
+  -p vendor_dlkm_a:readonly:14565376:main_a \
+  -p system_b:readonly:580173824:main_b \
+  -i odm_dlkm_a="$UNPACK/odm_dlkm.img" \
+  -i product_a="$UNPACK/product.img" \
+  -i system_a="$UNPACK/system.img" \
+  -i system_dlkm_a="$UNPACK/system_dlkm.img" \
+  -i system_ext_a="$UNPACK/system_ext.img" \
+  -i vendor_a="$UNPACK/vendor.img" \
+  -i vendor_dlkm_a="$UNPACK/vendor_dlkm.img" \
+  -i system_b="$UNPACK/system_b.img" \
+  -S
+
+echo ">>> 14. Verify sparse super"
+file /home/end/work_oukitel_p2/out_super/super_sparse.img
+ls -lh /home/end/work_oukitel_p2/out_super/super_sparse.img
+"$IMG" unpack -i /home/end/work_oukitel_p2/out_super/super_sparse.img --list
+
+echo ""
+echo "=== DONE ==="
+echo "Flash:"
+echo "  fastboot --set-active=a"
+echo "  fastboot flash super /home/end/work_oukitel_p2/out_super/super_sparse.img"
+echo "  fastboot reboot"
+SCRIPT
+chmod +x /home/end/work_oukitel_p2/rebuild_from_blueprint.sh
+
+%step1_21.sh -- 2026-12-23 16:32:41
+cat << 'EOF' > /home/end/work_oukitel_p2/build_product_a.sh
+#!/usr/bin/env bash
+set -euo pipefail
+
+WORK="/home/end/work_oukitel_p2"
+SRC_CLEAN="$WORK/product_a_clean"
+STAGE="$WORK/product_a_stage"
+PROD="$STAGE/product_a"
+CFG="$STAGE/config"
+OUT_IMG="$WORK/out_product/product_a.img"
+WIN="/mnt/f/_ejor/p2_plus"
+IMGKIT="/home/end/android-tools/bin/imgkit_scuti"
+MAX_BYTES=1704591360
+USE_MG="${USE_MG:-0}"
+
+rm -rf "$STAGE"
+mkdir -p "$WORK/out_product"
+cp -a "$SRC_CLEAN" "$STAGE"
+
+# 1. Safe debloat: product_a/app
+for d in CalculatorGoogle CalendarGoogle Chrome64 DeskClockGoogle Drive \
+         FindMyDevice Gemini Gmail2 GoogleContacts GoogleLocationHistory \
+         Keep LatinImeGoogle Maps Meet OukitelFotaApp Photos \
+         SpeechServicesByGoogle SwitchAccess Videos YTMusic YouTube \
+         phonemaster talkback; do
+  rm -rf "$PROD/app/$d"
+done
+
+# 2. Safe debloat: product_a/priv-app
+for d in AndroidAutoStub AndroidDeveloperVerifier AndroidSystemIntelligence \
+         FamilyLinkParentalControls FilesGoogle GoogleDialer \
+         GoogleOneTimeInitializer GooglePartnerSetup GoogleRestore \
+         Messages OdadPrebuilt PersonalSafety PrivateComputeServices \
+         SearchSelector Turbo Velvet Wellbeing phonemanager; do
+  rm -rf "$PROD/priv-app/$d"
+done
+rm -f "$PROD/etc/permissions/privapp-permissions-phonemanager.xml"
+rm -rf "$PROD/app/AppManager" "$PROD/priv-app/AppManager"
+rm -f "$PROD/etc/permissions/privapp-permissions-appmanager.xml"
+
+# 3. Include prebuilt Provision.apk if present in build_provision/
+PROV_APK="$(find "$WORK/build_provision" -maxdepth 3 -iname "*.apk" 2>/dev/null | head -n 1 || true)"
+if [ -n "$PROV_APK" ]; then
+  echo "Including Provision APK: $PROV_APK"
+  mkdir -p "$PROD/priv-app/Provision"
+  cp -f "$PROV_APK" "$PROD/priv-app/Provision/Provision.apk"
+  chmod 0644 "$PROD/priv-app/Provision/Provision.apk"
+fi
+
+# 4. Optional microG_no_sigspoof swap (set USE_MG=1 once verified)
+if [ "$USE_MG" = "1" ]; then
+  rm -rf "$PROD/priv-app/GmsCore" "$PROD/priv-app/Phonesky" "$PROD/priv-app/GsfProxy"
+  mkdir -p "$PROD/priv-app/GmsCore" "$PROD/priv-app/Phonesky" "$PROD/priv-app/GsfProxy"
+  cp -f "$WIN/apk/GmsCoreMG.apk" "$PROD/priv-app/GmsCore/GmsCore.apk"
+  cp -f "$WIN/apk/PhoneskyMG.apk" "$PROD/priv-app/Phonesky/Phonesky.apk"
+  cp -f "$WIN/apk/GoogleServicesFrameworkMG.apk" "$PROD/priv-app/GsfProxy/GsfProxy.apk"
+  chmod 0644 "$PROD/priv-app/GmsCore/GmsCore.apk" "$PROD/priv-app/Phonesky/Phonesky.apk" "$PROD/priv-app/GsfProxy/GsfProxy.apk"
+fi
+
+# 5. System-type replacements -> priv-app
+mkdir -p "$PROD/priv-app/Cromite" "$PROD/priv-app/FlorisBoard" \
+         "$PROD/priv-app/FossifyGallery" "$PROD/priv-app/FossifyPhone"
+cp -f "$WIN/cromite_153.apk" "$PROD/priv-app/Cromite/Cromite.apk"
+cp -f "$WIN/dev.patrickgold.florisboard_117.apk" "$PROD/priv-app/FlorisBoard/FlorisBoard.apk"
+cp -f "$WIN/org.fossify.gallery_50.apk" "$PROD/priv-app/FossifyGallery/FossifyGallery.apk"
+cp -f "$WIN/org.fossify.phone_22.apk" "$PROD/priv-app/FossifyPhone/FossifyPhone.apk"
+chmod 0644 "$PROD/priv-app/"{Cromite,FlorisBoard,FossifyGallery,FossifyPhone}/*.apk
+
+# 6. Other apps -> app
+mkdir -p "$PROD/app/FossifyContacts" "$PROD/app/FossifyMessages" \
+         "$PROD/app/FossifyFileManager" "$PROD/app/AuroraStore" \
+         "$PROD/app/Happ" "$PROD/app/Throne"
+cp -f "$WIN/fossify.contacts_13.apk" "$PROD/app/FossifyContacts/FossifyContacts.apk"
+cp -f "$WIN/fossify.messages_13.apk" "$PROD/app/FossifyMessages/FossifyMessages.apk"
+cp -f "$WIN/org.fossify.filemanager_17.apk" "$PROD/app/FossifyFileManager/FossifyFileManager.apk"
+cp -f "$WIN/aurora_store.apk" "$PROD/app/AuroraStore/AuroraStore.apk"
+cp -f "$WIN/Happ.apk" "$PROD/app/Happ/Happ.apk"
+cp -f "$WIN/Throne-2.1.2-arm64-v8a.apk" "$PROD/app/Throne/Throne.apk"
+chmod 0644 "$PROD/app/"{FossifyContacts,FossifyMessages,FossifyFileManager,AuroraStore,Happ,Throne}/*.apk
+
+# 7. Preload AppManager as user app (avoids single-installer system crash)
+mkdir -p "$PROD/preload"
+cp -f "$WIN/AppManager_v4.1.1.apk" "$PROD/preload/AppManager.apk"
+chmod 0644 "$PROD/preload/AppManager.apk"
+
+# 8. Default Russian locale & Moscow timezone in product build.prop
+sed -i '/^persist\.sys\.locale=/d; /^persist\.sys\.timezone=/d; /^ro\.product\.locale=/d' "$PROD/etc/build.prop"
+cat << 'PROP' >> "$PROD/etc/build.prop"
+ro.product.locale=ru-RU
+persist.sys.locale=ru-RU
+persist.sys.timezone=Europe/Moscow
+PROP
+
+# 9. First-boot script + init rc (runs once after boot_completed)
+mkdir -p "$PROD/bin" "$PROD/etc/init"
+cat << 'SH' > "$PROD/bin/p2_firstboot.sh"
+#!/system/bin/sh
+STAMP="/data/local/tmp/.p2_firstboot_v1"
+[ -f "$STAMP" ] && exit 0
+
+# Ensure device is marked provisioned (SetupWizard removed)
+settings put global device_provisioned 1
+settings put secure user_setup_complete 1
+settings put secure user_setup_personalization_state 10
+
+# Install AppManager as normal user app on /data
+if [ -f /product/preload/AppManager.apk ]; then
+  pm install -r /product/preload/AppManager.apk >/dev/null 2>&1 || true
+fi
+
+# Default browser (Cromite) & keyboard (FlorisBoard)
+cmd role add-role-holder android.app.role.BROWSER org.cromite.cromite >/dev/null 2>&1 || true
+ime enable dev.patrickgold.florisboard/.FlorisImeService >/dev/null 2>&1 || true
+ime set dev.patrickgold.florisboard/.FlorisImeService >/dev/null 2>&1 || true
+
+# Allow broad appops for baked system-type replacements
+for pkg in org.cromite.cromite dev.patrickgold.florisboard org.fossify.gallery org.fossify.phone \
+           org.fossify.contacts org.fossify.messages org.fossify.filemanager; do
+  cmd appops set "$pkg" RUN_IN_BACKGROUND allow >/dev/null 2>&1 || true
+  cmd appops set "$pkg" RUN_ANY_IN_BACKGROUND allow >/dev/null 2>&1 || true
+done
+
+# Cleaned tweaks
+settings put global window_animation_scale 0.5
+settings put global transition_animation_scale 0.5
+settings put global animator_duration_scale 0.5
+setprop debug.hwui.renderer skiagl
+settings put global disable_hw_overlays 1
+
+settings put system peak_refresh_rate 60.0
+settings put system min_refresh_rate 60.0
+settings put secure user_refresh_rate 60
+
+settings put global app_standby_enabled 1
+settings put global adaptive_battery_management_enabled 0
+settings put global always_finish_activities 0
+settings put global doze_always_on 0
+settings put global cached_apps_freezer enabled
+settings put global accessibility_reduce_transparency 1
+settings put global disable_window_blurs 1
+settings put global network_recommendations_enabled 0
+settings put global network_scoring_ui_enabled 0
+settings put global wifi_power_save 1
+settings put global ble_scan_always_enabled 0
+settings put global private_dns_mode hostname
+settings put global private_dns_specifier family.dot.dns.yandex.net
+settings put global app_restriction_enabled true
+settings put global automatic_power_save_mode 0
+settings put global low_power 0
+settings put global dynamic_power_savings_enabled 0
+
+settings put system haptic_feedback_enabled 0
+settings put system sound_effects_enabled 0
+settings put secure charging_vibration_enabled 0
+settings put secure charging_sounds_enabled 0
+
+for pkg in com.whatsapp com.telegram.messenger org.telegram.messenger com.viber.voip \
+           com.spotify.music com.google.android.apps.maps com.yandex.browser \
+           com.google.android.youtube com.google.android.apps.youtube.music; do
+  cmd appops set "$pkg" RUN_IN_BACKGROUND allow >/dev/null 2>&1 || true
+done
+cmd appops set com.whatsapp RUN_ANY_IN_BACKGROUND allow >/dev/null 2>&1 || true
+
+for comp in \
+  com.google.android.gms/.ads.AdRequestBrokerService \
+  com.google.android.gms/.ads.social.GcmSchedulerWakeupService \
+  com.google.android.gms/.analytics.AnalyticsService \
+  com.google.android.gms/.analytics.AnalyticsReceiver \
+  com.google.android.gms/.firebase.init.FirebaseInitService \
+  com.google.android.gms/.update.SystemUpdateService \
+  com.google.android.finsky/.dailyhygiene.DailyHygiene \
+  com.google.android.finsky/.systemupdateactivity.SystemUpdateService \
+  com.facebook.appmanager com.facebook.services com.facebook.system; do
+  pm disable-user --user 0 "$comp" >/dev/null 2>&1 || true
+done
+
+touch "$STAMP"
+SH
+chmod 0755 "$PROD/bin/p2_firstboot.sh"
+
+cat << 'RC' > "$PROD/etc/init/p2_firstboot.rc"
+on property:sys.boot_completed=1
+    exec_background u:r:shell:s0 root root -- /system/bin/sh /product/bin/p2_firstboot.sh
+RC
+chmod 0644 "$PROD/etc/init/p2_firstboot.rc"
+
+# 10. Sync fs_config & file_contexts preserving imgkit_scuti headers
+python3 - << 'PY'
+import os, re
+stage_prod = "/home/end/work_oukitel_p2/product_a_stage/product_a"
+fs_cfg_path = "/home/end/work_oukitel_p2/product_a_stage/config/product_a_fs_config"
+fc_path = "/home/end/work_oukitel_p2/product_a_stage/config/product_a_file_contexts"
+
+existing_fs = {}
+prefix = "product_a"
+with open(fs_cfg_path, "r") as f:
+    for line in f:
+        line = line.strip()
+        if not line:
+            continue
+        parts = line.split()
+        existing_fs[parts[0]] = line
+
+existing_fc = {}
+with open(fc_path, "r") as f:
+    for line in f:
+        line = line.strip()
+        if not line:
+            continue
+        parts = line.split()
+        if len(parts) >= 2:
+            existing_fc[parts[0]] = parts[1]
+
+def escape_fc(p):
+    return re.sub(r'([.^$*+?{}\[\]|()])', r'\\\1', p)
+
+new_fs = ["/ 0 0 0755", f"{prefix}/ 0 0 0755"]
+new_fc = ["/ u:object_r:system_file:s0", f"/{prefix}(/.*)? u:object_r:system_file:s0"]
+
+for root, dirs, files in os.walk(stage_prod):
+    dirs.sort()
+    files.sort()
+    rel_dir = os.path.relpath(root, stage_prod)
+    if rel_dir != ".":
+        key_dir = f"{prefix}/{rel_dir}"
+        new_fs.append(existing_fs.get(key_dir, f"{key_dir} 0 0 0755"))
+        fc_dir = "/" + key_dir
+        esc_dir = escape_fc(fc_dir)
+        ctx = existing_fc.get(fc_dir) or existing_fc.get(esc_dir) or "u:object_r:system_file:s0"
+        new_fc.append(f"{esc_dir} {ctx}")
+
+    for fn in files:
+        rel_f = os.path.relpath(os.path.join(root, fn), stage_prod)
+        key_f = f"{prefix}/{rel_f}"
+        if key_f in existing_fs:
+            new_fs.append(existing_fs[key_f])
+        else:
+            mode = "0755" if rel_f == "bin/p2_firstboot.sh" else "0644"
+            new_fs.append(f"{key_f} 0 0 {mode}")
+        fc_f = "/" + key_f
+        esc_f = escape_fc(fc_f)
+        ctx = existing_fc.get(fc_f) or existing_fc.get(esc_f) or "u:object_r:system_file:s0"
+        new_fc.append(f"{esc_f} {ctx}")
+
+with open(fs_cfg_path, "w") as f:
+    f.write("\n".join(new_fs) + "\n")
+with open(fc_path, "w") as f:
+    f.write("\n".join(new_fc) + "\n")
+print(f"Synced fs_config ({len(new_fs)} entries) & file_contexts ({len(new_fc)} entries)")
+PY
+
+# 11. Pack EROFS using imgkit_scuti with exact stock superblock parameters
+"$IMGKIT" pack --type erofs \
+  -s "$PROD" \
+  -o "$OUT_IMG" \
+  -m /product \
+  --fs-config "$CFG/product_a_fs_config" \
+  --file-contexts "$CFG/product_a_file_contexts" \
+  -b 4096 \
+  --compress lz4 \
+  --timestamp 1230768000 \
+  --uuid 0cbe1101-cf1f-5a5f-b7d3-b71d0c7e9e6c
+
+SIZE=$(stat -c%s "$OUT_IMG")
+echo "Output: $OUT_IMG ($SIZE bytes / max $MAX_BYTES bytes)"
+if [ "$SIZE" -gt "$MAX_BYTES" ]; then
+  echo "ERROR: product_a.img exceeds super allocation!"
+  exit 1
+fi
+sha256sum "$OUT_IMG"
+EOF
+chmod +x /home/end/work_oukitel_p2/build_product_a.sh
+
