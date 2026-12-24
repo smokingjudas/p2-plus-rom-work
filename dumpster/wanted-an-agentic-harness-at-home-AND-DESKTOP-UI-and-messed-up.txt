@@ -1,0 +1,4745 @@
+PowerShell 7.7.1
+Use 'Show-Help' to display help
+Загрузка личных и системных профилей заняла 6225 мс.
+~  ssh node2-win
+��������@26.197.104.192's password:
+Permission denied, please try again.
+��������@26.197.104.192's password:
+Permission denied, please try again.
+��������@26.197.104.192's password:
+\304\356\354\340\370\355\350\351@26.197.104.192: Permission denied (publickey,password,keyboard-interactive).
+~  smkjuda
+smkjuda: Термин "smkjuda" не распознается как имя, которое является именем для выполнения, функции, файла сценария или исполняемой программы.
+Проверьте правильность написания имени, а если включен путь, то проверьте правильность пути и повторите попытку.
+~ 
+~  ssh node2-win
+��������@26.197.104.192's password:
+Permission denied, please try again.
+��������@26.197.104.192's password:
+Permission denied, please try again.
+��������@26.197.104.192's password:
+\304\356\354\340\370\355\350\351@26.197.104.192: Permission denied (publickey,password,keyboard-interactive).
+~ 
+~  ssh node2-win
+��������@26.197.104.192's password:
+Permission denied, please try again.
+��������@26.197.104.192's password:
+Permission denied, please try again.
+��������@26.197.104.192's password:
+\304\356\354\340\370\355\350\351@26.197.104.192: Permission denied (publickey,password,keyboard-interactive).
+~  ssh node2-wsl
+Enter passphrase for key 'C:\Users\Service/.ssh/id_ed25519':
+Welcome to Ubuntu 24.04.5 LTS (GNU/Linux 6.18.58.1-microsoft-standard-WSL2 x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Tue Dec 22 04:09:21 MSK 2026
+
+  System load:  0.15                Processes:             73
+  Usage of /:   2.1% of 1006.85GB   Users logged in:       1
+  Memory usage: 10%                 IPv4 address for eth0: 172.19.0.1
+  Swap usage:   0%                  IPv6 address for eth0: fdfe:dcba:9876::1
+
+  => /usr/src/linux-headers-6.18.58.1-microsoft-standard-WSL2 is using 100.0%
+     of 96MB
+
+ * Canonical Workshop gives developers fast, composable, reproducible, and
+   secure developer environments that are perfect for agentic workflows.
+
+   https://ubuntu.com/workshop
+
+1 updates could not be installed automatically. For more details,
+see /var/log/unattended-upgrades/unattended-upgrades.log
+Last login: Tue Dec 22 03:02:59 2026 from 26.225.149.14
+ejor@Doom:~$
+ejor@Doom:~$
+ejor@Doom:~$ sudo id
+[sudo] password for ejor:
+Sorry, try again.
+[sudo] password for ejor:
+uid=0(root) gid=0(root) groups=0(root)
+ejor@Doom:~$
+ejor@Doom:~$
+ejor@Doom:~$
+ejor@Doom:~$
+ejor@Doom:~$
+ejor@Doom:~$ # If bash
+if [ -n "$BASH_VERSION" ]; then
+  cat ~/.bash_history 2>/dev/null | tail -n 500
+  echo "--- history file mtime ---"
+  stat -c '%y %n' ~/.bash_history 2>/dev/null
+fi
+
+# If zsh
+if [ -n "$ZSH_VERSION" ]; then
+  cat ~/.zsh_history 2>/dev/null | tail -n 500
+  stat -c '%y %n' ~/.zsh_history 2>/dev/null
+fi
+cd ~
+sudo mount -o rw /dev/loop0 ~/workspace
+cd ~/workspace/
+git clone https://github.com/jiwoochris/artex-global.git
+sudo chmod 777 .
+git clone https://github.com/jiwoochris/artex-global.git
+cd artex-global/
+ls
+cp .env.example .env
+nano -w .env
+docker compose up -d
+sudo apt install -y firefox-esr
+sudo snap install firefox-esr
+apt search firefox
+sudo apt install -y firefox
+nano -w ~/.bashrc
+source ~/.bashrc
+aarch64-linux-android35-clang --version
+cd ../
+;S
+ls
+cd CyberMeowfia/
+cd IonStack/
+cd CVE-2026-43499/exploit/
+ls
+make
+ls
+cd build/
+ls
+cd blazer-CP2A.260605.012/
+ls
+cd bin/
+ls
+sudo apt install -y openjdk-17-jdk
+sudo apt install -y build-essential cmake ninja-build bison flex libarchive-dev m4 bmake zlib1g-dev
+cd ~
+cd workspace/
+ls
+git clone https://github.com/localhosts-A/CyberMeowfia/tree/main
+git clone https://github.com/NebuSec/CyberMeowfia
+cd CyberMeowfia/
+ls
+cd IonStack/
+ls
+cd CVE-2026-43499/
+ls
+cd exploit/
+ls
+make
+clang
+sudo apt install m4 automake clang -y
+sudo systemctl daemon-reload
+make
+sudo mkdir -p /opt/android
+mkdir -p ~/workspace/opt_android
+sudo mount --bind ~/workspace/opt_android /opt/android
+sudo chown $USER:$USER /opt/android
+cd /opt/android
+wget https://dl.google.com/android/repository/android-ndk-r35-linux.zip
+wget https://dl.google.com/android/repository/android-ndk-r34-linux.zip
+wget https://dl.google.com/android/repository/android-ndk-r33-linux.zip
+wget https://dl.google.com/android/repository/android-ndk-r32-linux.zip
+wget https://dl.google.com/android/repository/android-ndk-r31-linux.zip
+wget https://dl.google.com/android/repository/android-ndk-r30-linux.zip
+unzip android-ndk-r30-linux.zip
+aarch64-linux-android35-clang --version
+exit
+nano -w xfce_win11_theme.sh
+chmod +x xfce_win11_theme.sh
+./xfce_win11_theme.sh
+anydesk
+dmesh
+smesg
+dmesg
+sudo bash
+sudo apt update
+sudo apt upgrade
+sudo apt install -f
+sudo apt upgrade --fix-missing
+nano -w install_cromite.sh
+chmod +x ./install_cromite.sh
+./install_cromite.sh
+echo "$DISPLAY"
+cromite
+uname -a
+nano -w make_look_less_shity.sh
+chmod +x ./make_look_less_shity.sh
+./make_look_less_shity.sh
+ls
+cromite-themed
+./cromite-themed
+~cromite-themed
+~/cromite-themed
+nano -w ~/cromite-themed
+~/cromite-themed
+nano -w xfce_win11_theme.sh
+./xfce_win11_theme.sh
+ls
+mc
+cd ~
+ls
+cd !
+!
+cls
+clear
+sudo apt install -y thunar thunar-archive-plugin thunar-volman mousepad ristretto file-roller
+cd Downloads/
+sudo dpkg -i ./anydesk_8.1.1-1_amd64.deb
+apt search anydesk
+sudo apt install --reinstall anydesk
+anydesk
+xterm
+sudo apt install xterm -y
+xterm
+dmesg | tail > dmesg.txt
+dmesg > dmesg.txt
+GDK_BACKEND=x11 anydesk
+ls -ld /tmp/.X11-unix
+sudo apt install -y libgtkglext1 libxcb-xinerama0 libxcb-xkb1 libxcb-glx0
+sudo apt --fix-broken install
+echo $DISPLAY
+sudo reboot
+anydesk --help
+anydesk -v
+sudo anydesk
+sudo apt update && sudo apt upgrade -y
+sudo apt --fix-broken install
+cd ~
+nano -w  diag.sh
+chmod +x diag.sh
+./diag.sh
+sudo dpkg --configure -a
+sudo nano /etc/anydesk/system.conf
+sudo mv /var/lib/dpkg/info/anydesk.postinst /var/lib/dpkg/info/anydesk.postinst.bak
+sudo ln -s /bin/true /var/lib/dpkg/info/anydesk.postinst
+sudo dpkg --configure -a
+sudo nano /etc/anydesk/system.conf
+sudo systemctl restart anydesk
+DISPLAY=:0 anydesk
+sudo anydesk
+startxfce
+startxfce4
+clear
+#!free -h
+sudo apt update && sudo apt install -y git python3 build-essential unzip curl openjdk-21-jdk-headless
+curl -fsSL https://fnm.vercel.app/install | bash
+source ~/.bashrc
+fnm install 24 && fnm default 24
+node -v   # must be v24.11+ / v26+
+nvidia-smi
+ls -l /dev/dxg
+cd ~
+wget https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_*.zip
+unzip ghidra_12.2_PUBLIC_*.zip
+echo 'export GHIDRA_INSTALL_DIR="$HOME/ghidra_12.2_PUBLIC"' >> ~/.bashrc
+source ~/.bashrc
+"$GHIDRA_INSTALL_DIR/support/analyzeHeadless" . -help > /dev/null 2>&1
+npx rea-agents setup
+npx -y rea-agents@latest doctor --provider ghidra --json
+npx rea-agents setup
+exit
+sudo mount -a
+sudo nano /etc/wsl.conf
+sudo mount -a
+mount
+sudo nano /etc/wsl.conf
+sudo nano /etc/fstab
+sudo systemctl daemon-reload
+sudo apt update && sudo apt install -y git python3 build-essential unzip curl openjdk-21-jdk-headless btrfs-progs
+# Install Node.js via FNM
+curl -fsSL https://fnm.vercel.app/install | bash
+source ~/.bashrc
+fnm install 24
+fnm default 24
+# Verify Node (must be v24.11+ or v26+)
+node -v
+mount
+sudo mount -a
+mount
+cd ~/workspace
+# Download Ghidra 12.2 (Exact filename)
+wget https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip
+# Extract it (this will be fast on Btrfs)
+unzip ghidra_12.2_PUBLIC_20261016.zip
+# Clean up the installer
+rm ghidra_12.2_PUBLIC_20261016.zip
+# Set the environment variable permanently
+echo 'export GHIDRA_INSTALL_DIR="$HOME/workspace/ghidra_12.2_PUBLIC"' >> ~/.bashrc
+source ~/.bashrc
+# Test the headless decompiler (builds native components on first run)
+"$GHIDRA_INSTALL_DIR/support/analyzeHeadless" . -help > /dev/null 2>&1
+rm -rf ghidra_12.2_PUBLIC
+unzip -p ghidra_12.2_PUBLIC_20261016.zip | tar -xvf -
+unzip -o ghidra_12.2_PUBLIC_20261016.zip
+ls
+wget https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip
+sudo apt update && sudo apt install -y libarchive-tools
+bsdtar -xf ghidra_12.2_PUBLIC_20261016.zip
+ls
+cd ghidra_12.2_PUBLIC/
+ls
+cd ..
+rm ghidra_12.2_PUBLIC_20261016.zip
+echo 'export GHIDRA_INSTALL_DIR="$HOME/workspace/ghidra_12.2_PUBLIC"' >> ~/.bashrc
+source ~/.bashrc
+"$GHIDRA_INSTALL_DIR/support/analyzeHeadless" . -help > /dev/null 2>&1
+"$GHIDRA_INSTALL_DIR/support/analyzeHeadless" . -help
+sudo apt install -y openjdk-25-jdk
+"$GHIDRA_INSTALL_DIR/support/analyzeHeadless" . -help
+npx -y rea-agents@latest doctor --provider ghidra --json
+npx -y rea-agents@latest setup
+pip install -U huggingface_hub
+sudo apt install -y pipx
+pipx ensurepath
+pipx install huggingface_hub
+pipx ensurepath
+mkdir -p ~/workspace/models/qwen3-coder-next
+huggingface-cli download llmfan46/Qwen3-Coder-Next-Uncensored-Heretic --include "*.gguf" --local-dir ~/workspace/models/qwen3-coder-next
+exit
+cd ~
+ls
+huggingface-cli download llmfan46/Qwen3-Coder-Next-Uncensored-Heretic --include "*.gguf" --local-dir ~/workspace/models/qwen3-coder-next
+exit
+curl -s http://127.0.0.1:8000/v1/models -H "Authorization: Bearer x"
+nvidia-smi
+ss -tlnp
+ls -la ~/workspace/colibri
+curl -i http://127.0.0.1:8080/mcp/servers
+sudo apt autoclean
+mount
+sudo mount -a
+mount
+huggingface-cli download llmfan46/Qwen3-Coder-Next-Uncensored-Heretic --include "*.gguf" --local-dir ~/workspace/models/qwen3-coder-next
+pipx ensurepath
+pipx ensurepath --force
+pipx completions
+eval "$(register-python-argcomplete pipx)"
+huggingface-cli download llmfan46/Qwen3-Coder-Next-Uncensored-Heretic --include "*.gguf" --local-dir ~/workspace/models/qwen3-coder-next
+pipx install huggingface_hub
+source ~/.bashrc
+cd ~/workspace
+ls
+pipx run huggingface-cli download llmfan46/Qwen3-Coder-Next-Uncensored-Heretic --include "*.gguf" --local-dir ~/workspace/models/qwen3-coder-next
+pipx run --spec huggingface_hub huggingface-cli download llmfan46/Qwen3-Coder-Next-Uncensored-Heretic --include "*.gguf" --local-dir ~/workspace/models/qwen3-coder-next
+pipx run --spec huggingface_hub hf download llmfan46/Qwen3-Coder-Next-Uncensored-Heretic --include "*.gguf" --local-dir~/workspace/models/qwen3-coder-next
+pipx run --spec huggingface_hub hf download llmfan46/Qwen3-Coder-Next-Uncensored-Heretic-GGUF   --include "Qwen3-Coder-Next-Uncensored-Heretic-Q4_K_M.gguf"   --local-dir ~/workspace/models/qwen3-coder-next
+cd ~/workspace
+git clone https://github.com/JustVugg/colibri.git
+cd ~/workspace/colibri
+./start-here.sh --list
+./start-here.sh --help
+colibri serve --model ~/workspace/models/qwen3-coder-next/Qwen3-Coder-Next-Uncensored-Heretic-Q4_K_M.gguf --port 8080
+cd ~/workspace/colibri
+./start-here.sh --yes   --model-dir ~/workspace/models/qwen3-coder-next   --port 8080   --no-browser
+ls -la  /home/ejor/workspace/models/qwen3-coder-next
+# Build llama.cpp with CUDA support in ~/workspace
+cd ~/workspace
+git clone https://github.com/ggml-org/llama.cpp.git
+cmake -S llama.cpp -B llama.cpp/build -DGGML_CUDA=ON
+cmake --build llama.cpp/build --config Release -j$(nproc) --target llama-server
+# Start the OpenAI-compatible server on port 8080
+./llama.cpp/build/bin/llama-server   -m ~/workspace/models/qwen3-coder-next/Qwen3-Coder-Next-Uncensored-Heretic-Q4_K_M.gguf   --host 127.0.0.1   --port 8080   -ngl 20   -c 8192
+cd ~/workspace/colibri
+./start-here.sh --yes   --model qwen3-coder-q3   --dir ~/workspace/models   --port 8080   --no-browser
+sudo apt install nvidia-cuda-toolkit
+sudo apt update
+sudo apt install -y openssh-server
+sudo nano /etc/ssh/sshd_config
+sudo systemctl restart ssh
+ss -tlnp | grep 10022
+ss -tlnp | grep 22
+sudo systemctl restart sshd
+sudo systemctl restart openssh
+sudo systemctl restart ossh
+sudo systemctl restart ssh
+ss -tlnp | grep 22
+sudo systemctl edit ssh.socket
+sudo systemctl restart ssh
+ss -tlnp | grep 10022
+exit
+ss -tlnp | grep 10022
+sudo systemctl disable --now ssh.socket
+sudo systemctl enable --now ssh
+ss -tlnp | grep 10022
+wsl hostname -I
+sudo apt install wsl
+wsl hostname -I
+sudo systemctl edit ssh.socket
+ss -tlnp | grep 10022
+sudo systemctl enable --now ssh
+ss -tlnp | grep 10022
+sudo systemctl restart ssh
+ss -tlnp | grep 10022
+uname -a
+exit
+sudo mount
+exot
+uname -a
+sudo apt update
+sudo apt install -y xrdp xfce4 xfce4-goodies
+sudo sed -i 's/port=3389/port=3390/g' /etc/xrdp/xrdp.ini
+echo xfce4-session > ~/.xsession
+sudo systemctl enable --now xrdp
+ss -tlnp | grep 3390
+sudo systemctl status xrdp
+sudo systemctl restart xrdp
+ss -tlnp | grep 3390
+sudo adduser xrdp ssl-cert
+sudo systemctl restart xrdp
+ss -tlnp | grep 3390
+cls
+clear
+sudo systemctl status xrdp
+sudo ss -tlnp | grep 3390
+cat /etc/xrdp/startwm.sh
+cat ~/.xsession
+sudo tail -n 100 /var/log/xrdp-sesman.log
+sudo journalctl -u xrdp -b --no-pager | tail -50
+sudo apt update
+sudo apt install -y xauth x11-apps
+sudo grep X11Forwarding /etc/ssh/sshd_config
+ollama
+ls -la /mnt/workspace/colibri
+find /mnt/workspace/colibri -maxdepth 2 -type f | head -50
+ejor@Doom:~$ ls -la /mnt/workspace/colibri
+total 1108
+drwxr-xr-x 1 ejor users    814 Dec 10 03:48 .
+drwxrwxrwx 1 ejor users    162 Dec 15 06:56 ..
+-rw-r--r-- 1 ejor ejor     273 Dec 10 03:48 .clang-format
+-rw-r--r-- 1 ejor ejor     291 Dec 10 03:48 .dockerignore
+-rw-r--r-- 1 ejor ejor     316 Dec 10 03:48 .editorconfig
+drwxr-xr-x 1 ejor ejor     138 Dec 10 03:48 .git
+-rw-r--r-- 1 ejor ejor     110 Dec 10 03:48 .gitattributes
+drwxr-xr-x 1 ejor ejor     108 Dec 10 03:48 .github
+-rw-r--r-- 1 ejor ejor    5132 Dec 10 03:48 .gitignore
+-rw-r--r-- 1 ejor ejor  225048 Dec 10 03:48 CHANGELOG.md
+-rw-r--r-- 1 ejor ejor    3663 Dec 10 03:48 CONTRIBUTING.md
+-rw-r--r-- 1 ejor ejor   27488 Dec 10 03:48 GPU_BACKENDS.md
+-rw-r--r-- 1 ejor ejor   11346 Dec 10 03:48 LICENSE
+-rw-r--r-- 1 ejor ejor     174 Dec 10 03:48 Makefile
+-rw-r--r-- 1 ejor ejor     673 Dec 10 03:48 NOTICE
+-rw-r--r-- 1 ejor ejor   66506 Dec 10 03:48 README.de.md
+-rw-r--r-- 1 ejor ejor   65514 Dec 10 03:48 README.es.md
+-rw-r--r-- 1 ejor ejor   67308 Dec 10 03:48 README.fr.md
+-rw-r--r-- 1 ejor ejor   64742 Dec 10 03:48 README.id.md
+-rw-r--r-- 1 ejor ejor   63921 Dec 10 03:48 README.it.md
+-rw-r--r-- 1 ejor ejor   78976 Dec 10 03:48 README.ja.md
+-rw-r--r-- 1 ejor ejor   64061 Dec 10 03:48 README.md
+-rw-r--r-- 1 ejor ejor   64275 Dec 10 03:48 README.pt-BR.md
+-rw-r--r-- 1 ejor ejor   89113 Dec 10 03:48 README.ru.md
+-rw-r--r-- 1 ejor ejor   62413 Dec 10 03:48 README.zh-CN.md
+-rw-r--r-- 1 ejor ejor   63702 Dec 10 03:48 README.zh-TW.md
+-rw-r--r-- 1 ejor ejor    3089 Dec 10 03:48 START-HERE.bat
+-rw-r--r-- 1 ejor ejor    4883 Dec 10 03:48 THIRD_PARTY_NOTICES.md
+drwxr-xr-x 1 ejor ejor      86 Dec 10 03:48 assets
+drwxr-xr-x 1 ejor ejor    8278 Dec 10 04:06 c
+drwxr-xr-x 1 ejor ejor      56 Dec 10 03:48 colibri
+drwxr-xr-x 1 ejor ejor      44 Dec 10 03:48 desktop
+drwxr-xr-x 1 ejor ejor     128 Dec 10 03:48 docker
+drwxr-xr-x 1 ejor ejor    1750 Dec 10 03:48 docs
+-rw-r--r-- 1 ejor ejor    1494 Dec 10 03:48 flake.lock
+-rw-r--r-- 1 ejor ejor    9120 Dec 10 03:48 flake.nix
+-rw-r--r-- 1 ejor ejor    1312 Dec 10 03:48 pyproject.toml
+-rw-r--r-- 1 ejor ejor     381 Dec 10 03:48 ref.json
+drwxr-xr-x 1 ejor ejor      20 Dec 10 03:48 site
+-rwxr-xr-x 1 ejor ejor    4780 Dec 10 03:48 start-here.sh
+drwxr-xr-x 1 ejor ejor      70 Dec 10 03:48 tests
+drwxr-xr-x 1 ejor ejor     152 Dec 10 03:48 ui
+ejor@Doom:~$ find /mnt/workspace/colibri -maxdepth 2 -type f | head -50
+/mnt/workspace/colibri/.git/description
+/mnt/workspace/colibri/.git/packed-refs
+/mnt/workspace/colibri/.git/HEAD
+/mnt/workspace/colibri/.git/config
+/mnt/workspace/colibri/.git/index
+/mnt/workspace/colibri/.clang-format
+/mnt/workspace/colibri/.dockerignore
+/mnt/workspace/colibri/.editorconfig
+/mnt/workspace/colibri/.gitattributes
+/mnt/workspace/colibri/.github/pull_request_template.md
+/mnt/workspace/colibri/.gitignore
+/mnt/workspace/colibri/CHANGELOG.md
+/mnt/workspace/colibri/CONTRIBUTING.md
+/mnt/workspace/colibri/GPU_BACKENDS.md
+/mnt/workspace/colibri/LICENSE
+/mnt/workspace/colibri/Makefile
+/mnt/workspace/colibri/NOTICE
+/mnt/workspace/colibri/README.de.md
+/mnt/workspace/colibri/README.es.md
+/mnt/workspace/colibri/README.fr.md
+/mnt/workspace/colibri/README.id.md
+/mnt/workspace/colibri/README.it.md
+/mnt/workspace/colibri/README.ja.md
+/mnt/workspace/colibri/README.md
+/mnt/workspace/colibri/README.pt-BR.md
+/mnt/workspace/colibri/README.ru.md
+/mnt/workspace/colibri/README.zh-CN.md
+/mnt/workspace/colibri/README.zh-TW.md
+/mnt/workspace/colibri/START-HERE.bat
+/mnt/workspace/colibri/THIRD_PARTY_NOTICES.md
+/mnt/workspace/colibri/assets/colibri-icon.svg
+/mnt/workspace/colibri/assets/colibri-logo.svg
+/mnt/workspace/colibri/assets/colibri.svg
+/mnt/workspace/colibri/c/.gitignore
+/mnt/workspace/colibri/c/Makefile
+/mnt/workspace/colibri/c/Makefile.deepseek-v4
+/mnt/workspace/colibri/c/Makefile.deepseek-v4.units
+/mnt/workspace/colibri/c/abl.h
+/mnt/workspace/colibri/c/affine_quant.h
+/mnt/workspace/colibri/c/argmax_first.h
+/mnt/workspace/colibri/c/audio_dmel.py
+/mnt/workspace/colibri/c/autotune.py
+/mnt/workspace/colibri/c/backend_cuda.cu
+/mnt/workspace/colibri/c/backend_cuda.h
+/mnt/workspace/colibri/c/backend_cuda_dsv4.cu
+/mnt/workspace/colibri/c/backend_cuda_dsv4.h
+/mnt/workspace/colibri/c/backend_cuda_dsv4_quant.cuh
+/mnt/workspace/colibri/c/backend_cuda_ink.cu
+/mnt/workspace/colibri/c/backend_cuda_ink.h
+/mnt/workspace/colibri/c/backend_gpu_compat.h
+ejor@Doom:~$
+cls
+clear
+ls -la /mnt/workspace/llama.cpp/build/bin
+/mnt/workspace/llama.cpp/build/bin/llama-server   -m /home/ejor/workspace/models/qwen3-coder-next/Qwen3-Coder-Next-Uncensored-Heretic-Q4_K_M.gguf   --host 127.0.0.1 --port 8080
+cd  ~
+ls
+xclock
+xfce4-terminal
+xterm
+firefox
+ipconfig
+ifconfix
+ifconfig
+sudo apt install net-tools
+ifconfig
+mc
+sudo mc
+sudo systemctl daemon-reload
+sudo systemctl restart ssh.socket
+journalctl -xe
+sudo systemctl stop ssh.service ssh.socket
+sudo systemctl reset-failed ssh.service ssh.socket
+sudo systemctl start ssh.socket
+sudo ss -tlnp | grep 10022
+sudo systemctl start ssh.service
+sudo ss -tlnp | grep 10022
+sudo systemctl try-restart ssh.socket ssh.service
+sudo systemctl disable --now ssh.socket
+sudo systemctl enable --now ssh.service
+sudo systemctl status ssh.service
+sudo nano /etc/ssh/sshd_config
+sudo systemctl restart ssh.service
+ss -tlnp | grep 10022
+sudo id
+sudo apt update
+sudo apt install -y openssh-server
+sudo mkdir -p /run/sshd
+sudo tee /etc/ssh/sshd_config.d/99-remote.conf <<'EOF'
+Port 2222
+ListenAddress 0.0.0.0
+PubkeyAuthentication yes
+PasswordAuthentication yes
+PermitRootLogin no
+EOF
+
+sudo sshd -t
+sudo pkill sshd; sudo /usr/sbin/sshd
+ps -p 1 -o comm=
+sudo systemctl disable --now ssh.socket 2>/dev/null || true
+sudo systemctl unmask ssh.service 2>/dev/null || true
+sudo systemctl enable ssh.service
+sudo systemctl restart ssh.service
+systemctl status ssh.service --no-pager
+ss -tlnp | grep 2222
+pgrep -a sshd
+wslinfo --networking-mode
+cat /etc/resolv.conf
+ip -4 addr | head -30
+exit
+sudo id
+mkdir -p ~/.ssh && chmod 700 ~/.ssh
+echo "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILgCSXityju5MDwPmRDGx4CIdZgfZxCZtlS2gaDNt6x/ service-pc" >> ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/authorized_keys
+exit
+sudo sed -i 's/^PasswordAuthentication yes/PasswordAuthentication no/' /etc/ssh/sshd_config.d/99-remote.conf
+sudo sshd -t && sudo systemctl restart ssh.service
+exit
+sudo id
+cd ~
+mkdir -p ~/.ssh && chmod 700 ~/.ssh
+echo "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILgCSXityju5MDwPmRDGx4CIdZgfZxCZtlS2gaDNt6x/ service-pc" >> ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/authorized_keys
+exit
+whoami; echo "$HOME"
+ls -ld ~ ~/.ssh ~/.ssh/authorized_keys
+stat -c '%U %G %a %n' ~ ~/.ssh ~/.ssh/authorized_keys
+cat -A ~/.ssh/authorized_keys | tail -5
+sudo nano -w ~/.ssh/authorized_keys
+sudo journalctl -u ssh.service --since "15 min ago" --no-pager | tail -80
+exit
+--- history file mtime ---
+2026-12-22 03:02:49.804291586 +0300 /home/ejor/.bash_history
+ejor@Doom:~$ sudo -i
+Welcome to Ubuntu 24.04.5 LTS (GNU/Linux 6.18.58.1-microsoft-standard-WSL2 x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Tue Dec 22 04:09:21 MSK 2026
+
+  System load:  0.15                Processes:             73
+  Usage of /:   2.1% of 1006.85GB   Users logged in:       1
+  Memory usage: 10%                 IPv4 address for eth0: 172.19.0.1
+  Swap usage:   0%                  IPv6 address for eth0: fdfe:dcba:9876::1
+
+  => /usr/src/linux-headers-6.18.58.1-microsoft-standard-WSL2 is using 100.0%
+     of 96MB
+
+ * Canonical Workshop gives developers fast, composable, reproducible, and
+   secure developer environments that are perfect for agentic workflows.
+
+   https://ubuntu.com/workshop
+
+1 updates could not be installed automatically. For more details,
+see /var/log/unattended-upgrades/unattended-upgrades.log
+Something went wrong during initialization of this distro.
+To know more run "cloud-init status --long" or read the log at /var/log/cloud-init.log.
+
+This message is shown once a day. To disable it please create the
+/root/.hushlogin file.
+root@Doom:~# # If bash
+if [ -n "$BASH_VERSION" ]; then
+  cat ~/.bash_history 2>/dev/null | tail -n 500
+  echo "--- history file mtime ---"
+  stat -c '%y %n' ~/.bash_history 2>/dev/null
+fi
+
+# If zsh
+if [ -n "$ZSH_VERSION" ]; then
+  cat ~/.zsh_history 2>/dev/null | tail -n 500
+  stat -c '%y %n' ~/.zsh_history 2>/dev/null
+fi
+exit
+mount --bind . ~/workspace
+mount --bind . /home/ejor/workspace
+exot
+ls -laR . > ls.txt
+--- history file mtime ---
+2026-12-15 07:22:21.658084807 +0300 /root/.bash_history
+root@Doom:~#
+root@Doom:~#
+root@Doom:~# sudo cat /root/.bash_history 2>/dev/null | tail -n 500
+exit
+mount --bind . ~/workspace
+mount --bind . /home/ejor/workspace
+exot
+ls -laR . > ls.txt
+root@Doom:~# sudo stat -c '%y %n' /root/.bash_history 2>/dev/null
+2026-12-15 07:22:21.658084807 +0300 /root/.bash_history
+root@Doom:~# HISTTIMEFORMAT='%F %T ' history | tail -n 200
+    1  2026-12-22 04:10:09 exit
+    2  2026-12-22 04:10:09 mount --bind . ~/workspace
+    3  2026-12-22 04:10:09 mount --bind . /home/ejor/workspace
+    4  2026-12-22 04:10:09 exot
+    5  2026-12-22 04:10:09 ls -laR . > ls.txt
+    6  2026-12-22 04:10:12 # If bash
+    7  2026-12-22 04:10:12 if [ -n "$BASH_VERSION" ]; then   cat ~/.bash_history 2>/dev/null | tail -n 500;   echo "---history file mtime ---";   stat -c '%y %n' ~/.bash_history 2>/dev/null; fi
+    8  2026-12-22 04:10:12 # If zsh
+    9  2026-12-22 04:10:12 if [ -n "$ZSH_VERSION" ]; then   cat ~/.zsh_history 2>/dev/null | tail -n 500;   stat -c '%y%n' ~/.zsh_history 2>/dev/null; fi
+   10  2026-12-22 04:10:38 sudo cat /root/.bash_history 2>/dev/null | tail -n 500
+   11  2026-12-22 04:10:43 sudo stat -c '%y %n' /root/.bash_history 2>/dev/null
+   12  2026-12-22 04:10:55 HISTTIMEFORMAT='%F %T ' history | tail -n 200
+root@Doom:~# echo "=== OS / WSL ==="
+cat /etc/os-release 2>/dev/null
+uname -a
+wsl.exe -l -v 2>/dev/null || true
+
+echo "=== apt packages (installed, names only) ==="
+dpkg-query -W -f='${Package}\n' 2>/dev/null | sort
+
+echo "=== pip / pipx ==="
+python3 -m pip list 2>/dev/null || true
+pipx list 2>/dev/null || true
+
+echo "=== npm global ==="
+npm ls -g --depth=0 2>/dev/null || true
+
+echo "=== cargo / rust ==="
+cargo install --list 2>/dev/null || true
+
+echo "=== go ==="
+go version 2>/dev/null || true
+ls -1 $(go env GOPATH 2>/dev/null)/bin 2>/dev/null || true
+=== OS / WSL ===
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+Linux Doom 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+=== apt packages (installed, names only) ===
+7zip
+accountsservice
+accountsservice-ubuntu-schemas
+acl
+activity-log-manager
+adduser
+adwaita-icon-theme
+alsa-topology-conf
+alsa-ucm-conf
+anydesk
+apg
+apparmor
+apparmor-utils
+apport
+apport-core-dump-handler
+apport-symptoms
+appstream
+apt
+apt-transport-https
+apt-utils
+arc-theme
+aspell
+aspell-en
+at-spi2-common
+at-spi2-core
+autoconf
+automake
+autotools-dev
+avahi-daemon
+avahi-utils
+bamfdaemon
+base-files
+base-passwd
+bash
+bash-completion
+bc
+binutils
+binutils-common
+binutils-x86-64-linux-gnu
+bison
+bluez
+bluez-obexd
+bmake
+bsdextrautils
+bsdutils
+btrfs-progs
+bubblewrap
+build-essential
+byobu
+bzip2
+bzip2-doc
+ca-certificates
+ca-certificates-java
+cargo
+ccache
+cheese-common
+chrpath
+clang
+clang-18
+cloud-guest-utils
+cloud-init
+cmake
+cmake-data
+colord
+colord-data
+comerr-dev
+command-not-found
+console-setup
+console-setup-linux
+containerd.io
+coreutils
+cpp
+cpp-12
+cpp-13
+cpp-13-x86-64-linux-gnu
+cpp-x86-64-linux-gnu
+cracklib-runtime
+cron
+cron-daemon-common
+cups
+cups-browsed
+cups-client
+cups-common
+cups-core-drivers
+cups-daemon
+cups-filters
+cups-filters-core-drivers
+cups-ipp-utils
+cups-pk-helper
+cups-ppdc
+cups-server-common
+curl
+dash
+dbus
+dbus-bin
+dbus-daemon
+dbus-session-bus-common
+dbus-system-bus-common
+dbus-user-session
+dbus-x11
+dconf-cli
+dconf-gsettings-backend
+dconf-service
+debconf
+debconf-i18n
+debianutils
+desktop-base
+desktop-file-utils
+dhcpcd-base
+dictionaries-common
+diffstat
+diffutils
+dirmngr
+distro-info
+distro-info-data
+dmidecode
+dmsetup
+dns-root-data
+dnsmasq-base
+docbook-xml
+docker-buildx-plugin
+docker-ce
+docker-ce-cli
+docker-ce-rootless-extras
+docker-compose-plugin
+docker-model-plugin
+dosfstools
+dpkg
+dpkg-dev
+e2fsprogs
+e2fsprogs-l10n
+eatmydata
+ed
+eject
+elementary-xfce-icon-theme
+emacsen-common
+enchant-2
+ethtool
+evolution-data-server
+evolution-data-server-common
+exo-utils
+f2fs-tools
+fakeroot
+fdisk
+file
+file-roller
+findutils
+firefox
+flex
+fontconfig
+fontconfig-config
+fonts-dejavu-core
+fonts-dejavu-extra
+fonts-dejavu-mono
+fonts-droid-fallback
+fonts-noto-mono
+fonts-quicksand
+fonts-ubuntu
+fonts-urw-base35
+fuse3
+g++
+g++-12
+g++-13
+g++-13-multilib
+g++-13-x86-64-linux-gnu
+g++-multilib
+g++-x86-64-linux-gnu
+gawk
+gcc
+gcc-12
+gcc-12-base
+gcc-13
+gcc-13-base
+gcc-13-multilib
+gcc-13-x86-64-linux-gnu
+gcc-14-base
+gcc-multilib
+gcc-x86-64-linux-gnu
+gcr
+gcr4
+gdisk
+geocode-glib-common
+gettext-base
+ghostscript
+gir1.2-atk-1.0
+gir1.2-dbusmenu-glib-0.4
+gir1.2-freedesktop
+gir1.2-gdkpixbuf-2.0
+gir1.2-girepository-2.0
+gir1.2-glib-2.0
+gir1.2-gtk-3.0
+gir1.2-handy-1
+gir1.2-harfbuzz-0.0
+gir1.2-ibus-1.0
+gir1.2-libxfce4ui-2.0
+gir1.2-libxfce4util-1.0
+gir1.2-notify-0.7
+gir1.2-packagekitglib-1.0
+gir1.2-pango-1.0
+gir1.2-polkit-1.0
+gir1.2-secret-1
+git
+git-lfs
+git-man
+gkbd-capplet
+glib-networking
+glib-networking-common
+glib-networking-services
+gnome-accessibility-themes
+gnome-bluetooth
+gnome-bluetooth-3-common
+gnome-bluetooth-sendto
+gnome-control-center-faces
+gnome-desktop3-data
+gnome-keyring
+gnome-keyring-pkcs11
+gnome-menus
+gnome-power-manager
+gnome-screensaver
+gnome-session-bin
+gnome-session-common
+gnome-settings-daemon-common
+gnome-startup-applications
+gnome-themes-extra
+gnome-themes-extra-data
+gnupg
+gnupg-l10n
+gnupg-utils
+gpart
+gparted
+gparted-common
+gperf
+gpg
+gpg-agent
+gpg-wks-client
+gpgconf
+gpgsm
+gpgv
+grep
+greybird-gtk-theme
+groff-base
+gsettings-desktop-schemas
+gsettings-ubuntu-schemas
+gstreamer1.0-clutter-3.0
+gstreamer1.0-gl
+gstreamer1.0-plugins-base
+gstreamer1.0-plugins-good
+gstreamer1.0-x
+gtk-update-icon-cache
+gtk2-engines-murrine
+gtk2-engines-pixbuf
+gvfs
+gvfs-backends
+gvfs-common
+gvfs-daemons
+gvfs-libs
+gzip
+hicolor-icon-theme
+hostname
+humanity-icon-theme
+hunspell-en-us
+i965-va-driver
+ibus
+ibus-data
+ibus-gtk
+ibus-gtk3
+ibus-gtk4
+ibverbs-providers
+icu-devtools
+im-config
+imagemagick
+imagemagick-6-common
+imagemagick-6.q16
+indicator-applet
+indicator-application
+indicator-appmenu
+indicator-bluetooth
+indicator-common
+indicator-datetime
+indicator-keyboard
+indicator-messages
+indicator-power
+indicator-printers
+indicator-session
+indicator-sound
+info
+init
+init-system-helpers
+install-info
+intel-media-va-driver
+ipp-usb
+iproute2
+iptables
+iputils-ping
+iso-codes
+java-common
+javascript-common
+jayatana
+jq
+kbd
+keyboard-configuration
+keyboxd
+kmod
+krb5-locales
+landscape-client
+landscape-common
+less
+lib32asan8
+lib32atomic1
+lib32gcc-13-dev
+lib32gcc-s1
+lib32gomp1
+lib32itm1
+lib32ncurses-dev
+lib32ncurses6
+lib32ncursesw6
+lib32quadmath0
+lib32readline-dev
+lib32readline8
+lib32stdc++-13-dev
+lib32stdc++6
+lib32tinfo6
+lib32ubsan1
+lib32z1
+lib32z1-dev
+libaa1
+libabsl20220623t64
+libaccinj64-12.0
+libaccounts-glib0
+libaccountsservice0
+libacl1
+libacl1-dev
+libadwaita-1-0
+libalgorithm-diff-perl
+libalgorithm-diff-xs-perl
+libalgorithm-merge-perl
+libamd-comgr2
+libamdhip64-5
+libaom3
+libapparmor1
+libappstream5
+libapt-pkg6.0t64
+libarchive-dev
+libarchive-tools
+libarchive13t64
+libargon2-1
+libasan8
+libasound2-data
+libasound2-dev
+libasound2-plugins
+libasound2t64
+libaspell15
+libassuan0
+libasyncns0
+libatasmart4
+libatk-bridge2.0-0t64
+libatk-wrapper-java
+libatk-wrapper-java-jni
+libatk1.0-0t64
+libatkmm-1.6-1v5
+libatm1t64
+libatomic1
+libatspi2.0-0t64
+libattr1
+libattr1-dev
+libaudit-common
+libaudit1
+libauthen-sasl-perl
+libavahi-client3
+libavahi-common-data
+libavahi-common3
+libavahi-core7
+libavahi-glib1
+libavc1394-0
+libavcodec60
+libavutil58
+libayatana-appindicator3-1
+libayatana-ido3-0.4-0
+libayatana-indicator3-7
+libbabeltrace1
+libbamf3-2t64
+libbinutils
+libblkid-dev
+libblkid1
+libblockdev-crypto3
+libblockdev-fs3
+libblockdev-loop3
+libblockdev-mdraid3
+libblockdev-nvme3
+libblockdev-part3
+libblockdev-swap3
+libblockdev-utils3
+libblockdev3
+libbluetooth3
+libbpf1
+libbrotli1
+libbsd0
+libburn4t64
+libbytesize-common
+libbytesize1
+libbz2-1.0
+libbz2-dev
+libc-bin
+libc-dev-bin
+libc-devtools
+libc6
+libc6-dev
+libc6-dev-i386
+libc6-dev-x32
+libc6-i386
+libc6-x32
+libcaca0
+libcairo-gobject2
+libcairo-script-interpreter2
+libcairo2
+libcairomm-1.0-1v5
+libcamel-1.2-64t64
+libcanberra-gtk3-0t64
+libcanberra-gtk3-module
+libcanberra-pulse
+libcanberra0t64
+libcap-ng0
+libcap2
+libcap2-bin
+libcapnp-1.0.1
+libcbor0.10
+libcc1-0
+libcdio-cdda2t64
+libcdio-paranoia2t64
+libcdio19t64
+libcdparanoia0
+libcheese-gtk25
+libcheese8
+libclang-common-18-dev
+libclang-cpp18
+libclang-rt-18-dev
+libclang1-18
+libclone-perl
+libclutter-1.0-0
+libclutter-1.0-common
+libclutter-gst-3.0-0
+libclutter-gtk-1.0-0
+libcodec2-1.2
+libcogl-common
+libcogl-pango20
+libcogl-path20
+libcogl20
+libcolord2
+libcolorhug2
+libcom-err2
+libcrack2
+libcrypt-dev
+libcrypt1
+libcryptsetup12
+libctf-nobfd0
+libctf0
+libcu++-dev
+libcub-dev
+libcublas12
+libcublaslt12
+libcudart12
+libcufft11
+libcufftw11
+libcuinj64-12.0
+libcups2t64
+libcupsfilters2-common
+libcupsfilters2t64
+libcupti-dev
+libcupti-doc
+libcupti12
+libcurand10
+libcurl3t64-gnutls
+libcurl4t64
+libcusolver11
+libcusolvermg11
+libcusparse12
+libdaemon0
+libdata-dump-perl
+libdatrie1
+libdav1d7
+libdb5.3t64
+libdbus-1-3
+libdbus-1-dev
+libdbus-glib-1-2
+libdbusmenu-glib4
+libdbusmenu-gtk3-4
+libdconf1
+libdebconfclient0
+libdebuginfod-common
+libdebuginfod1t64
+libdecor-0-0
+libdecor-0-dev
+libdecor-0-plugin-1-gtk
+libdee-1.0-4
+libdeflate0
+libdevmapper1.02.1
+libdjvulibre-text
+libdjvulibre21
+libdpkg-perl
+libdrm-amdgpu1
+libdrm-common
+libdrm-dev
+libdrm-intel1
+libdrm-nouveau2
+libdrm-radeon1
+libdrm2
+libduktape207
+libdv4t64
+libdw1t64
+libeatmydata1
+libebackend-1.2-11t64
+libebook-1.2-21t64
+libebook-contacts-1.2-4t64
+libecal-2.0-3
+libedata-book-1.2-27t64
+libedata-cal-2.0-2t64
+libedataserver-1.2-27t64
+libedataserverui-1.2-4t64
+libedit2
+libegl-dev
+libegl-mesa0
+libegl1
+libelf1t64
+libenchant-2-2
+libencode-locale-perl
+libepoxy0
+liberror-perl
+libestr0
+libevdev2
+libevent-core-2.1-7t64
+libexif12
+libexo-2-0
+libexo-common
+libexpat1
+libexpat1-dev
+libext2fs-dev
+libext2fs2t64
+libfakeroot
+libfastjson4
+libfcitx-config4
+libfcitx-gclient1
+libfcitx-utils0
+libfdisk1
+libffi-dev
+libffi8
+libfftw3-double3
+libfftw3-single3
+libfido2-1
+libfile-fcntllock-perl
+libfile-listing-perl
+libfl-dev
+libfl2
+libflac12t64
+libfont-afm-perl
+libfontconfig1
+libfontenc1
+libfreetype6
+libfribidi0
+libfuse2t64
+libfuse3-3
+libgail-common
+libgail18t64
+libgarcon-1-0
+libgarcon-common
+libgarcon-gtk3-1-0
+libgbm-dev
+libgbm1
+libgc1
+libgcc-12-dev
+libgcc-13-dev
+libgcc-s1
+libgck-1-0
+libgck-2-2
+libgcr-4-4
+libgcr-base-3-1
+libgcr-ui-3-1
+libgcrypt20
+libgd3
+libgdata-common
+libgdata22
+libgdbm-compat4t64
+libgdbm6t64
+libgdk-pixbuf-2.0-0
+libgdk-pixbuf2.0-bin
+libgdk-pixbuf2.0-common
+libgee-0.8-2
+libgeocode-glib-2-0
+libgeonames-common
+libgeonames0
+libgif7
+libgirepository-1.0-1
+libgirepository-2.0-0
+libgit2-1.7
+libgl-dev
+libgl1
+libgl1-amber-dri
+libgl1-mesa-dri
+libglapi-mesa
+libgles-dev
+libgles1
+libgles2
+libglib2.0-0t64
+libglib2.0-bin
+libglib2.0-data
+libglib2.0-dev
+libglib2.0-dev-bin
+libglibmm-2.4-1t64
+libglu1-mesa
+libglu1-mesa-dev
+libglvnd0
+libglx-dev
+libglx-mesa0
+libglx0
+libgmp-dev
+libgmp10
+libgmpxx4ldbl
+libgnome-bluetooth-3.0-13
+libgnome-desktop-3-20t64
+libgnome-menu-3-0
+libgnome-panel3
+libgnomekbd-common
+libgnomekbd8
+libgnutls30t64
+libgoa-1.0-0b
+libgoa-1.0-common
+libgomp1
+libgpg-error-l10n
+libgpg-error0
+libgpgme11t64
+libgphoto2-6t64
+libgphoto2-l10n
+libgphoto2-port12t64
+libgpm2
+libgprofng0
+libgraphene-1.0-0
+libgraphite2-3
+libgs-common
+libgs10
+libgs10-common
+libgsm1
+libgspell-1-2
+libgspell-1-common
+libgssapi-krb5-2
+libgstreamer-gl1.0-0
+libgstreamer-plugins-base1.0-0
+libgstreamer-plugins-good1.0-0
+libgstreamer1.0-0
+libgtk-3-0t64
+libgtk-3-bin
+libgtk-3-common
+libgtk-4-1
+libgtk-4-bin
+libgtk-4-common
+libgtk-4-media-gstreamer
+libgtk-layer-shell0
+libgtk2.0-0t64
+libgtk2.0-bin
+libgtk2.0-common
+libgtkglext1
+libgtkmm-3.0-1t64
+libgtksourceview-4-0
+libgtksourceview-4-common
+libgtop-2.0-11
+libgtop2-common
+libgudev-1.0-0
+libgusb2
+libgweather-4-0t64
+libgweather-4-common
+libhandy-1-0
+libharfbuzz-gobject0
+libharfbuzz-icu0
+libharfbuzz0b
+libheif-plugin-aomdec
+libheif-plugin-aomenc
+libheif1
+libhiredis1.1.0
+libhogweed6t64
+libhsa-runtime64-1
+libhsakmt1
+libhtml-form-perl
+libhtml-format-perl
+libhtml-parser-perl
+libhtml-tagset-perl
+libhtml-tree-perl
+libhttp-cookies-perl
+libhttp-daemon-perl
+libhttp-date-perl
+libhttp-message-perl
+libhttp-negotiate-perl
+libhttp-parser2.9
+libhunspell-1.7-0
+libhwasan0
+libhwloc-plugins
+libhwloc15
+libhwy1t64
+libhyphen0
+libibumad3
+libibus-1.0-5
+libibus-1.0-dev
+libibverbs1
+libical3t64
+libice-dev
+libice6
+libicu-dev
+libicu74
+libid3tag0
+libidn12
+libidn2-0
+libido3-0.1-0
+libiec61883-0
+libieee1284-3t64
+libigdgmm12
+libijs-0.35
+libimath-3-1-29t64
+libimlib2t64
+libimobiledevice6
+libindicator3-7
+libinput-bin
+libinput10
+libio-html-perl
+libio-socket-ssl-perl
+libip4tc2
+libip6tc2
+libipt2
+libisl23
+libisofs6t64
+libitm1
+libjack-jackd2-0
+libjansson4
+libjavascriptcoregtk-4.1-0
+libjbig0
+libjbig2dec0
+libjpeg-turbo8
+libjpeg62
+libjpeg8
+libjq1
+libjs-jquery
+libjs-sphinxdoc
+libjs-underscore
+libjson-c5
+libjson-glib-1.0-0
+libjson-glib-1.0-common
+libjsoncpp25
+libjxl0.7
+libjxr-tools
+libjxr0t64
+libk5crypto3
+libkeybinder-3.0-0
+libkeyutils1
+libkmod2
+libkrb5-3
+libkrb5support0
+libksba8
+liblcms2-2
+libldap-common
+libldap2
+libldb2
+liblerc4
+liblightdm-gobject-1-0
+libllvm17t64
+libllvm18
+libllvm20
+liblmdb0
+liblocale-gettext-perl
+liblouis-data
+liblouis20
+liblouisutdml-bin
+liblouisutdml-data
+liblouisutdml9t64
+liblqr-1-0
+liblsan0
+libltdl7
+liblwp-mediatypes-perl
+liblwp-protocol-https-perl
+liblz4-1
+liblz4-dev
+liblz4-tool
+liblzma-dev
+liblzma5
+liblzo2-2
+libmagic-mgc
+libmagic1t64
+libmagickcore-6.q16-7-extra
+libmagickcore-6.q16-7t64
+libmagickwand-6.q16-7t64
+libmailtools-perl
+libmanette-0.2-0
+libmbim-glib4
+libmbim-proxy
+libmbim-utils
+libmd0
+libmessaging-menu0
+libmm-glib0
+libmnl0
+libmount-dev
+libmount1
+libmousepad0
+libmp3lame0
+libmpc3
+libmpfr6
+libmpg123-0t64
+libmsgraph-0-1
+libmtdev1t64
+libmtp-common
+libmtp-runtime
+libmtp9t64
+libnautilus-extension4
+libncurses-dev
+libncurses6
+libncursesw6
+libndp0
+libnet-http-perl
+libnet-smtp-ssl-perl
+libnet-ssleay-perl
+libnetfilter-conntrack3
+libnetpbm11t64
+libnetplan1
+libnettle8t64
+libnewt0.52
+libnfnetlink0
+libnfs14
+libnftables1
+libnftnl11
+libnghttp2-14
+libnl-3-200
+libnl-genl-3-200
+libnl-route-3-200
+libnm0
+libnma-common
+libnma0
+libnotify-bin
+libnotify4
+libnppc12
+libnppial12
+libnppicc12
+libnppidei12
+libnppif12
+libnppig12
+libnppim12
+libnppist12
+libnppisu12
+libnppitc12
+libnpps12
+libnpth0t64
+libnspr4
+libnss-mdns
+libnss-systemd
+libnss3
+libntfs-3g89t64
+libnuma1
+libnvblas12
+libnvidia-compute-535
+libnvidia-compute-580
+libnvidia-ml-dev
+libnvjitlink12
+libnvjpeg12
+libnvme1t64
+libnvrtc-builtins12.0
+libnvrtc12
+libnvtoolsext1
+libnvvm4
+libobjc-13-dev
+libobjc4
+libobrender32v5
+libobt2v5
+libogg0
+libonig5
+libopenexr-3-1-30
+libopengl-dev
+libopengl0
+libopenjp2-7
+libopus0
+liborc-0.4-0t64
+libp11-kit0
+libpackagekit-glib2-18
+libpam-cap
+libpam-gnome-keyring
+libpam-modules
+libpam-modules-bin
+libpam-runtime
+libpam-systemd
+libpam0g
+libpango-1.0-0
+libpangocairo-1.0-0
+libpangoft2-1.0-0
+libpangomm-1.4-1v5
+libpangoxft-1.0-0
+libpaper-utils
+libpaper1
+libparted-fs-resize0t64
+libparted2t64
+libpcap0.8t64
+libpci3
+libpciaccess-dev
+libpciaccess0
+libpcre2-16-0
+libpcre2-32-0
+libpcre2-8-0
+libpcre2-dev
+libpcre2-posix3
+libpcsclite1
+libperl5.38t64
+libpfm4
+libphonenumber8
+libpipeline1
+libpipewire-0.3-0t64
+libpipewire-0.3-common
+libpipewire-0.3-modules-xrdp
+libpixman-1-0
+libpkgconf3
+libplist-2.0-4
+libplymouth5
+libpng16-16t64
+libpolkit-agent-1-0
+libpolkit-gobject-1-0
+libpoppler-cpp0t64
+libpoppler-glib8t64
+libpoppler134
+libpopt0
+libppd2
+libppd2-common
+libpq5
+libproc2-0
+libprotobuf-dev
+libprotobuf-lite32t64
+libprotobuf32t64
+libprotoc32t64
+libproxy1v5
+libpsl5t64
+libpthread-stubs0-dev
+libpulse-dev
+libpulse-mainloop-glib0
+libpulse0
+libpwquality-common
+libpwquality1
+libpython3-dev
+libpython3-stdlib
+libpython3.12-dev
+libpython3.12-minimal
+libpython3.12-stdlib
+libpython3.12t64
+libqmi-glib5
+libqmi-proxy
+libqmi-utils
+libqpdf29t64
+libqrencode4
+libqrtr-glib0
+libquadmath0
+librav1e0
+libraw1394-11
+libraw23t64
+librdmacm1t64
+libreadline8t64
+libreiserfscore0t64
+librhash0
+librsvg2-2
+librsvg2-common
+librtmp1
+libsamplerate0
+libsamplerate0-dev
+libsane-common
+libsane1
+libsasl2-2
+libsasl2-modules
+libsasl2-modules-db
+libsass1
+libsdl1.2-dev
+libsdl1.2debian
+libsdl2-2.0-0
+libsdl2-dev
+libseccomp2
+libsecret-1-0
+libsecret-common
+libselinux1
+libselinux1-dev
+libsemanage-common
+libsemanage2
+libsensors-config
+libsensors5
+libsepol-dev
+libsepol2
+libsframe1
+libsharpyuv0
+libshine3
+libshout3
+libsigc++-2.0-0v5
+libsigsegv2
+libslang2
+libsm-dev
+libsm6
+libsmartcols1
+libsmbclient0
+libsnapd-glib-2-1
+libsnappy1v5
+libsndfile1
+libsndio-dev
+libsndio7.0
+libsnmp-base
+libsnmp40t64
+libsodium23
+libsoup-2.4-1
+libsoup-3.0-0
+libsoup-3.0-common
+libsoup2.4-common
+libsource-highlight-common
+libsource-highlight4t64
+libsoxr0
+libspa-0.2-modules
+libspectre1
+libspeex1
+libspeexdsp1
+libsqlite3-0
+libss2
+libssh-4
+libssh2-1t64
+libssl-dev
+libssl3t64
+libstartup-notification0
+libstd-rust-1.75
+libstd-rust-dev
+libstdc++-12-dev
+libstdc++-13-dev
+libstdc++6
+libstemmer0d
+libsvtav1enc1d1
+libswresample4
+libsystemd-shared
+libsystemd0
+libtag1v5
+libtag1v5-vanilla
+libtagc0
+libtalloc2
+libtasn1-6
+libtbb-dev
+libtbb12
+libtbbbind-2-5
+libtbbmalloc2
+libtcl8.6
+libtdb1
+libteamdctl0
+libtevent0t64
+libtext-charwidth-perl
+libtext-iconv-perl
+libtext-unidecode-perl
+libtext-wrapi18n-perl
+libthai-data
+libthai0
+libtheora0
+libthrust-dev
+libthunarx-3-0
+libtiff6
+libtimedate-perl
+libtimezonemap-data
+libtimezonemap1
+libtinfo6
+libtirpc-common
+libtirpc3t64
+libtry-tiny-perl
+libtsan2
+libtumbler-1-0t64
+libtwolame0
+libubsan1
+libuchardet0
+libucx0
+libudev-dev
+libudev1
+libudisks2-0
+libunistring5
+libunity-control-center1
+libunity-gtk2-parser0
+libunity-gtk3-parser0
+libunity-settings-daemon1
+libunwind8
+libupower-glib3
+liburi-perl
+libusb-1.0-0
+libusbmuxd6
+libutempter0
+libuuid1
+libuv1t64
+libv4l-0t64
+libv4lconvert0t64
+libva-drm2
+libva-x11-2
+libva2
+libvdpau-dev
+libvdpau1
+libvisual-0.4-0
+libvolume-key1
+libvorbis0a
+libvorbisenc2
+libvorbisfile3
+libvpl2
+libvpx9
+libvte-2.91-0
+libvte-2.91-common
+libvulkan1
+libwacom-common
+libwacom9
+libwavpack1
+libwayland-bin
+libwayland-client0
+libwayland-cursor0
+libwayland-dev
+libwayland-egl1
+libwayland-server0
+libwbclient0
+libwebkit2gtk-4.1-0
+libwebp7
+libwebpdemux2
+libwebpmux3
+libwebrtc-audio-processing1
+libwhoopsie-preferences0
+libwhoopsie0
+libwmflite-0.2-7
+libwnck-3-0
+libwnck-3-common
+libwrap0
+libwww-perl
+libwww-robotrules-perl
+libx11-6
+libx11-data
+libx11-dev
+libx11-xcb1
+libx264-164
+libx265-199
+libx32asan8
+libx32atomic1
+libx32gcc-13-dev
+libx32gcc-s1
+libx32gomp1
+libx32itm1
+libx32quadmath0
+libx32stdc++-13-dev
+libx32stdc++6
+libx32ubsan1
+libxapian30
+libxatracker2
+libxau-dev
+libxau6
+libxaw7
+libxcb-damage0
+libxcb-dri2-0
+libxcb-dri3-0
+libxcb-glx0
+libxcb-icccm4
+libxcb-image0
+libxcb-keysyms1
+libxcb-present0
+libxcb-randr0
+libxcb-render-util0
+libxcb-render0
+libxcb-shape0
+libxcb-shm0
+libxcb-sync1
+libxcb-util1
+libxcb-xfixes0
+libxcb-xinerama0
+libxcb-xkb1
+libxcb-xv0
+libxcb1
+libxcb1-dev
+libxcomposite1
+libxcursor-dev
+libxcursor1
+libxcvt0
+libxdamage1
+libxdmcp-dev
+libxdmcp6
+libxext-dev
+libxext6
+libxfce4panel-2.0-4
+libxfce4ui-2-0
+libxfce4ui-common
+libxfce4ui-utils
+libxfce4util-bin
+libxfce4util-common
+libxfce4util7
+libxfconf-0-3
+libxfixes-dev
+libxfixes3
+libxfont2
+libxft2
+libxi-dev
+libxi6
+libxinerama-dev
+libxinerama1
+libxkbcommon-dev
+libxkbcommon-x11-0
+libxkbcommon0
+libxkbfile1
+libxkbregistry0
+libxklavier16
+libxml-libxml-perl
+libxml-namespacesupport-perl
+libxml-parser-perl
+libxml-sax-base-perl
+libxml-sax-expat-perl
+libxml-sax-perl
+libxml2
+libxml2-dev
+libxml2-utils
+libxmlb2
+libxmu6
+libxmuu1
+libxnvctrl0
+libxpm4
+libxpresent1
+libxrandr-dev
+libxrandr2
+libxrender-dev
+libxrender1
+libxres1
+libxshmfence1
+libxslt1.1
+libxss-dev
+libxss1
+libxt-dev
+libxt6t64
+libxtables12
+libxtst6
+libxv-dev
+libxv1
+libxvidcore4
+libxvmc1
+libxxf86dga1
+libxxf86vm-dev
+libxxf86vm1
+libxxhash0
+libyaml-0-2
+libyelp0
+libz3-4
+libz3-dev
+libzeitgeist-2.0-0
+libzstd-dev
+libzstd1
+libzvbi-common
+libzvbi0t64
+light-locker
+light-locker-settings
+lightdm
+linux-libc-dev
+llvm-18
+llvm-18-dev
+llvm-18-linker-tools
+llvm-18-runtime
+llvm-18-tools
+lm-sensors
+locales
+login
+logrotate
+logsave
+lsb-release
+lshw
+lsof
+lto-disabled-list
+lunzip
+lxappearance
+lxde-settings-daemon
+lz4
+lzop
+m4
+mailcap
+make
+man-db
+manpages
+manpages-dev
+mawk
+mc
+mc-data
+media-types
+mesa-common-dev
+mesa-libgallium
+mesa-va-drivers
+mesa-vdpau-drivers
+mesa-vulkan-drivers
+mobile-broadband-provider-info
+modemmanager
+motd-news-config
+mount
+mousepad
+mousetweaks
+nano
+nautilus-data
+ncurses-base
+ncurses-bin
+ncurses-term
+net-tools
+netbase
+netcat-openbsd
+netpbm
+netplan-generator
+netplan.io
+nettle-dev
+network-manager
+network-manager-gnome
+network-manager-pptp
+networkd-dispatcher
+nftables
+ninja-build
+node-html5shiv
+nodejs
+notification-daemon
+nsight-compute
+nsight-compute-target
+nsight-systems
+nsight-systems-target
+ntfs-3g
+numix-gtk-theme
+nvidia-cuda-dev
+nvidia-cuda-gdb
+nvidia-cuda-toolkit
+nvidia-cuda-toolkit-doc
+nvidia-firmware-580-580.196.07
+nvidia-kernel-common-580
+nvidia-opencl-dev
+nvidia-profiler
+nvidia-visual-profiler
+obconf
+ocl-icd-libopencl1
+ocl-icd-opencl-dev
+openbox
+opencl-c-headers
+opencl-clhpp-headers
+openjdk-11-jdk
+openjdk-11-jdk-headless
+openjdk-11-jre
+openjdk-11-jre-headless
+openjdk-17-jdk
+openjdk-17-jdk-headless
+openjdk-17-jre
+openjdk-17-jre-headless
+openjdk-21-jdk-headless
+openjdk-21-jre-headless
+openjdk-25-jdk
+openjdk-25-jdk-headless
+openjdk-25-jre
+openjdk-25-jre-headless
+openjdk-8-jre
+openjdk-8-jre-headless
+openssh-client
+openssh-server
+openssh-sftp-server
+openssl
+p11-kit
+p11-kit-modules
+p7zip-full
+packagekit
+packagekit-tools
+parted
+passwd
+pastebinit
+patch
+pavucontrol
+pci.ids
+perl
+perl-base
+perl-modules-5.38
+perl-openssl-defaults
+pigz
+pinentry-curses
+pinentry-gnome3
+pipewire-module-xrdp
+pipx
+pkexec
+pkgconf
+pkgconf-bin
+plymouth
+plymouth-label
+plymouth-theme-ubuntu-text
+pngcrush
+policykit-1
+policykit-1-gnome
+polkitd
+poppler-data
+poppler-utils
+postgresql-client
+postgresql-client-16
+postgresql-client-common
+ppp
+pptp-linux
+procps
+protobuf-compiler
+psmisc
+publicsuffix
+pulseaudio
+pulseaudio-utils
+python-apt-common
+python-babel-localedata
+python-is-python3
+python3
+python3-apparmor
+python3-apport
+python3-apt
+python3-argcomplete
+python3-attr
+python3-automat
+python3-babel
+python3-bcrypt
+python3-blinker
+python3-cairo
+python3-certifi
+python3-cffi-backend
+python3-chardet
+python3-click
+python3-colorama
+python3-commandnotfound
+python3-configobj
+python3-constantly
+python3-cryptography
+python3-cups
+python3-cupshelpers
+python3-dbus
+python3-debconf
+python3-dev
+python3-distlib
+python3-distro
+python3-distro-info
+python3-distupgrade
+python3-filelock
+python3-gdbm
+python3-gi
+python3-hamcrest
+python3-httplib2
+python3-hyperlink
+python3-ibus-1.0
+python3-idna
+python3-incremental
+python3-jinja2
+python3-json-pointer
+python3-jsonpatch
+python3-jsonschema
+python3-jwt
+python3-launchpadlib
+python3-lazr.restfulclient
+python3-lazr.uri
+python3-libapparmor
+python3-markdown-it
+python3-markupsafe
+python3-mdurl
+python3-minimal
+python3-netifaces
+python3-netplan
+python3-newt
+python3-oauthlib
+python3-openssl
+python3-packaging
+python3-pip
+python3-pip-whl
+python3-pkg-resources
+python3-platformdirs
+python3-problem-report
+python3-protobuf
+python3-psutil
+python3-pyasn1
+python3-pyasn1-modules
+python3-pycurl
+python3-pygments
+python3-pyparsing
+python3-pyrsistent
+python3-requests
+python3-rich
+python3-serial
+python3-service-identity
+python3-setuptools
+python3-setuptools-whl
+python3-six
+python3-software-properties
+python3-systemd
+python3-twisted
+python3-typing-extensions
+python3-tz
+python3-update-manager
+python3-urllib3
+python3-userpath
+python3-venv
+python3-virtualenv
+python3-wadllib
+python3-wheel
+python3-wheel-whl
+python3-xdg
+python3-yaml
+python3-zope.interface
+python3.12
+python3.12-dev
+python3.12-minimal
+python3.12-venv
+readline-common
+ristretto
+rpcsvc-proto
+rr
+rsync
+rsyslog
+rtkit
+run-one
+rustc
+samba-libs
+sane-airscan
+sane-utils
+sassc
+schedtool
+scrot
+sed
+sensible-utils
+session-migration
+sgml-base
+sgml-data
+shared-mime-info
+show-motd
+snapd
+software-properties-common
+sound-theme-freedesktop
+squashfs-tools
+ssh-import-id
+ssl-cert
+sudo
+system-config-printer
+system-config-printer-common
+system-config-printer-udev
+systemd
+systemd-dev
+systemd-hwe-hwdb
+systemd-resolved
+systemd-sysv
+systemd-timesyncd
+sysvinit-utils
+tango-icon-theme
+tar
+tcl
+tcl8.6
+tex-common
+texinfo
+texinfo-lib
+thunar
+thunar-archive-plugin
+thunar-data
+thunar-media-tags-plugin
+thunar-volman
+time
+tmux
+tumbler
+tumbler-common
+tzdata
+ubuntu-keyring
+ubuntu-minimal
+ubuntu-mono
+ubuntu-pro-client
+ubuntu-pro-client-l10n
+ubuntu-release-upgrader-core
+ubuntu-touch-sounds
+ubuntu-wsl
+ucf
+udev
+udisks2
+unattended-upgrades
+unity-control-center
+unity-greeter
+unity-gtk-module-common
+unity-gtk2-module
+unity-gtk3-module
+unity-settings-daemon
+unity-settings-daemon-schemas
+unzip
+update-inetd
+update-manager-core
+update-motd
+upower
+usb-modeswitch
+usb-modeswitch-data
+usb.ids
+usbmuxd
+util-linux
+uuid-dev
+uuid-runtime
+va-driver-all
+vdpau-driver-all
+vim
+vim-common
+vim-runtime
+vim-tiny
+virtualenv
+wamerican
+wget
+whiptail
+whoopsie
+whoopsie-preferences
+wireless-regdb
+wpasupplicant
+wsl
+wsl-pro-service
+wsl-setup
+x11-apps
+x11-common
+x11-session-utils
+x11-utils
+x11-xkb-utils
+x11-xserver-utils
+x11proto-dev
+xauth
+xbitmaps
+xcvt
+xdg-dbus-proxy
+xdg-desktop-portal
+xdg-desktop-portal-gtk
+xdg-user-dirs
+xfburn
+xfce4
+xfce4-appfinder
+xfce4-battery-plugin
+xfce4-clipman
+xfce4-clipman-plugin
+xfce4-cpufreq-plugin
+xfce4-cpugraph-plugin
+xfce4-dict
+xfce4-diskperf-plugin
+xfce4-fsguard-plugin
+xfce4-genmon-plugin
+xfce4-goodies
+xfce4-helpers
+xfce4-mailwatch-plugin
+xfce4-netload-plugin
+xfce4-notifyd
+xfce4-panel
+xfce4-panel-profiles
+xfce4-places-plugin
+xfce4-power-manager
+xfce4-power-manager-data
+xfce4-power-manager-plugins
+xfce4-pulseaudio-plugin
+xfce4-screenshooter
+xfce4-sensors-plugin
+xfce4-session
+xfce4-settings
+xfce4-smartbookmark-plugin
+xfce4-systemload-plugin
+xfce4-taskmanager
+xfce4-terminal
+xfce4-timer-plugin
+xfce4-verve-plugin
+xfce4-wavelan-plugin
+xfce4-weather-plugin
+xfce4-whiskermenu-plugin
+xfce4-xkb-plugin
+xfconf
+xfdesktop4
+xfdesktop4-data
+xfonts-base
+xfonts-encodings
+xfonts-scalable
+xfonts-utils
+xfwm4
+xiccd
+xinit
+xinput
+xkb-data
+xml-core
+xmlstarlet
+xorg
+xorg-docs-core
+xorg-sgml-doctools
+xorgxrdp
+xrdp
+xserver-common
+xserver-xephyr
+xserver-xorg
+xserver-xorg-core
+xserver-xorg-input-all
+xserver-xorg-input-libinput
+xserver-xorg-input-wacom
+xserver-xorg-legacy
+xserver-xorg-video-all
+xserver-xorg-video-amdgpu
+xserver-xorg-video-ati
+xserver-xorg-video-fbdev
+xserver-xorg-video-intel
+xserver-xorg-video-nouveau
+xserver-xorg-video-qxl
+xserver-xorg-video-radeon
+xserver-xorg-video-vesa
+xserver-xorg-video-vmware
+xsltproc
+xterm
+xtrans-dev
+xxd
+xz-utils
+yelp
+yelp-xsl
+zeitgeist-core
+zip
+zlib1g
+zlib1g-dev
+zstd
+=== pip / pipx ===
+Package             Version
+------------------- ---------------
+apparmor            4.0.1
+argcomplete         3.1.4
+attrs               23.2.0
+Automat             22.10.0
+Babel               2.10.3
+bcrypt              3.2.2
+blinker             1.7.0
+certifi             2023.11.17
+chardet             5.2.0
+click               8.1.6
+cloud-init          26.2
+colorama            0.4.6
+command-not-found   0.3
+configobj           5.0.8
+constantly          23.10.4
+cryptography        41.0.7
+cupshelpers         1.0
+dbus-python         1.3.2
+distlib             0.3.8
+distro              1.9.0
+distro-info         1.7+ubuntu0.1
+filelock            3.13.1
+httplib2            0.20.4
+hyperlink           21.0.0
+idna                3.6
+incremental         22.10.0
+Jinja2              3.1.2
+jsonpatch           1.32
+jsonpointer         2.0
+jsonschema          4.10.3
+launchpadlib        1.11.0
+lazr.restfulclient  0.14.6
+lazr.uri            1.0.6
+LibAppArmor         4.0.1
+markdown-it-py      3.0.0
+MarkupSafe          2.1.5
+mdurl               0.1.2
+netifaces           0.11.0
+oauthlib            3.2.2
+packaging           24.0
+pip                 24.0
+pipx                1.4.3
+platformdirs        4.2.0
+protobuf            4.21.12
+psutil              5.9.8
+pyasn1              0.4.8
+pyasn1-modules      0.2.8
+pycairo             1.25.1
+pycups              2.0.1
+pycurl              7.45.3
+Pygments            2.17.2
+PyGObject           3.48.2
+PyHamcrest          2.1.0
+PyJWT               2.7.0
+pyOpenSSL           23.2.0
+pyparsing           3.1.1
+pyrsistent          0.20.0
+pyserial            3.5
+python-apt          2.7.7+ubuntu5.3
+pytz                2024.1
+pyxdg               0.28
+PyYAML              6.0.1
+requests            2.31.0
+rich                13.7.1
+service-identity    24.1.0
+setuptools          68.1.2
+six                 1.16.0
+ssh-import-id       5.11
+systemd-python      235
+Twisted             24.3.0
+typing_extensions   4.10.0
+ubuntu-pro-client   8001
+unattended-upgrades 0.1
+urllib3             2.0.7
+userpath            1.9.1
+virtualenv          20.25.0+ds
+wadllib             1.3.6
+wheel               0.42.0
+xdg                 5
+zope.interface      6.1
+=== npm global ===
+/usr/lib
+├── corepack@0.37.0
+└── npm@10.9.9
+
+=== cargo / rust ===
+=== go ===
+go version go1.27.5 linux/amd64
+root@Doom:~# for cmd in python3 pip pipx node npm npx cargo rustc go docker ollama adb fastboot java javac apktool aaptaapt2 zipalign dexdump jadx objection frida frida-ps mitmproxy chromium chromium-browser google-chrome playwright; do
+  printf '%-22s ' "$cmd"
+  command -v "$cmd" 2>/dev/null || echo "NOT FOUND"
+done
+python3                /usr/bin/python3
+pip                    /usr/bin/pip
+pipx                   /usr/bin/pipx
+node                   /usr/bin/node
+npm                    /usr/bin/npm
+npx                    /usr/bin/npx
+cargo                  /usr/bin/cargo
+rustc                  /usr/bin/rustc
+go                     /snap/bin/go
+docker                 /usr/bin/docker
+ollama                 NOT FOUND
+adb                    NOT FOUND
+fastboot               NOT FOUND
+java                   /usr/bin/java
+javac                  /usr/bin/javac
+apktool                NOT FOUND
+aapt                   NOT FOUND
+aapt2                  NOT FOUND
+zipalign               NOT FOUND
+dexdump                NOT FOUND
+jadx                   NOT FOUND
+objection              NOT FOUND
+frida                  NOT FOUND
+frida-ps               NOT FOUND
+mitmproxy              NOT FOUND
+chromium               NOT FOUND
+chromium-browser       NOT FOUND
+google-chrome          NOT FOUND
+playwright             NOT FOUND
+root@Doom:~# echo "=== Large files in home (top 80, sorted by size) ==="
+find ~ -xdev -type f -size +50M -printf '%s\t%p\n' 2>/dev/null | sort -nr | head -n 80
+
+echo "=== Archives and installers in home ==="
+find ~ -xdev -type f \( -iname '*.tar*' -o -iname '*.tgz' -o -iname '*.zip' -o -iname '*.7z' -o -iname '*.deb' -o -iname '*.AppImage' -o -iname '*.whl' \) -printf '%TY-%Tm-%Td %TH:%TM\t%p\n' 2>/dev/null | sort
+
+echo "=== Git repos in home ==="
+find ~ -xdev -type d -name '.git' -printf '%h\n' 2>/dev/null | sed 's#/.git$##'
+=== Large files in home (top 80, sorted by size) ===
+=== Archives and installers in home ===
+=== Git repos in home ===
+root@Doom:~# exit
+logout
+ejor@Doom:~$ echo "=== Large files in home (top 80, sorted by size) ==="
+find ~ -xdev -type f -size +50M -printf '%s\t%p\n' 2>/dev/null | sort -nr | head -n 80
+
+echo "=== Archives and installers in home ==="
+find ~ -xdev -type f \( -iname '*.tar*' -o -iname '*.tgz' -o -iname '*.zip' -o -iname '*.7z' -o -iname '*.deb' -o -iname '*.AppImage' -o -iname '*.whl' \) -printf '%TY-%Tm-%Td %TH:%TM\t%p\n' 2>/dev/null | sort
+
+echo "=== Git repos in home ==="
+find ~ -xdev -type d -name '.git' -printf '%h\n' 2>/dev/null | sed 's#/.git$##'
+=== Large files in home (top 80, sorted by size) ===
+861903136       /home/ejor/cromite/chrome-lin/chrome
+289105885       /home/ejor/cromite/chrome-lin64.tar.gz
+126954960       /home/ejor/.local/share/fnm/node-versions/v24.24.0/installation/bin/node
+112775824       /home/ejor/.npm/_npx/af752b90495482d7/node_modules/rea-agents/node_modules/frida/build/frida_binding.node
+72439408        /home/ejor/.cache/huggingface/xet/logs/xet_20261209T231940597+0300_2796.log
+=== Archives and installers in home ===
+2026-07-31 02:50        /home/ejor/pts.zip
+2026-09-15 14:39        /home/ejor/cromite/chrome-lin64.tar.gz
+2026-12-09 19:25        /home/ejor/Downloads/anydesk_8.1.1-1_amd64.deb
+2026-12-09 23:04        /home/ejor/.npm/_npx/af752b90495482d7/node_modules/rea-agents/node_modules/tar-fs/test/fixtures/invalid.tar
+2026-12-09 23:04        /home/ejor/.npm/_npx/af752b90495482d7/node_modules/rea-agents/node_modules/thread-stream/test/dir with spaces/test-package.zip
+2026-12-09 23:04        /home/ejor/.npm/_npx/af752b90495482d7/node_modules/rea-agents/node_modules/thread-stream/test/ts-commonjs-default-export.zip
+2026-12-09 23:04        /home/ejor/.npm/_prebuilds/ada27f-frida-v17.23.2-napi-v8-linux-x64.tar.gz
+=== Git repos in home ===
+ejor@Doom:~$ cat .bashrc
+# ~/.bashrc: executed by bash(1) for non-login shells.
+# see /usr/share/doc/bash/examples/startup-files (in the package bash-doc)
+# for examples
+
+# If not running interactively, don't do anything
+case $- in
+    *i*) ;;
+      *) return;;
+esac
+
+# don't put duplicate lines or lines starting with space in the history.
+# See bash(1) for more options
+HISTCONTROL=ignoreboth
+
+# append to the history file, don't overwrite it
+shopt -s histappend
+
+# for setting history length see HISTSIZE and HISTFILESIZE in bash(1)
+HISTSIZE=1000
+HISTFILESIZE=2000
+
+# check the window size after each command and, if necessary,
+# update the values of LINES and COLUMNS.
+shopt -s checkwinsize
+
+# If set, the pattern "**" used in a pathname expansion context will
+# match all files and zero or more directories and subdirectories.
+#shopt -s globstar
+
+# make less more friendly for non-text input files, see lesspipe(1)
+[ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
+
+# set variable identifying the chroot you work in (used in the prompt below)
+if [ -z "${debian_chroot:-}" ] && [ -r /etc/debian_chroot ]; then
+    debian_chroot=$(cat /etc/debian_chroot)
+fi
+
+# set a fancy prompt (non-color, unless we know we "want" color)
+case "$TERM" in
+    xterm-color|*-256color) color_prompt=yes;;
+esac
+
+# uncomment for a colored prompt, if the terminal has the capability; turned
+# off by default to not distract the user: the focus in a terminal window
+# should be on the output of commands, not on the prompt
+#force_color_prompt=yes
+
+if [ -n "$force_color_prompt" ]; then
+    if [ -x /usr/bin/tput ] && tput setaf 1 >&/dev/null; then
+        # We have color support; assume it's compliant with Ecma-48
+        # (ISO/IEC-6429). (Lack of such support is extremely rare, and such
+        # a case would tend to support setf rather than setaf.)
+        color_prompt=yes
+    else
+        color_prompt=
+    fi
+fi
+
+if [ "$color_prompt" = yes ]; then
+    PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
+else
+    PS1='${debian_chroot:+($debian_chroot)}\u@\h:\w\$ '
+fi
+unset color_prompt force_color_prompt
+
+# If this is an xterm set the title to user@host:dir
+case "$TERM" in
+xterm*|rxvt*)
+    PS1="\[\e]0;${debian_chroot:+($debian_chroot)}\u@\h: \w\a\]$PS1"
+    ;;
+*)
+    ;;
+esac
+
+# enable color support of ls and also add handy aliases
+if [ -x /usr/bin/dircolors ]; then
+    test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
+    alias ls='ls --color=auto'
+    #alias dir='dir --color=auto'
+    #alias vdir='vdir --color=auto'
+
+    alias grep='grep --color=auto'
+    alias fgrep='fgrep --color=auto'
+    alias egrep='egrep --color=auto'
+fi
+
+# colored GCC warnings and errors
+#export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
+
+# some more ls aliases
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+
+# Add an "alert" alias for long running commands.  Use like so:
+#   sleep 10; alert
+alias alert='notify-send --urgency=low -i "$([ $? = 0 ] && echo terminal || echo error)" "$(history|tail -n1|sed -e '\''s/^\s*[0-9]\+\s*//;s/[;&|]\s*alert$//'\'')"'
+
+# Alias definitions.
+# You may want to put all your additions into a separate file like
+# ~/.bash_aliases, instead of adding them here directly.
+# See /usr/share/doc/bash-doc/examples in the bash-doc package.
+
+if [ -f ~/.bash_aliases ]; then
+    . ~/.bash_aliases
+fi
+
+# enable programmable completion features (you don't need to enable
+# this, if it's already enabled in /etc/bash.bashrc and /etc/profile
+# sources /etc/bash.bashrc).
+if ! shopt -oq posix; then
+  if [ -f /usr/share/bash-completion/bash_completion ]; then
+    . /usr/share/bash-completion/bash_completion
+  elif [ -f /etc/bash_completion ]; then
+    . /etc/bash_completion
+  fi
+fi
+export ANDROID_NDK_HOME="/opt/android/android-ndk-r30"
+export PATH="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin:$PATH"
+
+alias cromite='/home/ejor/cromite/chrome-lin/chrome'
+
+# fnm
+FNM_PATH="/home/ejor/.local/share/fnm"
+if [ -d "$FNM_PATH" ]; then
+  export PATH="$FNM_PATH:$PATH"
+  eval "$(fnm env --shell bash)"
+fi
+export GHIDRA_INSTALL_DIR="$HOME/ghidra_12.2_PUBLIC"
+export GHIDRA_INSTALL_DIR="$HOME/ghidra_12.2_PUBLIC"
+
+# fnm
+FNM_PATH="/home/ejor/.local/share/fnm"
+if [ -d "$FNM_PATH" ]; then
+  export PATH="$FNM_PATH:$PATH"
+  eval "$(fnm env --shell bash)"
+fi
+export GHIDRA_INSTALL_DIR="$HOME/workspace/ghidra_12.2_PUBLIC"
+export GHIDRA_INSTALL_DIR="$HOME/workspace/ghidra_12.2_PUBLIC"
+
+# Created by `pipx` on 2026-12-09 20:11:02
+export PATH="$PATH:/home/ejor/.local/bin"
+ejor@Doom:~$
+ejor@Doom:~$ echo "=== Top-level home dirs with sizes ==="
+du -sh ~/* ~/.[!.]* 2>/dev/null | sort -rh | head -n 40
+
+echo "=== Common install locations ==="
+for d in ~/.local ~/.local/bin ~/.local/share ~/bin ~/opt ~/tools ~/src ~/projects ~/.ollama ~/.cache ~/.config; do
+  [ -e "$d" ] && du -sh "$d" 2>/dev/null
+done
+
+echo "=== System-wide non-apt binaries ==="
+ls -la /usr/local/bin 2>/dev/null
+ls -la /opt 2>/dev/null
+=== Top-level home dirs with sizes ===
+1.3G    /home/ejor/cromite
+435M    /home/ejor/.npm
+264M    /home/ejor/.local
+147M    /home/ejor/.cache
+28M     /home/ejor/.config
+22M     /home/ejor/platform-tools
+17M     /home/ejor/Downloads
+8.7M    /home/ejor/pts.zip
+3.5M    /home/ejor/.themes
+328K    /home/ejor/snap
+288K    /home/ejor/.agents
+148K    /home/ejor/workspace
+120K    /home/ejor/.anydesk
+52K     /home/ejor/bin
+28K     /home/ejor/.repoconfig
+28K     /home/ejor/.bash_history
+16K     /home/ejor/anydesk_diag.txt
+8.0K    /home/ejor/.ssh
+8.0K    /home/ejor/.nv
+8.0K    /home/ejor/.gnupg
+8.0K    /home/ejor/.bashrc
+4.0K    /home/ejor/diag.sh
+4.0K    /home/ejor/cromite-themed
+4.0K    /home/ejor/Videos
+4.0K    /home/ejor/Templates
+4.0K    /home/ejor/Public
+4.0K    /home/ejor/Pictures
+4.0K    /home/ejor/Music
+4.0K    /home/ejor/Documents
+4.0K    /home/ejor/Desktop
+4.0K    /home/ejor/.xsession
+4.0K    /home/ejor/.wsl-config
+4.0K    /home/ejor/.wget-hsts
+4.0K    /home/ejor/.selected_editor
+4.0K    /home/ejor/.repo_.gitconfig.json
+4.0K    /home/ejor/.profile
+4.0K    /home/ejor/.lesshst
+4.0K    /home/ejor/.landscape
+4.0K    /home/ejor/.gitconfig
+4.0K    /home/ejor/.git-credentials
+=== Common install locations ===
+264M    /home/ejor/.local
+8.0K    /home/ejor/.local/bin
+264M    /home/ejor/.local/share
+52K     /home/ejor/bin
+147M    /home/ejor/.cache
+28M     /home/ejor/.config
+=== System-wide non-apt binaries ===
+total 8
+drwxr-xr-x  2 root root 4096 Apr 23  2024 .
+drwxr-xr-x 10 root root 4096 Apr 23  2024 ..
+total 16
+drwxr-xr-x  4 root root 4096 Nov 15 04:20 .
+drwxr-xr-x 22 root root 4096 Dec 22 02:44 ..
+drwxr-xr-x  2 root root 4096 Nov 15 04:20 android
+drwx--x--x  4 root root 4096 Nov 15 03:31 containerd
+ejor@Doom:~$ mount
+none on /usr/lib/modules/6.18.58.1-microsoft-standard-WSL2 type overlay (rw,nosuid,nodev,noatime,lowerdir=/modules/6.18.58.1-microsoft-standard-WSL2/modules,upperdir=/lib/modules/6.18.58.1-microsoft-standard-WSL2/rw/upper,workdir=/lib/modules/6.18.58.1-microsoft-standard-WSL2/rw/work,uuid=on)
+/dev/sdb on /usr/src/linux-headers-6.18.58.1-microsoft-standard-WSL2 type ext4 (ro,relatime)
+none on /mnt/wsl type tmpfs (rw,relatime)
+drivers on /usr/lib/wsl/drivers type 9p (ro,nosuid,nodev,noatime,aname=drivers;fmask=222;dmask=222,cache=0x5,access=client,msize=65536,trans=fd,rfd=8,wfd=8)
+/dev/sdd on / type ext4 (rw,relatime,discard,errors=remount-ro,data=ordered)
+none on /mnt/wslg type tmpfs (rw,relatime)
+/dev/sdd on /mnt/wslg/distro type ext4 (ro,relatime,discard,errors=remount-ro,data=ordered)
+none on /usr/lib/wsl/lib type overlay (rw,nosuid,nodev,noatime,lowerdir=/gpu_lib_packaged:/gpu_lib_inbox,upperdir=/gpu_lib/rw/upper,workdir=/gpu_lib/rw/work,uuid=on)
+rootfs on /init type rootfs (ro,size=4040640k,nr_inodes=1010160)
+none on /dev type devtmpfs (rw,nosuid,relatime,size=4040640k,nr_inodes=1010160,mode=755)
+sysfs on /sys type sysfs (rw,nosuid,nodev,noexec,noatime)
+proc on /proc type proc (rw,nosuid,nodev,noexec,noatime)
+devpts on /dev/pts type devpts (rw,nosuid,noexec,noatime,gid=5,mode=620,ptmxmode=000)
+none on /run type tmpfs (rw,nosuid,nodev,mode=755)
+none on /run/lock type tmpfs (rw,nosuid,nodev,noexec,noatime)
+none on /run/shm type tmpfs (rw,nosuid,nodev,noatime)
+none on /dev/shm type tmpfs (rw,nosuid,nodev,noatime)
+none on /run/user type tmpfs (rw,nosuid,nodev,noexec,noatime,mode=755)
+binfmt_misc on /proc/sys/fs/binfmt_misc type binfmt_misc (rw,relatime)
+cgroup2 on /sys/fs/cgroup type cgroup2 (rw,nosuid,nodev,noexec,relatime,nsdelegate)
+/dev/sdd on /home/ejor/workspace type ext4 (rw,relatime,discard,errors=remount-ro,data=ordered)
+none on /mnt/wslg/versions.txt type overlay (rw,relatime,lowerdir=/systemvhd,upperdir=/system/rw/upper,workdir=/system/rw/work,uuid=on)
+none on /mnt/wslg/doc type overlay (rw,relatime,lowerdir=/systemvhd,upperdir=/system/rw/upper,workdir=/system/rw/work,uuid=on)
+none on /tmp/.X11-unix type tmpfs (ro,relatime)
+C:\ on /mnt/c type 9p (rw,noatime,aname=drvfs;path=C:\;uid=1002;gid=1002;symlinkroot=/mnt/,cache=0x5,access=client,msize=65536,trans=fd,rfd=6,wfd=6)
+D:\ on /mnt/d type 9p (rw,noatime,aname=drvfs;path=D:\;uid=1002;gid=1002;symlinkroot=/mnt/,cache=0x5,access=client,msize=65536,trans=fd,rfd=6,wfd=6)
+I:\ on /mnt/i type 9p (rw,noatime,aname=drvfs;path=I:\;uid=1002;gid=1002;symlinkroot=/mnt/,cache=0x5,access=client,msize=65536,trans=fd,rfd=6,wfd=6)
+L:\ on /mnt/l type 9p (rw,noatime,aname=drvfs;path=L:\;uid=1002;gid=1002;symlinkroot=/mnt/,cache=0x5,access=client,msize=65536,trans=fd,rfd=6,wfd=6)
+none on /run/user type tmpfs (rw,relatime)
+none on /proc/sys/fs/binfmt_misc/status type tmpfs (rw,nosuid,nodev,mode=755)
+hugetlbfs on /dev/hugepages type hugetlbfs (rw,nosuid,nodev,relatime,pagesize=2M)
+mqueue on /dev/mqueue type mqueue (rw,nosuid,nodev,noexec,relatime)
+debugfs on /sys/kernel/debug type debugfs (rw,nosuid,nodev,noexec,relatime)
+tracefs on /sys/kernel/tracing type tracefs (rw,nosuid,nodev,noexec,relatime)
+fusectl on /sys/fs/fuse/connections type fusectl (rw,nosuid,nodev,noexec,relatime)
+configfs on /sys/kernel/config type configfs (rw,nosuid,nodev,noexec,relatime)
+/dev/sdd on /snap type ext4 (rw,relatime,discard,errors=remount-ro,data=ordered)
+snapfuse on /snap/bare/5 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/core26/750 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/core26/848 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/core24/2307 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/firefox/9181 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/gnome-core26/33 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/go/11411 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/gnome-core26/40 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/go/11438 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/mesa-2604/123 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/gtk-common-themes/1535 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/snapd/28332 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+/mnt/d/workspace.bin on /mnt/workspace type btrfs (rw,noatime,compress=zstd:3,ssd,space_cache=v2,subvolid=5,subvol=/,x-systemd.requires=/mnt/d)
+/dev/sdd on /var/lib/docker type ext4 (rw,relatime,discard,errors=remount-ro,data=ordered)
+overlay on /var/lib/docker/rootfs/overlayfs/cdb240dccd48b87d11da596cdf05655fb096ba90a91562cc88bda3f32188c69b type overlay (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/23/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/16/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/15/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/14/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/13/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/12/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/11/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/10/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/9/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/8/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/7/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/2/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/24/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/24/work)
+overlay on /var/lib/docker/rootfs/overlayfs/c9da34e6c86e7e629baa737075a6e02f0d3bd7b2019631cd9af03823a68d0efa type overlay (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/25/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/22/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/21/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/20/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/19/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/18/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/17/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/6/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/5/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/4/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/3/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/1/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/26/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/26/work)
+nsfs on /run/docker/netns/44133f743c34 type nsfs (rw)
+nsfs on /run/docker/netns/c0d80acd3ce5 type nsfs (rw)
+tmpfs on /run/user/1002 type tmpfs (rw,nosuid,nodev,relatime,size=809152k,nr_inodes=202288,mode=700,uid=1002,gid=1002)
+tmpfs on /mnt/wslg/run/user/1002 type tmpfs (rw,nosuid,nodev,relatime,size=809152k,nr_inodes=202288,mode=700,uid=1002,gid=1002)
+ejor@Doom:~$ echo "=== Ollama ==="
+command -v ollama || echo "ollama not in PATH"
+systemctl status ollama 2>/dev/null || true
+ls -lah ~/.ollama 2>/dev/null
+ls -lah ~/.ollama/models 2>/dev/null
+du -sh ~/.ollama/models 2>/dev/null
+=== Ollama ===
+ollama not in PATH
+ejor@Doom:~$ sudo -i
+root@Doom:~# echo "=== Ollama ==="
+command -v ollama || echo "ollama not in PATH"
+systemctl status ollama 2>/dev/null || true
+ls -lah ~/.ollama 2>/dev/null
+ls -lah ~/.ollama/models 2>/dev/null
+du -sh ~/.ollama/models 2>/dev/null
+=== Ollama ===
+ollama not in PATH
+root@Doom:~# mount
+none on /usr/lib/modules/6.18.58.1-microsoft-standard-WSL2 type overlay (rw,nosuid,nodev,noatime,lowerdir=/modules/6.18.58.1-microsoft-standard-WSL2/modules,upperdir=/lib/modules/6.18.58.1-microsoft-standard-WSL2/rw/upper,workdir=/lib/modules/6.18.58.1-microsoft-standard-WSL2/rw/work,uuid=on)
+/dev/sdb on /usr/src/linux-headers-6.18.58.1-microsoft-standard-WSL2 type ext4 (ro,relatime)
+none on /mnt/wsl type tmpfs (rw,relatime)
+drivers on /usr/lib/wsl/drivers type 9p (ro,nosuid,nodev,noatime,aname=drivers;fmask=222;dmask=222,cache=0x5,access=client,msize=65536,trans=fd,rfd=8,wfd=8)
+/dev/sdd on / type ext4 (rw,relatime,discard,errors=remount-ro,data=ordered)
+none on /mnt/wslg type tmpfs (rw,relatime)
+/dev/sdd on /mnt/wslg/distro type ext4 (ro,relatime,discard,errors=remount-ro,data=ordered)
+none on /usr/lib/wsl/lib type overlay (rw,nosuid,nodev,noatime,lowerdir=/gpu_lib_packaged:/gpu_lib_inbox,upperdir=/gpu_lib/rw/upper,workdir=/gpu_lib/rw/work,uuid=on)
+rootfs on /init type rootfs (ro,size=4040640k,nr_inodes=1010160)
+none on /dev type devtmpfs (rw,nosuid,relatime,size=4040640k,nr_inodes=1010160,mode=755)
+sysfs on /sys type sysfs (rw,nosuid,nodev,noexec,noatime)
+proc on /proc type proc (rw,nosuid,nodev,noexec,noatime)
+devpts on /dev/pts type devpts (rw,nosuid,noexec,noatime,gid=5,mode=620,ptmxmode=000)
+none on /run type tmpfs (rw,nosuid,nodev,mode=755)
+none on /run/lock type tmpfs (rw,nosuid,nodev,noexec,noatime)
+none on /run/shm type tmpfs (rw,nosuid,nodev,noatime)
+none on /dev/shm type tmpfs (rw,nosuid,nodev,noatime)
+none on /run/user type tmpfs (rw,nosuid,nodev,noexec,noatime,mode=755)
+binfmt_misc on /proc/sys/fs/binfmt_misc type binfmt_misc (rw,relatime)
+cgroup2 on /sys/fs/cgroup type cgroup2 (rw,nosuid,nodev,noexec,relatime,nsdelegate)
+/dev/sdd on /home/ejor/workspace type ext4 (rw,relatime,discard,errors=remount-ro,data=ordered)
+none on /mnt/wslg/versions.txt type overlay (rw,relatime,lowerdir=/systemvhd,upperdir=/system/rw/upper,workdir=/system/rw/work,uuid=on)
+none on /mnt/wslg/doc type overlay (rw,relatime,lowerdir=/systemvhd,upperdir=/system/rw/upper,workdir=/system/rw/work,uuid=on)
+none on /tmp/.X11-unix type tmpfs (ro,relatime)
+C:\ on /mnt/c type 9p (rw,noatime,aname=drvfs;path=C:\;uid=1002;gid=1002;symlinkroot=/mnt/,cache=0x5,access=client,msize=65536,trans=fd,rfd=6,wfd=6)
+D:\ on /mnt/d type 9p (rw,noatime,aname=drvfs;path=D:\;uid=1002;gid=1002;symlinkroot=/mnt/,cache=0x5,access=client,msize=65536,trans=fd,rfd=6,wfd=6)
+I:\ on /mnt/i type 9p (rw,noatime,aname=drvfs;path=I:\;uid=1002;gid=1002;symlinkroot=/mnt/,cache=0x5,access=client,msize=65536,trans=fd,rfd=6,wfd=6)
+L:\ on /mnt/l type 9p (rw,noatime,aname=drvfs;path=L:\;uid=1002;gid=1002;symlinkroot=/mnt/,cache=0x5,access=client,msize=65536,trans=fd,rfd=6,wfd=6)
+none on /run/user type tmpfs (rw,relatime)
+none on /proc/sys/fs/binfmt_misc/status type tmpfs (rw,nosuid,nodev,mode=755)
+hugetlbfs on /dev/hugepages type hugetlbfs (rw,nosuid,nodev,relatime,pagesize=2M)
+mqueue on /dev/mqueue type mqueue (rw,nosuid,nodev,noexec,relatime)
+debugfs on /sys/kernel/debug type debugfs (rw,nosuid,nodev,noexec,relatime)
+tracefs on /sys/kernel/tracing type tracefs (rw,nosuid,nodev,noexec,relatime)
+fusectl on /sys/fs/fuse/connections type fusectl (rw,nosuid,nodev,noexec,relatime)
+configfs on /sys/kernel/config type configfs (rw,nosuid,nodev,noexec,relatime)
+/dev/sdd on /snap type ext4 (rw,relatime,discard,errors=remount-ro,data=ordered)
+snapfuse on /snap/bare/5 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/core26/750 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/core26/848 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/core24/2307 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/firefox/9181 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/gnome-core26/33 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/go/11411 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/gnome-core26/40 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/go/11438 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/mesa-2604/123 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/gtk-common-themes/1535 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/snapd/28332 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+/mnt/d/workspace.bin on /mnt/workspace type btrfs (rw,noatime,compress=zstd:3,ssd,space_cache=v2,subvolid=5,subvol=/,x-systemd.requires=/mnt/d)
+/dev/sdd on /var/lib/docker type ext4 (rw,relatime,discard,errors=remount-ro,data=ordered)
+overlay on /var/lib/docker/rootfs/overlayfs/cdb240dccd48b87d11da596cdf05655fb096ba90a91562cc88bda3f32188c69b type overlay (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/23/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/16/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/15/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/14/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/13/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/12/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/11/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/10/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/9/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/8/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/7/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/2/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/24/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/24/work)
+overlay on /var/lib/docker/rootfs/overlayfs/c9da34e6c86e7e629baa737075a6e02f0d3bd7b2019631cd9af03823a68d0efa type overlay (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/25/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/22/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/21/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/20/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/19/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/18/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/17/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/6/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/5/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/4/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/3/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/1/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/26/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/26/work)
+nsfs on /run/docker/netns/44133f743c34 type nsfs (rw)
+nsfs on /run/docker/netns/c0d80acd3ce5 type nsfs (rw)
+tmpfs on /run/user/1002 type tmpfs (rw,nosuid,nodev,relatime,size=809152k,nr_inodes=202288,mode=700,uid=1002,gid=1002)
+tmpfs on /mnt/wslg/run/user/1002 type tmpfs (rw,nosuid,nodev,relatime,size=809152k,nr_inodes=202288,mode=700,uid=1002,gid=1002)
+root@Doom:~# mount -a
+root@Doom:~# mount
+none on /usr/lib/modules/6.18.58.1-microsoft-standard-WSL2 type overlay (rw,nosuid,nodev,noatime,lowerdir=/modules/6.18.58.1-microsoft-standard-WSL2/modules,upperdir=/lib/modules/6.18.58.1-microsoft-standard-WSL2/rw/upper,workdir=/lib/modules/6.18.58.1-microsoft-standard-WSL2/rw/work,uuid=on)
+/dev/sdb on /usr/src/linux-headers-6.18.58.1-microsoft-standard-WSL2 type ext4 (ro,relatime)
+none on /mnt/wsl type tmpfs (rw,relatime)
+drivers on /usr/lib/wsl/drivers type 9p (ro,nosuid,nodev,noatime,aname=drivers;fmask=222;dmask=222,cache=0x5,access=client,msize=65536,trans=fd,rfd=8,wfd=8)
+/dev/sdd on / type ext4 (rw,relatime,discard,errors=remount-ro,data=ordered)
+none on /mnt/wslg type tmpfs (rw,relatime)
+/dev/sdd on /mnt/wslg/distro type ext4 (ro,relatime,discard,errors=remount-ro,data=ordered)
+none on /usr/lib/wsl/lib type overlay (rw,nosuid,nodev,noatime,lowerdir=/gpu_lib_packaged:/gpu_lib_inbox,upperdir=/gpu_lib/rw/upper,workdir=/gpu_lib/rw/work,uuid=on)
+rootfs on /init type rootfs (ro,size=4040640k,nr_inodes=1010160)
+none on /dev type devtmpfs (rw,nosuid,relatime,size=4040640k,nr_inodes=1010160,mode=755)
+sysfs on /sys type sysfs (rw,nosuid,nodev,noexec,noatime)
+proc on /proc type proc (rw,nosuid,nodev,noexec,noatime)
+devpts on /dev/pts type devpts (rw,nosuid,noexec,noatime,gid=5,mode=620,ptmxmode=000)
+none on /run type tmpfs (rw,nosuid,nodev,mode=755)
+none on /run/lock type tmpfs (rw,nosuid,nodev,noexec,noatime)
+none on /run/shm type tmpfs (rw,nosuid,nodev,noatime)
+none on /dev/shm type tmpfs (rw,nosuid,nodev,noatime)
+none on /run/user type tmpfs (rw,nosuid,nodev,noexec,noatime,mode=755)
+binfmt_misc on /proc/sys/fs/binfmt_misc type binfmt_misc (rw,relatime)
+cgroup2 on /sys/fs/cgroup type cgroup2 (rw,nosuid,nodev,noexec,relatime,nsdelegate)
+/dev/sdd on /home/ejor/workspace type ext4 (rw,relatime,discard,errors=remount-ro,data=ordered)
+none on /mnt/wslg/versions.txt type overlay (rw,relatime,lowerdir=/systemvhd,upperdir=/system/rw/upper,workdir=/system/rw/work,uuid=on)
+none on /mnt/wslg/doc type overlay (rw,relatime,lowerdir=/systemvhd,upperdir=/system/rw/upper,workdir=/system/rw/work,uuid=on)
+none on /tmp/.X11-unix type tmpfs (ro,relatime)
+C:\ on /mnt/c type 9p (rw,noatime,aname=drvfs;path=C:\;uid=1002;gid=1002;symlinkroot=/mnt/,cache=0x5,access=client,msize=65536,trans=fd,rfd=6,wfd=6)
+D:\ on /mnt/d type 9p (rw,noatime,aname=drvfs;path=D:\;uid=1002;gid=1002;symlinkroot=/mnt/,cache=0x5,access=client,msize=65536,trans=fd,rfd=6,wfd=6)
+I:\ on /mnt/i type 9p (rw,noatime,aname=drvfs;path=I:\;uid=1002;gid=1002;symlinkroot=/mnt/,cache=0x5,access=client,msize=65536,trans=fd,rfd=6,wfd=6)
+L:\ on /mnt/l type 9p (rw,noatime,aname=drvfs;path=L:\;uid=1002;gid=1002;symlinkroot=/mnt/,cache=0x5,access=client,msize=65536,trans=fd,rfd=6,wfd=6)
+none on /run/user type tmpfs (rw,relatime)
+none on /proc/sys/fs/binfmt_misc/status type tmpfs (rw,nosuid,nodev,mode=755)
+hugetlbfs on /dev/hugepages type hugetlbfs (rw,nosuid,nodev,relatime,pagesize=2M)
+mqueue on /dev/mqueue type mqueue (rw,nosuid,nodev,noexec,relatime)
+debugfs on /sys/kernel/debug type debugfs (rw,nosuid,nodev,noexec,relatime)
+tracefs on /sys/kernel/tracing type tracefs (rw,nosuid,nodev,noexec,relatime)
+fusectl on /sys/fs/fuse/connections type fusectl (rw,nosuid,nodev,noexec,relatime)
+configfs on /sys/kernel/config type configfs (rw,nosuid,nodev,noexec,relatime)
+/dev/sdd on /snap type ext4 (rw,relatime,discard,errors=remount-ro,data=ordered)
+snapfuse on /snap/bare/5 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/core26/750 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/core26/848 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/core24/2307 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/firefox/9181 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/gnome-core26/33 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/go/11411 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/gnome-core26/40 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/go/11438 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/mesa-2604/123 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/gtk-common-themes/1535 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+snapfuse on /snap/snapd/28332 type fuse.snapfuse (ro,nodev,relatime,user_id=0,group_id=0,allow_other)
+/mnt/d/workspace.bin on /mnt/workspace type btrfs (rw,noatime,compress=zstd:3,ssd,space_cache=v2,subvolid=5,subvol=/,x-systemd.requires=/mnt/d)
+/dev/sdd on /var/lib/docker type ext4 (rw,relatime,discard,errors=remount-ro,data=ordered)
+overlay on /var/lib/docker/rootfs/overlayfs/cdb240dccd48b87d11da596cdf05655fb096ba90a91562cc88bda3f32188c69b type overlay (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/23/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/16/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/15/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/14/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/13/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/12/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/11/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/10/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/9/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/8/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/7/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/2/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/24/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/24/work)
+overlay on /var/lib/docker/rootfs/overlayfs/c9da34e6c86e7e629baa737075a6e02f0d3bd7b2019631cd9af03823a68d0efa type overlay (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/25/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/22/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/21/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/20/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/19/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/18/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/17/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/6/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/5/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/4/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/3/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/1/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/26/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/26/work)
+nsfs on /run/docker/netns/44133f743c34 type nsfs (rw)
+nsfs on /run/docker/netns/c0d80acd3ce5 type nsfs (rw)
+tmpfs on /run/user/1002 type tmpfs (rw,nosuid,nodev,relatime,size=809152k,nr_inodes=202288,mode=700,uid=1002,gid=1002)
+tmpfs on /mnt/wslg/run/user/1002 type tmpfs (rw,nosuid,nodev,relatime,size=809152k,nr_inodes=202288,mode=700,uid=1002,gid=1002)
+/mnt/d/workspace.bin on /home/ejor/workspace type btrfs (rw,noatime,compress=zstd:3,ssd,space_cache=v2,subvolid=5,subvol=/)
+root@Doom:~# echo "=== Top-level home dirs with sizes ==="
+du -sh ~/* ~/.[!.]* 2>/dev/null | sort -rh | head -n 40
+
+echo "=== Common install locations ==="
+for d in ~/.local ~/.local/bin ~/.local/share ~/bin ~/opt ~/tools ~/src ~/projects ~/.ollama ~/.cache ~/.config; do
+  [ -e "$d" ] && du -sh "$d" 2>/dev/null
+done
+
+echo "=== System-wide non-apt binaries ==="
+ls -la /usr/local/bin 2>/dev/null
+ls -la /opt 2>/dev/null
+=== Top-level home dirs with sizes ===
+332K    /root/.anydesk
+52K     /root/.local
+40K     /root/snap
+40K     /root/.config
+28K     /root/.cache
+12K     /root/.npm
+12K     /root/.dbus
+4.0K    /root/.ssh
+4.0K    /root/.profile
+4.0K    /root/.lesshst
+4.0K    /root/.cargo
+4.0K    /root/.bashrc
+4.0K    /root/.bash_history
+0       /root/.skip-cloud-init-warning
+0       /root/.motd_shown
+=== Common install locations ===
+52K     /root/.local
+4.0K    /root/.local/bin
+28K     /root/.local/share
+28K     /root/.cache
+40K     /root/.config
+=== System-wide non-apt binaries ===
+total 8
+drwxr-xr-x  2 root root 4096 Apr 23  2024 .
+drwxr-xr-x 10 root root 4096 Apr 23  2024 ..
+total 16
+drwxr-xr-x  4 root root 4096 Nov 15 04:20 .
+drwxr-xr-x 22 root root 4096 Dec 22 02:44 ..
+drwxr-xr-x  2 root root 4096 Nov 15 04:20 android
+drwx--x--x  4 root root 4096 Nov 15 03:31 containerd
+root@Doom:~# echo "=== Ollama ==="
+command -v ollama || echo "ollama not in PATH"
+systemctl status ollama 2>/dev/null || true
+ls -lah ~/.ollama 2>/dev/null
+ls -lah ~/.ollama/models 2>/dev/null
+du -sh ~/.ollama/models 2>/dev/null
+=== Ollama ===
+ollama not in PATH
+root@Doom:~# exit
+logout
+ejor@Doom:~$ echo "=== Ollama ==="
+command -v ollama || echo "ollama not in PATH"
+systemctl status ollama 2>/dev/null || true
+ls -lah ~/.ollama 2>/dev/null
+ls -lah ~/.ollama/models 2>/dev/null
+du -sh ~/.ollama/models 2>/dev/null
+=== Ollama ===
+ollama not in PATH
+ejor@Doom:~$ echo "=== WSL networking ==="
+ip addr 2>/dev/null | grep -E 'inet |^[0-9]'
+cat /etc/resolv.conf 2>/dev/null
+
+echo "=== Ports listening ==="
+ss -tlnp 2>/dev/null || netstat -tlnp 2>/dev/null
+
+echo "=== Docker ==="
+docker version 2>/dev/null || echo "docker not available"
+docker ps -a 2>/dev/null || true
+
+echo "=== Ollama API ==="
+curl -sS --max-time 3 http://127.0.0.1:11434/api/tags 2>&1 || echo "ollama api not reachable"
+
+echo "=== ADB ==="
+adb version 2>/dev/null || echo "adb not found"
+adb devices -l 2>/dev/null || true
+
+echo "=== systemd ==="
+systemctl is-system-running 2>/dev/null || echo "systemd not running"
+=== WSL networking ===
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    inet 127.0.0.1/8 scope host lo
+    inet 10.255.255.254/32 brd 10.255.255.254 scope global lo
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
+    inet 172.19.0.1/24 brd 172.19.0.255 scope global noprefixroute eth0
+3: eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
+    inet 192.168.1.105/24 brd 192.168.1.255 scope global noprefixroute eth1
+4: eth2: <BROADCAST,MULTICAST> mtu 1500 qdisc mq state DOWN group default qlen 1000
+5: loopback0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
+6: eth3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1404 qdisc mq state UP group default qlen 1000
+7: eth4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
+    inet 26.197.104.192/8 brd 26.255.255.255 scope global noprefixroute eth4
+8: docker0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc noqueue state DOWN group default
+    inet 172.17.0.1/16 brd 172.17.255.255 scope global docker0
+9: br-1568d8f0f519: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default
+    inet 172.19.0.1/16 brd 172.19.255.255 scope global br-1568d8f0f519
+10: vethe7afc36@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-1568d8f0f519 state UP group default
+11: vethec9bf50@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-1568d8f0f519 state UP group default
+# This file was automatically generated by WSL. To stop automatic generation of this file, add the following entry to /etc/wsl.conf:
+# [network]
+# generateResolvConf = false
+nameserver 10.255.255.254
+search lan
+=== Ports listening ===
+State        Recv-Q        Send-Q                Local Address:Port               Peer Address:Port       Process
+LISTEN       0             4096                      127.0.0.1:8788                    0.0.0.0:*
+LISTEN       0             4096                      127.0.0.1:8787                    0.0.0.0:*
+LISTEN       0             4096                      127.0.0.1:631                     0.0.0.0:*
+LISTEN       0             4096                  127.0.0.53%lo:53                      0.0.0.0:*
+LISTEN       0             1000                 10.255.255.254:53                      0.0.0.0:*
+LISTEN       0             128                         0.0.0.0:2222                    0.0.0.0:*
+LISTEN       0             4096                     127.0.0.54:53                      0.0.0.0:*
+LISTEN       0             10                          0.0.0.0:7071                    0.0.0.0:*
+LISTEN       0             4096                          [::1]:631                        [::]:*
+LISTEN       0             128                            [::]:2222                       [::]:*
+LISTEN       0             10                             [::]:7071                       [::]:*
+=== Docker ===
+Client: Docker Engine - Community
+ Version:           29.10.1
+ API version:       1.57
+ Go version:        go1.27.4
+ Git commit:        c48360f
+ Built:             Tue Nov 24 19:44:17 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          29.10.1
+  API version:      1.57 (minimum version 1.40)
+  Go version:       go1.27.4
+  Git commit:       54cd494
+  Built:            Tue Nov 24 19:44:40 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.2
+  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc:
+  Version:          1.5.3
+  GitCommit:        v1.5.3-0-g46365c62
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+CONTAINER ID   IMAGE                                    COMMAND                  CREATED       STATUS    PORTS                                NAMES
+c9da34e6c86e   ghcr.io/jiwoochris/artex-global:latest   "/app/start.sh -addr…"   5 weeks ago   Up About an hour    127.0.0.1:8787-8788->8787-8788/tcp   artex-global-artex-1
+cdb240dccd48   postgres:16-alpine                       "docker-entrypoint.s…"   5 weeks ago   Up About an hour (healthy)   5432/tcp                             artex-global-postgres-1
+=== Ollama API ===
+curl: (7) Failed to connect to 127.0.0.1 port 11434 after 0 ms: Couldn't connect to server
+ollama api not reachable
+=== ADB ===
+adb not found
+=== systemd ===
+degraded
+systemd not running
+ejor@Doom:~$ {
+  echo "########## COLLECTED $(date -Is) ##########"
+  echo "===== OS ====="; cat /etc/os-release 2>/dev/null; uname -a
+  echo "===== WSL ====="; wsl.exe -l -v 2>/dev/null || true
+  echo "===== BINARIES ====="
+  for cmd in python3 pip pipx node npm npx cargo rustc go docker ollama adb fastboot java apktool aapt jadx frida mitmproxy chromium playwright; do
+    printf '%-18s ' "$cmd"; command -v "$cmd" 2>/dev/null || echo NOT_FOUND
+  done
+  echo "===== PIP ====="; python3 -m pip list 2>/dev/null || true
+  echo "===== NPM GLOBAL ====="; npm ls -g --depth=0 2>/dev/null || true
+  echo "===== LARGE FILES ====="
+  find ~ -xdev -type f -size +50M -printf '%s\t%p\n' 2>/dev/null | sort -nr | head -n 60
+  echo "===== HOME SIZES ====="; du -sh ~/* ~/.[!.]* 2>/dev/null | sort -rh | head -n 30
+  echo "===== OLLAMA ====="; ls -lah ~/.ollama 2>/dev/null; du -sh ~/.ollama/models 2>/dev/null
+  echo "===== NETWORK ====="; ip addr 2>/dev/null | grep -E 'inet |^[0-9]'; ss -tlnp 2>/dev/null
+  echo "===== DOCKER ====="; docker version 2>/dev/null || true
+  echo "===== ADB ====="; adb version 2>/dev/null || true; adb devices -l 2>/dev/null || true
+  echo "===== ROOT HISTORY ====="; sudo cat /root/.bash_history 2>/dev/null | tail -n 300
+  echo "===== USER HISTORY ====="; cat ~/.bash_history 2>/dev/null | tail -n 300
+  echo "########## END ##########"
+} > /tmp/wsl-inspect.txt 2>&1
+
+echo "Saved to /tmp/wsl-inspect.txt"
+wc -l /tmp/wsl-inspect.txt
+Saved to /tmp/wsl-inspect.txt
+587 /tmp/wsl-inspect.txt
+ejor@Doom:~$ cat /tmp/wsl-inspect.txt
+########## COLLECTED 2026-12-22T04:12:55+03:00 ##########
+===== OS =====
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+Linux Doom 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+===== WSL =====
+===== BINARIES =====
+python3            /usr/bin/python3
+pip                /usr/bin/pip
+pipx               /usr/bin/pipx
+node               /run/user/1002/fnm_multishells/23724_1797901761855/bin/node
+npm                /run/user/1002/fnm_multishells/23724_1797901761855/bin/npm
+npx                /run/user/1002/fnm_multishells/23724_1797901761855/bin/npx
+cargo              /usr/bin/cargo
+rustc              /usr/bin/rustc
+go                 /snap/bin/go
+docker             /usr/bin/docker
+ollama             NOT_FOUND
+adb                NOT_FOUND
+fastboot           NOT_FOUND
+java               /usr/bin/java
+apktool            NOT_FOUND
+aapt               NOT_FOUND
+jadx               NOT_FOUND
+frida              NOT_FOUND
+mitmproxy          NOT_FOUND
+chromium           NOT_FOUND
+playwright         NOT_FOUND
+===== PIP =====
+Package             Version
+------------------- ---------------
+apparmor            4.0.1
+argcomplete         3.1.4
+attrs               23.2.0
+Automat             22.10.0
+Babel               2.10.3
+bcrypt              3.2.2
+blinker             1.7.0
+certifi             2023.11.17
+chardet             5.2.0
+click               8.1.6
+cloud-init          26.2
+colorama            0.4.6
+command-not-found   0.3
+configobj           5.0.8
+constantly          23.10.4
+cryptography        41.0.7
+cupshelpers         1.0
+dbus-python         1.3.2
+distlib             0.3.8
+distro              1.9.0
+distro-info         1.7+ubuntu0.1
+filelock            3.13.1
+httplib2            0.20.4
+hyperlink           21.0.0
+idna                3.6
+incremental         22.10.0
+Jinja2              3.1.2
+jsonpatch           1.32
+jsonpointer         2.0
+jsonschema          4.10.3
+launchpadlib        1.11.0
+lazr.restfulclient  0.14.6
+lazr.uri            1.0.6
+LibAppArmor         4.0.1
+markdown-it-py      3.0.0
+MarkupSafe          2.1.5
+mdurl               0.1.2
+netifaces           0.11.0
+oauthlib            3.2.2
+packaging           24.0
+pip                 24.0
+pipx                1.4.3
+platformdirs        4.2.0
+protobuf            4.21.12
+psutil              5.9.8
+pyasn1              0.4.8
+pyasn1-modules      0.2.8
+pycairo             1.25.1
+pycups              2.0.1
+pycurl              7.45.3
+Pygments            2.17.2
+PyGObject           3.48.2
+PyHamcrest          2.1.0
+PyJWT               2.7.0
+pyOpenSSL           23.2.0
+pyparsing           3.1.1
+pyrsistent          0.20.0
+pyserial            3.5
+python-apt          2.7.7+ubuntu5.3
+pytz                2024.1
+pyxdg               0.28
+PyYAML              6.0.1
+requests            2.31.0
+rich                13.7.1
+service-identity    24.1.0
+setuptools          68.1.2
+six                 1.16.0
+ssh-import-id       5.11
+systemd-python      235
+Twisted             24.3.0
+typing_extensions   4.10.0
+ubuntu-pro-client   8001
+unattended-upgrades 0.1
+urllib3             2.0.7
+userpath            1.9.1
+virtualenv          20.25.0+ds
+wadllib             1.3.6
+wheel               0.42.0
+xdg                 5
+zope.interface      6.1
+===== NPM GLOBAL =====
+/home/ejor/.local/share/fnm/node-versions/v24.24.0/installation/lib
+├── corepack@0.37.0
+└── npm@11.21.3
+
+===== LARGE FILES =====
+861903136       /home/ejor/cromite/chrome-lin/chrome
+289105885       /home/ejor/cromite/chrome-lin64.tar.gz
+126954960       /home/ejor/.local/share/fnm/node-versions/v24.24.0/installation/bin/node
+112775824       /home/ejor/.npm/_npx/af752b90495482d7/node_modules/rea-agents/node_modules/frida/build/frida_binding.node
+72439408        /home/ejor/.cache/huggingface/xet/logs/xet_20261209T231940597+0300_2796.log
+===== HOME SIZES =====
+51G     /home/ejor/workspace
+1.3G    /home/ejor/cromite
+435M    /home/ejor/.npm
+264M    /home/ejor/.local
+147M    /home/ejor/.cache
+28M     /home/ejor/.config
+22M     /home/ejor/platform-tools
+17M     /home/ejor/Downloads
+8.7M    /home/ejor/pts.zip
+3.5M    /home/ejor/.themes
+328K    /home/ejor/snap
+288K    /home/ejor/.agents
+120K    /home/ejor/.anydesk
+52K     /home/ejor/bin
+28K     /home/ejor/.repoconfig
+28K     /home/ejor/.bash_history
+16K     /home/ejor/anydesk_diag.txt
+8.0K    /home/ejor/.ssh
+8.0K    /home/ejor/.nv
+8.0K    /home/ejor/.gnupg
+8.0K    /home/ejor/.bashrc
+4.0K    /home/ejor/diag.sh
+4.0K    /home/ejor/cromite-themed
+4.0K    /home/ejor/Videos
+4.0K    /home/ejor/Templates
+4.0K    /home/ejor/Public
+4.0K    /home/ejor/Pictures
+4.0K    /home/ejor/Music
+4.0K    /home/ejor/Documents
+4.0K    /home/ejor/Desktop
+===== OLLAMA =====
+===== NETWORK =====
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    inet 127.0.0.1/8 scope host lo
+    inet 10.255.255.254/32 brd 10.255.255.254 scope global lo
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
+    inet 172.19.0.1/24 brd 172.19.0.255 scope global noprefixroute eth0
+3: eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
+    inet 192.168.1.105/24 brd 192.168.1.255 scope global noprefixroute eth1
+4: eth2: <BROADCAST,MULTICAST> mtu 1500 qdisc mq state DOWN group default qlen 1000
+5: loopback0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
+6: eth3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1404 qdisc mq state UP group default qlen 1000
+7: eth4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
+    inet 26.197.104.192/8 brd 26.255.255.255 scope global noprefixroute eth4
+8: docker0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc noqueue state DOWN group default
+    inet 172.17.0.1/16 brd 172.17.255.255 scope global docker0
+9: br-1568d8f0f519: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default
+    inet 172.19.0.1/16 brd 172.19.255.255 scope global br-1568d8f0f519
+10: vethe7afc36@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-1568d8f0f519 state UP group default
+11: vethec9bf50@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-1568d8f0f519 state UP group default
+State  Recv-Q Send-Q  Local Address:Port Peer Address:PortProcess
+LISTEN 0      4096        127.0.0.1:8788      0.0.0.0:*
+LISTEN 0      4096        127.0.0.1:8787      0.0.0.0:*
+LISTEN 0      4096        127.0.0.1:631       0.0.0.0:*
+LISTEN 0      4096    127.0.0.53%lo:53        0.0.0.0:*
+LISTEN 0      1000   10.255.255.254:53        0.0.0.0:*
+LISTEN 0      128           0.0.0.0:2222      0.0.0.0:*
+LISTEN 0      4096       127.0.0.54:53        0.0.0.0:*
+LISTEN 0      10            0.0.0.0:7071      0.0.0.0:*
+LISTEN 0      4096            [::1]:631          [::]:*
+LISTEN 0      128              [::]:2222         [::]:*
+LISTEN 0      10               [::]:7071         [::]:*
+===== DOCKER =====
+Client: Docker Engine - Community
+ Version:           29.10.1
+ API version:       1.57
+ Go version:        go1.27.4
+ Git commit:        c48360f
+ Built:             Tue Nov 24 19:44:17 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          29.10.1
+  API version:      1.57 (minimum version 1.40)
+  Go version:       go1.27.4
+  Git commit:       54cd494
+  Built:            Tue Nov 24 19:44:40 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.2
+  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc:
+  Version:          1.5.3
+  GitCommit:        v1.5.3-0-g46365c62
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+===== ADB =====
+===== ROOT HISTORY =====
+exit
+mount --bind . ~/workspace
+mount --bind . /home/ejor/workspace
+exot
+ls -laR . > ls.txt
+# If bash
+if [ -n "$BASH_VERSION" ]; then   cat ~/.bash_history 2>/dev/null | tail -n 500;   echo "--- history file mtime ---";stat -c '%y %n' ~/.bash_history 2>/dev/null; fi
+# If zsh
+if [ -n "$ZSH_VERSION" ]; then   cat ~/.zsh_history 2>/dev/null | tail -n 500;   stat -c '%y %n' ~/.zsh_history 2>/dev/null; fi
+sudo cat /root/.bash_history 2>/dev/null | tail -n 500
+sudo stat -c '%y %n' /root/.bash_history 2>/dev/null
+HISTTIMEFORMAT='%F %T ' history | tail -n 200
+echo "=== OS / WSL ==="
+cat /etc/os-release 2>/dev/null
+uname -a
+wsl.exe -l -v 2>/dev/null || true
+echo "=== apt packages (installed, names only) ==="
+dpkg-query -W -f='${Package}\n' 2>/dev/null | sort
+echo "=== pip / pipx ==="
+python3 -m pip list 2>/dev/null || true
+pipx list 2>/dev/null || true
+echo "=== npm global ==="
+npm ls -g --depth=0 2>/dev/null || true
+echo "=== cargo / rust ==="
+cargo install --list 2>/dev/null || true
+echo "=== go ==="
+go version 2>/dev/null || true
+ls -1 $(go env GOPATH 2>/dev/null)/bin 2>/dev/null || true
+for cmd in python3 pip pipx node npm npx cargo rustc go docker ollama adb fastboot java javac apktool aapt aapt2 zipalign dexdump jadx objection frida frida-ps mitmproxy chromium chromium-browser google-chrome playwright; do   printf '%-22s ' "$cmd";   command -v "$cmd" 2>/dev/null || echo "NOT FOUND"; done
+echo "=== Large files in home (top 80, sorted by size) ==="
+find ~ -xdev -type f -size +50M -printf '%s\t%p\n' 2>/dev/null | sort -nr | head -n 80
+echo "=== Archives and installers in home ==="
+find ~ -xdev -type f \( -iname '*.tar*' -o -iname '*.tgz' -o -iname '*.zip' -o -iname '*.7z' -o -iname '*.deb' -o -iname '*.AppImage' -o -iname '*.whl' \) -printf '%TY-%Tm-%Td %TH:%TM\t%p\n' 2>/dev/null | sort
+echo "=== Git repos in home ==="
+find ~ -xdev -type d -name '.git' -printf '%h\n' 2>/dev/null | sed 's#/.git$##'
+exit
+echo "=== Ollama ==="
+command -v ollama || echo "ollama not in PATH"
+systemctl status ollama 2>/dev/null || true
+ls -lah ~/.ollama 2>/dev/null
+ls -lah ~/.ollama/models 2>/dev/null
+du -sh ~/.ollama/models 2>/dev/null
+mount
+mount -a
+mount
+echo "=== Top-level home dirs with sizes ==="
+du -sh ~/* ~/.[!.]* 2>/dev/null | sort -rh | head -n 40
+echo "=== Common install locations ==="
+for d in ~/.local ~/.local/bin ~/.local/share ~/bin ~/opt ~/tools ~/src ~/projects ~/.ollama ~/.cache ~/.config; do   [-e "$d" ] && du -sh "$d" 2>/dev/null; done
+echo "=== System-wide non-apt binaries ==="
+ls -la /usr/local/bin 2>/dev/null
+ls -la /opt 2>/dev/null
+echo "=== Ollama ==="
+command -v ollama || echo "ollama not in PATH"
+systemctl status ollama 2>/dev/null || true
+ls -lah ~/.ollama 2>/dev/null
+ls -lah ~/.ollama/models 2>/dev/null
+du -sh ~/.ollama/models 2>/dev/null
+exit
+===== USER HISTORY =====
+ls
+cd ..
+rm ghidra_12.2_PUBLIC_20261016.zip
+echo 'export GHIDRA_INSTALL_DIR="$HOME/workspace/ghidra_12.2_PUBLIC"' >> ~/.bashrc
+source ~/.bashrc
+"$GHIDRA_INSTALL_DIR/support/analyzeHeadless" . -help > /dev/null 2>&1
+"$GHIDRA_INSTALL_DIR/support/analyzeHeadless" . -help
+sudo apt install -y openjdk-25-jdk
+"$GHIDRA_INSTALL_DIR/support/analyzeHeadless" . -help
+npx -y rea-agents@latest doctor --provider ghidra --json
+npx -y rea-agents@latest setup
+pip install -U huggingface_hub
+sudo apt install -y pipx
+pipx ensurepath
+pipx install huggingface_hub
+pipx ensurepath
+mkdir -p ~/workspace/models/qwen3-coder-next
+huggingface-cli download llmfan46/Qwen3-Coder-Next-Uncensored-Heretic --include "*.gguf" --local-dir ~/workspace/models/qwen3-coder-next
+exit
+cd ~
+ls
+huggingface-cli download llmfan46/Qwen3-Coder-Next-Uncensored-Heretic --include "*.gguf" --local-dir ~/workspace/models/qwen3-coder-next
+exit
+curl -s http://127.0.0.1:8000/v1/models -H "Authorization: Bearer x"
+nvidia-smi
+ss -tlnp
+ls -la ~/workspace/colibri
+curl -i http://127.0.0.1:8080/mcp/servers
+sudo apt autoclean
+mount
+sudo mount -a
+mount
+huggingface-cli download llmfan46/Qwen3-Coder-Next-Uncensored-Heretic --include "*.gguf" --local-dir ~/workspace/models/qwen3-coder-next
+pipx ensurepath
+pipx ensurepath --force
+pipx completions
+eval "$(register-python-argcomplete pipx)"
+huggingface-cli download llmfan46/Qwen3-Coder-Next-Uncensored-Heretic --include "*.gguf" --local-dir ~/workspace/models/qwen3-coder-next
+pipx install huggingface_hub
+source ~/.bashrc
+cd ~/workspace
+ls
+pipx run huggingface-cli download llmfan46/Qwen3-Coder-Next-Uncensored-Heretic --include "*.gguf" --local-dir ~/workspace/models/qwen3-coder-next
+pipx run --spec huggingface_hub huggingface-cli download llmfan46/Qwen3-Coder-Next-Uncensored-Heretic --include "*.gguf" --local-dir ~/workspace/models/qwen3-coder-next
+pipx run --spec huggingface_hub hf download llmfan46/Qwen3-Coder-Next-Uncensored-Heretic --include "*.gguf" --local-dir~/workspace/models/qwen3-coder-next
+pipx run --spec huggingface_hub hf download llmfan46/Qwen3-Coder-Next-Uncensored-Heretic-GGUF   --include "Qwen3-Coder-Next-Uncensored-Heretic-Q4_K_M.gguf"   --local-dir ~/workspace/models/qwen3-coder-next
+cd ~/workspace
+git clone https://github.com/JustVugg/colibri.git
+cd ~/workspace/colibri
+./start-here.sh --list
+./start-here.sh --help
+colibri serve --model ~/workspace/models/qwen3-coder-next/Qwen3-Coder-Next-Uncensored-Heretic-Q4_K_M.gguf --port 8080
+cd ~/workspace/colibri
+./start-here.sh --yes   --model-dir ~/workspace/models/qwen3-coder-next   --port 8080   --no-browser
+ls -la  /home/ejor/workspace/models/qwen3-coder-next
+# Build llama.cpp with CUDA support in ~/workspace
+cd ~/workspace
+git clone https://github.com/ggml-org/llama.cpp.git
+cmake -S llama.cpp -B llama.cpp/build -DGGML_CUDA=ON
+cmake --build llama.cpp/build --config Release -j$(nproc) --target llama-server
+# Start the OpenAI-compatible server on port 8080
+./llama.cpp/build/bin/llama-server   -m ~/workspace/models/qwen3-coder-next/Qwen3-Coder-Next-Uncensored-Heretic-Q4_K_M.gguf   --host 127.0.0.1   --port 8080   -ngl 20   -c 8192
+cd ~/workspace/colibri
+./start-here.sh --yes   --model qwen3-coder-q3   --dir ~/workspace/models   --port 8080   --no-browser
+sudo apt install nvidia-cuda-toolkit
+sudo apt update
+sudo apt install -y openssh-server
+sudo nano /etc/ssh/sshd_config
+sudo systemctl restart ssh
+ss -tlnp | grep 10022
+ss -tlnp | grep 22
+sudo systemctl restart sshd
+sudo systemctl restart openssh
+sudo systemctl restart ossh
+sudo systemctl restart ssh
+ss -tlnp | grep 22
+sudo systemctl edit ssh.socket
+sudo systemctl restart ssh
+ss -tlnp | grep 10022
+exit
+ss -tlnp | grep 10022
+sudo systemctl disable --now ssh.socket
+sudo systemctl enable --now ssh
+ss -tlnp | grep 10022
+wsl hostname -I
+sudo apt install wsl
+wsl hostname -I
+sudo systemctl edit ssh.socket
+ss -tlnp | grep 10022
+sudo systemctl enable --now ssh
+ss -tlnp | grep 10022
+sudo systemctl restart ssh
+ss -tlnp | grep 10022
+uname -a
+exit
+sudo mount
+exot
+uname -a
+sudo apt update
+sudo apt install -y xrdp xfce4 xfce4-goodies
+sudo sed -i 's/port=3389/port=3390/g' /etc/xrdp/xrdp.ini
+echo xfce4-session > ~/.xsession
+sudo systemctl enable --now xrdp
+ss -tlnp | grep 3390
+sudo systemctl status xrdp
+sudo systemctl restart xrdp
+ss -tlnp | grep 3390
+sudo adduser xrdp ssl-cert
+sudo systemctl restart xrdp
+ss -tlnp | grep 3390
+cls
+clear
+sudo systemctl status xrdp
+sudo ss -tlnp | grep 3390
+cat /etc/xrdp/startwm.sh
+cat ~/.xsession
+sudo tail -n 100 /var/log/xrdp-sesman.log
+sudo journalctl -u xrdp -b --no-pager | tail -50
+sudo apt update
+sudo apt install -y xauth x11-apps
+sudo grep X11Forwarding /etc/ssh/sshd_config
+ollama
+ls -la /mnt/workspace/colibri
+find /mnt/workspace/colibri -maxdepth 2 -type f | head -50
+ejor@Doom:~$ ls -la /mnt/workspace/colibri
+total 1108
+drwxr-xr-x 1 ejor users    814 Dec 10 03:48 .
+drwxrwxrwx 1 ejor users    162 Dec 15 06:56 ..
+-rw-r--r-- 1 ejor ejor     273 Dec 10 03:48 .clang-format
+-rw-r--r-- 1 ejor ejor     291 Dec 10 03:48 .dockerignore
+-rw-r--r-- 1 ejor ejor     316 Dec 10 03:48 .editorconfig
+drwxr-xr-x 1 ejor ejor     138 Dec 10 03:48 .git
+-rw-r--r-- 1 ejor ejor     110 Dec 10 03:48 .gitattributes
+drwxr-xr-x 1 ejor ejor     108 Dec 10 03:48 .github
+-rw-r--r-- 1 ejor ejor    5132 Dec 10 03:48 .gitignore
+-rw-r--r-- 1 ejor ejor  225048 Dec 10 03:48 CHANGELOG.md
+-rw-r--r-- 1 ejor ejor    3663 Dec 10 03:48 CONTRIBUTING.md
+-rw-r--r-- 1 ejor ejor   27488 Dec 10 03:48 GPU_BACKENDS.md
+-rw-r--r-- 1 ejor ejor   11346 Dec 10 03:48 LICENSE
+-rw-r--r-- 1 ejor ejor     174 Dec 10 03:48 Makefile
+-rw-r--r-- 1 ejor ejor     673 Dec 10 03:48 NOTICE
+-rw-r--r-- 1 ejor ejor   66506 Dec 10 03:48 README.de.md
+-rw-r--r-- 1 ejor ejor   65514 Dec 10 03:48 README.es.md
+-rw-r--r-- 1 ejor ejor   67308 Dec 10 03:48 README.fr.md
+-rw-r--r-- 1 ejor ejor   64742 Dec 10 03:48 README.id.md
+-rw-r--r-- 1 ejor ejor   63921 Dec 10 03:48 README.it.md
+-rw-r--r-- 1 ejor ejor   78976 Dec 10 03:48 README.ja.md
+-rw-r--r-- 1 ejor ejor   64061 Dec 10 03:48 README.md
+-rw-r--r-- 1 ejor ejor   64275 Dec 10 03:48 README.pt-BR.md
+-rw-r--r-- 1 ejor ejor   89113 Dec 10 03:48 README.ru.md
+-rw-r--r-- 1 ejor ejor   62413 Dec 10 03:48 README.zh-CN.md
+-rw-r--r-- 1 ejor ejor   63702 Dec 10 03:48 README.zh-TW.md
+-rw-r--r-- 1 ejor ejor    3089 Dec 10 03:48 START-HERE.bat
+-rw-r--r-- 1 ejor ejor    4883 Dec 10 03:48 THIRD_PARTY_NOTICES.md
+drwxr-xr-x 1 ejor ejor      86 Dec 10 03:48 assets
+drwxr-xr-x 1 ejor ejor    8278 Dec 10 04:06 c
+drwxr-xr-x 1 ejor ejor      56 Dec 10 03:48 colibri
+drwxr-xr-x 1 ejor ejor      44 Dec 10 03:48 desktop
+drwxr-xr-x 1 ejor ejor     128 Dec 10 03:48 docker
+drwxr-xr-x 1 ejor ejor    1750 Dec 10 03:48 docs
+-rw-r--r-- 1 ejor ejor    1494 Dec 10 03:48 flake.lock
+-rw-r--r-- 1 ejor ejor    9120 Dec 10 03:48 flake.nix
+-rw-r--r-- 1 ejor ejor    1312 Dec 10 03:48 pyproject.toml
+-rw-r--r-- 1 ejor ejor     381 Dec 10 03:48 ref.json
+drwxr-xr-x 1 ejor ejor      20 Dec 10 03:48 site
+-rwxr-xr-x 1 ejor ejor    4780 Dec 10 03:48 start-here.sh
+drwxr-xr-x 1 ejor ejor      70 Dec 10 03:48 tests
+drwxr-xr-x 1 ejor ejor     152 Dec 10 03:48 ui
+ejor@Doom:~$ find /mnt/workspace/colibri -maxdepth 2 -type f | head -50
+/mnt/workspace/colibri/.git/description
+/mnt/workspace/colibri/.git/packed-refs
+/mnt/workspace/colibri/.git/HEAD
+/mnt/workspace/colibri/.git/config
+/mnt/workspace/colibri/.git/index
+/mnt/workspace/colibri/.clang-format
+/mnt/workspace/colibri/.dockerignore
+/mnt/workspace/colibri/.editorconfig
+/mnt/workspace/colibri/.gitattributes
+/mnt/workspace/colibri/.github/pull_request_template.md
+/mnt/workspace/colibri/.gitignore
+/mnt/workspace/colibri/CHANGELOG.md
+/mnt/workspace/colibri/CONTRIBUTING.md
+/mnt/workspace/colibri/GPU_BACKENDS.md
+/mnt/workspace/colibri/LICENSE
+/mnt/workspace/colibri/Makefile
+/mnt/workspace/colibri/NOTICE
+/mnt/workspace/colibri/README.de.md
+/mnt/workspace/colibri/README.es.md
+/mnt/workspace/colibri/README.fr.md
+/mnt/workspace/colibri/README.id.md
+/mnt/workspace/colibri/README.it.md
+/mnt/workspace/colibri/README.ja.md
+/mnt/workspace/colibri/README.md
+/mnt/workspace/colibri/README.pt-BR.md
+/mnt/workspace/colibri/README.ru.md
+/mnt/workspace/colibri/README.zh-CN.md
+/mnt/workspace/colibri/README.zh-TW.md
+/mnt/workspace/colibri/START-HERE.bat
+/mnt/workspace/colibri/THIRD_PARTY_NOTICES.md
+/mnt/workspace/colibri/assets/colibri-icon.svg
+/mnt/workspace/colibri/assets/colibri-logo.svg
+/mnt/workspace/colibri/assets/colibri.svg
+/mnt/workspace/colibri/c/.gitignore
+/mnt/workspace/colibri/c/Makefile
+/mnt/workspace/colibri/c/Makefile.deepseek-v4
+/mnt/workspace/colibri/c/Makefile.deepseek-v4.units
+/mnt/workspace/colibri/c/abl.h
+/mnt/workspace/colibri/c/affine_quant.h
+/mnt/workspace/colibri/c/argmax_first.h
+/mnt/workspace/colibri/c/audio_dmel.py
+/mnt/workspace/colibri/c/autotune.py
+/mnt/workspace/colibri/c/backend_cuda.cu
+/mnt/workspace/colibri/c/backend_cuda.h
+/mnt/workspace/colibri/c/backend_cuda_dsv4.cu
+/mnt/workspace/colibri/c/backend_cuda_dsv4.h
+/mnt/workspace/colibri/c/backend_cuda_dsv4_quant.cuh
+/mnt/workspace/colibri/c/backend_cuda_ink.cu
+/mnt/workspace/colibri/c/backend_cuda_ink.h
+/mnt/workspace/colibri/c/backend_gpu_compat.h
+ejor@Doom:~$
+cls
+clear
+ls -la /mnt/workspace/llama.cpp/build/bin
+/mnt/workspace/llama.cpp/build/bin/llama-server   -m /home/ejor/workspace/models/qwen3-coder-next/Qwen3-Coder-Next-Uncensored-Heretic-Q4_K_M.gguf   --host 127.0.0.1 --port 8080
+cd  ~
+ls
+xclock
+xfce4-terminal
+xterm
+firefox
+ipconfig
+ifconfix
+ifconfig
+sudo apt install net-tools
+ifconfig
+mc
+sudo mc
+sudo systemctl daemon-reload
+sudo systemctl restart ssh.socket
+journalctl -xe
+sudo systemctl stop ssh.service ssh.socket
+sudo systemctl reset-failed ssh.service ssh.socket
+sudo systemctl start ssh.socket
+sudo ss -tlnp | grep 10022
+sudo systemctl start ssh.service
+sudo ss -tlnp | grep 10022
+sudo systemctl try-restart ssh.socket ssh.service
+sudo systemctl disable --now ssh.socket
+sudo systemctl enable --now ssh.service
+sudo systemctl status ssh.service
+sudo nano /etc/ssh/sshd_config
+sudo systemctl restart ssh.service
+ss -tlnp | grep 10022
+sudo id
+sudo apt update
+sudo apt install -y openssh-server
+sudo mkdir -p /run/sshd
+sudo tee /etc/ssh/sshd_config.d/99-remote.conf <<'EOF'
+Port 2222
+ListenAddress 0.0.0.0
+PubkeyAuthentication yes
+PasswordAuthentication yes
+PermitRootLogin no
+EOF
+
+sudo sshd -t
+sudo pkill sshd; sudo /usr/sbin/sshd
+ps -p 1 -o comm=
+sudo systemctl disable --now ssh.socket 2>/dev/null || true
+sudo systemctl unmask ssh.service 2>/dev/null || true
+sudo systemctl enable ssh.service
+sudo systemctl restart ssh.service
+systemctl status ssh.service --no-pager
+ss -tlnp | grep 2222
+pgrep -a sshd
+wslinfo --networking-mode
+cat /etc/resolv.conf
+ip -4 addr | head -30
+exit
+sudo id
+mkdir -p ~/.ssh && chmod 700 ~/.ssh
+echo "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILgCSXityju5MDwPmRDGx4CIdZgfZxCZtlS2gaDNt6x/ service-pc" >> ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/authorized_keys
+exit
+sudo sed -i 's/^PasswordAuthentication yes/PasswordAuthentication no/' /etc/ssh/sshd_config.d/99-remote.conf
+sudo sshd -t && sudo systemctl restart ssh.service
+exit
+sudo id
+cd ~
+mkdir -p ~/.ssh && chmod 700 ~/.ssh
+echo "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILgCSXityju5MDwPmRDGx4CIdZgfZxCZtlS2gaDNt6x/ service-pc" >> ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/authorized_keys
+exit
+whoami; echo "$HOME"
+ls -ld ~ ~/.ssh ~/.ssh/authorized_keys
+stat -c '%U %G %a %n' ~ ~/.ssh ~/.ssh/authorized_keys
+cat -A ~/.ssh/authorized_keys | tail -5
+sudo nano -w ~/.ssh/authorized_keys
+sudo journalctl -u ssh.service --since "15 min ago" --no-pager | tail -80
+exit
+########## END ##########
+ejor@Doom:~$ swapon
+NAME     TYPE      SIZE USED PRIO
+/dev/sdc partition   2G   0B   -2
+ejor@Doom:~$ ls /
+bin                dev   init               lib32   lost+found  opt   run                 snap  tmp
+bin.usr-is-merged  etc   lib                lib64   media       proc  sbin                srv   usr
+boot               home  lib.usr-is-merged  libx32  mnt         root  sbin.usr-is-merged  sys   var
+ejor@Doom:~$ sudo -i
+root@Doom:~# cd ~
+root@Doom:~# git clone --depth=1 https://github.com/christitustech/mybash.git
+Cloning into 'mybash'...
+remote: Enumerating objects: 20, done.
+remote: Counting objects: 100% (20/20), done.
+remote: Compressing objects: 100% (16/16), done.
+remote: Total 20 (delta 0), reused 14 (delta 0), pack-reused 0 (from 0)
+Receiving objects: 100% (20/20), 116.91 KiB | 792.00 KiB/s, done.
+root@Doom:~# cd mybash
+root@Doom:~/mybash# ./setup.sh
+Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease
+Get:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Hit:3 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+Get:4 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1558 kB]
+Get:5 http://archive.ubuntu.com/ubuntu noble-updates/main Translation-en [331 kB]
+Get:6 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1759 kB]
+Get:7 http://archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [364 kB]
+Get:8 http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2086 kB]
+Get:9 http://archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [472 kB]
+Hit:10 http://security.ubuntu.com/ubuntu noble-security InRelease
+Hit:11 https://deb.nodesource.com/node_22.x nodistro InRelease
+Hit:12 https://download.docker.com/linux/ubuntu noble InRelease
+Fetched 6696 kB in 10s (639 kB/s)
+Reading package lists... Done
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+E: Unable to locate package fastfetch
+root@Doom:~/mybash# sudo add-apt-repository -y ppa:zhangsongcui3371/fastfetch
+sudo apt update
+sudo apt install -y fastfetch
+./setup.sh
+PPA publishes dbgsym, you may need to include 'main/debug' component
+Repository: 'Types: deb
+URIs: https://ppa.launchpadcontent.net/zhangsongcui3371/fastfetch/ubuntu/
+Suites: noble
+Components: main
+'
+Description:
+Fastfetch is a neofetch-like tool for fetching system information and displaying them in a pretty way.
+
+https://github.com/fastfetch-cli/fastfetch
+More info: https://launchpad.net/~zhangsongcui3371/+archive/ubuntu/fastfetch
+Adding repository.
+Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease
+Hit:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+Hit:4 https://deb.nodesource.com/node_22.x nodistro InRelease
+Hit:5 http://security.ubuntu.com/ubuntu noble-security InRelease
+Hit:6 https://download.docker.com/linux/ubuntu noble InRelease
+Get:7 https://ppa.launchpadcontent.net/zhangsongcui3371/fastfetch/ubuntu noble InRelease [24.1 kB]
+Get:8 https://ppa.launchpadcontent.net/zhangsongcui3371/fastfetch/ubuntu noble/main amd64 Packages [592 B]
+Get:9 https://ppa.launchpadcontent.net/zhangsongcui3371/fastfetch/ubuntu noble/main Translation-en [324 B]
+Fetched 25.0 kB in 11s (2322 B/s)
+Reading package lists... Done
+Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease
+Hit:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+Hit:4 https://deb.nodesource.com/node_22.x nodistro InRelease
+Hit:5 https://download.docker.com/linux/ubuntu noble InRelease
+Hit:6 http://security.ubuntu.com/ubuntu noble-security InRelease
+Hit:7 https://ppa.launchpadcontent.net/zhangsongcui3371/fastfetch/ubuntu noble InRelease
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+23 packages can be upgraded. Run 'apt list --upgradable' to see them.
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following packages were automatically installed and are no longer required:
+  libgl1-amber-dri libglapi-mesa
+Use 'sudo apt autoremove' to remove them.
+The following NEW packages will be installed:
+  fastfetch
+0 upgraded, 1 newly installed, 0 to remove and 23 not upgraded.
+Need to get 890 kB of archives.
+After this operation, 3893 kB of additional disk space will be used.
+Get:1 https://ppa.launchpadcontent.net/zhangsongcui3371/fastfetch/ubuntu noble/main amd64 fastfetch amd64 2.73.1~noble [890 kB]
+Fetched 890 kB in 11s (83.0 kB/s)
+Selecting previously unselected package fastfetch.
+(Reading database ... 127724 files and directories currently installed.)
+Preparing to unpack .../fastfetch_2.73.1~noble_amd64.deb ...
+Unpacking fastfetch (2.73.1~noble) ...
+Setting up fastfetch (2.73.1~noble) ...
+Processing triggers for man-db (2.12.0-4build2) ...
+Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease
+Hit:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+Hit:4 https://download.docker.com/linux/ubuntu noble InRelease
+Hit:5 https://deb.nodesource.com/node_22.x nodistro InRelease
+Hit:6 http://security.ubuntu.com/ubuntu noble-security InRelease
+Hit:7 https://ppa.launchpadcontent.net/zhangsongcui3371/fastfetch/ubuntu noble InRelease
+Reading package lists... Done
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+bash-completion is already the newest version (1:2.11-8).
+bash-completion set to manually installed.
+fastfetch is already the newest version (2.73.1~noble).
+curl is already the newest version (8.5.0-2ubuntu10.17).
+fontconfig is already the newest version (2.15.0-1.1ubuntu2).
+fontconfig set to manually installed.
+tar is already the newest version (1.35+dfsg-3ubuntu0.5).
+xz-utils is already the newest version (5.6.1+really5.4.5-1ubuntu0.4).
+The following packages were automatically installed and are no longer required:
+  libgl1-amber-dri libglapi-mesa
+Use 'sudo apt autoremove' to remove them.
+The following additional packages will be installed:
+  libluajit-5.1-2 libluajit-5.1-common libmsgpackc2 libtermkey1 libtree-sitter0 libunibilium4 libvterm0 lua-luv
+  neovim-runtime python3-greenlet python3-msgpack python3-pynvim xclip
+Suggested packages:
+  ctags vim-scripts python-greenlet-dev python-greenlet-doc
+The following NEW packages will be installed:
+  bat fzf libluajit-5.1-2 libluajit-5.1-common libmsgpackc2 libtermkey1 libtree-sitter0 libunibilium4 libvterm0
+  lua-luv multitail neovim neovim-runtime python3-greenlet python3-msgpack python3-pynvim trash-cli tree xclip zoxide
+0 upgraded, 20 newly installed, 0 to remove and 23 not upgraded.
+Need to get 11.9 MB of archives.
+After this operation, 43.7 MB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu noble/universe amd64 bat amd64 0.24.0-1build1 [2333 kB]
+Get:2 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 fzf amd64 0.44.1-1ubuntu0.3 [1334 kB]
+Get:3 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 libluajit-5.1-common all 2.1.0+git20231223.c525bcb+dfsg-1ubuntu0.1 [49.5 kB]
+Get:4 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 libluajit-5.1-2 amd64 2.1.0+git20231223.c525bcb+dfsg-1ubuntu0.1 [276 kB]
+Get:5 http://archive.ubuntu.com/ubuntu noble/universe amd64 libtree-sitter0 amd64 0.20.8-2 [89.1 kB]
+Get:6 http://archive.ubuntu.com/ubuntu noble/universe amd64 libunibilium4 amd64 2.1.0-3 [26.4 kB]
+Get:7 http://archive.ubuntu.com/ubuntu noble/universe amd64 lua-luv amd64 1.48.0-2-2build1 [137 kB]
+Get:8 http://archive.ubuntu.com/ubuntu noble/universe amd64 multitail amd64 6.5.0-6 [130 kB]
+Get:9 http://archive.ubuntu.com/ubuntu noble/main amd64 python3-msgpack amd64 1.0.3-3build2 [80.1 kB]
+Get:10 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3-greenlet amd64 3.0.3-0ubuntu5.1 [154 kB]
+Get:11 http://archive.ubuntu.com/ubuntu noble/universe amd64 python3-pynvim all 0.5.0-1 [33.7 kB]
+Get:12 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 tree amd64 2.1.1-2ubuntu3.24.04.2 [47.4 kB]
+Get:13 http://archive.ubuntu.com/ubuntu noble/universe amd64 xclip amd64 0.13-3 [17.6 kB]
+Get:14 http://archive.ubuntu.com/ubuntu noble/universe amd64 zoxide amd64 0.9.3-1 [441 kB]
+Get:15 http://archive.ubuntu.com/ubuntu noble/universe amd64 libmsgpackc2 amd64 4.0.0-3build1 [15.3 kB]
+Get:16 http://archive.ubuntu.com/ubuntu noble/universe amd64 libtermkey1 amd64 0.22-1 [18.5 kB]
+Get:17 http://archive.ubuntu.com/ubuntu noble/universe amd64 libvterm0 amd64 0.3.3-2build1 [36.3 kB]
+Get:18 http://archive.ubuntu.com/ubuntu noble/universe amd64 neovim-runtime all 0.9.5-6ubuntu2 [4390 kB]
+Get:19 http://archive.ubuntu.com/ubuntu noble/universe amd64 neovim amd64 0.9.5-6ubuntu2 [2233 kB]
+Get:20 http://archive.ubuntu.com/ubuntu noble/universe amd64 trash-cli all 0.23.11.10-1 [47.5 kB]
+Fetched 11.9 MB in 1s (12.8 MB/s)
+Selecting previously unselected package bat.
+(Reading database ... 127776 files and directories currently installed.)
+Preparing to unpack .../00-bat_0.24.0-1build1_amd64.deb ...
+Unpacking bat (0.24.0-1build1) ...
+Selecting previously unselected package fzf.
+Preparing to unpack .../01-fzf_0.44.1-1ubuntu0.3_amd64.deb ...
+Unpacking fzf (0.44.1-1ubuntu0.3) ...
+Selecting previously unselected package libluajit-5.1-common.
+Preparing to unpack .../02-libluajit-5.1-common_2.1.0+git20231223.c525bcb+dfsg-1ubuntu0.1_all.deb ...
+Unpacking libluajit-5.1-common (2.1.0+git20231223.c525bcb+dfsg-1ubuntu0.1) ...
+Selecting previously unselected package libluajit-5.1-2:amd64.
+Preparing to unpack .../03-libluajit-5.1-2_2.1.0+git20231223.c525bcb+dfsg-1ubuntu0.1_amd64.deb ...
+Unpacking libluajit-5.1-2:amd64 (2.1.0+git20231223.c525bcb+dfsg-1ubuntu0.1) ...
+Selecting previously unselected package libtree-sitter0:amd64.
+Preparing to unpack .../04-libtree-sitter0_0.20.8-2_amd64.deb ...
+Unpacking libtree-sitter0:amd64 (0.20.8-2) ...
+Selecting previously unselected package libunibilium4:amd64.
+Preparing to unpack .../05-libunibilium4_2.1.0-3_amd64.deb ...
+Unpacking libunibilium4:amd64 (2.1.0-3) ...
+Selecting previously unselected package lua-luv:amd64.
+Preparing to unpack .../06-lua-luv_1.48.0-2-2build1_amd64.deb ...
+Unpacking lua-luv:amd64 (1.48.0-2-2build1) ...
+Selecting previously unselected package multitail.
+Preparing to unpack .../07-multitail_6.5.0-6_amd64.deb ...
+Unpacking multitail (6.5.0-6) ...
+Selecting previously unselected package python3-msgpack.
+Preparing to unpack .../08-python3-msgpack_1.0.3-3build2_amd64.deb ...
+Unpacking python3-msgpack (1.0.3-3build2) ...
+Selecting previously unselected package python3-greenlet.
+Preparing to unpack .../09-python3-greenlet_3.0.3-0ubuntu5.1_amd64.deb ...
+Unpacking python3-greenlet (3.0.3-0ubuntu5.1) ...
+Selecting previously unselected package python3-pynvim.
+Preparing to unpack .../10-python3-pynvim_0.5.0-1_all.deb ...
+Unpacking python3-pynvim (0.5.0-1) ...
+Selecting previously unselected package tree.
+Preparing to unpack .../11-tree_2.1.1-2ubuntu3.24.04.2_amd64.deb ...
+Unpacking tree (2.1.1-2ubuntu3.24.04.2) ...
+Selecting previously unselected package xclip.
+Preparing to unpack .../12-xclip_0.13-3_amd64.deb ...
+Unpacking xclip (0.13-3) ...
+Selecting previously unselected package zoxide.
+Preparing to unpack .../13-zoxide_0.9.3-1_amd64.deb ...
+Unpacking zoxide (0.9.3-1) ...
+Selecting previously unselected package libmsgpackc2:amd64.
+Preparing to unpack .../14-libmsgpackc2_4.0.0-3build1_amd64.deb ...
+Unpacking libmsgpackc2:amd64 (4.0.0-3build1) ...
+Selecting previously unselected package libtermkey1:amd64.
+Preparing to unpack .../15-libtermkey1_0.22-1_amd64.deb ...
+Unpacking libtermkey1:amd64 (0.22-1) ...
+Selecting previously unselected package libvterm0:amd64.
+Preparing to unpack .../16-libvterm0_0.3.3-2build1_amd64.deb ...
+Unpacking libvterm0:amd64 (0.3.3-2build1) ...
+Selecting previously unselected package neovim-runtime.
+Preparing to unpack .../17-neovim-runtime_0.9.5-6ubuntu2_all.deb ...
+Unpacking neovim-runtime (0.9.5-6ubuntu2) ...
+Selecting previously unselected package neovim.
+Preparing to unpack .../18-neovim_0.9.5-6ubuntu2_amd64.deb ...
+Unpacking neovim (0.9.5-6ubuntu2) ...
+Selecting previously unselected package trash-cli.
+Preparing to unpack .../19-trash-cli_0.23.11.10-1_all.deb ...
+Unpacking trash-cli (0.23.11.10-1) ...
+Setting up libunibilium4:amd64 (2.1.0-3) ...
+Setting up bat (0.24.0-1build1) ...
+Setting up neovim-runtime (0.9.5-6ubuntu2) ...
+Setting up libmsgpackc2:amd64 (4.0.0-3build1) ...
+Setting up zoxide (0.9.3-1) ...
+Setting up trash-cli (0.23.11.10-1) ...
+Setting up libvterm0:amd64 (0.3.3-2build1) ...
+Setting up lua-luv:amd64 (1.48.0-2-2build1) ...
+Setting up libtree-sitter0:amd64 (0.20.8-2) ...
+Setting up python3-greenlet (3.0.3-0ubuntu5.1) ...
+Setting up libluajit-5.1-common (2.1.0+git20231223.c525bcb+dfsg-1ubuntu0.1) ...
+Setting up tree (2.1.1-2ubuntu3.24.04.2) ...
+Setting up xclip (0.13-3) ...
+Setting up libtermkey1:amd64 (0.22-1) ...
+Setting up fzf (0.44.1-1ubuntu0.3) ...
+Setting up multitail (6.5.0-6) ...
+Setting up python3-msgpack (1.0.3-3build2) ...
+Setting up libluajit-5.1-2:amd64 (2.1.0+git20231223.c525bcb+dfsg-1ubuntu0.1) ...
+Setting up python3-pynvim (0.5.0-1) ...
+Setting up neovim (0.9.5-6ubuntu2) ...
+Processing triggers for hicolor-icon-theme (0.17-2) ...
+Processing triggers for gnome-menus (3.36.0-1.1ubuntu3) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.13) ...
+Processing triggers for man-db (2.12.0-4build2) ...
+Processing triggers for mailcap (3.70+nmu1ubuntu1.24.04.1) ...
+Processing triggers for bamfdaemon (0.5.6+22.04.20220217-0ubuntu5) ...
+Rebuilding /usr/share/applications/bamf-2.index...
+Processing triggers for desktop-file-utils (0.27-2build1) ...
+Installing Starship...
+
+  Configuration
+> Bin directory: /root/.local/bin
+> Platform:      unknown-linux-musl
+> Arch:          x86_64
+
+> Tarball URL: https://github.com/starship/starship/releases/latest/download/starship-x86_64-unknown-linux-musl.tar.gz
+! Bin directory /root/.local/bin is not in your $PATH
+> Installing Starship, please wait…
+✓ Starship latest installed
+
+> Please follow the steps for your shell to complete the installation:
+  bash
+  Add the following to the end of ~/.bashrc:
+
+        eval "$(starship init bash)"
+
+  zsh
+  Add the following to the end of ~/.zshrc:
+
+        eval "$(starship init zsh)"
+
+  ion
+  Add the following to the end of ~/.config/ion/initrc:
+
+        eval $(starship init ion)
+
+  tcsh
+  Add the following to the end of ~/.tcshrc:
+
+        eval `starship init tcsh`
+
+  xonsh
+  Add the following to the end of ~/.xonshrc:
+
+        execx($(starship init xonsh))
+
+  fish
+  Add the following to the end of ~/.config/fish/config.fish:
+
+        starship init fish | source
+
+  elvish
+  Warning Only elvish v0.17 or higher is supported.
+  And add the following to the end of ~/.config/elvish/rc.elv:
+
+        eval (starship init elvish)
+
+  nushell
+  Warning This will change in the future.
+  Only Nushell v0.96 or higher is supported.
+  And add the following to the end of your nu config file (find it by running $nu.config-path in Nushell):
+
+        mkdir ($nu.data-dir | path join "vendor/autoload")
+        starship init nu | save -f ($nu.data-dir | path join "vendor/autoload/starship.nu")
+
+  PowerShell
+  Add the following to the end of Microsoft.PowerShell_profile.ps1:
+  You can check the location of this file by querying the $PROFILE variable in PowerShell.
+  Typically the path is ~\Documents\PowerShell\Microsoft.PowerShell_profile.ps1 or ~/.config/powershell/Microsoft.PowerShell_profile.ps1 on -Nix.
+
+        Invoke-Expression (&starship init powershell)
+
+  Cmd
+  You need to use Clink (v1.2.30+) with Cmd. Add the following to a file starship.lua and place this file in Clink scripts directory:
+
+        load(io.popen('starship init cmd'):read("*a"))()
+
+
+Installing JetBrainsMono Nerd Font...
+JetBrainsMono Nerd Font installed.
+Backed up /root/.bashrc to /root/.bashrc.bak.20261222041831
+Linked /root/.bashrc
+Linked /root/.config/starship.toml
+Linked /root/.config/fastfetch/config.jsonc
+Linked /root/.local/bin/starship-theme
+Set your terminal font to 'JetBrainsMono Nerd Font' manually.
+Installation complete. Restart your shell or run: source ~/.bashrc
+root@Doom:~/mybash# exit
+logout
+ejor@Doom:~$ git clone --depth=1 https://github.com/christitustech/mybash.git
+Cloning into 'mybash'...
+remote: Enumerating objects: 20, done.
+remote: Counting objects: 100% (20/20), done.
+remote: Compressing objects: 100% (16/16), done.
+remote: Total 20 (delta 0), reused 14 (delta 0), pack-reused 0 (from 0)
+Receiving objects: 100% (20/20), 116.91 KiB | 843.00 KiB/s, done.
+ejor@Doom:~$ cd mybash/
+ejor@Doom:~/mybash$ ./setup.sh
+Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease
+Hit:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+Hit:4 https://deb.nodesource.com/node_22.x nodistro InRelease
+Hit:5 https://download.docker.com/linux/ubuntu noble InRelease
+Hit:6 https://ppa.launchpadcontent.net/zhangsongcui3371/fastfetch/ubuntu noble InRelease
+Hit:7 http://security.ubuntu.com/ubuntu noble-security InRelease
+Reading package lists... Done
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+bash-completion is already the newest version (1:2.11-8).
+bat is already the newest version (0.24.0-1build1).
+tree is already the newest version (2.1.1-2ubuntu3.24.04.2).
+multitail is already the newest version (6.5.0-6).
+fastfetch is already the newest version (2.73.1~noble).
+neovim is already the newest version (0.9.5-6ubuntu2).
+trash-cli is already the newest version (0.23.11.10-1).
+fzf is already the newest version (0.44.1-1ubuntu0.3).
+zoxide is already the newest version (0.9.3-1).
+curl is already the newest version (8.5.0-2ubuntu10.17).
+fontconfig is already the newest version (2.15.0-1.1ubuntu2).
+tar is already the newest version (1.35+dfsg-3ubuntu0.5).
+xz-utils is already the newest version (5.6.1+really5.4.5-1ubuntu0.4).
+The following packages were automatically installed and are no longer required:
+  libgl1-amber-dri libglapi-mesa
+Use 'sudo apt autoremove' to remove them.
+0 upgraded, 0 newly installed, 0 to remove and 23 not upgraded.
+Installing Starship...
+
+  Configuration
+> Bin directory: /home/ejor/.local/bin
+> Platform:      unknown-linux-musl
+> Arch:          x86_64
+
+> Tarball URL: https://github.com/starship/starship/releases/latest/download/starship-x86_64-unknown-linux-musl.tar.gz
+> Installing Starship, please wait…
+✓ Starship latest installed
+
+> Please follow the steps for your shell to complete the installation:
+  bash
+  Add the following to the end of ~/.bashrc:
+
+        eval "$(starship init bash)"
+
+  zsh
+  Add the following to the end of ~/.zshrc:
+
+        eval "$(starship init zsh)"
+
+  ion
+  Add the following to the end of ~/.config/ion/initrc:
+
+        eval $(starship init ion)
+
+  tcsh
+  Add the following to the end of ~/.tcshrc:
+
+        eval `starship init tcsh`
+
+  xonsh
+  Add the following to the end of ~/.xonshrc:
+
+        execx($(starship init xonsh))
+
+  fish
+  Add the following to the end of ~/.config/fish/config.fish:
+
+        starship init fish | source
+
+  elvish
+  Warning Only elvish v0.17 or higher is supported.
+  And add the following to the end of ~/.config/elvish/rc.elv:
+
+        eval (starship init elvish)
+
+  nushell
+  Warning This will change in the future.
+  Only Nushell v0.96 or higher is supported.
+  And add the following to the end of your nu config file (find it by running $nu.config-path in Nushell):
+
+        mkdir ($nu.data-dir | path join "vendor/autoload")
+        starship init nu | save -f ($nu.data-dir | path join "vendor/autoload/starship.nu")
+
+  PowerShell
+  Add the following to the end of Microsoft.PowerShell_profile.ps1:
+  You can check the location of this file by querying the $PROFILE variable in PowerShell.
+  Typically the path is ~\Documents\PowerShell\Microsoft.PowerShell_profile.ps1 or ~/.config/powershell/Microsoft.PowerShell_profile.ps1 on -Nix.
+
+        Invoke-Expression (&starship init powershell)
+
+  Cmd
+  You need to use Clink (v1.2.30+) with Cmd. Add the following to a file starship.lua and place this file in Clink scripts directory:
+
+        load(io.popen('starship init cmd'):read("*a"))()
+
+
+Installing JetBrainsMono Nerd Font...
+JetBrainsMono Nerd Font installed.
+Backed up /home/ejor/.bashrc to /home/ejor/.bashrc.bak.20261222041950
+Linked /home/ejor/.bashrc
+Linked /home/ejor/.config/starship.toml
+Linked /home/ejor/.config/fastfetch/config.jsonc
+Linked /home/ejor/.local/bin/starship-theme
+Set your terminal font to 'JetBrainsMono Nerd Font' manually.
+Installation complete. Restart your shell or run: source ~/.bashrc
+ejor@Doom:~/mybash$ nano -w ~/.bashrc
+ejor@Doom:~/mybash$ ejor@Doom:~/mybash$ sudo bash
+
+                             ....               DISTRO 󰑃  Ubuntu 24.04.5 LTS (Noble Numbat) x86_64
+              .',:clooo:  .:looooo:.           │ ├ 󰑃  Linux 6.18.58.1-microsoft-standard-WSL2
+           .;looooooooc  .oooooooooo'          │ ├󰏖 󰑃  1713 (dpkg), 9 (snap)
+        .;looooool:,''.  :ooooooooooc          │ ├ 󰑃  109 days
+       ;looool;.         'oooooooooo,          │ └ 󰑃  bash 5.2.21
+      ;clool'             .cooooooc.  ,,       │ ├󰀻 󰑃  Yaru [GTK3]
+         ...                ......  .:oo,      │ ├ 󰑃  Adwaita
+  .;clol:,.                        .loooo'     │ └ 󰑃  /dev/pts/3 9.6p1
+ :ooooooooo,                        'ooool     │ ├󰻠 󰑃  AMD Ryzen 7 5700X (16) @ 3.39 GHz
+'ooooooooooo.                        loooo.    │ ├󰻑 󰑃  NVIDIA GeForce RTX 3080 Ti
+'ooooooooool                         coooo.    │ ├󰾆 󰑃  983.05 MiB / 7.72 GiB (12%)
+ ,loooooooc.                        .loooo.    │ ├󰓡 󰑃  0 B / 2.00 GiB (0%)
+   .,;;;'.                          ;ooooc     │ ├󰅐 󰑃  1 hour, 37 mins
+       ...                         ,ooool.                                             
+    .cooooc.              ..',,'.  .cooo.
+      ;ooooo:.           ;oooooooc.  :l.
+       .coooooc,..      coooooooooo.
+         .:ooooooolc:. .ooooooooooo'
+           .':loooooo;  ,oooooooooc
+               ..';::c'  .;loooo:'
+
+root  …/mybash   main   04:20  nano -w ~/.bashrc
+
+root  …/mybash   main   04:21  cat >> ~/.bashrc <<'EOF'
+export HISTTIMEFORMAT='%F %T '
+shopt -s histappend
+PROMPT_COMMAND="history -a; ${PROMPT_COMMAND:-:}"
+EOF
+
+root  …/mybash   main   04:21  exiy
+Command 'exiy' not found, did you mean:
+  command 'exim' from deb exim4-daemon-heavy (4.97-4ubuntu4.6)
+  command 'exim' from deb exim4-daemon-light (4.97-4ubuntu4.6)
+  command 'exip' from deb exip (0.1.0-2ubuntu0.24.04.2)
+  command 'exif' from deb exif (0.6.22-3)
+Try: apt install <deb name>
+
+root  …/mybash   main   04:22  exiy
+Command 'exiy' not found, did you mean:
+  command 'exip' from deb exip (0.1.0-2ubuntu0.24.04.2)
+  command 'exim' from deb exim4-daemon-heavy (4.97-4ubuntu4.6)
+  command 'exim' from deb exim4-daemon-light (4.97-4ubuntu4.6)
+  command 'exif' from deb exif (0.6.22-3)
+Try: apt install <deb name>
+
+root  …/mybash   main   04:22  exit
+exit
+ejor@Doom:~/mybash$ cat >> ~/.bashrc <<'EOF'
+export HISTTIMEFORMAT='%F %T '
+shopt -s histappend
+PROMPT_COMMAND="history -a; ${PROMPT_COMMAND:-:}"
+EOF
+ejor@Doom:~/mybash$ sudo bash
+
+                             ....               DISTRO 󰑃  Ubuntu 24.04.5 LTS (Noble Numbat) x86_64
+              .',:clooo:  .:looooo:.           │ ├ 󰑃  Linux 6.18.58.1-microsoft-standard-WSL2
+           .;looooooooc  .oooooooooo'          │ ├󰏖 󰑃  1713 (dpkg), 9 (snap)
+        .;looooool:,''.  :ooooooooooc          │ ├ 󰑃  109 days
+       ;looool;.         'oooooooooo,          │ └ 󰑃  bash 5.2.21
+      ;clool'             .cooooooc.  ,,       │ ├󰀻 󰑃  Yaru [GTK3]
+         ...                ......  .:oo,      │ ├ 󰑃  Adwaita
+  .;clol:,.                        .loooo'     │ └ 󰑃  /dev/pts/3 9.6p1
+ :ooooooooo,                        'ooool     │ ├󰻠 󰑃  AMD Ryzen 7 5700X (16) @ 3.39 GHz
+'ooooooooooo.                        loooo.    │ ├󰻑 󰑃  NVIDIA GeForce RTX 3080 Ti
+'ooooooooool                         coooo.    │ ├󰾆 󰑃  1.01 GiB / 7.72 GiB (13%)
+ ,loooooooc.                        .loooo.    │ ├󰓡 󰑃  0 B / 2.00 GiB (0%)
+   .,;;;'.                          ;ooooc     │ ├󰅐 󰑃  1 hour, 38 mins
+       ...                         ,ooool.                                             
+    .cooooc.              ..',,'.  .cooo.
+      ;ooooo:.           ;oooooooc.  :l.
+       .coooooc,..      coooooooooo.
+         .:ooooooolc:. .ooooooooooo'
+           .':loooooo;  ,oooooooooc
+               ..';::c'  .;loooo:'
+bash: /root/.bashrc: line 876: unexpected EOF while looking for matching `"'
+
+root  …/mybash   main   04:22  nano -w .bashrc
+
+root  …/mybash   main   04:23  sudo tee -a /root/.bashrc >/dev/null <<'EOF'
+export HISTTIMEFORMAT='%F %T '
+shopt -s histappend
+PROMPT_COMMAND="history -a; ${PROMPT_COMMAND:-:}"
+EOF
+
+root  …/mybash   main   04:23  exit
+exit
+ejor@Doom:~/mybash$ sudo -i
+
+                             ....               DISTRO 󰑃  Ubuntu 24.04.5 LTS (Noble Numbat) x86_64
+              .',:clooo:  .:looooo:.           │ ├ 󰑃  Linux 6.18.58.1-microsoft-standard-WSL2
+           .;looooooooc  .oooooooooo'          │ ├󰏖 󰑃  1713 (dpkg), 9 (snap)
+        .;looooool:,''.  :ooooooooooc          │ ├ 󰑃  109 days
+       ;looool;.         'oooooooooo,          │ └ 󰑃  bash 5.2.21
+      ;clool'             .cooooooc.  ,,       │ ├󰀻 󰑃  Yaru [GTK3]
+         ...                ......  .:oo,      │ ├ 󰑃  Adwaita
+  .;clol:,.                        .loooo'     │ └ 󰑃  /dev/pts/3 9.6p1
+ :ooooooooo,                        'ooool     │ ├󰻠 󰑃  AMD Ryzen 7 5700X (16) @ 3.39 GHz
+'ooooooooooo.                        loooo.    │ ├󰻑 󰑃  NVIDIA GeForce RTX 3080 Ti
+'ooooooooool                         coooo.    │ ├󰾆 󰑃  980.41 MiB / 7.72 GiB (12%)
+ ,loooooooc.                        .loooo.    │ ├󰓡 󰑃  0 B / 2.00 GiB (0%)
+   .,;;;'.                          ;ooooc     │ ├󰅐 󰑃  1 hour, 39 mins
+       ...                         ,ooool.                                             
+    .cooooc.              ..',,'.  .cooo.
+      ;ooooo:.           ;oooooooc.  :l.
+       .coooooc,..      coooooooooo.
+         .:ooooooolc:. .ooooooooooo'
+           .':loooooo;  ,oooooooooc
+               ..';::c'  .;loooo:'
+-bash: /root/.bashrc: line 879: unexpected EOF while looking for matching `"'
+
+root  ~  04:23  exit
+logout
+ejor@Doom:~/mybash$ cat >> ~/.bashrc <<'EOF'
+export HISTTIMEFORMAT='%F %T '
+shopt -s histappend
+PROMPT_COMMAND="history -a; ${PROMPT_COMMAND:-:}"
+EOF
+ejor@Doom:~/mybash$ source ~/.bashrc
+
+                             ....               DISTRO 󰑃  Ubuntu 24.04.5 LTS (Noble Numbat) x86_64
+              .',:clooo:  .:looooo:.           │ ├ 󰑃  Linux 6.18.58.1-microsoft-standard-WSL2
+           .;looooooooc  .oooooooooo'          │ ├󰏖 󰑃  1713 (dpkg), 9 (snap)
+        .;looooool:,''.  :ooooooooooc          │ ├ 󰑃  109 days
+       ;looool;.         'oooooooooo,          │ └ 󰑃  bash 5.2.21
+      ;clool'             .cooooooc.  ,,       │ ├󰀻 󰑃  Adwaita [GTK2/3/4]
+         ...                ......  .:oo,      │ ├ 󰑃  Adwaita
+  .;clol:,.                        .loooo'     │ └ 󰑃  /dev/pts/2 9.6p1
+ :ooooooooo,                        'ooool     │ ├󰻠 󰑃  AMD Ryzen 7 5700X (16) @ 3.39 GHz
+'ooooooooooo.                        loooo.    │ ├󰻑 󰑃  NVIDIA GeForce RTX 3080 Ti
+'ooooooooool                         coooo.    │ ├󰍹 󰑃  3840x2160 @ 60 Hz
+ ,loooooooc.                        .loooo.    │ ├󰾆 󰑃  972.69 MiB / 7.72 GiB (12%)
+   .,;;;'.                          ;ooooc     │ ├󰓡 󰑃  0 B / 2.00 GiB (0%)
+       ...                         ,ooool.     │ ├󰅐 󰑃  1 hour, 39 mins
+    .cooooc.              ..',,'.  .cooo.                                              
+      ;ooooo:.           ;oooooooc.  :l.
+       .coooooc,..      coooooooooo.
+         .:ooooooolc:. .ooooooooooo'
+           .':loooooo;  ,oooooooooc
+               ..';::c'  .;loooo:'
+-bash: /home/ejor/.bashrc: line 160: syntax error near unexpected token `('
+-bash: /home/ejor/.bashrc: line 160: `alert() {'
+ejor@Doom:~/mybash$
+ejor@Doom:~/mybash$
+ejor@Doom:~/mybash$
+ejor@Doom:~/mybash$
+ejor@Doom:~/mybash$
+ejor@Doom:~/mybash$
+ejor@Doom:~/mybash$
+ejor@Doom:~/mybash$
+ejor@Doom:~/mybash$ {
+  echo "===== /mnt/workspace ====="
+  ls -la /mnt/workspace 2>/dev/null
+  du -sh /mnt/workspace/* 2>/dev/null | sort -rh | head -30
+
+  echo "===== models / weights anywhere ====="
+  find /mnt/workspace /home/ejor /opt -maxdepth 5 \
+    \( -iname '*.gguf' -o -iname '*.safetensors' -o -iname '*.bin' \) \
+    -size +100M -printf '%s\t%p\n' 2>/dev/null | sort -nr | head -40
+
+  echo "===== ghidra / ndk / llama.cpp / platform-tools ====="
+  find /mnt/workspace /opt /home/ejor -maxdepth 4 -iname '*ghidra*' 2>/dev/null | head
+  ls -la /opt/android 2>/dev/null
+  ls -la /mnt/workspace/llama.cpp/build/bin 2>/dev/null
+  ls -la /home/ejor/platform-tools 2>/dev/null
+  ls -la ~/workspace 2>/dev/null
+
+  echo "===== wsl.conf / wsl-config / .wslconfig ====="
+  cat /etc/wsl.conf 2>/dev/null
+  cat ~/.wsl-config 2>/dev/null
+  cat /mnt/c/Users/Service/.wslconfig 2>/dev/null
+
+  echo "===== networking ====="
+  wslinfo --networking-mode 2>/dev/null
+  hostname -I
+  ip -4 route | head -5
+  ss -tlnp 2>/dev/null
+
+  echo "===== ssh ====="
+  systemctl is-active ssh ssh.socket 2>/dev/null
+wc -l /tmp/wsl-followup.txt>&1|parallel|multi' /mnt/workspace/colibri/README.md /mnt/workspace/colibri/docs 2>/dev/null
+251 /tmp/wsl-followup.txt
+ejor@Doom:~/mybash$ cat /tmp/wsl-followup.txt
+===== /mnt/workspace =====
+total 2096
+drwxrwxrwx 1 ejor users     162 Dec 15 06:56 .
+drwxr-xr-x 9 root root     4096 Dec 22 02:22 ..
+drwxr-xr-x 1 ejor users     148 Nov 15 04:15 CyberMeowfia
+drwxr-xr-x 1 root root     1310 Dec  9 22:39 artex-global
+drwxr-xr-x 1 ejor users     814 Dec 10 03:48 colibri
+drwxr-xr-x 1 ejor ejor      246 Oct 16 12:52 ghidra_12.2_PUBLIC
+drwxr-xr-x 1 ejor ejor     1158 Dec 10 04:05 llama.cpp
+-rw-r--r-- 1 root root  2124703 Dec 15 06:56 ls.txt
+drwxr-xr-x 1 ejor users      32 Dec  9 23:12 models
+drwxr-xr-x 1 ejor users      80 Nov 15 04:24 opt_android
+47G     /mnt/workspace/models
+2.9G    /mnt/workspace/opt_android
+879M    /mnt/workspace/ghidra_12.2_PUBLIC
+744M    /mnt/workspace/llama.cpp
+130M    /mnt/workspace/colibri
+30M     /mnt/workspace/artex-global
+3.9M    /mnt/workspace/CyberMeowfia
+2.1M    /mnt/workspace/ls.txt
+===== models / weights anywhere =====
+49766976928     /mnt/workspace/models/qwen3-coder-next/Qwen3-Coder-Next-Uncensored-Heretic-Q4_K_M.gguf
+49766976928     /home/ejor/workspace/models/qwen3-coder-next/Qwen3-Coder-Next-Uncensored-Heretic-Q4_K_M.gguf
+===== ghidra / ndk / llama.cpp / platform-tools =====
+/mnt/workspace/ghidra_12.2_PUBLIC
+/mnt/workspace/ghidra_12.2_PUBLIC/ghidraRun
+/mnt/workspace/ghidra_12.2_PUBLIC/ghidraRun.bat
+/mnt/workspace/ghidra_12.2_PUBLIC/Extensions/Eclipse/GhidraDev
+/mnt/workspace/ghidra_12.2_PUBLIC/Extensions/Eclipse/GhidraSleighEditor
+/mnt/workspace/ghidra_12.2_PUBLIC/Extensions/Ghidra
+/mnt/workspace/ghidra_12.2_PUBLIC/Extensions/Ghidra/ghidra_12.2_PUBLIC_20261016_BSimElasticPlugin.zip
+/mnt/workspace/ghidra_12.2_PUBLIC/Extensions/Ghidra/ghidra_12.2_PUBLIC_20261016_bundle_examples.zip
+/mnt/workspace/ghidra_12.2_PUBLIC/Extensions/Ghidra/ghidra_12.2_PUBLIC_20261016_GnuDisassembler.zip
+/mnt/workspace/ghidra_12.2_PUBLIC/Extensions/Ghidra/ghidra_12.2_PUBLIC_20261016_Jython.zip
+total 8
+drwxr-xr-x 2 root root 4096 Nov 15 04:20 .
+drwxr-xr-x 4 root root 4096 Nov 15 04:20 ..
+total 20220
+drwxr-xr-x  3 ejor ejor     4096 Sep  3 23:40 .
+drwxr-x--- 28 ejor ejor     4096 Dec 22 04:20 ..
+-rw-r--r--  1 ejor ejor  1175837 Jan  1  2008 NOTICE.txt
+-rwxr-xr-x  1 ejor ejor 10642368 Jan  1  2008 adb
+-rwxr-xr-x  1 ejor ejor   302096 Jan  1  2008 etc1tool
+-rwxr-xr-x  1 ejor ejor  3333552 Jan  1  2008 fastboot
+-rwxr-xr-x  1 ejor ejor    13632 Jan  1  2008 hprof-conv
+drwxr-xr-x  2 ejor ejor     4096 Sep  3 23:40 lib64
+-rwxr-xr-x  1 ejor ejor   284120 Jan  1  2008 make_f2fs
+-rwxr-xr-x  1 ejor ejor   284104 Jan  1  2008 make_f2fs_casefold
+-rwxr-xr-x  1 ejor ejor  1008464 Jan  1  2008 mke2fs
+-rw-r--r--  1 ejor ejor     1157 Jan  1  2008 mke2fs.conf
+-rw-r--r--  1 ejor ejor       38 Jan  1  2008 source.properties
+-rwxr-xr-x  1 ejor ejor  3618896 Jan  1  2008 sqlite3
+total 2096
+drwxrwxrwx  1 ejor users     162 Dec 15 06:56 .
+drwxr-x--- 28 ejor ejor     4096 Dec 22 04:20 ..
+drwxr-xr-x  1 ejor users     148 Nov 15 04:15 CyberMeowfia
+drwxr-xr-x  1 root root     1310 Dec  9 22:39 artex-global
+drwxr-xr-x  1 ejor users     814 Dec 10 03:48 colibri
+drwxr-xr-x  1 ejor ejor      246 Oct 16 12:52 ghidra_12.2_PUBLIC
+drwxr-xr-x  1 ejor ejor     1158 Dec 10 04:05 llama.cpp
+-rw-r--r--  1 root root  2124703 Dec 15 06:56 ls.txt
+drwxr-xr-x  1 ejor users      32 Dec  9 23:12 models
+drwxr-xr-x  1 ejor users      80 Nov 15 04:24 opt_android
+===== wsl.conf / wsl-config / .wslconfig =====
+[boot]
+systemd=true
+
+[automount]
+mountFsTab=true
+
+### NOTE: This is a generated file. See the accompanying README file for more info.
+### Comment the line to (1) use the default or (2) set to disabled.
+
+
+## Timeout in seconds waiting for response. { 1...600} Default is 180.
+#WGETTIMEOUTSECS=180
+
+## Number of retry when there is no response. { 1...6 } Default is 1.
+#WGETTRYNUM=1
+
+## Use HTTP connection. Default is use HTTPS. Uncomment var for HTTP.
+#WSNOSSL=true
+
+## Optimized enumeration, required for WSENUMMAXELEM. Default is none specified (none optimized).
+#WSENUMOPTIMIZE=true
+
+## Max number of instances in a response. { 1...1048576 } Default is 512.
+#WSENUMMAXELEM=512
+
+## WSMAN operation timeout in seconds. Default is none specified.
+#WSOPERATIONTIMEOUT=360
+
+## WSMAN maximum SOAP envelope size the client is willing to accept. Default is none specified.
+#WSMAXENVELOPESIZE=32767
+
+## Schema prefix used for non-DMTF class. Default is "schemas.dell.com"
+#WSDEFAULTSCHEMA="schemas.dell.com"
+
+## Interactive level: 0=NoAsk, 1=AskIPAddress, 2=AskIPandCredential. Default is 0.
+#IPINTERACTIVE=1
+
+## Remember IP address and user credential. Default is keep history. Uncomment var to prevent history use.
+#KEEPHISTORY=0
+
+## Show history when asking for an environment variable input. Undefined or 0 = no show, 1 show. Default is no show.
+#SHOWHISTORY=1
+
+## Display date-time stamp. Default is disabled.
+#DATETIMESTAMP=true
+
+## Formatted display of response XML. Default is disabled.
+#FORMATDISPLAY=true
+
+## Output level: 0=NoOutput, 1=ResponseOnly, 2=AddRequest, 3=AddMore. Default is 1.
+#OUTLEVEL=2
+
+## Output directory. Default is current directory.
+#OUTPREFIX=.
+
+## Log filename. Default is log.txt
+#LOGFILE="log.txt"
+
+## Result XML filename. Default response.xml
+#RETURNFILE="response.xml"
+
+## Echo back the command to console for debug purpose. Default is disabled.
+#ECHOCMD=true
+
+## CURL has HTTP1.1 support while WGET is widely available. Default is CURL
+#USEWGET=true
+
+===== networking =====
+mirrored
+172.19.0.1 192.168.1.105 26.197.104.192 172.17.0.1 172.19.0.1 fdfe:dcba:9876::1 2620:9b::1926:ff6a fdfd::1ac5:68c0
+0.0.0.0/5 via 172.19.0.2 dev eth0 proto kernel metric 1
+default via 192.168.1.1 dev eth1 proto kernel metric 25 onlink
+default via 25.0.0.1 dev eth3 proto kernel metric 9256 onlink
+default via 26.0.0.1 dev eth4 proto kernel metric 9257 onlink
+8.0.0.0/7 via 172.19.0.2 dev eth0 proto kernel metric 1
+State  Recv-Q Send-Q  Local Address:Port Peer Address:PortProcess
+LISTEN 0      4096        127.0.0.1:8788      0.0.0.0:*
+LISTEN 0      4096        127.0.0.1:8787      0.0.0.0:*
+LISTEN 0      4096        127.0.0.1:631       0.0.0.0:*
+LISTEN 0      4096    127.0.0.53%lo:53        0.0.0.0:*
+LISTEN 0      1000   10.255.255.254:53        0.0.0.0:*
+LISTEN 0      128           0.0.0.0:2222      0.0.0.0:*
+LISTEN 0      4096       127.0.0.54:53        0.0.0.0:*
+LISTEN 0      10            0.0.0.0:7071      0.0.0.0:*
+LISTEN 0      4096            [::1]:631          [::]:*
+LISTEN 0      128              [::]:2222         [::]:*
+LISTEN 0      10               [::]:7071         [::]:*
+===== ssh =====
+active
+inactive
+● ssh.service - OpenBSD Secure Shell server
+     Loaded: loaded (/usr/lib/systemd/system/ssh.service; enabled; preset: enabled)
+     Active: active (running) since Tue 2026-12-22 02:50:45 MSK; 1h 33min ago
+       Docs: man:sshd(8)
+             man:sshd_config(5)
+   Main PID: 3076 (sshd)
+      Tasks: 1 (limit: 9470)
+     Memory: 3.9M (peak: 6.8M)
+        CPU: 166ms
+     CGroup: /system.slice/ssh.service
+             └─3076 "sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups"
+
+Dec 22 02:58:00 Doom sshd[4794]: Received disconnect from 26.225.149.14 port 51422:11: Shutdown [preauth]
+Dec 22 02:58:00 Doom sshd[4794]: Disconnected from authenticating user ejor 26.225.149.14 port 51422 [preauth]
+Dec 22 02:58:02 Doom sshd[4796]: Received disconnect from 26.225.149.14 port 51423:11: Shutdown [preauth]
+port 2222
+listenaddress 0.0.0.0:2222
+listenaddress 0.0.0.0:2222
+listenaddress [::]:2222
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+===== docker =====
+CONTAINER ID   IMAGE                                    COMMAND                  CREATED       STATUS                 PORTS                                NAMES
+c9da34e6c86e   ghcr.io/jiwoochris/artex-global:latest   "/app/start.sh -addr…"   5 weeks ago   Up 2 hours             127.0.0.1:8787-8788->8787-8788/tcp   artex-global-artex-1
+cdb240dccd48   postgres:16-alpine                       "docker-entrypoint.s…"   5 weeks ago   Up 2 hours (healthy)   5432/tcp                             artex-global-postgres-1
+IMAGE                                    ID             DISK USAGE   CONTENT SIZE   EXTRA
+ghcr.io/jiwoochris/artex-global:latest   0fc4c91263bc       2.42GB          657MB   U
+postgres:16-alpine                       f377d590e547        420MB          117MB   U
+===== gpu =====
+Command 'nvidia-smi' not found, but can be installed with:
+sudo apt install nvidia-utils-470-server  # version 470.256.02-0ubuntu0.24.04.1, or
+sudo apt install nvidia-utils-535         # version 535.309.01-0ubuntu0.24.04.1
+sudo apt install nvidia-utils-535-server  # version 535.309.01-0ubuntu0.24.04.1
+sudo apt install nvidia-utils-565-server  # version 565.57.01-0ubuntu0.24.04.3
+sudo apt install nvidia-utils-580         # version 580.159.03-0ubuntu0.24.04.1
+sudo apt install nvidia-utils-580-server  # version 580.159.03-0ubuntu0.24.04.1
+sudo apt install nvidia-utils-525         # version 525.147.05-0ubuntu1
+sudo apt install nvidia-utils-525-server  # version 525.147.05-0ubuntu1
+sudo apt install nvidia-utils-470         # version 470.256.02-0ubuntu0.24.04.1
+sudo apt install nvidia-utils-550-server  # version 550.163.01-0ubuntu0.24.04.1
+sudo apt install nvidia-utils-595         # version 595.71.05-0ubuntu0.24.04.1
+sudo apt install nvidia-utils-595-server  # version 595.71.05-0ubuntu0.24.04.1
+Command 'nvidia-smi' not found, but can be installed with:
+sudo apt install nvidia-utils-470-server  # version 470.256.02-0ubuntu0.24.04.1, or
+sudo apt install nvidia-utils-535         # version 535.309.01-0ubuntu0.24.04.1
+sudo apt install nvidia-utils-535-server  # version 535.309.01-0ubuntu0.24.04.1
+sudo apt install nvidia-utils-565-server  # version 565.57.01-0ubuntu0.24.04.3
+sudo apt install nvidia-utils-580         # version 580.159.03-0ubuntu0.24.04.1
+sudo apt install nvidia-utils-580-server  # version 580.159.03-0ubuntu0.24.04.1
+sudo apt install nvidia-utils-525         # version 525.147.05-0ubuntu1
+sudo apt install nvidia-utils-525-server  # version 525.147.05-0ubuntu1
+sudo apt install nvidia-utils-470         # version 470.256.02-0ubuntu0.24.04.1
+sudo apt install nvidia-utils-550-server  # version 550.163.01-0ubuntu0.24.04.1
+sudo apt install nvidia-utils-595         # version 595.71.05-0ubuntu0.24.04.1
+sudo apt install nvidia-utils-595-server  # version 595.71.05-0ubuntu0.24.04.1
+===== colibri / llama-server processes + port 8080 =====
+curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Couldn't connect to server
+===== rea-agents =====
+total 12
+drwxr-xr-x  3 ejor ejor 4096 Dec  9 23:08 .
+drwxr-x--- 28 ejor ejor 4096 Dec 22 04:20 ..
+drwxr-xr-x  3 ejor ejor 4096 Dec  9 23:08 skills
+npm error npx canceled due to missing packages and no YES option: ["rea-agents@7.2.0"]
+npm error A complete log of this run can be found in: /home/ejor/.npm/_logs/2026-12-22T01_24_09_389Z-debug-0.log
+===== java default =====
+openjdk version "25.0.5.1" 2026-11-17
+OpenJDK Runtime Environment (build 25.0.5.1+2-1-24.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 25.0.5.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)
+/usr/lib/jvm/java-11-openjdk-amd64/bin/java
+/usr/lib/jvm/java-17-openjdk-amd64/bin/java
+/usr/lib/jvm/java-21-openjdk-amd64/bin/java
+/usr/lib/jvm/java-25-openjdk-amd64/bin/java
+/usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java
+===== colibri docs — find ollama/mcp/split =====
+/mnt/workspace/colibri/README.md
+/mnt/workspace/colibri/docs/AI_SETUP.md
+/mnt/workspace/colibri/docs/CACHE_ROUTE.md
+/mnt/workspace/colibri/docs/ENVIRONMENT.md
+/mnt/workspace/colibri/docs/FORMATS.md
+/mnt/workspace/colibri/docs/MCP_SERVER.md
+/mnt/workspace/colibri/docs/METAL-M1ULTRA-FMT2-REPORT.md
+/mnt/workspace/colibri/docs/METAL-M5MAX-PERF-REPORT.md
+/mnt/workspace/colibri/docs/METAL.txt
+/mnt/workspace/colibri/docs/QWENIMAGE-ENCODER.md
+/mnt/workspace/colibri/docs/SETTINGS.md
+/mnt/workspace/colibri/docs/api.md
+/mnt/workspace/colibri/docs/benchmarking.md
+/mnt/workspace/colibri/docs/benchmarks.md
+/mnt/workspace/colibri/docs/clef.md
+/mnt/workspace/colibri/docs/corpus-draft.md
+/mnt/workspace/colibri/docs/cuda.md
+/mnt/workspace/colibri/docs/deepseek-v4.md
+/mnt/workspace/colibri/docs/deepseek-v41.md
+/mnt/workspace/colibri/docs/docs.json
+ejor@Doom:~/mybash$ # --- 1. Canonical workspace + duplicate model cleanup ---
+ls -li /mnt/workspace/models/qwen3-coder-next/*.gguf \
+       /home/ejor/workspace/models/qwen3-coder-next/*.gguf 2>/dev/null
+
+# If those are different inodes and you do not need the ext4 copy:
+# rm -rf /home/ejor/workspace/models/qwen3-coder-next
+25506 -rw-r--r-- 1 ejor ejor 49766976928 Dec 10 03:23 /home/ejor/workspace/models/qwen3-coder-next/Qwen3-Coder-Next-Uncensored-Heretic-Q4_K_M.gguf
+25506 -rw-r--r-- 1 ejor ejor 49766976928 Dec 10 03:23 /mnt/workspace/models/qwen3-coder-next/Qwen3-Coder-Next-Uncensored-Heretic-Q4_K_M.gguf
+ejor@Doom:~/mybash$ # --- 2. NDK: /opt/android is empty; point it at the real tree ---
+ls -la /mnt/workspace/opt_android
+sudo rmdir /opt/android 2>/dev/null || true
+sudo ln -s /mnt/workspace/opt_android /opt/android
+ls /opt/android
+
+# --- 3. Ghidra + platform-tools PATH ---
+sed -i '/GHIDRA_INSTALL_DIR/d' ~/.bashrc
+cat >> ~/.bashrc <<'EOF'
+export GHIDRA_INSTALL_DIR="/mnt/workspace/ghidra_12.2_PUBLIC"
+export PATH="$HOME/platform-tools:$PATH"
+export HISTTIMEFORMAT='%F %T '
+shopt -s histappend
+EOF
+source ~/.bashrc
+
+command -v adb fastboot
+echo "$GHIDRA_INSTALL_DIR"
+ls "$GHIDRA_INSTALL_DIR" >/dev/null && echo "Ghidra OK"
+total 721340
+drwxr-xr-x 1 ejor users        80 Nov 15 04:24 .
+drwxrwxrwx 1 ejor users       162 Dec 15 06:56 ..
+drwxr-xr-x 1 ejor users       330 Sep  3 00:08 android-ndk-r30
+-rw-r--r-- 1 ejor users 738633529 Sep  9 05:13 android-ndk-r30-linux.zip
+android-ndk-r30  android-ndk-r30-linux.zip
+
+                             ....               DISTRO 󰑃  Ubuntu 24.04.5 LTS (Noble Numbat) x86_64
+              .',:clooo:  .:looooo:.           │ ├ 󰑃  Linux 6.18.58.1-microsoft-standard-WSL2
+           .;looooooooc  .oooooooooo'          │ ├󰏖 󰑃  1713 (dpkg), 9 (snap)
+        .;looooool:,''.  :ooooooooooc          │ ├ 󰑃  109 days
+       ;looool;.         'oooooooooo,          │ └ 󰑃  bash 5.2.21
+      ;clool'             .cooooooc.  ,,       │ ├󰀻 󰑃  Adwaita [GTK2/3/4]
+         ...                ......  .:oo,      │ ├ 󰑃  Adwaita
+  .;clol:,.                        .loooo'     │ └ 󰑃  /dev/pts/2 9.6p1
+ :ooooooooo,                        'ooool     │ ├󰻠 󰑃  AMD Ryzen 7 5700X (16) @ 3.39 GHz
+'ooooooooooo.                        loooo.    │ ├󰻑 󰑃  NVIDIA GeForce RTX 3080 Ti
+'ooooooooool                         coooo.    │ ├󰍹 󰑃  3840x2160 @ 60 Hz
+ ,loooooooc.                        .loooo.    │ ├󰾆 󰑃  990.63 MiB / 7.72 GiB (13%)
+   .,;;;'.                          ;ooooc     │ ├󰓡 󰑃  0 B / 2.00 GiB (0%)
+       ...                         ,ooool.     │ ├󰅐 󰑃  1 hour, 46 mins
+    .cooooc.              ..',,'.  .cooo.                                              
+      ;ooooo:.           ;oooooooc.  :l.
+       .coooooc,..      coooooooooo.
+         .:ooooooolc:. .ooooooooooo'
+           .':loooooo;  ,oooooooooc
+               ..';::c'  .;loooo:'
+-bash: /home/ejor/.bashrc: line 160: syntax error near unexpected token `('
+-bash: /home/ejor/.bashrc: line 160: `alert() {'
+/home/ejor/workspace/ghidra_12.2_PUBLIC
+Ghidra OK
+ejor@Doom:~/mybash$ # --- 4. GPU / RAM audit. Do NOT install nvidia-utils in WSL ---
+free -h
+nproc
+ls -l /dev/dxg 2>/dev/null || echo "no /dev/dxg"
+
+if [ -x /usr/lib/wsl/lib/nvidia-smi ]; then
+  export PATH="/usr/lib/wsl/lib:$PATH"
+  nvidia-smi -L
+else
+  echo "nvidia-smi not found at /usr/lib/wsl/lib/nvidia-smi"
+fi
+
+sudo apt install -y vulkan-tools
+vulkaninfo --summary 2>&1 | head -40
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       985Mi       5.5Gi        24Mi       1.4Gi       6.8Gi
+Swap:          2.0Gi          0B       2.0Gi
+16
+crw-rw-rw- 1 root root 10, 258 Dec 22 02:44 /dev/dxg
+GPU 0: NVIDIA GeForce RTX 3080 Ti (UUID: GPU-78b10c10-62f3-0c15-bc23-37ec70bb5a0d)
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following packages were automatically installed and are no longer required:
+  libgl1-amber-dri libglapi-mesa
+Use 'sudo apt autoremove' to remove them.
+The following NEW packages will be installed:
+  vulkan-tools
+0 upgraded, 1 newly installed, 0 to remove and 23 not upgraded.
+Need to get 298 kB of archives.
+After this operation, 1609 kB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu noble/universe amd64 vulkan-tools amd64 1.3.275.0+dfsg1-1 [298 kB]
+Fetched 298 kB in 1s (561 kB/s)
+Selecting previously unselected package vulkan-tools.
+(Reading database ... 130063 files and directories currently installed.)
+Preparing to unpack .../vulkan-tools_1.3.275.0+dfsg1-1_amd64.deb ...
+Unpacking vulkan-tools (1.3.275.0+dfsg1-1) ...
+Setting up vulkan-tools (1.3.275.0+dfsg1-1) ...
+Processing triggers for man-db (2.12.0-4build2) ...
+'DISPLAY' environment variable not set... skipping surface info
+==========
+VULKANINFO
+==========
+
+Vulkan Instance Version: 1.3.275
+
+
+Instance Extensions: count = 24
+-------------------------------
+VK_EXT_acquire_drm_display             : extension revision 1
+VK_EXT_acquire_xlib_display            : extension revision 1
+VK_EXT_debug_report                    : extension revision 10
+VK_EXT_debug_utils                     : extension revision 2
+VK_EXT_direct_mode_display             : extension revision 1
+VK_EXT_display_surface_counter         : extension revision 1
+VK_EXT_headless_surface                : extension revision 1
+VK_EXT_surface_maintenance1            : extension revision 1
+VK_EXT_swapchain_colorspace            : extension revision 5
+VK_KHR_device_group_creation           : extension revision 1
+VK_KHR_display                         : extension revision 23
+VK_KHR_external_fence_capabilities     : extension revision 1
+VK_KHR_external_memory_capabilities    : extension revision 1
+VK_KHR_external_semaphore_capabilities : extension revision 1
+VK_KHR_get_display_properties2         : extension revision 1
+VK_KHR_get_physical_device_properties2 : extension revision 2
+VK_KHR_get_surface_capabilities2       : extension revision 1
+VK_KHR_portability_enumeration         : extension revision 1
+VK_KHR_surface                         : extension revision 25
+VK_KHR_surface_protected_capabilities  : extension revision 1
+VK_KHR_wayland_surface                 : extension revision 6
+VK_KHR_xcb_surface                     : extension revision 6
+VK_KHR_xlib_surface                    : extension revision 6
+VK_LUNARG_direct_driver_loading        : extension revision 1
+
+Instance Layers: count = 3
+--------------------------
+VK_LAYER_INTEL_nullhw       INTEL NULL HW                1.1.73   version 1
+VK_LAYER_MESA_device_select Linux device selection layer 1.4.303  version 1
+VK_LAYER_MESA_overlay       Mesa Overlay layer           1.4.303  version 1
+ejor@Doom:~/mybash$ nvidia-smi -L
+GPU 0: NVIDIA GeForce RTX 3080 Ti (UUID: GPU-78b10c10-62f3-0c15-bc23-37ec70bb5a0d)
+ejor@Doom:~/mybash$ cd ~
+ejor@Doom:~$ nano -w .bashrc
+ejor@Doom:~$ cd /mnt/workspace/colibri/c
+ejor@Doom:/mnt/workspace/colibri/c$ ./setup.sh
+🐦 colibrì — setup
+  gcc: 13 · 16 core
+  OpenMP: ok
+  building (ARCH=native)…
+  RAM: 8 GB   (more RAM = more cached experts = faster inference)
+
+ready. Next steps:
+  ./coli build           # already done
+  ./coli convert --model /path/on/NVMe/glm52_i4     # generate the int4 model (hours)
+  ./coli info  --model /path/on/NVMe/glm52_i4
+  ./coli chat  --model /path/on/NVMe/glm52_i4 --ram <GB>
+
+IMPORTANT: keep the model on fast storage (NVMe/ext4), never on /mnt/c or a network mount.
+ejor@Doom:/mnt/workspace/colibri/c$ make qwen36 CUDA=1
+gcc -O3 -march=native -fopenmp -pthread -Wall -Wextra -Wno-unused-parameter -Wno-misleading-indentation -Wno-unused-function  -MMD -MP -DCOLI_CUDA -c qwen36_tier.c -o qwen36_tier.o
+nvcc (set CUDA_HOME or NVCC) not found
+make: *** [Makefile:1178: backend_cuda.o] Error 1
+ejor@Doom:/mnt/workspace/colibri/c$
