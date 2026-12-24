@@ -1,0 +1,705 @@
+=============================================================================
+
+Here is the complete changelog of everything currently baked into your flashed **Oukitel P2 Plus 4G** (`g2502tmc_v1_gb_yj_a7_b`, Android 16 `BP2A.250605.031.A3`) ROM vs. stock, followed by runtime-only changes and what is still pending.
+
+## 1. Base & Partition Layout
+
+* **Modified EROFS partitions** (packed with `imgkit_scuti pack -t erofs --compress lz4`, `blocksize=4096`):
+* `product_a`: `1,727,430,656` bytes (was `1,704,591,360` with AVB footer / `1,672,589,312` pure EROFS)
+* `system_a`: `1,410,285,568` bytes, UUID preserved as `d0b04d5d-5c7a-53e7-96a2-4b7652745777` (was `1,819,189,248` / `1,785,040,896`)
+* `system_ext_a`: `856,616,960` bytes (was `707,665,920` / `694,333,440`)
+* `vendor_a`: `920,432,640` bytes (was `541,003,776` / `530,784,256`)
+
+
+* **Untouched partitions** (copied verbatim from `extracted/`):
+* `odm_dlkm_a` (`348,160`), `system_dlkm_a` (`8,069,120`), `vendor_dlkm_a` (`14,565,376`), `system_b` (`580,173,824`)
+* Empty B-slot partitions kept at `0`: `odm_dlkm_b`, `product_b`, `system_dlkm_b`, `system_ext_b`, `vendor_b`, `vendor_dlkm_b`
+
+
+* **`super/super_new.img`** (copied to `F:\_ejor\p2_plus\flash_out\super.img`):
+* Rebuilt with `lpmake`: `12,884,901,888` bytes, Metadata `10.2` (`1,384` bytes, max `65,536`), `3` slots, `--virtual-ab`, groups `main_a` and `main_b` max `9,661,579,264` each.
+
+
+
+## 2. Boot-Blocker Patches (Files Edited)
+
+### `vbmeta_a.img`, `vbmeta_system_a.img`, `vbmeta_vendor_a.img`
+
+* Copied from `src/` into `new/` (and staged in `F:\_ejor\p2_plus\flash_out\`); originals in `src/` were not modified.
+* **Exact edit**: Byte at offset **`0x7B`** changed from `0x00` → **`0x03`** (`Flags: 0` → `Flags: 3`, disabling both `dm-verity` hashtree and AVB verification).
+```bash
+printf '\x03' | dd of="new/$f" bs=1 seek=$((0x7b)) count=1 conv=notrunc status=none
+
+```
+
+
+* Verified via `avbtool info_image` (`Flags: 3` on all three; `Algorithm: SHA256_RSA2048` header kept).
+
+### `trees/vendor_a/vendor_a.fs/etc/fstab.emmc` and `fstab.mt6789`
+
+* Backups saved in `meta/orig_backups/fstab.emmc` and `meta/orig_backups/fstab.mt6789`.
+* Stripped flags using regex across all non-comment lines:
+* `avb_keys=...`, `avb=...`, `avb`
+* `fileencryption=...`, `keydirectory=...`, `inlinecrypt`, `encryptable=...`
+
+
+* **Exact line changes**:
+* `system` & `system_ext` (`erofs` & `ext4`): removed `avb=vbmeta_system,avb_keys=/avb/q-gsi.avbpubkey:/avb/r-gsi.avbpubkey:/avb/s-gsi.avbpubkey` → `wait,slotselect,logical,first_stage_mount`
+* `vendor`, `product`, `vendor_dlkm`, `odm_dlkm`, `system_dlkm` (`erofs` & `ext4`): removed `avb` → `wait,slotselect,logical,first_stage_mount`
+* `/dev/block/by-name/userdata` (`f2fs`):
+* Removed `inlinecrypt`, `keydirectory=/metadata/vold/metadata_encryption`, and `fileencryption=aes-256-xts:aes-256-cts:v2` (`fstab.emmc`) / `fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized` (`fstab.mt6789`).
+* Kept `noatime,nosuid,nodev,discard,noflush_merge,fsync_mode=nobarrier,reserve_root=134217,resgid=1065 wait,check,formattable,quota,latemount,resize,reservedsize=128m,checkpoint=fs,fsverity`.
+
+
+* `/dev/block/by-name/userdata` (`ext4`):
+* Removed `inlinecrypt`, `fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized`, and `keydirectory=/metadata/vold/metadata_encryption`.
+* Kept `noatime,nosuid,nodev,errors=panic wait,check,quota,latemount`.
+
+
+* `/devices/platform/soc/11240000.mmc*` and `/devices/platform/soc/soc:odm/11230000.msdc*`: removed `encryptable=userdata` → `voldmanaged=sdcard1:auto`.
+* `/dev/block/by-name/vbmeta_system`: removed `avb=vbmeta` → `first_stage_mount,nofail,slotselect`.
+
+
+
+## 3. Properties Changed
+
+### `trees/product_a/product_a.fs/etc/build.prop`
+
+* Backup saved in `meta/orig_backups/product_build.prop`.
+* **Exact edit**: Appended one line at the end of the file:
+```ini
+ro.setupwizard.mode=DISABLED
+
+```
+
+
+* No other `build.prop` properties were edited in the flashed image (`ro.product.locale=ru-RU` and `persist.sys.timezone=Europe/Moscow` are only planned for the next build).
+
+## 4. Apps Removed from the ROM (82 Directories Deleted)
+
+Deleted from `trees/` with `missing=0` and pruned from each partition's `fs_config` (originals backed up in `meta/orig_backups/`).
+
+* **`product_a`** (`trees/product_a/product_a.fs/`, **36 dirs**, 72 `fs_config` lines pruned):
+* `app/` (22): `CalculatorGoogle`, `CalendarGoogle`, `DeskClockGoogle`, `Drive`, `FindMyDevice`, `Gemini`, `Gmail2`, `GoogleLocationHistory`, `Keep`, `Maps`, `Meet`, `OukitelFotaApp`, `Photos`, `SpeechServicesByGoogle`, `SwitchAccess`, `Videos`, `YTMusic`, `YouTube`, `com.google.mainline.adservices`, `com.google.mainline.telemetry`, `phonemaster`, `talkback`
+* `priv-app/` (14): `AndroidAutoStub`, `AndroidSystemIntelligence`, `ConfigUpdater`, `FamilyLinkParentalControls`, `FilesGoogle`, `GoogleOneTimeInitializer`, `GooglePartnerSetup`, `GoogleRestore`, `OdadPrebuilt`, `PersonalSafety`, `PrivateComputeServices`, `SearchSelector`, `Turbo`, `Wellbeing`
+
+
+* **`system_a`** (`trees/system_a/system_a.fs/system/`, **28 dirs**, 146 `fs_config` lines pruned):
+* `app/` (20): `AW_FaceIdService_Phone`, `BasicDreams`, `BlockBlast`, `Collecter`, `EasterEgg`, `Flagship`, `FlashlightTool`, `GameCenter`, `GooglePrintRecommendationService`, `HTMLViewer`, `HxyFactoryTest`, `PrintSpooler`, `SearchCenter`, `TapPic`, `Traceur`, `facebook-appmanager`, `facebook`, `factoryTest`, `instagram`, `photosgo`
+* `priv-app/` (8): `BuiltInPrintService`, `DeviceDiagnostics`, `HxyNfcCards`, `LocalTransport`, `MonitorSDKStandalone`, `MusicFX`, `facebook-installer`, `facebook-services`
+
+
+* **`system_ext_a`** (`trees/system_ext_a/system_ext_a.fs/`, **18 dirs**, 39 `fs_config` lines pruned):
+* `app/` (12): `ATMWifiMeta`, `AlwaysOnDisplay`, `BatteryWarning`, `DebugLoggerUI`, `EngineerMode`, `GmsEEAType4cIntegrationExpress`, `HxySoundRecorder`, `MDMConfig`, `MDMLSample`, `MiraVision`, `SensorTest`, `YGPS`
+* `priv-app/` (6): `DuraSpeed`, `GoogleFeedback`, `Market`, `SetupWizard`, `VoiceCommand`, `VoiceUnlock`
+
+
+* **Intentionally kept** (despite appearing in your original `desired` removal diff):
+* `MtkDeskClock` (`com.android.deskclock`)
+* 3 `/apex` packages (`HealthConnectBackupRestoreGoogle`, `HealthConnectControllerGoogle`, `FederatedComputeGoogle`) to avoid breaking APEX mounting.
+
+
+
+## 5. Apps Added to the ROM (7 APKs in `product_a`)
+
+Copied from `F:\_ejor\p2_plus\` into `trees/product_a/product_a.fs/app/<Name>/<Name>.apk` (all dirs `0755`, all APKs `0644`, all verified with `compressed_.so=0` so no `lib/` extraction was needed):
+
+| Folder / APK in `/product/app/` | Source File | Size | Native `.so` |
+| --- | --- | --- | --- |
+| `Cromite/Cromite.apk` | `cromite_153.apk` | 308 MB | 7 |
+| `FlorisBoard/FlorisBoard.apk` | `dev.patrickgold.florisboard_117.apk` | 13 MB | 8 |
+| `FossifyContacts/FossifyContacts.apk` | `fossify.contacts_13.apk` | 8 MB | 4 |
+| `FossifyMessages/FossifyMessages.apk` | `fossify.messages_13.apk` | 6 MB | 4 |
+| `Lawnchair/Lawnchair.apk` | `lawnchair-16.apk` | 17 MB | 20 |
+| `FossifyFileManager/FossifyFileManager.apk` | `org.fossify.filemanager_17.apk` | 9 MB | 4 |
+| `FossifyPhone/FossifyPhone.apk` | `org.fossify.phone_22.apk` | 8 MB | 4 |
+
+* Matching `product_a.fs/app/<Name> 0 0 0755` and `product_a.fs/app/<Name>/<Name>.apk 0 0 0644` entries were appended to `trees/product_a/config/product_a.fs_fs_config`.
+* **Not baked in** (left in `F:\_ejor\p2_plus\`): `aurora_store.apk`, `com.resukisu.resukisu.apk`, `KernelSU_Next_...apk`, `shevery-v15.0.r1151-release.apk`, `Throne-2.1.1-arm64-v8a.apk`, `zindan.apk`.
+
+## 6. Packaging / Metadata Config Edits (Bootloop Fix)
+
+* `imgkit_scuti unpack` writes `<part>.fs/` and `/<part>\.fs` prefixes into `trees/<part>/config/<part>.fs_{fs_config,file_contexts}`, while `imgkit_scuti pack` packs relative to `/`.
+* On the first build, zero rules matched, leaving binaries like `/system/bin/sh` at `0644` with `Xattr size: 0` (instant 10-second bootloop).
+* **Exact fix**: generated normalized copies in `new/<part>_root.fs_config` and `new/<part>_root.file_contexts` for `vendor_a`, `system_ext_a`, `system_a`, and `product_a`:
+* `fs_config`: stripped leading `<part>.fs/` (turning `<part>.fs/ ` and `<part>.fs ` into `/ `).
+* `file_contexts`: removed `/<part>\.fs` and `/<part>.fs`.
+
+
+* Verified after repack: `/system/bin/sh` in `new/system_a.img` has `Uid: 0 Gid: 2000 Access: 0755/rwxr-xr-x` and `Xattr size: 48`.
+
+## 7. Runtime-Only Changes Applied Over `adb` (Not Baked Into `super.img`)
+
+* **Disabled (`pm disable-user --user 0`)**: `com.android.chrome`, `com.android.vending`, `com.google.android.apps.messaging`, `com.google.android.contacts`, `com.google.android.dialer`, `com.google.android.googlequicksearchbox`, `com.google.android.inputmethod.latin`.
+* **IME**: enabled and selected `dev.patrickgold.florisboard/.FlorisImeService`.
+* **Provisioning / FRP unlock flags** (fixed Settings blinking closed and mixed navbar):
+* `settings put secure secure_frp_mode 0`
+* `settings put global secure_frp_mode 0`
+* `settings put global device_provisioned 1`
+* `settings put secure user_setup_complete 1`
+* `settings put global user_setup_complete 1`
+* `settings put secure do_setup_complete 1`
+* `settings put secure setup_skipped 1`
+* `settings put secure onboarding_finish 1`
+* `settings put global do_setup_complete 1`
+* `settings put global setup_skipped 1`
+* `settings put global onboarding_finish 1`
+
+
+
+## 8. Not Done Yet (Planned Next)
+
+* **Full degoogle (Option 1)**: remove `GmsCore`, `GoogleServicesFramework`, `Phonesky`, `Chrome64`, `GoogleDialer`, `Messages`, `GoogleContacts`, `Velvet`, `LatinImeGoogle`, `AndroidDeveloperVerifier`, and `GmsConfigOverlay*` from `trees/` (while keeping core AOSP-in-Google-clothing like `WebViewGoogle64`, `packageinstaller`, `permissioncontroller`, `networkstack`, `documentsui`, `media.module`, etc.).
+* **Check `com.oukitel.phonemanager`**: still showed up in `pm list packages` (likely in an unexpected path).
+* **Bake locale/timezone** into `build.prop` (`ro.product.locale=ru-RU`, `persist.sys.timezone=Europe/Moscow`).
+* **Finalize `first-boot-init` script**: include the full FRP/provisioning flags above, `ru-RU`/`en-US`, Moscow timezone, gesture nav, `cmd role` defaults (Home/Dialer/SMS/Browser), and `settings put secure` cleanups.
+* **Pending decisions**: whether to bake `aurora_store.apk`, pursue microG (`services.jar` signature-spoofing patch), or replace `WebViewGoogle64` with Cromite `SystemWebView`.
+
+
+====================================================
+
+Ниже — точная сводка по среде, инструментам и граблям именно из нашей работы.
+
+### 1. Среда работы (два компьютера)
+
+* **Компьютер A (локальный)**: Windows, где открыт этот чат и лежат разрозненные дампы аудита (`C:\_ejor\P2_Plus\...`).
+* **Компьютер B (удалённый, через AnyDesk)**:
+* Хост: **Windows** + **WSL2** (виртуализация Hyper-V, ядро Linux внутри виртуального диска `/dev/sdd`, ext4, свободно ~934 ГБ; ~2.8 GiB ОЗУ + 1 GiB штатного swap).
+* Дистрибутив в WSL2: **Ubuntu 25.10 (`questing`)**.
+* Рабочий пользователь и каталог: запуск из-под `root` в **`/home/end/work_oukitel_p2/{src,extracted,trees,meta,new,super}`**.
+* Временный swap: добавлен файл `/swap_tmp` на **8 GiB** (итого **9 GiB** swap), чтобы `imgkit_scuti` не падал по OOM на `system_a`.
+* Внешний диск с APK и выходными образами для прошивки: **`F:\_ejor\p2_plus\`** (`/mnt/f/_ejor/p2_plus/` в WSL2).
+* Инструменты прошивки на стороне Windows: **`adb`**, **`fastboot` / `fastbootd`**, **`DFTPRO`**.
+
+
+
+---
+
+### 2. Инструменты и откуда они взяты
+
+Вся рабочая связка лежит в `/home/end/android-tools/bin` (симлинк в `/root/android-tools/bin`) и системных путях:
+
+**Установлено вручную / собрано из исходников или релизов (не из стандартного apt):**
+
+* **`imgkit_scuti` v1.2.7** — распаковка и сборка EROFS (и других образов).
+* **Rprop `aosp15_partition_tools`** (`lpdumps`, `lpmake`, `lpunpack`, `simg2img`, `img2simg`, `ext2simg`, `append2simg`, `lpadd`) — судя по `/home/end/partition_tools.tar.gz`, развёрнуто из архива.
+* **`avbtool`** — симлинк на `avbtool.py` (инспекция и проверка `vbmeta*_a.img`).
+* **`erofs-utils` (`mkfs.erofs` 1.9, `dump.erofs` 1.8.10)** — в `/home/end/erofs-utils` есть клонированное дерево исходников, а сам `mkfs.erofs` стоит в `/usr/local/bin/` и `/usr/bin/`. *(Точное разделение, какая именно версия ставилась через `apt`, а какая собиралась из `/home/end/erofs-utils`, в логах этой сессии не зафиксировано.)*
+* В `/home/end/` также лежат скачанные вручную `.deb`-пакеты совместимости `libncurses5_6.3-2ubuntu0.1_{amd64,i386}.deb` и `libtinfo5_6.3-2ubuntu0.1_{amd64,i386}.deb`.
+
+**Стандартные пакеты Ubuntu (обычно из `apt-get`):**
+
+* `e2fsprogs`, `f2fs-tools`, `android-sdk-libsparse-utils`, `busybox`, `lz4`, `zstd`, `file`, `binutils`, `adb`, `fastboot`, Python 3 (`python3`), `xxd`/`od`, `dd`.
+
+---
+
+### 3. Типовые quirks & lifehacks именно для этой прошивки и тулчейна
+
+1. **Несовпадение префиксов `imgkit_scuti` (главный баг, давший 10-секундный бутлуп)**
+* `imgkit_scuti unpack` записывает пути с префиксом `<part>.fs/` в `fs_config` и `/<part>\.fs` в `file_contexts`.
+* `imgkit_scuti pack` работает от корня `/` (`mount point: /`). Без стрипа префиксов ни одно правило не матчится: бинарники получают `0644` (неисполняемые) и `Xattr size: 0` (без SELinux-меток).
+* **Лайфхак**: всегда нормализовать оба файла в `new/<part>_root.{fs_config,file_contexts}` и перед `lpmake` проверять `dump.erofs --path=/system/bin/sh new/system_a.img` (должно быть `0755` и `Xattr size > 0`).
+
+
+2. **Прожорливость `imgkit_scuti pack` по памяти**
+* При 2.8 GiB RAM + 1 GiB (и даже 5 GiB) swap `imgkit_scuti` убивается OOM-киллером на `system_a`. С **8 GiB swap-файлом** (9 GiB всего) все 4 раздела собрались без проблем.
+
+
+3. **Ловушка сжатия EROFS в `imgkit_scuti`**
+* И `--compress lz4`, и `--compress lz4hc --compress-level 9` дали одинаковый размер `vendor_a` (`920,276,992` байт против стоковых `530,784,256`). Это нормально, пока сумма `main_a` укладывается в лимит `9,661,579,264` байт.
+
+
+4. **Пустые `etc/fs_config_{files,dirs}` на Android 16**
+* Внутри самой ФС (`system_a.fs/system/etc/fs_config_*` и `product_a.fs/etc/fs_config_*`) файлы оказались 0-байтными. Реальные конфиги — только те, что сгенерировал `imgkit_scuti unpack` в `trees/<part>/config/<part>.fs_fs_config`.
+
+
+5. **Редактировать только на ext4 внутри WSL, никогда на NTFS**
+* `/mnt/c` и `/mnt/f` — только для хранения исходных APK и готового `flash_out/super.img` (плюс чтобы не забивать диск `C:`).
+
+
+6. **Геометрия `super.img` и `lpdumps -d` trap**
+* `lpdumps -d` выводит `1048576` (выравнивание), а не `--metadata-size`. Правильно: `--metadata-size=65536 --metadata-slots=3 --virtual-ab`.
+* `src/super.img` — стандартный raw-образ (`gDla` по смещению `0x1000`), без 4 KB префикса. `system_b` (`580,173,824`) обязательно сохраняется как есть.
+
+
+7. **Разделение режимов `fastboot` vs `fastbootd`**
+* `vbmeta_a`, `vbmeta_system_a`, `vbmeta_vendor_a` шьются в обычном **bootloader** (`fastboot flash vbmeta_*`, НЕ `flash:raw`).
+* 12.8 ГБ `super.img` в bootloader падает с `sparse image write failure`, а в **`fastbootd`** (`fastboot reboot fastboot`) шьётся чисто.
+
+
+8. **Секретный нюанс PowerShell при `adb shell`**
+* В PowerShell одинарные кавычки с вложенными пустыми `""` внутри аргумента `adb shell '...'` рвутся с `no closing quote`. Рабочий способ — передавать команды через here-string: `@' ... '@ | adb shell`.
+
+
+9. **Несжатые `.so` внутри APK**
+* Все 7 добавленных FOSS-приложений проверены на `compressed_.so=0` — Android маппит библиотеки прямо из `/product/app/<Name>/<Name>.apk`, раскладывать `lib/arm64/` отдельно не нужно.
+
+
+10. **Таймштамп `2083` в `dump.erofs`**
+* Косметическая особенность детерминированной упаковки `imgkit_scuti`, на загрузку не влияет.
+
+
+
+---
+
+### 4. Про «provisioning APK»
+
+**Никакой provisioning APK мы не писали.**
+
+Мы обошлись без самодельного APK в три шага:
+
+1. Удалили `priv-app/SetupWizard` из `system_ext_a`.
+2. Дописали `ro.setupwizard.mode=DISABLED` в `trees/product_a/product_a.fs/etc/build.prop`.
+3. Уже после первого старта через `adb shell` выставили полный набор runtime-флагов завершения настройки и снятия FRP (`secure_frp_mode 0`, `device_provisioned 1`, `user_setup_complete 1`, `do_setup_complete 1`, `setup_skipped 1`, `onboarding_finish 1` в `secure` и `global`), после чего Настройки перестали моргать и закрываться.
+
+*(Если захочешь, чтобы эти флаги применялись автоматически после каждого вайпа без `adb`, можно действительно либо оформить их в крошечный `first-boot` APK, либо — если будешь пересобирать `super.img` — продумать отдельный механизм автоприменения при первом старте.)*
+
+=============================================================================================
+
+Here is the consolidated changelog of everything done to the Oukitel P2 Plus (`OUKITEL_P2_PLUS_EEA_V12_20260907`, Android 16 / API 36, `arm64-v8a`) ROM in `/home/end/work_oukitel_p2` across this session, including what is actually packed in the latest image vs. what was only staged or discussed.
+
+---
+
+### 1. Apps Removed
+
+* **Pre-bundled `AppManager`** (`trees/product_a/product_a.fs/app/AppManager`, `trees/product_a/product_a.fs/priv-app/AppManager`):
+* Deleted to fix the duplicate-installer issue.
+* Pruned 8 matching lines (`AppManager` / `muntashirakon`) from `new/product_a_root.file_contexts` (0 lines found in `product_a.fs_fs_config`).
+
+
+* **Google Search (`Velvet`) & Gboard (`LatinImeGoogle`)** (`trees/product_a/product_a.fs/app/LatinImeGoogle`, `priv-app/LatinImeGoogle`, `app/Velvet`, `priv-app/Velvet`):
+* Attempted removal and pruning of `LatinImeGoogle` / `Velvet` from `product_a.fs_fs_config` and `new/product_a_root.file_contexts`.
+* *Status check:* Both `Velvet` (`com.google.android.googlequicksearchbox`) and `LatinImeGoogle` (`com.google.android.inputmethod.latin`) were still reported on-device in your last `pm list packages -f` check before the cleanup, so double-check their actual folder names under `trees/product_a/product_a.fs/` and `trees/system_ext/system_ext.fs/` if they still appear.
+
+
+* **Not removed (intentionally kept for safety):**
+* `SearchLauncherQuickStep` (`/system_ext/priv-app/SearchLauncherQuickStep/SearchLauncherQuickStep.apk`, `com.android.launcher3`) — kept so recents/gestures don't break while diagnosing Lawnchair's Compose crash (`MotionDurationScale scale factor requested before recomposer loop start`).
+
+
+
+---
+
+### 2. Apps & Packages Added (Pre-bundled in `product_a.fs`)
+
+* **microG stack** (in `product_a.fs/priv-app/`):
+* `GmsCoreMG` (`/product/priv-app/GmsCoreMG/GmsCoreMG.apk`, `com.google.android.gms`)
+* `FakeStore` (`/product/priv-app/FakeStore/FakeStore.apk`, `com.android.vending`)
+* Added matching `priv-app` permission allowlists under `trees/product_a/product_a.fs/etc/permissions/`.
+
+
+* **Signature spoofing (`FakeGApps`):**
+* Source: `F:\_ejor\p2_plus\fakegapps.apk`
+* Staged at: `trees/product_a/product_a.fs/app/FakeGApps/FakeGApps.apk` (34,207 bytes, mode `0644`, dir `0755`).
+
+
+* **Custom `Provision.apk`:**
+* Prebuilt APK & keystore stored in `/home/end/work_oukitel_p2/build_provision/` (`Provision.apk`, `Provision.apk.idsig`, `provision.jks`).
+* Added its `priv-app` allowlist in `trees/product_a/product_a.fs/etc/permissions/`.
+* *Note:* No `DefaultActivity.java` source exists on disk in `/home/end/`, so the later Java edits proposed in `del3.sh` printed `Found DefaultActivity.java: NONE` and were **not** compiled into `Provision.apk`.
+
+
+* **Fossify Gallery:**
+* Source: `F:\_ejor\p2_plus\org.fossify.gallery_50.apk`
+* Staged at: `trees/product_a/product_a.fs/app/FossifyGallery/FossifyGallery.apk` (mode `0644`, dir `0755`).
+
+
+* **Other vanilla / FOSS apps integrated into the ROM** (from earlier setup):
+* `FlorisBoard` (`/product/app/FlorisBoard/FlorisBoard.apk`, `dev.patrickgold.florisboard`)
+* `Lawnchair` (`app.lawnchair`, 16.0.0)
+* `Cromite` (`org.bromite.cromite`)
+* `Fossify` suite (Phone, Contacts, Messages, File Manager, etc.)
+* `KernelSU-Next` (kernel/root stack in `vendor_boot` + manager)
+
+
+
+---
+
+### 3. Preloads, Scripts & Init Files Added
+
+#### A. `/product/etc/preloads/` (`trees/product_a/product_a.fs/etc/preloads/`)
+
+* **`florisboard_data.tar.gz`** (3,465 bytes, mode `0644`):
+* Collected from `/data/user/0/dev.patrickgold.florisboard` (excluding `cache` and `code_cache`).
+
+
+* **`kernelsu_adb.tar.gz`** (13,651,986 bytes, mode `0644`):
+* Collected from `/data/adb/` targeting `modules`, `ksu`, `lsp*`, `post-fs-data.d`, `service.d`, `boot-completed.d` (to skip live Unix domain sockets `0140000`).
+* **Excluded conflicting modules:** `modules/microg_no_sigspoof` and `modules/microg_installer_revived_again` (which had whiteout-masked `/product/priv-app/GmsCoreMG/GmsCoreMG.apk` via OverlayFS/Hybrid Mount and caused the stub icon + instant crash).
+* **Verified included modules:** `hybrid_mount`, `zygisk_lsposed`, `zygisksu`.
+
+
+* **`restore_preloads.sh`** (mode `0755`):
+* Restores `kernelsu_adb.tar.gz` into `/data/adb/` once (marker: `/data/adb/.ksu_preloads_restored`), removes any `microg_no_sigspoof` / `microg_installer_revived_again` dirs if present, fixes permissions (`chmod 700 /data/adb`, `chmod 755 /data/adb/modules`, `+x` on `*.sh`), runs `restorecon -RF /data/adb`, and sets `NEED_REBOOT=1`.
+* Waits up to 30 seconds for `/data/user/0/dev.patrickgold.florisboard` to exist (marker: `/data/adb/.floris_preloads_restored`), force-stops FlorisBoard, extracts `florisboard_data.tar.gz`, fixes ownership (`chown -R UID:GID`), and runs `restorecon -RF`.
+* If `NEED_REBOOT=1`, runs `sync` and `setprop sys.powerctl reboot` so KernelSU-Next loads restored modules on the next boot.
+
+
+* **`apply_foss_tuning.sh`** (mode `0755`, staged later as an alternative to recompiling `Provision.apk`):
+* Sets `android.app.role.HOME` to `app.lawnchair` and `android.app.role.DIALER` to `org.fossify.phone`.
+* Grants `RUN_IN_BACKGROUND`, `RUN_ANY_IN_BACKGROUND`, `WAKE_LOCK`, and `dumpsys deviceidle whitelist +<pkg>` for the Fossify/FOSS packages, `dev.patrickgold.florisboard`, `org.bromite.cromite`, `org.microg.gms.droidguard`, `com.google.android.gms`, `com.android.vending`, and `app.lawnchair`.
+* Grants `RUN_IN_BACKGROUND` and `RUN_ANY_IN_BACKGROUND` for WhatsApp, Telegram, Viber, Spotify, Maps, Yandex Browser, YouTube, and YouTube Music.
+* *Note:* Needs to be registered in `fs_config` / `file_contexts` and invoked from `restore_preloads.sh` before repacking if you want it executed automatically.
+
+
+
+#### B. `/product/etc/init/preloads_restore.rc` (`trees/product_a/product_a.fs/etc/init/preloads_restore.rc`, mode `0644`)
+
+```rc
+service preloads_restore /system/bin/sh /product/etc/preloads/restore_preloads.sh
+    user root
+    group root
+    seclabel u:r:su:s0
+    oneshot
+    disabled
+
+on property:sys.boot_completed=1
+    start preloads_restore
+
+```
+
+* *Observed behavior on boot:* `init.svc.preloads_restore` reported `stopped`, meaning `init` parsed and ran the service, though `/data/adb/modules/` was still empty after first boot (likely due to SELinux transition restrictions on `u:r:su:s0` or an early exit inside `restore_preloads.sh`).
+
+---
+
+### 4. Exact Metadata Edits (`fs_config` & `file_contexts`)
+
+#### `trees/product_a/config/product_a.fs_fs_config` — Added entries
+
+```text
+product_a.fs/etc/preloads 0 0 0755
+product_a.fs/etc/preloads/florisboard_data.tar.gz 0 0 0644
+product_a.fs/etc/preloads/kernelsu_adb.tar.gz 0 0 0644
+product_a.fs/etc/preloads/restore_preloads.sh 0 0 0755
+product_a.fs/app/FakeGApps 0 0 0755
+product_a.fs/app/FakeGApps/FakeGApps.apk 0 0 0644
+product_a.fs/app/FossifyGallery 0 0 0755
+product_a.fs/app/FossifyGallery/FossifyGallery.apk 0 0 0644
+product_a.fs/etc/init/preloads_restore.rc 0 0 0644
+
+```
+
+#### `new/product_a_root.file_contexts` — Added entries
+
+```text
+/product/etc/preloads u:object_r:system_file:s0
+/product/etc/preloads/florisboard_data\.tar\.gz u:object_r:system_file:s0
+/product/etc/preloads/kernelsu_adb\.tar\.gz u:object_r:system_file:s0
+/product/etc/preloads/restore_preloads\.sh u:object_r:system_file:s0
+/product/app/FakeGApps u:object_r:system_file:s0
+/product/app/FakeGApps/FakeGApps\.apk u:object_r:system_file:s0
+/product/app/FossifyGallery u:object_r:system_file:s0
+/product/app/FossifyGallery/FossifyGallery\.apk u:object_r:system_file:s0
+/product/etc/init/preloads_restore\.rc u:object_r:system_file:s0
+
+```
+
+*(Removed: 8 lines matching `AppManager` / `muntashirakon`.)*
+
+---
+
+### 5. Properties & System Settings Changed
+
+* **Applied by existing `Provision.apk` on first boot:**
+* `global device_provisioned = 1`
+* `secure user_setup_complete = 1`
+
+
+* **Desired/queued settings (NOT yet compiled into `Provision.apk` because `DefaultActivity.java` was missing):**
+* Animations & rendering: `window_animation_scale=0.5`, `transition_animation_scale=0.5`, `animator_duration_scale=0.5`, `debug.hwui.renderer=skiagl`, `disable_hw_overlays=1`
+* Refresh rate: `peak_refresh_rate=60.0`, `min_refresh_rate=60.0`, `user_refresh_rate=60`
+* Power/standby/blurs: `app_standby_enabled=1`, `adaptive_battery_management_enabled=0`, `always_finish_activities=0`, `doze_always_on=0`, `cached_apps_freezer=enabled`, `accessibility_reduce_transparency=1`, `disable_window_blurs=1`, `network_recommendations_enabled=0`, `network_scoring_ui_enabled=0`, `wifi_power_save=1`, `ble_scan_always_enabled=0`, `sem_enhanced_cpu_responsiveness=1`, `app_restriction_enabled=true`, `automatic_power_save_mode=0`, `low_power=0`, `dynamic_power_savings_enabled=0`
+* Haptics/sounds: `haptic_feedback_enabled=0`, `sound_effects_enabled=0`, `charging_vibration_enabled=0`, `charging_sounds_enabled=0`
+* Location: `location_providers_allowed=network,wifi`
+* zRAM tuning (`lz4`, 2 GB `/sys/block/zram0`) — needs an `init` `.rc` or KernelSU `service.d` script, not an APK.
+
+
+
+---
+
+### 6. Build & Flash Pipeline Used
+
+* **Pack `product_a.img` (EROFS, lz4):**
+* `imgkit_scuti pack -t erofs -s trees/product_a/product_a.fs -o new/product_a.img --file-contexts new/product_a_root.file_contexts --fs-config new/product_a_root.fs_config --compress lz4 -l 1`
+* Latest packed size: **1,865,379,840 bytes** (`super/super_new.img` = 12G, staged at `/mnt/f/_ejor/p2_plus/flash_out/super.img`).
+
+
+* **Super assembly (`lpmake`):**
+* `--metadata-size=65536 --super-name=super --metadata-slots=3 --virtual-ab --device=super:12884901888 --group=main_a:9661579264 --group=main_b:9661579264`
+* Partition sizes in latest build: `odm_dlkm_a` 348,160 | `product_a` 1,865,379,840 | `system_a` 1,410,301,952 | `system_dlkm_a` 8,069,120 | `system_ext_a` 856,616,960 | `vendor_a` 920,432,640 | `vendor_dlkm_a` 14,565,376 | `system_b` 580,173,824.
+
+
+* **Flash command:**
+* `adb reboot fastboot ; fastboot --set-active=a ; fastboot flash --disable-verity --disable-verification super "F:\_ejor\p2_plus\flash_out\super.img" ; fastboot erase userdata ; fastboot reboot`
+
+
+
+---
+
+### 7. Open Issues Remaining
+
+1. **Lawnchair 16.0.0 crash** (`java.lang.IllegalStateException: MotionDurationScale scale factor requested before recomposer loop start` with `isRecentsEnabled: false` on API 36).
+2. **Launcher chooser on first boot** (both `SearchLauncherQuickStep` and `Lawnchair` handle `HOME`, and `ROLE_HOME` isn't locked yet).
+3. **`preloads_restore.rc` didn't populate `/data/adb/modules/`** on first boot (needs a `dmesg` check without PowerShell quote mangling or moving the trigger to KernelSU's `service.d`).
+4. **Google (`Velvet`) & Gboard (`LatinImeGoogle`)** may still be present under another path/overlay if not deleted from the actual tree.
+
+
+
+============================================================================================================
+I will now generate a comprehensive Markdown summary of all ROM modifications, removals, additions, file edits, and current open issues recorded in your session context so you have a single reference sheet.
++++++++
+# Oukitel P2 (Android 16) ROM Modification Changelog
+
+This document compiles all confirmed changes, removals, additions, backups, and unresolved issues from the session logs provided.
+
+> **Note:** Earlier edits performed prior to the excerpt pasted in `PUTC.txt` (such as the initial `firstboot_setup.sh` script creation, its `.rc` init service, FlorisBoard/Fossify installation, or prior `services.jar` revert) were referenced in the log but their exact file diffs were not included in the pasted text. Only explicitly verified facts from the session are listed as confirmed below.
+
+---
+
+## 1. Removed Stock Apps (`trees/product_a/product_a.fs`)
+
+Removed via `shutil.rmtree(...)` in Python:
+
+| Relative Path Removed | Notes |
+| :--- | :--- |
+| `app/Chrome64` | Stock Chrome browser |
+| `priv-app/Phonesky` | Stock Google Play Store |
+| `priv-app/GoogleDialer` | Stock Google Dialer |
+| `priv-app/Messages` | Stock Google Messages |
+| `app/GoogleContacts` | Stock Google Contacts |
+
+---
+
+## 2. Added Apps (`trees/product_a/product_a.fs/app/`)
+
+Each directory was created with mode `0o755`, populated from `/mnt/f/_ejor/p2_plus/`, and registered in `product_a.fs_fs_config`:
+
+| App Folder Name | Source APK Path | Size | Native Libs (`.so`) | Compressed `.so` |
+| :--- | :--- | :--- | :--- | :--- |
+| `CromiteWebView` | `/mnt/f/_ejor/p2_plus/arm64_SystemWebView.apk` | 291 MB | 4 | 0 |
+| `AuroraStore` | `/mnt/f/_ejor/p2_plus/AuroraStore-preload-4.8.6.apk` | 9 MB | 4 | 0 |
+| `GmsCore` | `/mnt/f/_ejor/p2_plus/com.google.android.gms-252432036.apk` | 103 MB | 24 | 24 |
+| `GsfProxy` | `/mnt/f/_ejor/p2_plus/GsfProxy.apk` | 0 MB | 0 | 0 |
+| `FakeStore` | `/mnt/f/_ejor/p2_plus/com.android.vending-84022636.apk` | 4 MB | 0 | 0 |
+
+*Also noted as present on-device from earlier steps (via screenshot mention):*
+* **Aurora Store**
+* **Cromite**
+* **FlorisBoard**
+* **Fossify** apps
+
+---
+
+## 3. Edited / Updated Configuration & Image Files
+
+### Files Modified in Build Tree
+* `trees/product_a/config/product_a.fs_fs_config` вЂ” Updated with entries for the 5 newly added apps (`CromiteWebView`, `AuroraStore`, `GmsCore`, `GsfProxy`, `FakeStore`).
+
+### Backups Created (No Net ROM Edit Applied)
+Stored in `meta/orig_backups/settings_patch/` with `--preserve=mode,timestamps`:
+* `SettingsProviderResOverlay.apk` (from `trees/vendor_a/vendor_a.fs/overlay/SettingsProviderResOverlay/SettingsProviderResOverlay.apk`)
+* `MtkSettingsProvider.apk` (from `trees/system_ext_a/system_ext_a.fs/priv-app/MtkSettingsProvider/MtkSettingsProvider.apk`)
+
+### Attempted Edits (Not Applied / Failed Build)
+* Decompiled `MtkSettingsProvider.apk` to `/tmp/mtk_sp_dec`.
+* Attempted to flip `def_device_provisioned`, `def_user_setup_complete`, and `def_install_non_market_apps` to `true` in `/tmp/mtk_sp_dec/res/values/bools.xml` (all printed `true -> true` during the script run).
+* `apktool b` failed with: `java.lang.IllegalArgumentException: dexVersion must be within [0, 999]`.
+* `/tmp/MtkSettingsProvider_new.apk` was **not** created and **not** copied into `trees/system_ext_a/`. The stock signed `MtkSettingsProvider.apk` remains untouched.
+
+### Prior Reverts Mentioned
+* `services.jar` вЂ” Previously reverted back to original stock to restore a working boot.
+
+---
+
+## 4. Repacked Images & `lpmake` Output
+
+Partitions packed as **EROFS** (`block size: 4096`, `compress algorithm: lz4`, `mount point: /`):
+* `new/product_a.img` (using `new/product_a_root.file_contexts` & `new/product_a_root.fs_config`)
+* `new/system_a.img` (using `new/system_a_root.file_contexts` & `new/system_a_root.fs_config`)
+
+`super.img` output path: `/mnt/f/_ejor/p2_plus/flash_out/super.img` (`12G`).
+
+Partition sizes reported by `lpmake`:
+* `odm_dlkm_a`: `348160` bytes
+* `product_a`: `1731960832` bytes
+* `system_a`: `1410293760` bytes
+* `system_dlkm_a`: `8069120` bytes
+* `system_ext_a`: `856616960` bytes
+* `vendor_a`: `920432640` bytes
+* `vendor_dlkm_a`: `14565376` bytes
+* `system_b`: `580173824` bytes
+
+---
+
+## 5. Properties & Runtime Settings Status
+
+### Confirmed Live Values on Device (After Clean Boot, Before ADB Workaround)
+* `sys.boot_completed` = `1`
+* `global device_provisioned` = `0`
+* `secure user_setup_complete` = `0`
+* `secure secure_frp_mode` = `null`
+* Symptom in `logcat`: `SettingsHomepageActivity: Device is not provisioned, exiting Settings`
+
+### Manual ADB Workaround Currently Required After Wipe
+```sh
+settings put secure secure_frp_mode 0
+settings put global secure_frp_mode 0
+settings put global device_provisioned 1
+settings put secure user_setup_complete 1
+settings put global user_setup_complete 1
+settings put secure do_setup_complete 1
+settings put secure setup_skipped 1
+settings put secure onboarding_finish 1
+settings put global do_setup_complete 1
+settings put global setup_skipped 1
+settings put global onboarding_finish 1
+```
+
+### Build-Time Property Changes
+* **None** confirmed as applied yet in this session log (`ro.frp.pst` and `persist.sys.def_launcher` were only proposed, not yet edited in `prop.default` / `build.prop`).
+
+---
+
+## 6. Open Issues Still to Solve
+
+1. **Autonomous provisioning without PC:** `firstboot_setup.sh` never ran/completed (no logcat entries), likely blocked by SELinux/domain restrictions under `u:r:init:s0`.
+2. **Launcher picker on first boot:** Default `HOME` activity is not set automatically after factory reset.
+3. **FRP / `ro.frp.pst` handling:** Not yet verified or modified in `build.prop` / `prop.default`.
++++++++
+I have compiled the full changelog into `oukitel_p2_rom_changelog.md`, separating confirmed edits from backups, failed attempts, and open items. If you have the earlier `firstboot_setup.sh`, `.rc` file, or `build.prop` diffs on hand, paste them in and I can merge them into this document so it's 100% complete.
+===========================================================================================
+
+Thread B — Oukitel P2 Plus ROM modification (the real project)
+Working dir: /home/end/work_oukitel_p2, "Plan Б (Хардкор)".
+
+B1. WSL tooling fixes
+From CONFIG NOT FOUND.txt:
+
+apt-get update failing due to stale linuxuprising/java PPA (no Release for noble) → fix by disabling the PPA file or add-apt-repository --remove
+
+sdkmanager is deprecated → replaced by android sdk install <pkg>; --licenses no longer needed
+
+The CONFIG NOT FOUND message is from your own shell prompt, not from apt/sdk — need to check ~/.bashrc
+
+B2. State picked up from the Gemini transcript
+apktool 2.10.0 installed at /usr/local/bin/apktool (wrapper around /root/tools/apktool.jar)
+
+Tree scan found:
+
+trees/product_a/product_a.fs/app/WebViewGoogle64/WebViewGoogle64.apk
+
+trees/system_a/system_a.fs/system/lib64/libwebviewchromium_{plat_support,loader}.so
+
+trees/system_a/system_a.fs/system/framework/services.jar + framework-res.apk
+
+framework-res.apk decoded → config_webview_packages.xml = <webviewprovider availableByDefault="true" description="Android WebView" packageName="com.android.webview" />
+
+services.jar decoded → 3 dex (classes.dex 10.3 MB, classes2.dex 9.4 MB, classes3.dex 2.4 MB) plus many .uau feature-flag files and _compat_config.xml
+
+arm64_SystemWebView.apk package = com.android.webview ✓ matches config
+
+Signature spoofing patch applied to smali_classes2/com/android/server/pm/permission/PermissionManagerServiceImpl.smali:
+
+Target method: shouldGrantPermissionBySignature(AndroidPackage, Permission)Z (line ~18601)
+
+Injected early-return true (0x1) when Permission.getName() equals android.permission.FAKE_PACKAGE_SIGNATURE
+
+Applied via a Python script that asserted the method header and that the patch wasn't already present
+
+services_new.jar rebuilt with apktool b -f → 22 MB, dex all Stored (0%) (important for system_server), copied over trees/system_a/.../services.jar
+
+product_a.fs/etc/build.prop updated: ro.product.locale=ru-RU, persist.sys.locale=ru-RU, persist.sys.timezone=Europe/Moscow
+
+APK copy script was cut off at dst_dir.chmod(0o755) / dst_apk — unknown whether all 5 APKs landed
+
+Package-name probe returned pkg=? for all APKs because --no-res skips manifest decoding
+
+B3. "Picking up" — verification block I sent
+Asked you to run (not yet answered in session):
+
+ls -lh trees/product_a/product_a.fs/app/{CromiteWebView,AuroraStore,GmsCore,GsfProxy,FakeStore}/
+
+grep -E 'locale|timezone' trees/product_a/product_a.fs/etc/build.prop
+
+Real package names via aapt2 dump badging (fallback apktool d full)
+
+grep -nE 'CromiteWebView|AuroraStore|GmsCore|GsfProxy|FakeStore|WebViewGoogle64' trees/product_a/config/product_a.fs_fs_config
+
+Flagged a WebView conflict risk: WebViewGoogle64.apk is probably com.google.android.webview, while the config only allows com.android.webview — need to decide which one wins.
+
+B4. First-boot provisioning (after "nono that is old shit")
+Three-layer plan:
+
+preferred-apps.xml at trees/product_a/product_a.fs/etc/preferred-apps/preferred-apps.xml — sets HOME/DIALER/SMS/BROWSER roles (Lawnchair, Fossify Phone, Fossify Messages, Cromite — exact packageNames still to verify)
+
+Provision.apk — minimal privileged app whose DefaultActivity.onCreate sets:
+
+DEVICE_PROVISIONED=1, user_setup_complete=1
+
+ENABLED_INPUT_METHODS / DEFAULT_INPUT_METHOD = dev.patrickgold.florisboard/.FlorisImeService
+
+navigation_mode=2 (gestures)
+
+then disables itself
+
+Manifest declares HOME + SETUP_WIZARD intent filters
+
+Build path: javac → d8 → aapt2 link → zipalign → apksigner (full aapt2 block offered on request)
+
+privapp-permissions-provision.xml in etc/permissions/ whitelisting WRITE_SECURE_SETTINGS
+
+Added product_a.fs_fs_config entries (priv-app/Provision, etc/preferred-apps, etc/permissions/privapp-permissions-provision.xml)
+
+Alternative offered: init.rc + shell script using settings put on first boot (avoids compiling anything)
+
+Open asks: (1) verification output, (2) real packageNames, (3) Provision.apk vs init.rc
+
+B5. Contacts sync on microG
+Two paths:
+
+DAVx⁵ (at.bitfire.davdroid) — the recommended, stable route. CardDAV via https://www.google.com/calendar/dav/, Google app password, per-user setup; can live in app/ or priv-app/ (with permission whitelist optional)
+
+Experimental GoogleContactsSyncAdapter.apk (com.google.android.syncadapters.contacts) — priv-app/ only, privapp-permissions-google-contacts-sync.xml whitelist (READ_CONTACTS, WRITE_CONTACTS, GET_ACCOUNTS, AUTHENTICATE_ACCOUNTS, MANAGE_ACCOUNTS, USE_CREDENTIALS); may depend on the FAKE_PACKAGE_SIGNATURE patch already applied; fragile across Google API changes
+
+Asked for full .apk list in trees/ to finalize fs_config lines
+
+B6. X (Twitter) .apkm embedding as system app
+.apkm is a ZIP of split APKs — can't drop as one file
+
+Method 1 (test): adb install-multiple base.apk split_config.arm64_v8a.apk split_config.xxhdpi.apk split_config.en.apk
+
+Method 2 (chosen): embed as system app:
+
+Extract .apkm (rename to .zip)
+Pick splits for the device: arm64_v8a, xxhdpi, en
+trees/product_a/product_a.fs/app/X/ — put base.apk renamed to X.apk (dir name must equal APK name), plus split_config.*.apk keeping their names
+fs_config entries: dir 0755, each APK 0644 (uid/gid 0)
+SELinux u:object_r:system_file:s0 (auto-applied via path)
+No priv-app needed — X declares no signature|privileged permissions
+Repack product_a.img (EROFS) → super.img (lpmake)
+Alternative to validate before repack: PrivApp Systemizer (Modern) Magisk module (handles split APKs systemlessly)
+
+Pending / open items at session end
+Verify the 5-APK copy into product_a.fs/app/* actually completed (the script was truncated)
+
+Real package names for Lawnchair, Fossify Phone/Messages, Cromite, FlorisBoard, GmsCore, GsfProxy, FakeStore, AuroraStore — needed for preferred-apps.xml, DefaultActivity.java, and fs_config
+
+product_a.fs_fs_config format — need one existing app-dir entry to mirror exactly
+
+WebView resolution decision: keep or remove WebViewGoogle64/
+
+Provision.apk vs init.rc choice
+
+x .apkm splits extraction and placement into app/X/
+
+Repack product_a.img + super.img (not yet done)
+
+Flash + smoke-test WebView provider, FAKE_PACKAGE_SIGNATURE grant, provisioning, default apps
+============================================================================
+
+
+
+
+
+
+
+
