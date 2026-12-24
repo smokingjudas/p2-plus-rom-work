@@ -1,0 +1,509 @@
+Microsoft Windows [Version 10.0.19045.6456]
+Microsoft Windows [Version 10.0.19045.6456]
+(c) Корпорация Майкрософт (Microsoft Corporation). Все права защищены.
+
+acer@DESKTOP-39I9LT1 C:\Users\Acer>adb shell
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+P2_Plus:/ $ getprop 124 grep unlock
+getprop: Max 2 arguments (see "getprop --help")
+255|P2_Plus:/ $ reboot bootloader
+
+acer@DESKTOP-39I9LT1 C:\Users\Acer>fastboot flashing unlock
+OKAY [  5.100s]
+Finished. Total time: 5.106s
+
+acer@DESKTOP-39I9LT1 C:\Users\Acer>fastboot flashing unlock
+OKAY [  5.100s]
+Finished. Total time: 5.101s
+
+acer@DESKTOP-39I9LT1 C:\Users\Acer>fastboot flashing unlock
+FAILED (remote: 'Prohibit unlock operation
+')
+fastboot: error: Command failed
+
+acer@DESKTOP-39I9LT1 C:\Users\Acer>fastboot flashing unlock
+FAILED (remote: 'Prohibit unlock operation
+')
+fastboot: error: Command failed
+
+acer@DESKTOP-39I9LT1 C:\Users\Acer>fastboot flashing unlock
+FAILED (remote: 'Prohibit unlock operation
+')
+fastboot: error: Command failed
+
+acer@DESKTOP-39I9LT1 C:\Users\Acer>
+acer@DESKTOP-39I9LT1 C:\Users\Acer>fastboot flashing unlock
+FAILED (remote: 'Prohibit unlock operation
+')
+fastboot: error: Command failed
+
+acer@DESKTOP-39I9LT1 C:\Users\Acer>fastboot reboot
+Rebooting                                          OKAY [  0.002s]
+Finished. Total time: 0.004s
+
+acer@DESKTOP-39I9LT1 C:\Users\Acer>adb kill-server
+
+acer@DESKTOP-39I9LT1 C:\Users\Acer>adb reboot bootloader
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+
+acer@DESKTOP-39I9LT1 C:\Users\Acer>fastboot flashing unlockl
+< waiting for any device >
+^C
+acer@DESKTOP-39I9LT1 C:\Users\Acer>fastboot flashing unlock
+< waiting for any device >
+(bootloader) Start unlock flow
+
+OKAY [  4.721s]
+Finished. Total time: 4.722s
+
+acer@DESKTOP-39I9LT1 C:\Users\Acer>fastboot flashing unlock
+OKAY [  5.100s]
+Finished. Total time: 5.101s
+
+acer@DESKTOP-39I9LT1 C:\Users\Acer>fastboot getvar unlocked
+unlocked: yes
+Finished. Total time: 0.002s
+
+acer@DESKTOP-39I9LT1 C:\Users\Acer>fastboot flash init_boot f:\_ejor\p2_plus\kernelsu_next_patched_20261215_193622_init_
+boot.img
+Sending 'init_boot_a' (8192 KB)                    OKAY [  0.298s]
+Writing 'init_boot_a'                              OKAY [  0.018s]
+Finished. Total time: 0.377s
+
+acer@DESKTOP-39I9LT1 C:\Users\Acer>f:
+
+acer@DESKTOP-39I9LT1 F:\>d _ejor
+"d" не является внутренней или внешней
+командой, исполняемой программой или пакетным файлом.
+
+acer@DESKTOP-39I9LT1 F:\>cd _ejor
+
+acer@DESKTOP-39I9LT1 F:\_ejor>cd p2_plus
+
+acer@DESKTOP-39I9LT1 F:\_ejor\p2_plus>dir
+ Том в устройстве F имеет метку EXTERNAL_USB
+ Серийный номер тома: 94A2-DFF5
+
+ Содержимое папки F:\_ejor\p2_plus
+
+22.12.2026  00:32    <DIR>          .
+22.12.2026  00:32    <DIR>          ..
+16.12.2026  23:47       305 322 500 Android System WebView_com.android.webview_153.0.8010.37_801003701.apk
+19.12.2026  02:47    <DIR>          apk
+18.12.2026  08:18        28 270 163 App Manager_io.github.muntashirakon.AppManager_4.1.1_451.apk
+11.12.2026  23:46           447 715 audit.7z
+11.12.2026  23:38             2 272 audit.sh
+16.12.2026  00:14    <DIR>          audit_1_udalili_programmi
+12.12.2026  02:36           664 515 audit_1_udalili_programmi.7z
+16.12.2026  00:14    <DIR>          audit_before_all
+13.12.2026  00:38           411 078 audit_before_all.7z
+12.12.2026  03:17         9 950 822 Aurora Store_com.aurora.store_4.8.5_77.apk
+16.12.2026  23:51        10 003 972 Aurora Store_com.aurora.store_4.8.6-preload_78.apk
+12.12.2026  01:29               376 b1.txt
+12.12.2026  01:30               355 b2.txt
+12.12.2026  01:30               429 b3.txt
+12.12.2026  01:30               469 b4.txt
+12.12.2026  01:31               584 b5.txt
+12.12.2026  01:31               375 b6.txt
+12.12.2026  01:31               304 b7.txt
+12.12.2026  01:31               149 b8.txt
+12.12.2026  01:32               110 b9.txt
+16.12.2026  00:14    <DIR>          backups
+06.12.2026  03:05        45 572 605 BakaSU PR_com.resukisu.resukisu.pr699_v4.2.0-rc3_35318.apk
+16.12.2026  01:51           108 799 bash in work_oukitel_p2.txt
+16.12.2026  01:52            20 968 bash in work_oukitel_p2.zip
+12.12.2026  01:55             3 659 batch_20261212_015446.log
+12.12.2026  01:57             3 617 batch_20261212_015643.log
+12.12.2026  01:57             1 587 batch_20261212_015754.log
+12.12.2026  01:59             3 764 batch_20261212_015848.log
+12.12.2026  01:17             3 941 causes.txt
+18.12.2026  08:17        79 031 654 com.reddit.frontpage_2026.50.0-2650001_3arch_6dpi_23lang_6463e123ef517db5d56b9e1fe4e
+1a054_apkmirror.com.apkm
+18.12.2026  06:41       129 871 330 com.twitter.android_12.52.0-prod.01-312520001_2arch_6dpi_24lang_22ec059e130cbf51c212
+2405016b773d_apkmirror.com.apkm
+12.12.2026  01:17             4 051 crash1.txt
+12.12.2026  00:45       323 809 949 Cromite_org.cromite.cromite_153.0.8010.37_801003702.apk
+12.12.2026  01:32             2 720 debloating_9step.7z
+21.12.2026  05:24    <DIR>          diag
+12.12.2026  02:14         1 109 101 diet.png
+16.12.2026  08:35    <DIR>          download_agent
+16.12.2026  08:28           376 636 download_agent.zip
+12.12.2026  01:11           518 845 errors_2.txt
+19.12.2026  02:39               591 EXTERNAL_USB (F) - Ярлык.lnk
+19.12.2026  03:12            34 207 FakeGapps_inc.whew.android.fakegapps_6.6_13.apk
+12.12.2026  01:04               508 fix_1.sh
+21.12.2026  06:10    <DIR>          flash_out
+12.12.2026  00:48        14 143 390 FlorisBoard_dev.patrickgold.florisboard_0.5.2_117.apk
+11.12.2026  23:31     4 218 317 953 g2502tmc_v1_gb_yj_a7_b(P2 Plus)2026_12_11_23_14_28.zip
+15.12.2026  22:47                 0 gnirehtet-rust-win64-v2.5.1.zip
+18.12.2026  08:15        69 536 902 Happ_su.happ.proxyutility_4.13.0_1773.apk
+12.12.2026  00:49               824 install-apk.cmd
+21.11.2026  09:27        17 886 479 KernelSU-Next_waqnwn.fkchdg.tsjldc_v3.4.2-200-g32e25d58-spoofed_33555.apk
+15.12.2026  22:36         8 388 608 kernelsu_next_patched_20261215_193622_init_boot.img
+20.12.2026  00:49             3 222 Lawnchair bug report 2026-12-20_05-45-39.txt
+12.12.2026  00:49        18 028 608 Lawnchair_app.lawnchair_16.0.0 (181f1c1)_16000000.apk
+19.12.2026  09:23           474 404 linux.txt
+19.12.2026  02:33         6 155 062 LSPosed-v2.2.3-7982-release.zip
+16.12.2026  23:49            21 872 microG Services Framework Proxy_com.google.android.gsf_v0.1.0_8.apk
+19.12.2026  02:39       104 753 276 microG-nosigspoof-systemless.zip
+19.12.2026  02:19           331 880 microg_installer_revived_again-v1.1.6.zip
+12.12.2026  00:55            10 793 pkgs_before_wave1.txt
+19.12.2026  03:28    <DIR>          preloads
+12.12.2026  01:58             2 240 removed.log
+12.12.2026  01:15               542 rollback.ps1
+12.12.2026  01:54             5 081 safe_batch.ps1
+13.12.2026  00:47            63 958 shell_walkert.txt
+12.12.2026  03:53        10 773 607 Shevery_com.hamondev.shevery_15.0.r1151_1151.apk
+16.12.2026  00:14    <DIR>          snapshot-2026-12-13
+13.12.2026  00:38           724 614 snapshot-2026-12-13.7z
+12.12.2026  22:19           975 494 Throne-backup-20261212-221819.thrbackup
+18.12.2026  08:16        43 504 768 Throne_com.nb4a.throne_2.1.2_116999.apk
+12.12.2026  01:24             3 270 udalenie_bezopasnee.ps1
+12.12.2026  00:43             1 163 wave1.cmd
+12.12.2026  00:43             3 515 wave1.txt
+12.12.2026  00:55             4 142 wave1_20261212.log
+12.12.2026  01:01           796 803 Windows PowerShell.txt
+19.12.2026  09:23           502 241 windows_.txt
+21.12.2026  00:54    <DIR>          wv_restore
+12.12.2026  03:18         2 633 545 Zindan_net.typeblog.shelter_1.6.0_269.apk
+Microsoft Windows [Version 10.0.19045.6456]
+(c) Корпорация Майкрософт (Microsoft Corporation). Все права защищены.
+
+acer@DESKTOP-39I9LT1 C:\Users\Acer>f:
+
+acer@DESKTOP-39I9LT1 F:\>cd _ejor\p2_plus\flash_out
+
+acer@DESKTOP-39I9LT1 F:\_ejor\p2_plus\flash_out>fastboot flash vbmeta_a vbmeta_a.img
+Sending 'vbmeta_a' (8192 KB)                       OKAY [  0.289s]
+Writing 'vbmeta_a'                                 OKAY [  0.017s]
+Finished. Total time: 0.367s
+
+acer@DESKTOP-39I9LT1 F:\_ejor\p2_plus\flash_out>fastboot flash vbmeta_system_a vbmeta_system_a.img
+Sending 'vbmeta_system_a' (8192 KB)                OKAY [  0.330s]
+Writing 'vbmeta_system_a'                          OKAY [  0.017s]
+Finished. Total time: 0.438s
+
+acer@DESKTOP-39I9LT1 F:\_ejor\p2_plus\flash_out>fastboot flash vbmeta_vendor_a vbmeta_vendor_a.img
+Sending 'vbmeta_vendor_a' (8192 KB)                OKAY [  0.290s]
+Writing 'vbmeta_vendor_a'                          OKAY [  0.017s]
+Finished. Total time: 0.371s
+
+acer@DESKTOP-39I9LT1 F:\_ejor\p2_plus\flash_out>fastboot --set-active=a\
+Slot a\ does not exist. supported slots are:
+a
+b
+
+acer@DESKTOP-39I9LT1 F:\_ejor\p2_plus\flash_out>fastboot --set-active=a
+Setting current slot to 'a'                        OKAY [  0.003s]
+Finished. Total time: 0.007s
+
+acer@DESKTOP-39I9LT1 F:\_ejor\p2_plus\flash_out>fastboot erase userdata
+******** Did you mean to fastboot format this f2fs partition?
+Erasing 'userdata'                                 OKAY [  0.946s]
+Finished. Total time: 0.954s
+
+acer@DESKTOP-39I9LT1 F:\_ejor\p2_plus\flash_out>fastboot reboot
+Rebooting                                          OKAY [  0.002s]
+Finished. Total time: 0.004s
+
+acer@DESKTOP-39I9LT1 F:\_ejor\p2_plus\flash_out>adb wit-for-device shell uname -a
+adb: usage: unknown command wit-for-device
+
+acer@DESKTOP-39I9LT1 F:\_ejor\p2_plus\flash_out>adb wait-for-device shell uname -a
+Linux localhost 6.12.38-android16-5-gc3f2dd67c468-ab14194037-4k #1 SMP PREEMPT Tue Sep 30 00:46:31 UTC 2025 aarch64 Toyb
+ox
+
+acer@DESKTOP-39I9LT1 F:\_ejor\p2_plus\flash_out>adb shell
+P2_Plus:/ $ su
+/system/bin/sh: su: inaccessible or not found
+127|P2_Plus:/ $ exit
+
+acer@DESKTOP-39I9LT1 F:\_ejor\p2_plus\flash_out>cd ..
+
+acer@DESKTOP-39I9LT1 F:\_ejor\p2_plus>dir *.apk
+ Том в устройстве F имеет метку EXTERNAL_USB
+ Серийный номер тома: 94A2-DFF5
+
+ Содержимое папки F:\_ejor\p2_plus
+
+16.12.2026  23:47       305 322 500 Android System WebView_com.android.webview_153.0.8010.37_801003701.apk
+18.12.2026  08:18        28 270 163 App Manager_io.github.muntashirakon.AppManager_4.1.1_451.apk
+12.12.2026  03:17         9 950 822 Aurora Store_com.aurora.store_4.8.5_77.apk
+16.12.2026  23:51        10 003 972 Aurora Store_com.aurora.store_4.8.6-preload_78.apk
+06.12.2026  03:05        45 572 605 BakaSU PR_com.resukisu.resukisu.pr699_v4.2.0-rc3_35318.apk
+12.12.2026  00:45       323 809 949 Cromite_org.cromite.cromite_153.0.8010.37_801003702.apk
+19.12.2026  03:12            34 207 FakeGapps_inc.whew.android.fakegapps_6.6_13.apk
+12.12.2026  00:48        14 143 390 FlorisBoard_dev.patrickgold.florisboard_0.5.2_117.apk
+18.12.2026  08:15        69 536 902 Happ_su.happ.proxyutility_4.13.0_1773.apk
+21.11.2026  09:27        17 886 479 KernelSU-Next_waqnwn.fkchdg.tsjldc_v3.4.2-200-g32e25d58-spoofed_33555.apk
+12.12.2026  00:49        18 028 608 Lawnchair_app.lawnchair_16.0.0 (181f1c1)_16000000.apk
+16.12.2026  23:49            21 872 microG Services Framework Proxy_com.google.android.gsf_v0.1.0_8.apk
+12.12.2026  03:53        10 773 607 Shevery_com.hamondev.shevery_15.0.r1151_1151.apk
+Microsoft Windows [Version 10.0.19045.6456]
+(c) Корпорация Майкрософт (Microsoft Corporation). Все права защищены.
+
+acer@DESKTOP-39I9LT1 C:\Users\Acer>adb shell
+adb server version (41) doesn't match this client (40); killing...
+* daemon started successfully
+P2_Plus:/ # exit
+
+acer@DESKTOP-39I9LT1 C:\Users\Acer>adb shell "getprop | grep gsm"
+[gsm.current.phone-type]: [1,1]
+[gsm.network.type]: [Unknown,Unknown]
+[gsm.operator.alpha]: [,]
+[gsm.operator.iso-country]: [ru,]
+[gsm.operator.isroaming]: [false,false]
+[gsm.operator.numeric]: [,]
+[gsm.sim.num.simlock]: []
+[gsm.sim.preiccid_0]: []
+[gsm.sim.preiccid_1]: []
+[gsm.sim.state]: [ABSENT,ABSENT]
+[gsm.sim1.num.simlock]: []
+[gsm.sim1.type]: []
+[gsm.sim2.type]: []
+[gsm.slot1.num.pin1]: []
+[gsm.slot1.num.pin2]: []
+[gsm.slot1.num.puk1]: []
+[gsm.slot1.num.puk2]: []
+[gsm.slot2.num.pin1]: []
+[gsm.slot2.num.pin2]: []
+[gsm.slot2.num.puk1]: []
+[gsm.slot2.num.puk2]: []
+[gsm.version.baseband]: [MOLY.LR13.R2.MP.V243.22.P1,MOLY.LR13.R2.MP.V243.22.P1]
+[gsm.version.ril-impl]: [android reference-ril 1.0]
+[init.svc.vendor.gsm0710muxd]: [running]
+[init.svc_debug_pid.vendor.gsm0710muxd]: [1418]
+[ro.boottime.vendor.gsm0710muxd]: [14445907692]
+[vendor.gsm.gcf.testmode]: [0]
+[vendor.gsm.project.baseband]: [TK_MD(LWCG_R2_6789)]
+[vendor.gsm.ril.ct3g]: [0]
+[vendor.gsm.ril.ct3g.2]: [0]
+[vendor.gsm.ril.eboot]: [0]
+[vendor.gsm.ril.fulluicctype]: []
+[vendor.gsm.ril.fulluicctype.2]: []
+[vendor.gsm.ril.uicc.mccmnc]: []
+[vendor.gsm.ril.uicc.mccmnc.1]: []
+[vendor.gsm.ril.uicctype]: []
+[vendor.gsm.ril.uicctype.2]: []
+[vendor.gsm.sim.extended.format1]: [0]
+[vendor.gsm.sim.extended.format2]: [0]
+[vendor.gsm.sim.retry.pin1]: []
+[vendor.gsm.sim.retry.pin1.2]: []
+[vendor.gsm.sim.retry.pin2]: []
+[vendor.gsm.sim.retry.pin2.2]: []
+[vendor.gsm.sim.retry.puk1]: []
+[vendor.gsm.sim.retry.puk1.2]: []
+[vendor.gsm.sim.retry.puk2]: []
+[vendor.gsm.sim.retry.puk2.2]: []
+[vendor.gsm.sim.ril.phbready]: [false,false]
+[vendor.gsm.sim.slot.lock.card.valid]: [2]
+[vendor.gsm.sim.slot.lock.card.valid.2]: [2]
+[vendor.gsm.sim.slot.lock.device.lock.remain.count]: [5]
+[vendor.gsm.sim.slot.lock.policy]: [3]
+[vendor.gsm.sim.slot.lock.service.capability]: [4]
+[vendor.gsm.sim.slot.lock.service.capability.2]: [4]
+[vendor.gsm.sim.slot.lock.state]: [0]
+
+acer@DESKTOP-39I9LT1 C:\Users\Acer>adb shell "getprop | grep ril"
+[gsm.version.ril-impl]: [android reference-ril 1.0]
+[init.svc.vendor.ril-daemon-mtk]: [running]
+[init.svc_debug_pid.vendor.ril-daemon-mtk]: [1559]
+[ril.csim.mlpl_mspl_ver0]: [,]
+[ril.csim.mlpl_mspl_ver1]: [,]
+[ril.ecclist]: [112,911,000,08,110,118,119,999]
+[ril.ecclist1]: [112,911,000,08,110,118,119,999]
+[ro.boottime.vendor.ril-daemon-mtk]: [14893042154]
+[ro.vendor.mtk_ril_mode]: [c6m_1rild]
+[ro.vendor.mtk_rild_read_imsi]: [1]
+[vendor.cdma.ril.uicc.mccmnc]: []
+[vendor.cdma.ril.uicc.mccmnc.1]: []
+[vendor.gsm.ril.ct3g]: [0]
+[vendor.gsm.ril.ct3g.2]: [0]
+[vendor.gsm.ril.eboot]: [0]
+[vendor.gsm.ril.fulluicctype]: []
+[vendor.gsm.ril.fulluicctype.2]: []
+[vendor.gsm.ril.uicc.mccmnc]: []
+[vendor.gsm.ril.uicc.mccmnc.1]: []
+[vendor.gsm.ril.uicctype]: []
+[vendor.gsm.ril.uicctype.2]: []
+[vendor.gsm.sim.ril.phbready]: [false,false]
+[vendor.ril.active.md]: [11]
+[vendor.ril.apc.support]: [1]
+[vendor.ril.call.emci_support]: [0]
+[vendor.ril.capctrl_loaded]: [1]
+[vendor.ril.cdma.3g.dualact]: [1]
+[vendor.ril.cdma.card.type.1]: [255]
+[vendor.ril.cdma.card.type.2]: [255]
+[vendor.ril.certificate]: [0]
+[vendor.ril.data.allow_data_slot]: [0]
+[vendor.ril.data.legacy_allow_mode]: [-1]
+[vendor.ril.data.prefer_data_slot]: [0]
+[vendor.ril.data.preferred_data_mode]: [1]
+[vendor.ril.disable.eboot]: [0]
+[vendor.ril.ecc.service.category.list]: []
+[vendor.ril.ecc.service.category.list.1]: []
+[vendor.ril.enablecapability]: [0]
+[vendor.ril.fd.mode]: [1]
+[vendor.ril.ipo.radiooff]: [0]
+[vendor.ril.mtk]: [1]
+[vendor.ril.mtk_hvolte_indicator]: [0,0]
+[vendor.ril.mux.ee.md1]: [0]
+[vendor.ril.mux.report.case]: [0]
+[vendor.ril.mux.start]: [0]
+[vendor.ril.muxreport.run]: [0]
+[vendor.ril.no.smsc.1]: [0]
+[vendor.ril.no.smsc.2]: [0]
+[vendor.ril.nr.type]: [0]
+[vendor.ril.nw.worldmode.activemode]: [1]
+[vendor.ril.nw.worldmode.keep_3g_mode]: [0]
+[vendor.ril.sim.onoff.support]: [1]
+[vendor.ril.sim.uicc.applications.enable.state]: [0]
+[vendor.ril.sim.uicc.applications.enable.state.2]: [0]
+[vendor.ril.simswitch.no_reset_support]: [1]
+[vendor.ril.simswitch.tpluswsupport]: [1]
+[vendor.ril.special.ecclist]: []
+[vendor.ril.special.ecclist1]: []
+[vendor.ril.uim.subscriberid.1]: []
+[vendor.ril.uim.subscriberid.2]: []
+[vendor.rild.libargs]: [-d /dev/ttyC0]
+[vendor.rild.libpath]: [mtk-ril.so]
+
+acer@DESKTOP-39I9LT1 C:\Users\Acer>adb shell "getprop | grep radio"
+[persist.radio.multisim.config]: [dsds]
+[persist.vendor.radio.airplane.mode.on]: [false]
+[persist.vendor.radio.c_capability_slot]: [1]
+[persist.vendor.radio.fd.counter]: [150]
+[persist.vendor.radio.fd.off.counter]: [50]
+[persist.vendor.radio.fd.off.r8.counter]: [50]
+[persist.vendor.radio.fd.r8.counter]: [150]
+[persist.vendor.radio.flashless.fsm]: [0]
+[persist.vendor.radio.flashless.fsm_cst]: [0]
+[persist.vendor.radio.flashless.fsm_rw]: [0]
+[persist.vendor.radio.ls1icid]: [null]
+[persist.vendor.radio.ls2icid]: [null]
+[persist.vendor.radio.msimmode]: [dsds]
+[persist.vendor.radio.mtk_dsbp_support]: [2]
+[persist.vendor.radio.mtk_ps2_rat]: [L/W/G]
+[persist.vendor.radio.mtk_ps3_rat]: [G]
+[persist.vendor.radio.raf1]: [94714]
+[persist.vendor.radio.raf2]: [81928]
+[persist.vendor.radio.sim.mode]: [3]
+[persist.vendor.radio.simswitch]: [1]
+[persist.vendor.radio.smart.data.switch]: [1]
+[persist.vendor.radio.volte_state]: [1]
+[ro.vendor.radio.max.multisim]: [dsds]
+[vendor.ril.ipo.radiooff]: [0]
+
+acer@DESKTOP-39I9LT1 C:\Users\Acer>adb shell setprop ro.radio.noril yes
+adb shell setprop hw.nophone true
+adb shell setprop ro.telephony.disable-call true
+acer@DESKTOP-39I9LT1 C:\Users\Acer>adb shell stop vendor.ril-daemon-mtk
+adb shell stop vendor.gsm0710muxd
+acer@DESKTOP-39I9LT1 C:\Users\Acer>adb shell getprop ro.radio.noril
+# Expected: yes
+
+adb shell getprop hw.nophone
+# Expected: true
+
+adb shell getprop | grep init.svc | grep -E "ril-daemon-mtk|gsm0710muxd"
+# Expected: both services show [stopped]yes
+
+acer@DESKTOP-39I9LT1 C:\Users\Acer>adb shell getprop ro.radio.noril
+adb server version (41) doesn't match this client (40); killing...
+* daemon started successfully
+yes
+
+acer@DESKTOP-39I9LT1 C:\Users\Acer>adb shell """
+/system/bin/sh: no closing quote
+
+acer@DESKTOP-39I9LT1 C:\Users\Acer>adb shell '''
+/system/bin/sh: no closing quote
+
+acer@DESKTOP-39I9LT1 C:\Users\Acer>adb shell '''
+/system/bin/sh: no closing quote
+
+acer@DESKTOP-39I9LT1 C:\Users\Acer>adb shell ```
+/system/bin/sh: no closing quote
+
+acer@DESKTOP-39I9LT1 C:\Users\Acer>adb shell #!/system/bin/sh
+# Run this as root in adb shell (adb root; adb shell)
+
+# --- 1. Delete volatile GSM / RIL / Radio properties ---
+for prop in $(getprop | grep -E '^(gsm|ril|vendor\.ril|vendor\.gsm)\.' | cut -d: -f1 | tr -d '[]'); do
+    resetprop --delete "$prop" 2>/dev/null
+done
+
+# --- 2. Delete persistent radio properties (also removes from /data/property) ---
+for prop in $(getprop | grep -E '^persist\.(vendor\.)?radio\.' | cut -d: -f1 | tr -d '[]'); do
+    resetprop -p --delete "$prop" 2>/dev/null
+done
+
+# --- 3. Delete non-persistent vendor.ril / vendor.gsm props that may remain ---
+for prop in $(getprop | grep -E '^vendor\.(ril|gsm)\.' | cut -d: -f1 | tr -d '[]'); do
+    resetprop --delete "$prop" 2>/dev/null
+done
+
+# --- 4. Override critical ro.* flags (cannot be deleted, must be set) ---
+resetprop -n ro.radio.noril yes
+resetprop -n hw.nophone true
+resetprop -n ro.telephony.disable-call true
+resetprop -n ro.telephony.default_network 0
+
+# --- 5. Optional: clear multisim config ---
+resetprop -p --delete persist.radio.multisim.config 2>/dev/null
+
+acer@DESKTOP-39I9LT1 C:\Users\Acer>resetprop --delete persist.vendor.radio.msimmode 2>/dev/null
+Системе не удается найти указанный путь.
+
+acer@DESKTOP-39I9LT1 C:\Users\Acer>adb shell
+P2_Plus:/ # cd /data/local/tmp
+P2_Plus:/data/local/tmp # vi ril.sh
+P2_Plus:/data/local/tmp # bash ril.sh
+/system/bin/sh: bash: inaccessible or not found
+127|P2_Plus:/data/local/tmp # sh ril.sh
+ril.sh[1]: syntax error: unexpected '('
+1|P2_Plus:/data/local/tmp # cat ril.sh
+s as root in adb shell (adb root; adb shell)
+
+35 --- 1. Delete volatile GSM / RIL / Radio properties ---
+for prop in 36(getprop 124 grep -E 3994(gsm124ril124vendor\.ril124vendor\.gsm)\.39 124 cut -d: -f1 124 tr -d 39919339);
+do
+    resetprop --delete "36prop" 262/dev/null
+done
+
+35 --- 2. Delete persistent radio properties (also removes from /data/property) ---
+for prop in 36(getprop 124 grep -E 3994persist\.(vendor\.)?radio\.39 124 cut -d: -f1 124 tr -d 39919339); do
+    resetprop -p --delete "36prop" 262/dev/null
+done
+
+35 --- 3. Delete non-persistent vendor.ril / vendor.gsm props that may remain ---
+for prop in 36(getprop 124 grep -E 3994vendor\.(ril124gsm)\.39 124 cut -d: -f1 124 tr -d 39919339); do
+    resetprop --delete "36prop" 262/dev/null
+done
+
+35 --- 4. Override critical ro.* flags (cannot be deleted, must be set) ---
+resetprop -n ro.radio.noril yes
+resetprop -n hw.nophone true
+resetprop -n ro.telephony.disable-call true
+resetprop -n ro.telephony.default_network 0
+
+35 --- 5. Optional: clear multisim config ---
+resetprop -p --delete persist.radio.multisim.config 262/dev/null
+resetprop --delete persist.vendor.radio.msimmode 262/dev/null
+
+
+P2_Plus:/data/local/tmp # resetprop -n ro.radio.noril yes
+esetprop -n hw.nophone true
+resetprop -n ro.telephony.disable-call true
+resetprop -n ro.telephony.default_network 0
+P2_Plus:/data/local/tmp # resetprop -n hw.nophone true
+P2_Plus:/data/local/tmp # resetprop -n ro.telephony.disable-call true
+P2_Plus:/data/local/tmp # resetprop -n ro.telephony.default_network 0
+P2_Plus:/data/local/tmp # resetprop -p --delete persist.radio.multisim.config 262/dev/null
+esetprop --delete persist.vendor.radio.msimmode 262/dev/nullP2_Plus:/data/local/tmp # resetprop --delete persist.vendor.
+radio.msimmode 262/dev/null
+P2_Plus:/data/local/tmp # exit
+
+acer@DESKTOP-39I9LT1 C:\Users\Acer>ex
