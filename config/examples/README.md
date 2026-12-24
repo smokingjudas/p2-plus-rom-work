@@ -44,6 +44,15 @@ Its `files` entries are absolute Android paths. Merge the reviewed entries into 
 
 ## Repack
 
+Generate a starting manifest from a prepared pure-stock dump by listing every edited partition explicitly:
+
+```bash
+./generate_repack_manifest.sh --partition product --partition system
+./04_repack.sh --manifest "$CFG/repack_manifest.json"
+```
+
+The generator reads the stock LP and image inventories, inspects the original EROFS images, embeds the reviewed layout, and preserves every unselected populated image as a base image. The wrapper uses the reviewed working configs in `$CFG` by default; pass `--config-dir` to use a different metadata directory. It does not use a live rooted ADB device as the stock baseline. Existing manifests are refused unless `--replace` is supplied. Compression and metadata still require review; the generated manifest is not authorization for a real repack.
+
 `repack_manifest.json` shows the complete planner shape. `slot_size` is the fixed LP allocation used in the super partition spec. `max_size` is the maximum packed EROFS file size and cannot exceed `slot_size`. Base images use `size` for their fixed LP allocation. A source-backed super partition cannot override its source size; a partition without a source must have size zero.
 
 An untouched partition must be represented as a `base_images` entry and referenced by its super partition's `source`; it must not also be listed under `partitions` for EROFS repacking. This preserves the original image bytes instead of recompressing or rewriting metadata. Edited partitions are the only partitions that should be packed again.
