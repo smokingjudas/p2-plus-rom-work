@@ -10,6 +10,46 @@ import zipfile
 from common import PlanError, absolute, require_directory, require_executable, require_regular_file, sha256_file, write_text_atomic
 
 
+BACKGROUND_NETWORK_PERMISSIONS = {
+    "android.permission.INTERNET",
+    "android.permission.ACCESS_NETWORK_STATE",
+    "android.permission.FOREGROUND_SERVICE",
+    "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+    "android.permission.RECEIVE_BOOT_COMPLETED",
+    "android.permission.WAKE_LOCK",
+}
+ANY_NETWORK_PERMISSIONS = {
+    "android.permission.INTERNET",
+    "android.permission.ACCESS_NETWORK_STATE",
+    "android.permission.ACCESS_WIFI_STATE",
+    "android.permission.CHANGE_NETWORK_STATE",
+    "android.permission.CHANGE_WIFI_STATE",
+    "android.permission.ACCESS_LOCAL_NETWORK",
+}
+TELEMETRY_PERMISSIONS = {
+    "android.permission.QUERY_ALL_PACKAGES",
+    "android.permission.REQUEST_INSTALL_PACKAGES",
+    "android.permission.READ_EXTERNAL_STORAGE",
+    "android.permission.WRITE_EXTERNAL_STORAGE",
+    "android.permission.MANAGE_EXTERNAL_STORAGE",
+    "android.permission.READ_MEDIA_IMAGES",
+    "android.permission.READ_MEDIA_VIDEO",
+    "android.permission.READ_MEDIA_AUDIO",
+    "android.permission.ACCESS_MEDIA_LOCATION",
+    "android.permission.GET_ACCOUNTS",
+    "android.permission.READ_PHONE_STATE",
+}
+
+
+def classify_permissions(permissions):
+    declared = set(permissions)
+    return {
+        "background_network": sorted(declared & BACKGROUND_NETWORK_PERMISSIONS),
+        "any_network": sorted(declared & ANY_NETWORK_PERMISSIONS),
+        "telemetry_suspect": sorted(declared & TELEMETRY_PERMISSIONS),
+    }
+
+
 def resolve_tool(value, field):
     if not isinstance(value, str) or not value:
         raise PlanError(f"{field} must be a non-empty string")
@@ -100,10 +140,12 @@ def audit_apk(path, aapt=None, apksigner=None):
             result["badging"] = parse_badging(badging.stdout)
             permissions = run_tool([aapt, "dump", "permissions", path])
             result["permissions"] = parse_permissions(permissions.stdout)
+            result["permission_classes"] = classify_permissions(result["permissions"])
         except PlanError as exc:
             result["error"] = f"aapt inspection failed: {exc}"
     else:
         result["badging"] = {"status": "not_requested"}
+        result["permission_classes"] = {"status": "not_requested"}
     if apksigner is not None:
         try:
             signature = run_tool([apksigner, "verify", "--print-certs", path], allow_failure=True)

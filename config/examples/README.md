@@ -10,6 +10,7 @@ These files are templates, not device-specific configuration. Replace every plac
 - `allow_regex_coverage` defaults to `false`. Enable it only after confirming that an existing file_contexts regex has the same label and that its ordering is correct for Android. Conflicting regexes are otherwise refused.
 - `allow_unsupported_xattrs` defaults to `false`. It is only for non-Android fixtures on filesystems without xattr support; never enable it for ROM work because xattrs or security metadata could be lost.
 - Backup roots must be disjoint from the work tree. Apply mode creates timestamp/PID backup directories; dry runs do not modify the work tree or configs.
+- File installation refuses to overwrite a different existing file by default. `"replace": true` additionally requires `expected_existing_sha256` to match that file; apply mode backs it up before replacement. An identical destination is accepted for idempotent reruns.
 
 ## Airgap
 
@@ -26,6 +27,10 @@ These files are templates, not device-specific configuration. Replace every plac
 ## Firstboot files
 
 `firstboot_manifest.json` shows installation of the two files in `payload/`. `root_fs_path` and `root_fc_path` are required so the installation root is not inferred. The payload init service is `disabled` and has no `on property` triggers. Installing it does not activate firstboot commands. Review the payload and enable triggers separately only after a clean-data boot test.
+
+## Hosts file
+
+`hosts_manifest.json` installs the pinned `payload/hosts` text file at `etc/hosts` below the explicit system root. Its source SHA-256 is already filled in; replace the absolute source path, UID/GID, SELinux label, and other stock-specific values before use. If the destination exists, set `expected_existing_sha256` to its verified SHA-256. The payload is StevenBlack/hosts at commit `8066d290cd6a2e677e9f1540dc717a7f66a8ddf0`, under MIT; see `payload/hosts.LICENSE` and `docs/CONTENT_TOOLS.md`.
 
 ## Repack
 

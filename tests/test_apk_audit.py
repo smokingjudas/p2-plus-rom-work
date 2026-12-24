@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from apk_audit import audit_apk, parse_badging
+from apk_audit import audit_apk, classify_permissions, parse_badging
 
 
 class ApkAuditTests(unittest.TestCase):
@@ -53,6 +53,18 @@ class ApkAuditTests(unittest.TestCase):
             self.assertEqual(result["zip"]["dex_files"], ["classes.dex"])
             self.assertIn("META-INF/CERT.RSA", result["zip"]["signature_entries"])
             self.assertTrue(result["zip"]["has_resources_arsc"])
+
+    def test_permission_classes(self):
+        classes = classify_permissions([
+            "android.permission.INTERNET",
+            "android.permission.ACCESS_WIFI_STATE",
+            "android.permission.WAKE_LOCK",
+            "android.permission.QUERY_ALL_PACKAGES",
+            "android.permission.READ_PHONE_STATE",
+        ])
+        self.assertEqual(classes["background_network"], ["android.permission.INTERNET", "android.permission.WAKE_LOCK"])
+        self.assertEqual(classes["any_network"], ["android.permission.ACCESS_WIFI_STATE", "android.permission.INTERNET"])
+        self.assertEqual(classes["telemetry_suspect"], ["android.permission.QUERY_ALL_PACKAGES", "android.permission.READ_PHONE_STATE"])
 
     def test_badging_parser_and_invalid_zip(self):
         parsed = parse_badging("package: name='org.example' versionCode='7' versionName='7.0'\n")
