@@ -1,0 +1,26 @@
+{
+  "properties": [
+    {"file": "system/system/etc/build.prop", "key": "ro.radio.noril", "value": "yes"},
+    {"file": "system/system/etc/build.prop", "key": "hw.nophone", "value": "true"},
+    {"file": "system/system/etc/build.prop", "key": "ro.telephony.disable-call", "value": "true"},
+    {"file": "system/system/etc/build.prop", "key": "ro.telephony.default_network", "value": "0"},
+    {"file": "system/system/etc/build.prop", "key": "ro.carrier", "value": "wifi-only"}
+  ],
+  "services": [
+    {"name": "vendor.ril-daemon-mtk", "files": ["vendor/etc/init/REPLACE_WITH_EXACT_INIT_FILE.rc"]},
+    {"name": "vendor.gsm0710muxd", "files": ["vendor/etc/init/REPLACE_WITH_EXACT_INIT_FILE.rc"]},
+    {"name": "ccci_mdinit", "files": ["vendor/etc/init/REPLACE_WITH_EXACT_INIT_FILE.rc"]},
+    {"name": "vendor.ccci_rpcd", "files": ["vendor/etc/init/REPLACE_WITH_EXACT_INIT_FILE.rc"]},
+    {"name": "vendor.volte_imcb", "files": ["vendor/etc/init/REPLACE_WITH_EXACT_INIT_FILE.rc"]},
+    {"name": "vendor.volte_stack", "files": ["vendor/etc/init/REPLACE_WITH_EXACT_INIT_FILE.rc"]},
+    {"name": "vendor.volte_ua", "files": ["vendor/etc/init/REPLACE_WITH_EXACT_INIT_FILE.rc"]},
+    {"name": "volte_imsm_93", "files": ["vendor/etc/init/REPLACE_WITH_EXACT_INIT_FILE.rc"]},
+    {"name": "volte_md_status", "files": ["vendor/etc/init/REPLACE_WITH_EXACT_INIT_FILE.rc"]},
+    {"name": "vendor.epdg_wod", "files": ["vendor/etc/init/REPLACE_WITH_EXACT_INIT_FILE.rc"]},
+    {"name": "vendor.xcap", "files": ["vendor/etc/init/REPLACE_WITH_EXACT_INIT_FILE.rc"]},
+    {"name": "wfca", "files": ["vendor/etc/init/REPLACE_WITH_EXACT_INIT_FILE.rc"]},
+    {"name": "vendor.bip", "files": ["vendor/etc/init/REPLACE_WITH_EXACT_INIT_FILE.rc"]},
+    {"name": "vtservice", "files": ["vendor/etc/init/REPLACE_WITH_EXACT_INIT_FILE.rc"]},
+    {"name": "vtservice_aidl", "files": ["vendor/etc/init/REPLACE_WITH_EXACT_INIT_FILE.rc"]}
+  ]
+}

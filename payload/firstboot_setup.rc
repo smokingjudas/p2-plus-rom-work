@@ -1,0 +1,7 @@
+service firstboot_setup /system/bin/firstboot_setup.sh
+    class late_start
+    user root
+    group root system shell
+    oneshot
+    disabled
+    seclabel u:r:init:s0

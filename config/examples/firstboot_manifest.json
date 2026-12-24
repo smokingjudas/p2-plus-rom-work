@@ -1,0 +1,33 @@
+{
+  "root": "system/system",
+  "fs_config": "/absolute/path/to/cfg/system_fs_config",
+  "file_contexts": "/absolute/path/to/cfg/system_file_contexts",
+  "fs_prefix": "system/system/",
+  "fc_prefix": "/system",
+  "root_fs_path": "system/system",
+  "root_fc_path": "/system/system",
+  "allow_regex_coverage": false,
+  "allow_unsupported_xattrs": false,
+  "files": [
+    {
+      "source": "/absolute/path/to/payload/firstboot_setup.sh",
+      "sha256": "REPLACE_WITH_64_HEX_SHA256",
+      "destination": "bin/firstboot_setup.sh",
+      "uid": null,
+      "gid": null,
+      "mode": 493,
+      "directory_mode": 493,
+      "label": "REPLACE_WITH_EXACT_SELINUX_LABEL"
+    },
+    {
+      "source": "/absolute/path/to/payload/firstboot_setup.rc",
+      "sha256": "REPLACE_WITH_64_HEX_SHA256",
+      "destination": "etc/init/firstboot_setup.rc",
+      "uid": null,
+      "gid": null,
+      "mode": 420,
+      "directory_mode": 493,
+      "label": "REPLACE_WITH_EXACT_SELINUX_LABEL"
+    }
+  ]
+}

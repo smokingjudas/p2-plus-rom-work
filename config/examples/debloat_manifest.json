@@ -1,0 +1,24 @@
+{
+  "product_tree": "product",
+  "fs_config": "/absolute/path/to/cfg/product_fs_config",
+  "file_contexts": "/absolute/path/to/cfg/product_file_contexts",
+  "fs_prefix": "product/",
+  "fc_prefix": "/product",
+  "aapt": "/absolute/path/to/aapt",
+  "allow_regex_coverage": false,
+  "allow_unsupported_xattrs": false,
+  "remove": [],
+  "install": [
+    {
+      "source": "/absolute/path/to/reviewed.apk",
+      "sha256": "REPLACE_WITH_64_HEX_SHA256",
+      "destination": "priv-app/Example/Example.apk",
+      "package": "com.example.app",
+      "uid": null,
+      "gid": null,
+      "mode": 420,
+      "directory_mode": 493,
+      "label": "REPLACE_WITH_EXACT_SELINUX_LABEL"
+    }
+  ]
+}

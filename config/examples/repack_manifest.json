@@ -1,0 +1,61 @@
+{
+  "work_root": "/absolute/path/to/work",
+  "output_root": "/absolute/path/to/out",
+  "tool": "/absolute/path/to/imgkit_scuti",
+  "file_tool": "file",
+  "dump_erofs": "dump.erofs",
+  "block_size": 1,
+  "command_timeout": 3600,
+  "erofs": {
+    "compress": "lz4",
+    "compress_level": null,
+    "compress_level_option": null,
+    "timestamp": null,
+    "extra_args": []
+  },
+  "partitions": [
+    {
+      "name": "product_a",
+      "mount": "/product",
+      "tree": "product",
+      "fs_config": "/absolute/path/to/cfg/product_fs_config",
+      "file_contexts": "/absolute/path/to/cfg/product_file_contexts",
+      "output": "/absolute/path/to/out/product_a.img",
+      "uuid": "00000000-0000-0000-0000-000000000000",
+      "slot_size": 1,
+      "max_size": 1,
+      "expected": {
+        "file_uuid": "00000000-0000-0000-0000-000000000000",
+        "dump_uuid": "00000000-0000-0000-0000-000000000000",
+        "block_size": 1,
+        "features": ["REPLACE_WITH_EXACT_FEATURES"],
+        "created": "REPLACE_WITH_EXACT_CREATED_STRING"
+      }
+    }
+  ],
+  "base_images": [],
+  "super": {
+    "output": "/absolute/path/to/out/super_new.img",
+    "device_size": 1,
+    "metadata_size": 1,
+    "slots": 1,
+    "alignment": 1,
+    "block_size": 1,
+    "name": "super",
+    "virtual_ab": true,
+    "groups": [
+      {
+        "name": "main_a",
+        "size": 1
+      }
+    ],
+    "partitions": [
+      {
+        "name": "product_a",
+        "group": "main_a",
+        "source": "product_a"
+      }
+    ],
+    "extra_args": []
+  }
+}
