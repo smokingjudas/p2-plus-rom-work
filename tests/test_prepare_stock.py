@@ -1,0 +1,143 @@
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from prepare_stock import CONFIG_FILES, is_drvfs, parse_superblock
+from common import PlanError
+
+PARTITION_SIZES = {
+    "odm_dlkm_a": 512,
+    "product_a": 1024,
+    "system_a": 1536,
+    "system_dlkm_a": 2048,
+    "system_ext_a": 2560,
+    "vendor_a": 3072,
+    "vendor_dlkm_a": 3584,
+    "system_b": 4096,
+}
+
+
+def layout_fixture():
+    partitions = []
+    table = []
+    layout = []
+    start = 2048
+    for name, size in PARTITION_SIZES.items():
+        sectors = size // 512
+        group = "main_b" if name.endswith("_b") else "main_a"
+        partitions.append({"name": name, "group_name": group, "is_dynamic": True, "size": str(size)})
+        table.append(
+            f"  Name: {name}\n  Group: {group}\n  Attributes: readonly\n  Extents:\n"
+            f"    0 .. {sectors - 1} linear super {start}\n"
+        )
+        layout.append(f"super: {start} .. {start + sectors}: {name} ({sectors} sectors)")
+        start += sectors + 2048
+    total = start + 2048
+    used = sum(PARTITION_SIZES.values())
+    data = {
+        "partitions": partitions,
+        "groups": [
+            {"name": "default"},
+            {"name": "main_a", "maximum_size": str(total)},
+            {"name": "main_b", "maximum_size": str(total)},
+        ],
+        "block_devices": [{"name": "super", "size": str(total), "block_size": "4096", "alignment": "512"}],
+        "super_device": {"name": "super", "used_size": str(used), "total_size": str(total)},
+    }
+    text = "Slot 0:\nPartition table:\n" + "\n".join(table)
+    text += "Super partition layout:\n" + "\n".join(layout)
+    text += "\nBlock device table:\nGroup table:\n"
+    return data, text
+
+
+def executable(path, content):
+    path.write_text(content, encoding="utf-8")
+    path.chmod(0o755)
+
+
+class PrepareStockTests(unittest.TestCase):
+    def test_superblock_size_and_magic(self):
+        text = """Filesystem magic number:                      0xE0F5E1E2
+Filesystem blocksize:                         4096
+Filesystem blocks:                            10
+"""
+        self.assertEqual(parse_superblock(text), (4096, 10, 40960))
+
+    def test_superblock_rejects_wrong_magic(self):
+        text = """Filesystem magic number:                      0x12345678
+Filesystem blocksize:                         4096
+Filesystem blocks:                            10
+"""
+        with self.assertRaises(PlanError):
+            parse_superblock(text)
+
+    def test_drvfs_workspace_is_refused(self):
+        self.assertTrue(is_drvfs(Path("/mnt/c/Users/Example/work")))
+        self.assertTrue(is_drvfs(Path("/mnt/f/stock")))
+        self.assertFalse(is_drvfs(Path("/home/end/work")))
+
+    def test_full_dry_run_plan(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            stock = root / "stock"
+            stock.mkdir()
+            (stock / "super.img").write_bytes(b"stock")
+            config = root / "config"
+            config.mkdir()
+            for filename in CONFIG_FILES:
+                (config / filename).write_text(filename, encoding="utf-8")
+            data, text = layout_fixture()
+            (root / "layout.json").write_text(json.dumps(data), encoding="utf-8")
+            (root / "layout.txt").write_text(text, encoding="utf-8")
+            lp_dump = root / "lpdumps"
+            executable(
+                lp_dump,
+                "#!/usr/bin/env python3\n"
+                "import pathlib, sys\n"
+                "root = pathlib.Path(__file__).parent\n"
+                "name = 'layout.json' if '-j' in sys.argv else 'layout.txt'\n"
+                "sys.stdout.write((root / name).read_text())\n",
+            )
+            imgkit = root / "imgkit_scuti"
+            names = ", ".join(repr(name) for name in PARTITION_SIZES)
+            executable(
+                imgkit,
+                "#!/usr/bin/env python3\n"
+                "import sys\n"
+                "if '--list' in sys.argv:\n"
+                f"    print('\\n'.join([{names}]))\n",
+            )
+            fsck = root / "fsck.erofs"
+            executable(fsck, "#!/bin/sh\nexit 0\n")
+            dump_erofs = root / "dump.erofs"
+            executable(dump_erofs, "#!/bin/sh\nexit 0\n")
+            dump = root / "prepared"
+            command = [
+                sys.executable,
+                str(ROOT / "scripts/prepare_stock.py"),
+                "--workspace", str(root / "workspace"),
+                "--stock-rom", str(stock),
+                "--super-img", str(stock / "super.img"),
+                "--dump", str(dump),
+                "--config-src", str(config),
+                "--tool", str(imgkit),
+                "--lp-dump", str(lp_dump),
+                "--fsck-erofs", str(fsck),
+                "--dump-erofs", str(dump_erofs),
+            ]
+            result = subprocess.run(command, capture_output=True, text=True, check=False)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("Dry run only", result.stdout)
+            self.assertIn("system_b", result.stdout)
+            self.assertFalse(dump.exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

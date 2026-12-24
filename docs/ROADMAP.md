@@ -24,7 +24,7 @@ This is a reference snapshot, not a claim that a bootable ROM exists. Status lab
 | Stock super listing and extraction | **Reported completed in prior work** | `imgkit_scuti` listed seven A-slot partitions and unpacked `super.img`; this repository does not rerun or modify those images. |
 | Stock system extraction | **Reported completed in prior work** | The prior session unpacked `system.img` to a DrvFs inspection tree; metadata preservation was not proven. |
 | Device audit collector | **Implemented in this repository** | `collect-radio-airgap.ps1` has explicit serial selection, timeouts, and read-only commands; no PowerShell parser was available for a parser test. |
-| Environment and setup wrappers | **Implemented and shell-parsed** | `00_env.sh` and `setup_2nd.sh` are present; real workspace initialization has not been run by this repository. |
+| Environment and setup wrappers | **Implemented and shell-parsed** | `envsetup.sh`, `00_env.sh`, `prepare_stock.sh`, and `setup_2nd.sh` are present; real workspace initialization and stock extraction have not been run by this repository. |
 | Airgap editor | **Implemented and fixture-tested** | Manifest-driven properties and init edits; no real tree was changed. Binary chmod and broad XML stripping are not implemented. |
 | Fstab editor | **Implemented and fixture-tested** | Exact option removal only. It does not disable AVB/verity or implement DFE/Ro2RW. |
 | Debloat/install planner | **Implemented and fixture-tested** | Hash, package, path, backup, metadata, and idempotence fixtures pass. No real APK tree was changed. |
