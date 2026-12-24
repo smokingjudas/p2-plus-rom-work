@@ -1,0 +1,2345 @@
+.:
+total 216K   
+-rw-rw-r--    1 root     root        3.2K Dec 23 01:32 alsa_proc.txt
+-rw-rw-r--    1 root     root       43.7K Dec 23 01:32 audio_inventory.txt
+-rwxrwxr-x    1 root     root         634 Dec 23 01:12 collector.sh
+-rw-rw-r--    1 root     root      128.6K Dec 23 01:32 dmesg.txt
+-rw-rw-r--    1 root     root          15 Dec 23 01:32 gpt_metadata_sdc.hex
+-rw-rw-r--    1 root     root         368 Dec 23 01:32 ip_route6_all.txt
+-rw-rw-r--    1 root     root         659 Dec 23 01:32 ip_route_all.txt
+-rw-rw-r--    1 root     root        1.8K Dec 23 01:32 ip_rule.txt
+-rw-rw-r--    1 root     root        6.0K Dec 23 01:32 partitions.txt
+-rw-rw-r--    1 root     root          62 Dec 23 01:32 root_init_ls.txt
+-rw-rw-r--    1 root     root         641 Dec 23 01:32 root_init_rc.txt
+
+./alsa_proc.txt
+===============
+== /proc/asound/cards
+ 0 [mt6789mt6366   ]: mt6789-mt6366 - mt6789-mt6366
+                      mt6789-mt6366
+== /proc/asound/devices
+  2: [ 0- 0]: digital audio playback
+  3: [ 0- 1]: digital audio playback
+  4: [ 0- 2]: digital audio playback
+  5: [ 0- 3]: digital audio playback
+  6: [ 0- 4]: digital audio playback
+  7: [ 0- 5]: digital audio playback
+  8: [ 0- 6]: digital audio playback
+  9: [ 0- 7]: digital audio playback
+ 10: [ 0- 8]: digital audio playback
+ 11: [ 0- 9]: digital audio capture
+ 12: [ 0-10]: digital audio capture
+ 13: [ 0-11]: digital audio capture
+ 14: [ 0-12]: digital audio capture
+ 15: [ 0-13]: digital audio capture
+ 16: [ 0-14]: digital audio capture
+ 17: [ 0-15]: digital audio capture
+ 18: [ 0-16]: digital audio capture
+ 19: [ 0-17]: digital audio capture
+ 20: [ 0-18]: digital audio capture
+ 21: [ 0-19]: digital audio capture
+ 22: [ 0-20]: digital audio playback
+ 23: [ 0-20]: digital audio capture
+ 24: [ 0-21]: digital audio playback
+ 25: [ 0-21]: digital audio capture
+ 26: [ 0-22]: digital audio playback
+ 27: [ 0-22]: digital audio capture
+ 28: [ 0-23]: digital audio playback
+ 29: [ 0-23]: digital audio capture
+ 30: [ 0-24]: digital audio playback
+ 31: [ 0-24]: digital audio capture
+ 33:        : timer
+ 34: [ 0-25]: digital audio playback
+ 35: [ 0-26]: digital audio playback
+ 36: [ 0-26]: digital audio capture
+ 37: [ 0-27]: digital audio playback
+ 38: [ 0-27]: digital audio capture
+ 39: [ 0-44]: digital audio capture
+ 40: [ 0-45]: digital audio playback
+ 41: [ 0-45]: digital audio capture
+ 42: [ 0-46]: digital audio playback
+ 43: [ 0-46]: digital audio capture
+ 44: [ 0-47]: digital audio capture
+ 45: [ 0-48]: digital audio playback
+ 46: [ 0-48]: digital audio capture
+ 47: [ 0]   : control
+== /proc/asound/pcm
+00-00: Playback_1 (*) :  : playback 1
+00-01: Playback_12 (*) :  : playback 1
+00-02: Playback_2 (*) :  : playback 1
+00-03: Playback_3 (*) :  : playback 1
+00-04: Playback_4 (*) :  : playback 1
+00-05: Playback_5 (*) :  : playback 1
+00-06: Playback_6 (*) :  : playback 1
+00-07: Playback_7 (*) :  : playback 1
+00-08: Playback_8 (*) :  : playback 1
+00-09: Capture_1 (*) :  : capture 1
+00-10: Capture_2 (*) :  : capture 1
+00-11: Capture_3 (*) :  : capture 1
+00-12: Capture_4 (*) :  : capture 1
+00-13: Capture_5 (*) :  : capture 1
+00-14: Capture_6 (*) :  : capture 1
+00-15: Capture_7 (*) :  : capture 1
+00-16: Capture_8 (*) :  : capture 1
+00-17: Capture_Mono_1 (*) :  : capture 1
+00-18: Capture_Mono_2 (*) :  : capture 1
+00-19: Capture_Mono_3 (*) :  : capture 1
+00-20: Hostless_LPBK (*) :  : playback 1 : capture 1
+00-21: Hostless_FM (*) :  : playback 1 : capture 1
+00-22: Hostless_Speech (*) :  : playback 1 : capture 1
+00-23: Hostless_Sph_Echo_Ref (*) :  : playback 1 : capture 1
+00-24: Hostless_Spk_Init (*) :  : playback 1 : capture 1
+00-25: Hostless_ADDA_DL_I2S_OUT (*) :  : playback 1
+00-26: Hostless_SRC_1 (*) :  : playback 1 : capture 1
+00-27: Hostless_SRC_Bargein (*) :  : playback 1 : capture 1
+00-44: Hostless_HW_Gain_AAudio (*) :  : capture 1
+00-45: Hostless_SRC_AAudio (*) :  : playback 1 : capture 1
+00-46: BTCVSD snd-soc-dummy-dai-46 :  : playback 1 : capture 1
+00-47: VOW_Capture mt6358-snd-codec-vow-47 :  : capture 1
+00-48: SCP_ULTRA_Playback snd-soc-dummy-dai-48 :  : playback 1 : capture 1
+
+
+./audio_inventory.txt
+===============
+== dumpsys media.audio_flinger ==
+Start begin: 12-22 23:42:42.596
+Start end:   12-22 23:42:47.465
+Now:         12-23 01:32:36.511
+Notification Clients:
+   pid    uid  name
+  1051   1041  audioserver
+  1668   1000  android.uid.system
+  2050   1001  android.uid.phone
+  2136  10082  android.uid.systemui
+  2901   1000  android.uid.system
+  3554  10140  com.google.android.tts
+  6204  10153  com.google.android.youtube
+Global session refs:
+  session  cnt     pid    uid  name
+      105    1    2136  10082  android.uid.systemui
+Hardware status: 0
+Vibrator infos(size=1):
+  - AudioVibratorInfo{id: 1, resonantFrequency: nan, qFactor: nan, maxAmplitude: nan}
+Bluetooth latency modes are enabled
+
+ ## BEGIN thread dump 
+
+Output thread 0xb40000714cf586b0, name AudioOut_D, tid 1352, type 0 (MIXER):
+  I/O handle: 13
+  Standby: yes
+  RT thread: yes
+  Sample rate: 48000 Hz
+  HAL frame count: 1024
+  HAL format: 0x3 (AUDIO_FORMAT_PCM_32_BIT)
+  HAL buffer size: 8192 bytes
+  Channel count: 2
+  Channel mask: 0x00000003 (front-left, front-right)
+  Processing format: 0x3 (AUDIO_FORMAT_PCM_32_BIT)
+  Processing frame size: 8 bytes
+  Pending config events: none
+  Output devices: 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+  Input device: 0 (AUDIO_DEVICE_NONE)
+  Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+  Timestamp stats: n=0 disc=0 cold=0 nRdy=0 err=1 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+  Timestamp corrected: no
+  Master volume: 1.000000
+  Master mute: off
+  Mixer channel Mask: 0x3 (front-left, front-right)
+  Normal frame count: 1024
+  Total writes: 0
+  Delayed writes: 0
+  Blocked in write: no
+  Suspend count: 0
+  Fast track availMask=0xfe
+  Standby delay ns=1000000000
+  AudioStreamOut: 0xb400006efd81b3d0 flags 0x2 (AUDIO_OUTPUT_FLAG_PRIMARY)
+  Frames written: 0
+  Suspended frames: 0
+  Hal stream dump:
+      Signal power history: (none)
+      Signal power history: (none)
+  Thread throttle time (msecs): 0
+  AudioMixer tracks: 
+  Master mono: off
+  Master balance: 0.000000 (balance 0 channelCount 2 volumes: 1 1)
+  No FastMixer
+Bluetooth latency modes are not enabled
+HAL does not support Bluetooth latency modes
+Supported latency modes: { FREE LOW DYNAMIC_SPATIAL_AUDIO_SOFTWARE DYNAMIC_SPATIAL_AUDIO_HARDWARE }
+
+  Normal mixer raw underrun counters: partial=0 empty=0
+  0 Tracks
+  0 Effect Chains
+  Local log:
+                                                         Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+   12-22 23:42:43.271 CFG_EVENT_CREATE_AUDIO_PATCH: old device  (Empty device types) new device 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+
+Output thread 0xb40000714ca656b0, name AudioOut_15, tid 1366, type 0 (MIXER):
+  I/O handle: 21
+  Standby: yes
+  RT thread: yes
+  Sample rate: 48000 Hz
+  HAL frame count: 2048
+  HAL format: 0x3 (AUDIO_FORMAT_PCM_32_BIT)
+  HAL buffer size: 16384 bytes
+  Channel count: 2
+  Channel mask: 0x00000003 (front-left, front-right)
+  Processing format: 0x3 (AUDIO_FORMAT_PCM_32_BIT)
+  Processing frame size: 8 bytes
+  Pending config events: none
+  Output devices: 0x1 (AUDIO_DEVICE_OUT_EARPIECE)
+  Input device: 0 (AUDIO_DEVICE_NONE)
+  Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+  Timestamp stats: n=0 disc=0 cold=0 nRdy=0 err=1 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+  Timestamp corrected: no
+  Master volume: 1.000000
+  Master mute: off
+  Mixer channel Mask: 0x3 (front-left, front-right)
+  Normal frame count: 2048
+  Total writes: 0
+  Delayed writes: 0
+  Blocked in write: no
+  Suspend count: 0
+  Fast track availMask=0xfe
+  Standby delay ns=1000000000
+  AudioStreamOut: 0xb400006efd81b470 flags 0x8 (AUDIO_OUTPUT_FLAG_DEEP_BUFFER)
+  Frames written: 0
+  Suspended frames: 0
+  Hal stream dump:
+      Signal power history: (none)
+      Signal power history: (none)
+  Thread throttle time (msecs): 0
+  AudioMixer tracks: 
+  Master mono: off
+  Master balance: 0.000000 (balance 0 channelCount 2 volumes: 1 1)
+  No FastMixer
+Bluetooth latency modes are not enabled
+HAL does not support Bluetooth latency modes
+Supported latency modes: { FREE LOW DYNAMIC_SPATIAL_AUDIO_SOFTWARE DYNAMIC_SPATIAL_AUDIO_HARDWARE }
+
+  Normal mixer raw underrun counters: partial=0 empty=0
+  0 Tracks
+  0 Effect Chains
+  Local log:
+                                                         Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+   12-22 23:42:43.291 CFG_EVENT_CREATE_AUDIO_PATCH: old device  (Empty device types) new device 0x1 (AUDIO_DEVICE_OUT_EARPIECE)
+
+Output thread 0xb40000714c8976b0, name AudioOut_1D, tid 1371, type 0 (MIXER):
+  I/O handle: 29
+  Standby: yes
+  RT thread: yes
+  Sample rate: 48000 Hz
+  HAL frame count: 256
+  HAL format: 0x3 (AUDIO_FORMAT_PCM_32_BIT)
+  HAL buffer size: 2048 bytes
+  Channel count: 2
+  Channel mask: 0x00000003 (front-left, front-right)
+  Processing format: 0x5 (AUDIO_FORMAT_PCM_FLOAT)
+  Processing frame size: 8 bytes
+  Pending config events: none
+  Output devices: 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+  Input device: 0 (AUDIO_DEVICE_NONE)
+  Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+  Timestamp stats: n=536 disc=3 cold=3 nRdy=1 err=8 rate=0.999985 jitterMs(ave=3.65238e-06 std=0.0181971 min=-0.040615 max=0.039538) localSR(47999.9, 1.52068e-09) correctedJitterMs(ave=3.2875e-05 std=0.00856115 min=-0.0205127 max=0.0210643)
+  Timestamp corrected: no
+  Last write occurred (msecs): 2159138
+  Process time ms stats: ave=0.328815 std=0.0911873 min=0.266769 max=0.547
+  Hal write jitter ms stats: ave=0.623894 std=1.06336 min=-0.019769 max=2.41561
+  Threadloop write latency stats: ave=-11422.7 std=160114 min=-2.22999e+06 max=58.8182
+  Monopipe write pipe depth stats: ave=1070.34 std=103.376 min=1024 max=1280
+  Master volume: 1.000000
+  Master mute: off
+  Mixer channel Mask: 0x3 (front-left, front-right)
+  Normal frame count: 768
+  Total writes: 296
+  Delayed writes: 0
+  Blocked in write: no
+  Suspend count: 0
+  Fast track availMask=0xfe
+  Standby delay ns=1000000000
+  AudioStreamOut: 0xb400006efd81b4c0 flags 0x4 (AUDIO_OUTPUT_FLAG_FAST)
+  Frames written: 227328
+  Suspended frames: 0
+  PipeSink frames written: 227328
+  Hal stream dump:
+      Signal power history (resolution: 1000.0 ms):
+       12-22 23:45:00.758: [  -45.2 ] sum(4.7)
+       12-22 23:53:13.742: [  -45.2 ] sum(4.7)
+       12-23 00:19:24.895: [  -45.2 ] sum(4.7)
+       12-23 00:56:36.231: [  -45.2
+      Signal power history (resolution: 50.0 ms):
+       12-22 23:45:00.758: [  -35.8  -35.1  -44.2  -59.7 ] sum(4.7)
+       12-22 23:53:13.742: [  -35.8  -35.1  -44.2  -59.7 ] sum(4.7)
+       12-23 00:19:24.895: [  -35.8  -35.1  -44.2  -59.7 ] sum(4.7)
+       12-23 00:56:36.231: [  -35.8  -35.1  -44.2  -59.7 ] sum(4.7)
+
+    -32.7 -|    |    |    |
+    -35.1 -|**  |**  |**  |**
+    -37.6 -|    |    |    |
+    -40.0 -|    |    |    |
+    -42.5 -|    |    |    |
+    -44.9 -|  * |  * |  * |  *
+    -47.4 -|    |    |    |
+    -49.8 -|    |    |    |
+    -52.3 -|    |    |    |
+    -54.8 -|    |    |    |
+    -57.2 -|    |    |    |
+    -59.7 -|   *|   *|   *|   *
+    -62.1 -|    |    |    |
+    -64.6 -|    |    |    |
+           |___________________
+
+
+  Thread throttle time (msecs): 0
+  AudioMixer tracks: 55 
+  Master mono: off
+  Master balance: 0.000000 (0.000000)
+  FastMixer thread 0xb40000714c823f30 tid=1370  FastMixer command=COLD_IDLE writeSequence=1800 framesWritten=230400
+            numTracks=1 writeErrors=0 underruns=0 overruns=0
+            sampleRate=48000 frameCount=256 measuredWarmup=11.8 ms, warmupCycles=4
+            mixPeriod=5.33 ms latency=10.21 ms
+  FastMixer Timestamp stats: n=884 disc=3 cold=0 nRdy=0 err=0 rate=1.00001 jitterMs(ave=1.07424e-06 std=0.0175096 min=-0.040692 max=0.039769) localSR(47999.9, 1.48425e-09) correctedJitterMs(ave=9.31211e-06 std=0.00870089 min=-0.0324103 max=0.0211277)
+  Simple moving statistics over last 1.2 seconds:
+    wall clock time in ms per mix cycle:
+      mean=5.33 min=4.92 max=5.88 stddev=0.13
+    raw CPU load in us per mix cycle:
+      mean=180 min=0 max=323 stddev=60
+  Fast tracks: sMaxFastTracks=8 activeMask=0x1
+  Index Active Full Partial Empty  Recent Ready    Written
+      0    yes  884       0     0    full  1280     226048
+      1     no    0       0     0    full     0          0
+      2     no    0       0     0    full     0          0
+      3     no    0       0     0    full     0          0
+      4     no    0       0     0    full     0          0
+      5     no    0       0     0    full     0          0
+      6     no    0       0     0    full     0          0
+      7     no    0       0     0    full     0          0
+Bluetooth latency modes are not enabled
+HAL does not support Bluetooth latency modes
+Supported latency modes: { FREE LOW DYNAMIC_SPATIAL_AUDIO_SOFTWARE DYNAMIC_SPATIAL_AUDIO_HARDWARE }
+
+  Normal mixer raw underrun counters: partial=0 empty=0
+  1 Tracks of which 0 are active
+    Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+       S     55     no    2136/  10082     105      27 S  0x600 00000001 00000003  44100  1   d  4    -6    -6    -6     0            0      false 00008224   8329       0 f         0        0      false        false   41.49 k
+  0 Effect Chains
+  Local log:
+                                                         Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+   12-22 23:42:43.310 CFG_EVENT_CREATE_AUDIO_PATCH: old device  (Empty device types) new device 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+   12-22 23:45:00.608 AT::add       (0xb40000705d80e730)    S     55     no    2136/  10082     105      27 A  0x000 00000001 00000003  44100  1   d  4  -inf    -6    -6     0            0      false 00000000   8329    8329 F         0        0      false        false       new
+   12-22 23:45:00.968 AT::remove    (0xb40000705d80e730)    S     55     no    2136/  10082     105      27 S  0x601 00000001 00000003  44100  1   d  4    -6    -6    -6     0            0      false 00002089   8329       0 f         0        0      false        false   36.64 k
+   12-22 23:45:01.911 threadLoop_standby: framesWritten:56832  suspendedFrames:0  monoPipeWritten:56832  monoPipeLeft:1024
+   12-22 23:45:01.911 threadLoop_standby: BOOTTIME offset 0: ExtendedTimestamp: ([0]  position: 0  time: -1), ([1]  position: 56832  time: 149471287008), ([2]  position: 55052  time: 149478556624), ([3]  position: 56064  time: 149455266162), ([4]  position: 54542  time: 149467923931)
+   12-22 23:47:01.662 removeTrack_l (0xb40000705d8096b0) F1       56     no    4393/  10114     113      28 T  0x200 00000001 00000001  48000  8   3  0  -inf   -10   -10     0          nan      false 00000000    512       0 I         0        0      false        false       new
+   12-22 23:53:13.592 AT::add       (0xb40000705d80e730)    S     55     no    2136/  10082     105      27 A  0x201 00000001 00000003  44100  1   d  4    -6    -6    -6     0            0      false 00002089   8329       0 F         0        0      false        false   36.64 k
+   12-22 23:53:13.952 AT::remove    (0xb40000705d80e730)    S     55     no    2136/  10082     105      27 S  0x600 00000001 00000003  44100  1   d  4    -6    -6    -6     0            0      false 00004112   8329       0 f         0        0      false        false   42.04 k
+   12-22 23:53:14.895 threadLoop_standby: framesWritten:113664  suspendedFrames:0  monoPipeWritten:113664  monoPipeLeft:1024
+   12-22 23:53:14.895 threadLoop_standby: BOOTTIME offset 0: ExtendedTimestamp: ([0]  position: 0  time: -1), ([1]  position: 113664  time: 642455642807), ([2]  position: 111882  time: 642462672038), ([3]  position: 112896  time: 642439593192), ([4]  position: 111372  time: 642452056268)
+   12-22 23:54:13.321 removeTrack_l (0xb40000705d80dd20) F1       57     no    4393/  10114     121      29 T  0x200 00000001 00000001  48000  8   3  0  -inf   -10   -10     0          nan      false 00000000    512       0 I         0        0      false        false       new
+   12-23 00:19:24.758 AT::add       (0xb40000705d80e730)    S     55     no    2136/  10082     105      27 A  0x200 00000001 00000003  44100  1   d  4    -6    -6    -6     0            0      false 00004112   8329       0 F         0        0      false        false   42.04 k
+   12-23 00:19:25.106 AT::remove    (0xb40000705d80e730)    S     55     no    2136/  10082     105      27 S  0x600 00000001 00000003  44100  1   d  4    -6    -6    -6     0            0      false 0000619B   8329       0 f         0        0      false        false   41.69 k
+   12-23 00:19:26.048 threadLoop_standby: framesWritten:170496  suspendedFrames:0  monoPipeWritten:170496  monoPipeLeft:1024
+   12-23 00:19:26.048 threadLoop_standby: BOOTTIME offset 0: ExtendedTimestamp: ([0]  position: 0  time: -1), ([1]  position: 170496  time: 2213608491824), ([2]  position: 168716  time: 2213615770208), ([3]  position: 169728  time: 2213592466824), ([4]  position: 168204  time: 2213605117670)
+   12-23 00:19:27.791 removeTrack_l (0xb40000705d80dd20) F1       58     no    4393/  10114     129      30 T  0x200 00000001 00000001  48000  8   3  0  -inf   -10   -10     0          nan      false 00000000    512       0 I         0        0      false        false       new
+   12-23 00:56:36.091 AT::add       (0xb40000705d80e730)    S     55     no    2136/  10082     105      27 A  0x200 00000001 00000003  44100  1   d  4    -6    -6    -6     0            0      false 0000619B   8329       0 F         0        0      false        false   41.69 k
+   12-23 00:56:36.441 AT::remove    (0xb40000705d80e730)    S     55     no    2136/  10082     105      27 S  0x600 00000001 00000003  44100  1   d  4    -6    -6    -6     0            0      false 00008224   8329       0 f         0        0      false        false   41.49 k
+   12-23 00:56:37.384 threadLoop_standby: framesWritten:227328  suspendedFrames:0  monoPipeWritten:227328  monoPipeLeft:1024
+   12-23 00:56:37.384 threadLoop_standby: BOOTTIME offset 0: ExtendedTimestamp: ([0]  position: 0  time: -1), ([1]  position: 227328  time: 4444944673726), ([2]  position: 225550  time: 4444951423034), ([3]  position: 226560  time: 4444928581803), ([4]  position: 225040  time: 4444940794341)
+
+Output thread 0xb40000714c5d76b0, name AudioOut_25, tid 1375, type 0 (MIXER):
+  I/O handle: 37
+  Standby: yes
+  RT thread: yes
+  Sample rate: 48000 Hz
+  HAL frame count: 1024
+  HAL format: 0x3 (AUDIO_FORMAT_PCM_32_BIT)
+  HAL buffer size: 8192 bytes
+  Channel count: 2
+  Channel mask: 0x00000003 (front-left, front-right)
+  Processing format: 0x3 (AUDIO_FORMAT_PCM_32_BIT)
+  Processing frame size: 8 bytes
+  Pending config events: none
+  Output devices: 0x1 (AUDIO_DEVICE_OUT_EARPIECE)
+  Input device: 0 (AUDIO_DEVICE_NONE)
+  Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+  Timestamp stats: n=0 disc=0 cold=0 nRdy=0 err=1 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+  Timestamp corrected: no
+  Master volume: 1.000000
+  Master mute: off
+  Mixer channel Mask: 0x3 (front-left, front-right)
+  Normal frame count: 1024
+  Total writes: 0
+  Delayed writes: 0
+  Blocked in write: no
+  Suspend count: 0
+  Fast track availMask=0xfe
+  Standby delay ns=1000000000
+  AudioStreamOut: 0xb400006efd81a980 flags 0x8000 (AUDIO_OUTPUT_FLAG_VOIP_RX)
+  Frames written: 0
+  Suspended frames: 0
+  Hal stream dump:
+      Signal power history: (none)
+      Signal power history: (none)
+  Thread throttle time (msecs): 0
+  AudioMixer tracks: 
+  Master mono: off
+  Master balance: 0.000000 (balance 0 channelCount 2 volumes: 1 1)
+  No FastMixer
+Bluetooth latency modes are not enabled
+HAL does not support Bluetooth latency modes
+Supported latency modes: { FREE LOW DYNAMIC_SPATIAL_AUDIO_SOFTWARE DYNAMIC_SPATIAL_AUDIO_HARDWARE }
+
+  Normal mixer raw underrun counters: partial=0 empty=0
+  0 Tracks
+  0 Effect Chains
+  Local log:
+                                                         Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+   12-22 23:42:43.330 CFG_EVENT_CREATE_AUDIO_PATCH: old device  (Empty device types) new device 0x1 (AUDIO_DEVICE_OUT_EARPIECE)
+
+Output thread 0xb40000714c3a36b0, name AudioOut_2D, tid 1387, type 0 (MIXER):
+  I/O handle: 45
+  Standby: yes
+  RT thread: yes
+  Sample rate: 48000 Hz
+  HAL frame count: 1024
+  HAL format: 0x3 (AUDIO_FORMAT_PCM_32_BIT)
+  HAL buffer size: 8192 bytes
+  Channel count: 2
+  Channel mask: 0x00000003 (front-left, front-right)
+  Processing format: 0x3 (AUDIO_FORMAT_PCM_32_BIT)
+  Processing frame size: 8 bytes
+  Pending config events: none
+  Output devices: 0x10000 (AUDIO_DEVICE_OUT_TELEPHONY_TX)
+  Input device: 0 (AUDIO_DEVICE_NONE)
+  Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+  Timestamp stats: n=0 disc=0 cold=0 nRdy=0 err=1 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+  Timestamp corrected: no
+  Master volume: 1.000000
+  Master mute: off
+  Mixer channel Mask: 0x3 (front-left, front-right)
+  Normal frame count: 1024
+  Total writes: 0
+  Delayed writes: 0
+  Blocked in write: no
+  Suspend count: 0
+  Fast track availMask=0xfe
+  Standby delay ns=1000000000
+  AudioStreamOut: 0xb400006efd80e4f0 flags 0x10000 (AUDIO_OUTPUT_FLAG_INCALL_MUSIC)
+  Frames written: 0
+  Suspended frames: 0
+  Hal stream dump:
+      Signal power history: (none)
+      Signal power history: (none)
+  Thread throttle time (msecs): 0
+  AudioMixer tracks: 
+  Master mono: off
+  Master balance: 0.000000 (balance 0 channelCount 2 volumes: 1 1)
+  No FastMixer
+Bluetooth latency modes are not enabled
+HAL does not support Bluetooth latency modes
+Supported latency modes: { FREE LOW DYNAMIC_SPATIAL_AUDIO_SOFTWARE DYNAMIC_SPATIAL_AUDIO_HARDWARE }
+
+  Normal mixer raw underrun counters: partial=0 empty=0
+  0 Tracks
+  0 Effect Chains
+  Local log:
+                                                         Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+   12-22 23:42:43.352 CFG_EVENT_CREATE_AUDIO_PATCH: old device  (Empty device types) new device 0x10000 (AUDIO_DEVICE_OUT_TELEPHONY_TX)
+
+ ## BEGIN setParameters dump 
+
+  Rejected setParameters:
+
+  App setParameters:
+
+  System setParameters:
+    12-22 23:42:48.387 UID  1000, 1 KVP received: BT_SCO=off
+    12-22 23:42:48.392 UID  1000, 1 KVP received: BTAudiosuspend=false
+    12-22 23:42:48.394 UID  1000, 1 KVP received: LeAudioSuspended=false
+    12-22 23:42:48.731 UID  1000, 1 KVP received: screen_state=on
+    12-22 23:42:48.743 UID  1000, 1 KVP received: screen_state=on
+    12-22 23:42:50.225 UID  1001, 1 KVP received: ims_rtt_capability=0
+    12-22 23:42:50.287 UID  1001, 1 KVP received: ims_rtt_capability=0
+    12-22 23:42:51.738 UID  1001, 1 KVP received: ims_rtt_capability=0
+    12-22 23:42:51.748 UID  1001, 1 KVP received: ims_rtt_capability=0
+    12-22 23:43:03.352 UID  1000, 1 KVP received: screen_state=off
+    12-22 23:44:58.454 UID  1000, 1 KVP received: screen_state=on
+    12-22 23:47:01.611 UID  1000, 1 KVP received: screen_state=off
+    12-22 23:53:12.033 UID  1000, 1 KVP received: screen_state=on
+    12-22 23:54:13.280 UID  1000, 1 KVP received: screen_state=off
+    12-23 00:19:23.377 UID  1000, 1 KVP received: screen_state=on
+    12-23 00:20:44.591 UID  1000, 1 KVP received: screen_state=off
+    12-23 00:56:34.851 UID  1000, 1 KVP received: screen_state=on
+    12-23 00:57:35.720 UID  1000, 1 KVP received: screen_state=off
+
+ ## BEGIN misc af dump 
+
+Patches:
+  Patch 12: No software bridge (thread 0x0 => thread 0x0) thread 0xb40000714cf9cff0 num sinks (1) first device type 00000002
+  Patch 20: No software bridge (thread 0x0 => thread 0x0) thread 0xb40000714caa9ff0 num sinks (1) first device type 00000001
+  Patch 28: No software bridge (thread 0x0 => thread 0x0) thread 0xb40000714c8dbff0 num sinks (1) first device type 00000002
+  Patch 36: No software bridge (thread 0x0 => thread 0x0) thread 0xb40000714c61bff0 num sinks (1) first device type 00000001
+  Patch 44: No software bridge (thread 0x0 => thread 0x0) thread 0xb40000714c3e7ff0 num sinks (1) first device type 00010000
+
+Device Effects:
+
+Sound Dose:
+CSD is disabled== dumpsys audio ==
+Events log: audio services lifecycle
+12-22 23:42:48:381 AudioService()
+12-22 23:42:48:397 Controller start task complete
+
+Message handler (watch for unhandled messages):
+  Handler (com.android.server.audio.AudioService$AudioHandler) {8a8a315} @ 6604122
+    Looper (AudioService, tid 143) {5d25f76}
+      (MessageQueue is using Concurrent implementation)
+      State: android.os.MessageQueue$StateNode@f43e1b8
+      PriorityQueue Messages: 
+      AsyncPriorityQueue Messages: 
+      (Total messages: 1, polling=true, quitting=false)
+
+Fun with Flags:
+	com.android.media.audio.as_device_connection_failure:false
+	android.media.audio.autoPublicVolumeApiHardening:true
+	android.media.audio.automaticBtDeviceType - EOL
+	android.media.audio.featureSpatialAudioHeadtrackingLowLatency:true
+	android.media.audio.focusFreezeTestApi:true
+	com.android.media.audio.audioserverPermissions:true
+	com.android.media.audio.disablePrescaleAbsoluteVolume:true
+	com.android.media.audio.setStreamVolumeOrder - EOL
+	android.media.audio.ringtoneUserUriCheck:false
+	android.media.audio.roForegroundAudioControl:true
+	android.media.audio.scoManagedByAudio:false
+	com.android.media.audio.absVolumeIndexFix - EOL
+	com.android.media.audio.vgsVssSyncMuteOrder - EOL
+	com.android.media.audio.replaceStreamBtSco:true
+	com.android.media.audio.equalScoLeaVcIndexRange:true
+	com.android.media.audio.ringMyCar:false
+	android.media.audio.Flags.concurrentAudioRecordBypassPermission:false
+	android.media.audio.Flags.cacheGetStreamMinMaxVolume:false
+	android.media.audio.Flags.cacheGetStreamVolume:false
+	com.android.media.audio.optimizeBtDeviceSwitch:false
+Events log: Hardening enforcement
+
+MediaFocusControl dump time: 01:32:36
+
+Audio Focus stack entries (last is top of stack):
+
+
+No external focus policy
+
+
+
+ Notify on duck:  true
+
+ In ring or call: false
+
+
+
+Events log: focus commands as seen by MediaFocusControl
+12-22 23:45:03:945 abandonAudioFocus() from uid/pid 10114/4393 clientId=android.media.AudioManager@435de9ehcn@f81d7f callingPack=com.google.android.dialer
+Multi Audio Focus enabled :false
+
+Stream volumes (device: index)
+- STREAM_VOICE_CALL:
+   Muted: false
+   Muted Internally: false
+   Min: 1
+   Max: 15
+   streamVolume:15
+   Current: 1 (earpiece): 15, 40000000 (default): 15
+   Devices: earpiece(1)
+   Volume Group: AUDIO_STREAM_VOICE_CALL
+
+- STREAM_SYSTEM (aliased to: STREAM_RING):
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:15
+   Current: 2 (speaker): 15, 40000000 (default): 15
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_SYSTEM
+
+- STREAM_RING:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:15
+   Current: 2 (speaker): 15, 40000000 (default): 15
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_RING
+
+- STREAM_MUSIC:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:15
+   Current: 2 (speaker): 15, 4 (headset): 10, 8 (headphone): 10, 8000 (remote_submix): 15, 4000000 (usb_headset): 2, 40000000 (default): 15
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_MUSIC
+
+- STREAM_ALARM:
+   Muted: false
+   Muted Internally: false
+   Min: 1 w/o perm:3
+   Max: 15
+   streamVolume:15
+   Current: 2 (speaker): 15, 40000000 (default): 15
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_ALARM
+
+- STREAM_NOTIFICATION:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:15
+   Current: 2 (speaker): 15, 40000000 (default): 15
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_NOTIFICATION
+
+- STREAM_SYSTEM_ENFORCED (aliased to: STREAM_RING):
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:15
+   Current: 2 (speaker): 15, 40000000 (default): 15
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_ENFORCED_AUDIBLE
+
+- STREAM_DTMF (aliased to: STREAM_RING):
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:15
+   Current: 2 (speaker): 15, 40000000 (default): 15
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_DTMF
+
+- STREAM_TTS (aliased to: STREAM_MUSIC):
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:15
+   Current: 2 (speaker): 15, 4 (headset): 10, 8 (headphone): 10, 8000 (remote_submix): 15, 4000000 (usb_headset): 2, 40000000 (default): 15
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_TTS
+
+- STREAM_ACCESSIBILITY (aliased to: STREAM_MUSIC):
+   Muted: false
+   Muted Internally: false
+   Min: 1
+   Max: 15
+   streamVolume:15
+   Current: 2 (speaker): 15, 4 (headset): 10, 8 (headphone): 10, 8000 (remote_submix): 15, 4000000 (usb_headset): 3, 40000000 (default): 15
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_ACCESSIBILITY
+
+- STREAM_ASSISTANT (aliased to: STREAM_MUSIC):
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:15
+   Current: 2 (speaker): 15, 4 (headset): 10, 8 (headphone): 10, 8000 (remote_submix): 15, 4000000 (usb_headset): 2, 40000000 (default): 15
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_ASSISTANT
+
+
+- mute affected streams = 0x6f
+
+- user mutable streams = 0x2e
+
+Volume Groups (device: index)
+- VOLUME GROUP AUDIO_STREAM_PATCH:
+   Muted: false
+   Min: 0
+   Max: 15
+   Current: 40000000 (default): 15
+   Devices: speaker
+   Streams: UNKNOWN_STREAM_13 
+- VOLUME GROUP AUDIO_STREAM_REROUTING:
+   Muted: false
+   Min: 0
+   Max: 15
+   Current: 40000000 (default): 15
+   Devices: speaker
+   Streams: UNKNOWN_STREAM_12 
+- VOLUME GROUP AUDIO_STREAM_ACCESSIBILITY:
+   Muted: false
+   Min: 1
+   Max: 15
+   Current: 2 (speaker): 15, 4 (headset): 10, 8 (headphone): 10, 8000 (remote_submix): 15, 4000000 (usb_headset): 3, 40000000 (default): 15
+   Devices: speaker
+   Streams: STREAM_ACCESSIBILITY 
+- VOLUME GROUP AUDIO_STREAM_TTS:
+   Muted: false
+   Min: 0
+   Max: 15
+   Current: 2 (speaker): 15, 4 (headset): 10, 8 (headphone): 10, 8000 (remote_submix): 15, 4000000 (usb_headset): 2, 40000000 (default): 15
+   Devices: speaker
+   Streams: STREAM_TTS 
+- VOLUME GROUP AUDIO_STREAM_DTMF:
+   Muted: false
+   Min: 0
+   Max: 15
+   Current: 40000000 (default): 15
+   Devices: speaker
+   Streams: STREAM_DTMF 
+- VOLUME GROUP AUDIO_STREAM_ENFORCED_AUDIBLE:
+   Muted: false
+   Min: 0
+   Max: 15
+   Current: 40000000 (default): 15
+   Devices: speaker
+   Streams: STREAM_SYSTEM_ENFORCED 
+- VOLUME GROUP AUDIO_STREAM_VOICE_CALL:
+   Muted: false
+   Min: 1
+   Max: 15
+   Current: 1 (earpiece): 15, 40000000 (default): 15
+   Devices: earpiece
+   Streams: STREAM_VOICE_CALL 
+- VOLUME GROUP AUDIO_STREAM_NOTIFICATION:
+   Muted: false
+   Min: 0
+   Max: 15
+   Current: 40000000 (default): 15
+   Devices: speaker
+   Streams: STREAM_NOTIFICATION 
+- VOLUME GROUP AUDIO_STREAM_ALARM:
+   Muted: false
+   Min: 1
+   Max: 15
+   Current: 40000000 (default): 15
+   Devices: speaker
+   Streams: STREAM_ALARM 
+- VOLUME GROUP AUDIO_STREAM_MUSIC:
+   Muted: false
+   Min: 0
+   Max: 15
+   Current: 2 (speaker): 15, 4 (headset): 10, 8 (headphone): 10, 8000 (remote_submix): 15, 4000000 (usb_headset): 2, 40000000 (default): 15
+   Devices: speaker
+   Streams: STREAM_MUSIC 
+- VOLUME GROUP AUDIO_STREAM_RING:
+   Muted: false
+   Min: 0
+   Max: 15
+   Current: 40000000 (default): 15
+   Devices: speaker
+   Streams: STREAM_RING 
+- VOLUME GROUP AUDIO_STREAM_SYSTEM:
+   Muted: false
+   Min: 0
+   Max: 15
+   Current: 40000000 (default): 15
+   Devices: speaker
+   Streams: STREAM_SYSTEM 
+- VOLUME GROUP AUDIO_STREAM_VOICE_CALL:
+   Muted: false
+   Min: 1
+   Max: 15
+   Current: 1 (earpiece): 15, 40000000 (default): 15
+   Devices: earpiece
+   Streams: STREAM_VOICE_CALL 
+- VOLUME GROUP AUDIO_STREAM_ASSISTANT:
+   Muted: false
+   Min: 0
+   Max: 15
+   Current: 2 (speaker): 15, 4 (headset): 10, 8 (headphone): 10, 8000 (remote_submix): 15, 4000000 (usb_headset): 2, 40000000 (default): 15
+   Devices: speaker
+   Streams: STREAM_ASSISTANT 
+- VOLUME GROUP AUDIO_STREAM_CALL_ASSISTANT:
+   Muted: false
+   Min: 0
+   Max: 15
+   Current: 40000000 (default): 15
+   Devices: speaker
+   Streams: UNKNOWN_STREAM_14 
+
+Ringer mode: 
+- mode (internal) = NORMAL
+- mode (external) = NORMAL
+- zen mode:ZEN_MODE_OFF
+- ringer mode affected streams = 0x1a6 (STREAM_SYSTEM,STREAM_RING,STREAM_NOTIFICATION,STREAM_SYSTEM_ENFORCED,STREAM_DTMF)
+- ringer mode muted streams = 0x0
+- delegate = ZenModeHelper
+
+Audio mode: 
+- Requested mode = MODE_NORMAL
+- Actual mode = MODE_NORMAL
+- Mode owner: 
+   None
+- Mode owner stack: 
+   Empty
+
+Audio routes:
+  mMainType=0x0
+  mBluetoothName=null
+
+Other state:
+  mUseVolumeGroupAliases=false
+  mVolumeController=VolumeController(android.os.BinderProxy@afd5b91,mVisible=false)
+  mEnableCsd=false
+  mSafeMediaVolumeState=SAFE_MEDIA_VOLUME_ACTIVE
+  mSafeMediaVolumeIndex=100
+  mSafeMediaVolumeIndex[4]=100
+  mSafeMediaVolumeIndex[8]=100
+  mSafeMediaVolumeIndex[128]=-1
+  mSafeMediaVolumeIndex[256]=-1
+  mSafeMediaVolumeIndex[67108864]=20
+  mSafeMediaVolumeIndex[536870912]=-1
+  mSafeMediaVolumeIndex[536870914]=-1
+  mSafeMediaVolumeDbfs=-37.0
+  mMusicActiveMs=0
+  mMcc=0
+  mPendingVolumeCommand=null
+
+Events log: CSD updates
+
+  sIndependentA11yVolume=false
+  mCameraSoundForced=false
+  mHasVibrator=true
+  mVolumePolicy=VolumePolicy[volumeDownToEnterSilent=false,volumeUpToExitSilent=false,doNotDisturbWhenSilent=false,vibrateToSilentDebounce=400]
+  mAvrcpAbsVolSupported=false
+  mBtScoOnByApp=false
+  mIsSingleVolume=false
+  mUseFixedVolume=false
+  mNotifAliasRing=false
+  mFixedVolumeDevices=0x800,0x200000
+  mFullVolumeDevices=0x40000,0x40001
+  absolute volume devices=
+  adjust-only absolute volume devices=
+  pre-scale for bluetooth absolute volume = disabled
+  mExtVolumeController=null
+  mHdmiAudioSystemClient=null
+  mHdmiPlaybackClient=null
+  mHdmiTvClient=null
+  mHdmiSystemAudioSupported=false
+  mHdmiCecVolumeControlEnabled=false
+  mIsCallScreeningModeSupported=false
+  mic mute FromSwitch=false FromRestrictions=false FromApi=false from system=false
+  mMasterMute=false
+  No accessibility service Uids.
+  Assistant service UIDs:
+  - 10125
+  supportsBluetoothVariableLatency=false
+  isBluetoothVariableLatencyEnabled=true
+
+Audio policies:
+android.media.audiopolicy.AudioPolicyConfig:
+0 AudioMix, reg:32:ap:0
+ Uid Device Affinities:
+ UserId Device Affinities:
+ Proxy:
+   is focus policy= false
+   media projection= null
+
+Events log: dynamic policy events (logged when command received by AudioService)
+12-22 23:42:48:892 registerAudioPolicy for android.media.audiopolicy.AudioPolicy$1@da5d67f u/pid:1000/1668 with config:reg:32:ap:0
+
+PlaybackActivityMonitor dump time: 01:32:36
+
+  playback listeners:
+ PlayMonitorClient:S uid:1000 pid:1668
+ PlayMonitorClient:S uid:1000 pid:1668
+ PlayMonitorClient:S uid:1000 pid:1668
+
+
+
+  players:
+(not logged)  AudioPlaybackConfiguration piid:87 deviceIds:[] type:android.media.SoundPool u/pid:1000/1668 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null sessionId:0 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x0, sampleRate=0}
+  AudioPlaybackConfiguration piid:95 deviceIds:[] type:android.media.SoundPool u/pid:10082/2136 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null sessionId:0 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x0, sampleRate=0}
+
+  ducked players piids:
+
+  faded out players piids:
+
+  muted player piids due to call/ring:
+
+  banned uids:
+
+
+  muted players (piids) awaiting device connection:
+
+
+  current piid to portId map:
+
+
+Events log: playback activity as reported through PlayerBase
+12-22 23:42:49:229 new player piid:87 uid/pid:1000/1668 package:com.mediatek.atci.service type:android.media.SoundPool attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null session:0
+12-22 23:42:51:496 new player piid:95 uid/pid:10082/2136 package:com.hxy.miniscreen type:android.media.SoundPool attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null session:0
+12-22 23:45:00:557 player piid:95 event:started
+12-22 23:53:13:585 player piid:95 event:started
+12-23 00:19:24:752 player piid:95 event:started
+12-23 00:56:36:089 player piid:95 event:started
+
+  allowed capture policies:
+
+RecordActivityMonitor dump time: 01:32:36
+
+
+Events log: recording activity received by AudioService
+
+AudioDeviceBroker:
+  Message handler (watch for unhandled messages):
+    Handler (com.android.server.audio.AudioDeviceBroker$BrokerHandler) {2ec5af6} @ 6604130
+      Looper (AudioDeviceBroker, tid 140) {d04df37}
+        (MessageQueue is using Concurrent implementation)
+        State: android.os.MessageQueue$StateNode@f43e1b8
+        PriorityQueue Messages: 
+        AsyncPriorityQueue Messages: 
+        (Total messages: 1, polling=true, quitting=false)
+
+  BECOMING_NOISY_INTENT_DEVICES_SET=
+ 0x400 0x800 0x8000000 0x20000000 0x80 0x100 0x200 0x2000 0x4000 0x4000000 0x20000001 0x20000 0x20000002 0x4 0x8
+  Preferred devices for strategy:
+
+  Non-default devices for strategy:
+
+  Connected devices:
+
+  APM Connected device (A2DP sink only):
+
+  Preferred devices for capture preset:
+
+  Applied devices roles for strategies (from API):
+
+  Applied devices roles for strategies (internal):
+
+  Applied devices roles for presets (from API):
+
+  Applied devices roles for presets (internal:
+
+devices:
+
+
+  Communication route clients:
+
+  Computed Preferred communication device: null
+
+  Applied Preferred communication device: null
+  Active communication device: AudioDeviceAttributes: role:output type:earpiece addr: name:P2 Plus profiles:[{ENCODING_PCM_16BIT, sampling rates=[44100, 48000], channel masks=0x04, encapsulation type=0}, {ENCODING_PCM_32BIT, sampling rates=[44100, 48000], channel masks=0x04, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[44100, 48000], channel masks=0x04, encapsulation type=0}] descriptors:[]
+  mCommunicationStrategyId: 0
+  mAccessibilityStrategyId: 3
+
+  mAudioModeOwner: AudioModeInfo: mMode=MODE_NORMAL, mPid=0, mUid=0
+
+  mScoManagedByAudio: false
+
+  Bluetooth SCO on, requested: false, applied: false
+
+  Bluetooth A2DP suspended, requested ext: false, requested int: false, applied false
+
+  Bluetooth LE Audio suspended, requested ext: false, requested int: false, applied false
+
+  mBluetoothHeadset: null
+  mBluetoothHeadsetDevice: null
+  mScoAudioState: SCO_STATE_INACTIVE
+  mScoAudioMode: SCO_MODE_VIRTUAL_CALL
+
+  mHearingAid: null
+
+  mLeAudio: null
+  mA2dp: null
+  mAvrcpAbsVolSupported: false
+
+SoundEffects:
+  Message handler (watch for unhandled messages):
+  Handler (com.android.server.audio.SoundEffectsHelper$SfxHandler) {29ddef7} @ 6604131
+    Looper (AS.SfxWorker, tid 142) {1316164}
+      (MessageQueue is using Concurrent implementation)
+      State: android.os.MessageQueue$StateNode@f43e1b8
+      PriorityQueue Messages: 
+      AsyncPriorityQueue Messages: 
+      (Total messages: 1, polling=true, quitting=false)
+  Default attenuation (dB): -6
+Events log: Sound Effects Loading
+12-22 23:42:49:228 effects loading started
+12-22 23:42:49:325 effect Effect_Tick.ogg loaded
+12-22 23:42:49:330 effect KeypressStandard.ogg loaded
+12-22 23:42:49:391 effect KeypressDelete.ogg loaded
+12-22 23:42:49:394 effect KeypressSpacebar.ogg loaded
+12-22 23:42:49:476 effect KeypressReturn.ogg loaded
+12-22 23:42:49:481 effect KeypressInvalid.ogg loaded
+12-22 23:42:49:481 effects loading completed
+
+
+
+Event logs:
+Events log: phone state (logged after successful call to AudioSystem.setPhoneState(int, int))
+
+
+Events log: wired/A2DP/hearing aid device connection
+12-22 23:42:49:215 updateCommunicationRoute, preferredCommunicationDevice: null eventSource: resetBluetoothSco
+12-22 23:42:49:215 removePreferredDevicesForStrategyInt, strategy: 0
+12-22 23:42:49:216 removePreferredDevicesForStrategyInt APM fail to removed, strategy: 0, 1ms
+12-22 23:42:49:216 removePreferredDevicesForStrategyInt, strategy: 3
+12-22 23:42:49:216 removePreferredDevicesForStrategyInt APM fail to removed, strategy: 3, 0ms
+12-22 23:42:49:230 updateCommunicationRoute, preferredCommunicationDevice: null eventSource: resetBluetoothLeCg
+12-22 23:42:49:230 removePreferredDevicesForStrategyInt, strategy: 0
+12-22 23:42:49:230 removePreferredDevicesForStrategyInt APM fail to removed, strategy: 0, 0ms
+12-22 23:42:49:230 removePreferredDevicesForStrategyInt, strategy: 3
+12-22 23:42:49:230 removePreferredDevicesForStrategyInt APM fail to removed, strategy: 3, 0ms
+12-22 23:42:51:642 removePreferredDevicesForStrategy strat:5
+12-22 23:42:52:216 updateCommunicationRoute, preferredCommunicationDevice: null eventSource: resetBluetoothSco
+12-22 23:42:52:216 removePreferredDevicesForStrategyInt, strategy: 0
+12-22 23:42:52:216 removePreferredDevicesForStrategyInt APM fail to removed, strategy: 0, 0ms
+12-22 23:42:52:216 removePreferredDevicesForStrategyInt, strategy: 3
+12-22 23:42:52:216 removePreferredDevicesForStrategyInt APM fail to removed, strategy: 3, 0ms
+
+
+Events log: force use (logged before setForceUse() is executed)
+12-22 23:42:48:412 setForceUse(FOR_ENCODED_SURROUND, FORCE_NONE) due to readPersistedSettings
+12-22 23:42:48:413 setForceUse(FOR_DOCK, FORCE_DIGITAL_DOCK) due to readDockAudioSettings
+12-22 23:42:48:511 setForceUse(FOR_SYSTEM, FORCE_NONE) due to AudioService ctor
+12-22 23:42:48:691 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to muteRingerModeStreams() from u/pid:1000/1668
+12-22 23:42:49:228 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to muteRingerModeStreams() from u/pid:1000/1668
+12-22 23:42:49:232 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to muteRingerModeStreams() from u/pid:1000/1668
+12-22 23:42:49:760 setForceUse(FOR_DOCK, FORCE_DIGITAL_DOCK) due to readDockAudioSettings
+12-22 23:42:49:763 setForceUse(FOR_ENCODED_SURROUND, FORCE_NONE) due to readPersistedSettings
+12-22 23:42:49:942 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to muteRingerModeStreams() from u/pid:1000/1668
+12-22 23:42:52:220 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to muteRingerModeStreams() from u/pid:1000/1668
+12-22 23:42:54:249 setForceUse(FOR_DOCK, FORCE_DIGITAL_DOCK) due to readDockAudioSettings
+12-22 23:42:54:383 setForceUse(FOR_DOCK, FORCE_DIGITAL_DOCK) due to readDockAudioSettings
+12-22 23:42:55:334 setForceUse(FOR_DOCK, FORCE_DIGITAL_DOCK) due to readDockAudioSettings
+12-22 23:43:10:567 setForceUse(FOR_DOCK, FORCE_DIGITAL_DOCK) due to readDockAudioSettings
+
+
+Events log: volume changes (logged when command received by AudioService)
+12-22 23:42:48:426 updateIndexFactors() stream:0 index min/max:1/15 indexStepFactor:2.3333333
+12-22 23:42:48:427 updateIndexFactors() stream:1 index min/max:0/15 indexStepFactor:1.0
+12-22 23:42:48:427 updateIndexFactors() stream:2 index min/max:0/15 indexStepFactor:1.0
+12-22 23:42:48:428 updateIndexFactors() stream:3 index min/max:0/15 indexStepFactor:1.0
+12-22 23:42:48:429 updateIndexFactors() stream:4 index min/max:1/15 indexStepFactor:1.0
+12-22 23:42:48:430 updateIndexFactors() stream:5 index min/max:0/15 indexStepFactor:1.0
+12-22 23:42:48:431 updateIndexFactors() stream:7 index min/max:0/15 indexStepFactor:1.0
+12-22 23:42:48:431 updateIndexFactors() stream:8 index min/max:0/15 indexStepFactor:1.0
+12-22 23:42:48:432 updateIndexFactors() stream:9 index min/max:0/15 indexStepFactor:1.0
+12-22 23:42:48:433 updateIndexFactors() stream:10 index min/max:1/15 indexStepFactor:1.0
+12-22 23:42:48:434 updateIndexFactors() stream:11 index min/max:0/15 indexStepFactor:1.0
+
+
+Events log: mute commands
+12-22 23:42:48:504 RingerZenMutedStreams 0x0 from onInitStreamsAndVolumes
+12-22 23:42:48:504 RingerZenMutedStreams 0x0 from muteRingerModeStreams
+12-22 23:42:49:228 RingerZenMutedStreams 0x0 from muteRingerModeStreams
+12-22 23:42:49:231 RingerZenMutedStreams 0x0 from muteRingerModeStreams
+12-22 23:42:49:925 RingerZenMutedStreams 0x0 from muteRingerModeStreams
+12-22 23:42:52:220 RingerZenMutedStreams 0x0 from muteRingerModeStreams
+
+
+Supported System Usages:
+	USAGE_CALL_ASSISTANT
+
+
+
+Spatial audio:
+mHasSpatializerEffect:false (effect present)
+isSpatializerEnabled:false (routing dependent)
+SpatializerHelper:
+	mState:1
+	mSpatLevel:0
+	mCapableSpatLevel:0
+	spatialized speaker masks: none
+	mIsHeadTrackingSupported:false
+	supported head tracking modes:
+	mDesiredHeadTrackingMode:HEAD_TRACKING_MODE_RELATIVE_WORLD
+	mActualHeadTrackingMode:HEAD_TRACKING_MODE_UNSUPPORTED
+	headtracker available:false
+	supports binaural:false / transaural:false
+	mSpatOutput:0
+	has FEATURE_AUDIO_SPATIAL_HEADTRACKING_LOW_LATENCY:false
+Events log: spatial audio
+12-22 23:42:48:511 init effectExpected=false
+12-22 23:42:48:511 init(): setting state to STATE_NOT_SUPPORTED due to effect not expected
+12-22 23:42:48:511 setFeatureEnabled(false) was featureEnabled:false
+
+
+
+Loudness alignment:
+
+Registered clients:
+
+
+Events log: Loudness updates
+
+
+Absolute volume devices with their volume driving streams:
+Device type: 0x8000000, driving stream 3
+Device type: 0x20000000, driving stream 3
+Device type: 0x20000001, driving stream 3
+Device type: 0x20000002, driving stream 3
+
+AudioSystemAdapter:
+ last cache clear time: 12-22 23:43:10:567
+ mDevicesForAttrCache:
+	AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null forVolume: true stream: STREAM_SYSTEM(1)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x801 tags= bundle=null forVolume: true stream: STREAM_SYSTEM(1)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_ASSISTANCE_ACCESSIBILITY content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null forVolume: true stream: STREAM_ACCESSIBILITY(10)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_NOTIFICATION_RINGTONE content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null forVolume: true stream: STREAM_RING(2)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null forVolume: true stream: STREAM_ALARM(4)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_ASSISTANT content=CONTENT_TYPE_SPEECH flags=0x800 tags= bundle=null forVolume: true stream: STREAM_ASSISTANT(11)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null forVolume: true stream: STREAM_NOTIFICATION(5)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_VOICE_COMMUNICATION content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null forVolume: true stream: STREAM_VOICE_CALL(0)
+		AudioDeviceAttributes: role:output type:earpiece addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_VOICE_COMMUNICATION_SIGNALLING content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null forVolume: true stream: STREAM_DTMF(8)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null forVolume: true stream: STREAM_MUSIC(3)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x808 tags= bundle=null forVolume: true stream: STREAM_MUSIC(3)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+== tinymix -l ==
+/data/local/tmp/audit_extra.sh[32]: tinymix: inaccessible or not found
+== tinymix ==
+/data/local/tmp/audit_extra.sh[32]: tinymix: inaccessible or not found
+== tinycap -l ==
+/data/local/tmp/audit_extra.sh[32]: tinycap: inaccessible or not found
+
+
+./collector.sh
+===============
+#!/bin/sh
+# log_tree.sh - busybox-w32 compatible
+# Run inside the target directory:  busybox sh log_tree.sh
+
+CURDIR=$(basename "$(pwd)")
+LOG="../$CURDIR.txt"
+
+# Everything (stdout+stderr) goes to the log
+exec > "$LOG" 2>&1
+
+# 1) Full recursive listing with human-readable sizes
+ls -lhR
+
+# 2) Walk every file, echo name + separator + content/hexdump
+find . -type f | sort | while IFS= read -r f; do
+    echo ""
+    echo "$f"
+    echo "==============="
+    # Heuristic: no NUL bytes => text file
+    if tr -d '\000' < "$f" 2>/dev/null | cmp -s - "$f"; then
+        cat "$f"
+        echo ""
+    else
+        hexdump -v "$f"
+    fi
+done
+
+
+
+./dmesg.txt
+===============
+[ 6529.211369] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6529.211806] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6530.165766] [name:spm&][SPM] system_bus wake up by  R12_SYSTIMER, timer_out = 136, r13 = 0x84000a80, debug_flag = 0xf8001800 0x40000002, r12 = 0x10000, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x101b3, req_sta =  0x1c00000 0x180000 0x50000011 0x1f0000 0x0, cg_check_sta =0x0, isr = 0x0, rt_req_sta0 = 0x0 rt_req_sta1 = 0x0 rt_req_sta2 = 0xffffffff rt_req_sta3 = 0xffffffff rt_req_sta4 = 0x2c0010, raw_ext_sta = 0x4255, wake_misc = 0x390000, pcm_flag = 0x4c70502 0x0 0x4c70102 0x0, req = 0x9b,  clk_settle = 0x60fe, 
+[ 6530.165865] [name:spm&] Pending Wakeup Sources: USB suspend lock 
+[ 6530.218098] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6530.220078] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6530.220535] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6530.563586] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6530.709011] TCPC-TIMER:Trigger PD_TIMER_DEFERRED_EVT
+[ 6530.709092] TCPC-TIMER:Disable PD_TIMER_DEFERRED_EVT
+[ 6530.709410] TCPC-PE-EVT:timer
+[ 6530.709447] TCPC-TCPM:bk_event_cb_dummy: expect:0 real:12
+[ 6531.046120] [thermal]soc/nr/lte/skin/tpcb/conn/chg/cam/c_ttj/g_ttj/a_ttj=28639/-274000/27904/-274000/56000/21000/-127000/-274000/85000/85000/85000
+[ 6531.046252] [thermal][C(l)(c)][G(l)(c)][A(l)(c)][TH][D]=[(666666/666666/666666)(500/725/666666)][(666666)(666666)][(666666666)(666666666)][0][800]
+[ 6531.046293] [thermal][cl_dbg]=[0,0,0,0/0,0,0,0/0,0,0,0/0,0,0,0]
+[ 6531.046339] kernel_thermal_hint: get soc-bot0 thermal zone error
+[ 6531.046364] kernel_thermal_hint: get soc-smap0 thermal zone error
+[ 6531.046389] kernel_thermal_hint: get soc-smap1 thermal zone error
+[ 6531.226477] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6531.228437] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6531.228875] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6532.234907] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6532.236813] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6532.237248] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6532.579570] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6532.581847] timesync boot 6532576367081 sched 6532581841420 android 12-22 22:31:25.008477
+[ 6533.243266] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6533.245174] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6533.245688] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6533.347312] [ccci1/dpmf]dpmaif-txq: 0-3(status=0xf)[2048]: 1024-0-0, 1024-0-0, 1024-0-0, 2048-0-0
+[ 6533.347411] [ccci1/dpmf]dpmaif-txq pos: w/r/rel=(0,0,0)(0,0,0)(0,0,0)(0,0,0), tx_busy=0,0,0,0, last_isr=0,0,0,0, now=006533.3472
+[ 6533.347473] [ccci1/dpmf]dpmaif-rxq0: received:0; q_state=1; budget:1023; w/r=(0,0)
+[ 6533.348352] [ccci1/cif]total cnt=3673;rxq0 isr_cnt=92;rxq1 isr_cnt=98;rxq2 isr_cnt=0;rxq3 isr_cnt=0;rxq4 isr_cnt=1548;rxq5 isr_cnt=1915;rxq6 isr_cnt=20;rxq7 isr_cnt=3;rxq8 isr_cnt=0;rxq9 isr_cnt=0;rxq10 isr_cnt=0;rxq11 isr_cnt=0;rxq12 isr_cnt=0;rxq13 isr_cnt=0;rxq14 isr_cnt=0;rxq15 isr_cnt=1;rxq16 isr_cnt=0;rxq17 isr_cnt=0;rxq18 isr_cnt=0;rxq19 isr_cnt=0;rxq20 isr_cnt=0;rxq21 isr_cnt=0;rxq22 isr_cnt=0;rxq23 isr_cnt=0;
+[ 6534.118287] [thermal]soc/nr/lte/skin/tpcb/conn/chg/cam/c_ttj/g_ttj/a_ttj=29296/-274000/27904/-274000/56000/21000/-127000/-274000/85000/85000/85000
+[ 6534.118456] [thermal][C(l)(c)][G(l)(c)][A(l)(c)][TH][D]=[(666666/666666/666666)(500/725/666666)][(666666)(666666)][(666666666)(666666666)][0][800]
+[ 6534.118501] [thermal][cl_dbg]=[0,0,0,0/0,0,0,0/0,0,0,0/0,0,0,0]
+[ 6534.118549] kernel_thermal_hint: get soc-bot0 thermal zone error
+[ 6534.118574] kernel_thermal_hint: get soc-smap0 thermal zone error
+[ 6534.118599] kernel_thermal_hint: get soc-smap1 thermal zone error
+[ 6534.251656] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6534.253641] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6534.254106] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6534.595649] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6535.260159] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6535.262226] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6535.262685] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6536.213567] [name:spm&][SPM] system_bus wake up by  R12_SYSTIMER, timer_out = 713, r13 = 0x84000a80, debug_flag = 0xf8001800 0x40000002, r12 = 0x10000, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x101b3, req_sta =  0x1c00000 0x180000 0x50000011 0x1f0000 0x0, cg_check_sta =0x0, isr = 0x0, rt_req_sta0 = 0x0 rt_req_sta1 = 0x0 rt_req_sta2 = 0xffffffff rt_req_sta3 = 0xffffffff rt_req_sta4 = 0x2c0010, raw_ext_sta = 0x4255, wake_misc = 0x390000, pcm_flag = 0x4c70502 0x0 0x4c70102 0x0, req = 0x9b,  clk_settle = 0x60fe, 
+[ 6536.213667] [name:spm&] Pending Wakeup Sources: USB suspend lock 
+[ 6536.268636] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6536.270539] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6536.270995] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6536.613939] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6537.187879] [thermal]soc/nr/lte/skin/tpcb/conn/chg/cam/c_ttj/g_ttj/a_ttj=28731/-274000/27904/-274000/56000/21000/-127000/-274000/85000/85000/85000
+[ 6537.188022] [thermal][C(l)(c)][G(l)(c)][A(l)(c)][TH][D]=[(666666/666666/666666)(500/725/666666)][(666666)(666666)][(666666666)(666666666)][0][800]
+[ 6537.188064] [thermal][cl_dbg]=[0,0,0,0/0,0,0,0/0,0,0,0/0,0,0,0]
+[ 6537.188112] kernel_thermal_hint: get soc-bot0 thermal zone error
+[ 6537.188137] kernel_thermal_hint: get soc-smap0 thermal zone error
+[ 6537.188160] kernel_thermal_hint: get soc-smap1 thermal zone error
+[ 6537.277021] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6537.279041] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6537.279460] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6538.284004] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6538.286068] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6538.286533] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6538.627571] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6539.292487] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6539.294442] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6539.294882] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6539.385850] hang_detect HANG_KICK ( 300)
+[ 6539.385918] [Hang_Detect] hang_detect enabled 10
+[ 6540.262310] [thermal]soc/nr/lte/skin/tpcb/conn/chg/cam/c_ttj/g_ttj/a_ttj=29250/-274000/27904/-274000/56000/21000/-127000/-274000/85000/85000/85000
+[ 6540.262442] [thermal][C(l)(c)][G(l)(c)][A(l)(c)][TH][D]=[(666666/666666/666666)(500/725/666666)][(666666)(666666)][(666666666)(666666666)][0][800]
+[ 6540.262484] [thermal][cl_dbg]=[0,0,0,0/0,0,0,0/0,0,0,0/0,0,0,0]
+[ 6540.262529] kernel_thermal_hint: get soc-bot0 thermal zone error
+[ 6540.262555] kernel_thermal_hint: get soc-smap0 thermal zone error
+[ 6540.262578] kernel_thermal_hint: get soc-smap1 thermal zone error
+[ 6540.300937] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6540.303013] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6540.303461] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6540.646008] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6541.309409] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6541.311505] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6541.311943] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6541.508107] [wdk-c] cpu=6 o_k=6 lbit=0x40 cbit=0xff,bf,7,1,601788231,ff,0,0,0,0,[6541506950672,15000000] 16 ffffffff s_cpu 6 - 0 0 0 0 0 0 0 0
+
+[ 6541.508132] CPU:6 CNTCV_CTL:1 CNTCV_TVAL:80c0 CNTVCT:13d5e68667 SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13d5e68660 sc:6541506938979
+[ 6541.508798] [wdk-c] cpu=1 o_k=1 lbit=0x42 cbit=0xff,bd,7,1,601788231,ff,0,0,0,0,[6541508776441,14998212] 16 ffffffff  
+[ 6541.508837] CPU:1 CNTCV_CTL:1 CNTCV_TVAL:80a7 CNTVCT:13d5e68683 SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13d5e6867b sc:6541506941441
+[ 6541.509095] [wdk-c] cpu=7 o_k=7 lbit=0xc2 cbit=0xff,3d,7,1,601788231,ff,0,0,0,0,[6541509086672,14997521] 16 ffffffff  
+[ 6541.509110] CPU:7 CNTCV_CTL:1 CNTCV_TVAL:800e CNTVCT:13d5e6871b SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13d5e68714 sc:6541506953056
+[ 6541.509532] [name:spm&][SPM] system_bus wake up by  R12_SYSTIMER, timer_out = 3284, r13 = 0x84000a80, debug_flag = 0xf8001800 0x40000002, r12 = 0x10000, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x101b3, req_sta =  0x1c00000 0x180000 0x50000011 0x1f0000 0x0, cg_check_sta =0x0, isr = 0x0, rt_req_sta0 = 0x0 rt_req_sta1 = 0x0 rt_req_sta2 = 0xffffffff rt_req_sta3 = 0xffffffff rt_req_sta4 = 0x2c0010, raw_ext_sta = 0x4255, wake_misc = 0x390000, pcm_flag = 0x4c70502 0x0 0x4c70102 0x0, req = 0x9b,  clk_settle = 0x60fe, 
+[ 6541.509622] [name:spm&] Pending Wakeup Sources: USB suspend lock 
+[ 6541.509907] [wdk-c] cpu=2 o_k=2 lbit=0xc6 cbit=0xff,39,7,1,601788231,ff,0,0,0,0,[6541509859595,14997221] 16 ffffffff  
+[ 6541.509950] CPU:2 CNTCV_CTL:1 CNTCV_TVAL:80a4 CNTVCT:13d5e68687 SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13d5e6867f sc:6541506941672
+[ 6541.510639] [wdk-c] cpu=4 o_k=4 lbit=0xd6 cbit=0xff,29,7,1,601788231,ff,0,0,0,0,[6541510513979,14996433] 16 ffffffff  
+[ 6541.510681] CPU:4 CNTCV_CTL:1 CNTCV_TVAL:8093 CNTVCT:13d5e68694 SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13d5e6868c sc:6541506942902
+[ 6541.511208] [wdk-c] cpu=5 o_k=5 lbit=0xf6 cbit=0xff,9,7,1,601788231,ff,0,0,0,0,[6541511139210,14995780] 16 ffffffff  
+[ 6541.511242] CPU:5 CNTCV_CTL:1 CNTCV_TVAL:808b CNTVCT:13d5e686a0 SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13d5e68697 sc:6541506943826
+[ 6541.511783] [wdk-c] cpu=3 o_k=3 lbit=0xfe cbit=0xff,1,7,1,601788231,ff,0,0,0,0,[6541511759595,14995156] 16 ffffffff  
+[ 6541.511816] CPU:3 CNTCV_CTL:1 CNTCV_TVAL:80a8 CNTVCT:13d5e68680 SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13d5e68677 sc:6541506941133
+[ 6541.512426] [wdk-k] cpu=0 o_k=0 lbit=0xff cbit=0xff,0,7,1,601788231,ff,0,0,0,0,[6541512376749,14994535] 16 ffffffff  
+[ 6541.512458] [thread:126] 2026-12-22 22:31:33.939032 UTC;android time 2026-12-22 22:31:33.939032
+[ 6541.512480] CPU:0 CNTCV_CTL:1 CNTCV_TVAL:80ba CNTVCT:13d5e68673 SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13d5e6866b sc:6541506940133
+[ 6542.307583] [Hang_Detect] hang_detect thread counts down 10:10, status 1.
+[ 6542.310583] [wdtk] kick watchdog
+[ 6542.316768] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6542.319494] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6542.320243] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6542.661947] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6542.817771] timesync boot 6542812287466 sched 6542817761752 android 12-22 22:31:35.244398
+[ 6543.324946] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6543.327735] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6543.328521] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6543.329892] [thermal]soc/nr/lte/skin/tpcb/conn/chg/cam/c_ttj/g_ttj/a_ttj=29648/-274000/27904/-274000/56000/21000/-127000/-274000/85000/85000/85000
+[ 6543.329961] [thermal][C(l)(c)][G(l)(c)][A(l)(c)][TH][D]=[(666666/666666/666666)(1050/725/666666)][(666666)(666666)][(666666666)(666666666)][0][1600]
+[ 6543.329982] [thermal][cl_dbg]=[0,0,0,0/0,0,0,0/0,0,0,0/0,0,0,0]
+[ 6543.330008] kernel_thermal_hint: get soc-bot0 thermal zone error
+[ 6543.330021] kernel_thermal_hint: get soc-smap0 thermal zone error
+[ 6543.330033] kernel_thermal_hint: get soc-smap1 thermal zone error
+[ 6543.587469] [ccci1/dpmf]dpmaif-txq: 0-3(status=0xf)[2048]: 1024-0-0, 1024-0-0, 1024-0-0, 2048-0-0
+[ 6543.587573] [ccci1/dpmf]dpmaif-txq pos: w/r/rel=(0,0,0)(0,0,0)(0,0,0)(0,0,0), tx_busy=0,0,0,0, last_isr=0,0,0,0, now=006543.5873
+[ 6543.587637] [ccci1/dpmf]dpmaif-rxq0: received:0; q_state=1; budget:1023; w/r=(0,0)
+[ 6543.590094] [ccci1/cif]total cnt=3675;rxq0 isr_cnt=92;rxq1 isr_cnt=98;rxq2 isr_cnt=0;rxq3 isr_cnt=0;rxq4 isr_cnt=1548;rxq5 isr_cnt=1917;rxq6 isr_cnt=20;rxq7 isr_cnt=3;rxq8 isr_cnt=0;rxq9 isr_cnt=0;rxq10 isr_cnt=0;rxq11 isr_cnt=0;rxq12 isr_cnt=0;rxq13 isr_cnt=0;rxq14 isr_cnt=0;rxq15 isr_cnt=1;rxq16 isr_cnt=0;rxq17 isr_cnt=0;rxq18 isr_cnt=0;rxq19 isr_cnt=0;rxq20 isr_cnt=0;rxq21 isr_cnt=0;rxq22 isr_cnt=0;rxq23 isr_cnt=0;
+[ 6544.331801] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6544.333775] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6544.334464] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6544.677777] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6545.340149] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6545.342195] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6545.342636] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6545.606332] SCV89602D_INFO:get_adc channel: 2 val: 4440
+[ 6545.606377] SCV89602D_INFO:scv89602d_get_constant_voltage
+[ 6545.606895] mtk_charger_start_timer: alarm timer start:0, 6565 601418467
+[ 6545.632179] SCV89602D_INFO:get_adc channel: 1 val: 5100
+[ 6545.656174] SCV89602D_INFO:get_adc channel: 1 val: 5100
+[ 6545.656251] tmp:28 (jeita:0 sm:0 cv:0 en:0) (sm:1) en:1 c:0 s:0 ov:0 0 sc:0 1 1 saf_cmd:-1 bat_mon:0 0 bc_enable:0
+[ 6545.656796] SCV89602D_INFO:charger is charging
+[ 6545.656833] mtk_adapter_switch_control pd_type:2, ufcs_type:1, ret:2, state: 0, set_pri:0, cnt:0
+[ 6545.656864] mtk_check_ta_status ret_ta_switch:2, prtocol_state:0
+[ 6545.658690] vbat_out_old=44570, vthr=707, T_curr=296, vbat_out=44582
+[ 6545.684064] SCV89602D_INFO:get_adc channel: 1 val: 5040
+[ 6545.707906] SCV89602D_INFO:get_adc channel: 0 val: 44
+[ 6545.708176] fgauge:[reg_to_current], is_charging=0
+[ 6545.731915] SCV89602D_INFO:get_adc channel: 3 val: 0
+[ 6545.731956] Vbat=4458 vbats=4440 vbus:5040 ibus:0 I=0 T=28 uisoc:100 type:usb>usb idx:0 ta_stat:2 swchg_ibat:0 cv:4500000 cmd_pp:-1
+[ 6545.732238] SCV89602D_INFO:scv89602d_check_charge_done: chg_stat=5 sw_full=1 bat_psy=found uisoc=100
+[ 6545.732275] SCV89602D_INFO:scv89602d_is_charging_done: charge is done
+[ 6545.732301] chg_alg_set_current_limit
+[ 6545.732333] chg_alg_set_current_limit
+[ 6545.732370] chg_alg_set_current_limit
+[ 6545.732409] SCV89602D_ERR:scv89602d_get_min_ichg
+[ 6545.732432] m:0 chg1:-1,-1,500,500 chg2:-1,-1,0,0 dvchg1:-1 sc:-1 -1 0 type:4:2 usb_unlimited:0 usbif:0 usbsm:0 ii:-1,-1 aicl:-1 atm:0 bm:0 b:1
+[ 6545.732482] do_algorithm is_basic:1
+[ 6545.732514] pd_adapter pd-adapter: pd_set_cap type:2 5000mV 3000mA
+[ 6545.732614] TCPC-TIMER:Enable PD_TIMER_DEFERRED_EVT
+[ 6546.348662] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6546.350570] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6546.351013] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6546.403818] [thermal]soc/nr/lte/skin/tpcb/conn/chg/cam/c_ttj/g_ttj/a_ttj=29388/-274000/28000/-274000/56000/21000/-127000/-274000/85000/85000/85000
+[ 6546.403949] [thermal][C(l)(c)][G(l)(c)][A(l)(c)][TH][D]=[(666666/666666/666666)(500/725/666666)][(666666)(666666)][(666666666)(666666666)][0][800]
+[ 6546.403990] [thermal][cl_dbg]=[0,0,0,0/0,0,0,0/0,0,0,0/0,0,0,0]
+[ 6546.404038] kernel_thermal_hint: get soc-bot0 thermal zone error
+[ 6546.404062] kernel_thermal_hint: get soc-smap0 thermal zone error
+[ 6546.404085] kernel_thermal_hint: get soc-smap1 thermal zone error
+[ 6546.693907] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6547.238041] TCPC-TCPM:bk_event_cb -> BKTOUT
+[ 6547.263908] SCV89602D_INFO:get_adc channel: 1 val: 5100
+[ 6547.263948] SCV89602D_INFO:scv89602d_set_input_current: F_IINDPM curr = 500000uA
+[ 6547.264294] SCV89602D_INFO:scv89602d_set_charging_current: charge curr = 500000uA
+[ 6547.264550] SCV89602D_INFO:scv89602d_set_constant_voltage: charge volt = 4500000uV
+[ 6547.264997] SCV89602D_INFO:enable charger failed
+[ 6547.265032] SCV89602D_INFO:scv89602d_dump_registers
+[ 6547.265269] SCV89602D_INFO:scv89602d_dump_register reg[0x04] = 0x03
+[ 6547.265524] SCV89602D_INFO:scv89602d_dump_register reg[0x05] = 0x00
+[ 6547.265772] SCV89602D_INFO:scv89602d_dump_register reg[0x06] = 0x00
+[ 6547.266004] SCV89602D_INFO:scv89602d_dump_register reg[0x07] = 0x00
+[ 6547.266179] SCV89602D_INFO:scv89602d_dump_register reg[0x08] = 0x00
+[ 6547.266408] SCV89602D_INFO:scv89602d_dump_register reg[0x09] = 0x1e
+[ 6547.266651] SCV89602D_INFO:scv89602d_dump_register reg[0x0a] = 0x10
+[ 6547.266896] SCV89602D_INFO:scv89602d_dump_register reg[0x0b] = 0x60
+[ 6547.267141] SCV89602D_INFO:scv89602d_dump_register reg[0x0c] = 0x00
+[ 6547.267302] SCV89602D_INFO:scv89602d_dump_register reg[0x0d] = 0x00
+[ 6547.267544] SCV89602D_INFO:scv89602d_dump_register reg[0x0e] = 0x38
+[ 6547.267774] SCV89602D_INFO:scv89602d_dump_register reg[0x0f] = 0x40
+[ 6547.268017] SCV89602D_INFO:scv89602d_dump_register reg[0x30] = 0x05
+[ 6547.268262] SCV89602D_INFO:scv89602d_dump_register reg[0x31] = 0x61
+[ 6547.268423] SCV89602D_INFO:scv89602d_dump_register reg[0x32] = 0x08
+[ 6547.268665] SCV89602D_INFO:scv89602d_dump_register reg[0x33] = 0x04
+[ 6547.268909] SCV89602D_INFO:scv89602d_dump_register reg[0x34] = 0x04
+[ 6547.269143] SCV89602D_INFO:scv89602d_dump_register reg[0x35] = 0x00
+[ 6547.269388] SCV89602D_INFO:scv89602d_dump_register reg[0x36] = 0x42
+[ 6547.269603] SCV89602D_INFO:scv89602d_dump_register reg[0x37] = 0x82
+[ 6547.269849] SCV89602D_INFO:scv89602d_dump_register reg[0x38] = 0x60
+[ 6547.270100] SCV89602D_INFO:scv89602d_dump_register reg[0x39] = 0x63
+[ 6547.270329] SCV89602D_INFO:scv89602d_dump_register reg[0x3a] = 0x00
+[ 6547.270573] SCV89602D_INFO:scv89602d_dump_register reg[0x3b] = 0x0c
+[ 6547.270749] SCV89602D_INFO:scv89602d_dump_register reg[0x3c] = 0x05
+[ 6547.270979] SCV89602D_INFO:scv89602d_dump_register reg[0x3d] = 0x41
+[ 6547.271221] SCV89602D_INFO:scv89602d_dump_register reg[0x3e] = 0x75
+[ 6547.271470] SCV89602D_INFO:scv89602d_dump_register reg[0x3f] = 0xbc
+[ 6547.271700] SCV89602D_INFO:scv89602d_dump_register reg[0x40] = 0x34
+[ 6547.271877] SCV89602D_INFO:scv89602d_dump_register reg[0x41] = 0x01
+[ 6547.272103] SCV89602D_INFO:scv89602d_dump_register reg[0x42] = 0xa4
+[ 6547.272267] SCV89602D_INFO:scv89602d_dump_register reg[0x43] = 0x00
+[ 6547.272425] SCV89602D_INFO:scv89602d_dump_register reg[0x44] = 0x00
+[ 6547.272599] SCV89602D_INFO:scv89602d_dump_register reg[0x45] = 0x00
+[ 6547.272757] SCV89602D_INFO:scv89602d_dump_register reg[0x46] = 0x00
+[ 6547.272942] SCV89602D_INFO:scv89602d_dump_register reg[0x47] = 0x00
+[ 6547.273114] SCV89602D_INFO:scv89602d_dump_register reg[0x48] = 0x00
+[ 6547.273289] SCV89602D_INFO:scv89602d_dump_register reg[0x49] = 0xd3
+[ 6547.273445] SCV89602D_INFO:scv89602d_dump_register reg[0x4a] = 0x00
+[ 6547.273712] SCV89602D_INFO:scv89602d_dump_register reg[0x4b] = 0x00
+[ 6547.273874] SCV89602D_INFO:scv89602d_dump_register reg[0x4c] = 0x00
+[ 6547.274029] SCV89602D_INFO:scv89602d_dump_register reg[0x4d] = 0x28
+[ 6547.274186] SCV89602D_INFO:scv89602d_dump_register reg[0x4e] = 0x00
+[ 6547.274343] SCV89602D_INFO:scv89602d_dump_register reg[0x4f] = 0x00
+[ 6547.274514] SCV89602D_INFO:scv89602d_dump_register reg[0x50] = 0x00
+[ 6547.274671] SCV89602D_INFO:scv89602d_dump_register reg[0x51] = 0x00
+[ 6547.274842] SCV89602D_INFO:scv89602d_dump_register reg[0x52] = 0x00
+[ 6547.275002] SCV89602D_INFO:scv89602d_dump_register reg[0x53] = 0x00
+[ 6547.275173] SCV89602D_INFO:scv89602d_dump_register reg[0x54] = 0x00
+[ 6547.275328] SCV89602D_INFO:scv89602d_dump_register reg[0x55] = 0x00
+[ 6547.275484] SCV89602D_INFO:scv89602d_dump_register reg[0x56] = 0x04
+[ 6547.275654] SCV89602D_INFO:scv89602d_dump_register reg[0x57] = 0x02
+[ 6547.275811] SCV89602D_INFO:scv89602d_dump_register reg[0x58] = 0x00
+[ 6547.275985] SCV89602D_INFO:scv89602d_dump_register reg[0x59] = 0x00
+[ 6547.276141] SCV89602D_INFO:scv89602d_dump_register reg[0x5a] = 0x04
+[ 6547.276317] SCV89602D_INFO:scv89602d_dump_register reg[0x5b] = 0x04
+[ 6547.276498] SCV89602D_INFO:scv89602d_dump_register reg[0x5c] = 0x00
+[ 6547.276655] SCV89602D_INFO:scv89602d_dump_register reg[0x90] = 0x62
+[ 6547.276827] SCV89602D_INFO:scv89602d_dump_register reg[0x91] = 0x00
+[ 6547.276984] SCV89602D_INFO:scv89602d_dump_register reg[0x92] = 0x00
+[ 6547.277157] SCV89602D_INFO:scv89602d_dump_register reg[0x93] = 0x00
+[ 6547.277310] SCV89602D_INFO:scv89602d_dump_register reg[0x94] = 0x20
+[ 6547.277342] SCV89602D_INFO:scv89602d_kick_wdt
+[ 6547.277939] [sc]disable_charger: 0
+[ 6547.302770] SCV89602D_INFO:get_adc channel: 0 val: 33
+[ 6547.302821] [sc1]en:0 t:0,80000,81099,0 t:3600,-3600,-1,-1 c:1,2000 ibus:0 uisoc: 100,80 s:3000 ans:ignore
+[ 6547.305720] [name:spm&][SPM] system_bus wake up by  R12_SYSTIMER, timer_out = 133, r13 = 0x84000a80, debug_flag = 0xf8001800 0x40000002, r12 = 0x10000, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x101b3, req_sta =  0x3c00000 0x180000 0x50000011 0x1f0000 0x0, cg_check_sta =0x0, isr = 0x0, rt_req_sta0 = 0x0 rt_req_sta1 = 0x0 rt_req_sta2 = 0xffffffff rt_req_sta3 = 0xffffffff rt_req_sta4 = 0x2c0010, raw_ext_sta = 0x4255, wake_misc = 0x390000, pcm_flag = 0x4c70502 0x0 0x4c70102 0x0, req = 0x9b,  clk_settle = 0x60fe, 
+[ 6547.305810] [name:spm&] Pending Wakeup Sources: USB suspend lock 
+[ 6547.357104] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6547.359102] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6547.359532] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6548.365602] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6548.367481] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6548.367919] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6548.707608] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6549.374178] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6549.376186] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6549.376630] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6549.475841] [thermal]soc/nr/lte/skin/tpcb/conn/chg/cam/c_ttj/g_ttj/a_ttj=29036/-274000/27952/-274000/56000/21000/-127000/-274000/85000/85000/85000
+[ 6549.475973] [thermal][C(l)(c)][G(l)(c)][A(l)(c)][TH][D]=[(666666/666666/666666)(500/725/666666)][(666666)(666666)][(666666666)(666666666)][0][800]
+[ 6549.476015] [thermal][cl_dbg]=[0,0,0,0/0,0,0,0/0,0,0,0/0,0,0,0]
+[ 6549.476061] kernel_thermal_hint: get soc-bot0 thermal zone error
+[ 6549.476086] kernel_thermal_hint: get soc-smap0 thermal zone error
+[ 6549.476110] kernel_thermal_hint: get soc-smap1 thermal zone error
+[ 6549.637747] vbat_out_old=44570, vthr=707, T_curr=296, vbat_out=44582
+[ 6549.638198] fgauge:[reg_to_current], is_charging=0
+[ 6549.640800] healthd: battery l=100 v=4458 t=27.5 h=2 st=2 c=0 fc=2946000 chg=u
+[ 6550.382748] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6550.384682] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6550.385120] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6550.721605] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6550.732776] TCPC-TIMER:Trigger PD_TIMER_DEFERRED_EVT
+[ 6550.732833] TCPC-TIMER:Disable PD_TIMER_DEFERRED_EVT
+[ 6550.732979] TCPC-PE-EVT:timer
+[ 6550.733023] TCPC-TCPM:bk_event_cb_dummy: expect:0 real:12
+[ 6551.391143] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6551.393047] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6551.393470] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6552.032069] vbat_out_old=44570, vthr=707, T_curr=296, vbat_out=44582
+[ 6552.032366] fgauge:[reg_to_current], is_charging=0
+[ 6552.032610] [bm_update_status] uisoc:100 100 soc:98 vbat:4458 ibat:0 car:0
+[ 6552.399494] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6552.401385] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6552.401912] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6552.546021] [thermal]soc/nr/lte/skin/tpcb/conn/chg/cam/c_ttj/g_ttj/a_ttj=28807/-274000/27952/-274000/56000/21000/-127000/-274000/85000/85000/85000
+[ 6552.546153] [thermal][C(l)(c)][G(l)(c)][A(l)(c)][TH][D]=[(666666/666666/666666)(500/725/666666)][(666666)(666666)][(666666666)(666666666)][0][800]
+[ 6552.546193] [thermal][cl_dbg]=[0,0,0,0/0,0,0,0/0,0,0,0/0,0,0,0]
+[ 6552.546241] kernel_thermal_hint: get soc-bot0 thermal zone error
+[ 6552.546265] kernel_thermal_hint: get soc-smap0 thermal zone error
+[ 6552.546289] kernel_thermal_hint: get soc-smap1 thermal zone error
+[ 6552.741912] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6553.059600] timesync boot 6553054116082 sched 6553059590699 android 12-22 22:31:45.486226
+[ 6553.353563] [name:spm&][SPM] system_bus wake up by  R12_SYSTIMER, timer_out = 1105, r13 = 0x84000a80, debug_flag = 0xf8001800 0x40000002, r12 = 0x10000, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x101b3, req_sta =  0x1c00000 0x180000 0x50000011 0x1f0000 0x0, cg_check_sta =0x0, isr = 0x0, rt_req_sta0 = 0x0 rt_req_sta1 = 0x0 rt_req_sta2 = 0xffffffff rt_req_sta3 = 0xffffffff rt_req_sta4 = 0x2c0010, raw_ext_sta = 0x4255, wake_misc = 0x390000, pcm_flag = 0x4c70502 0x0 0x4c70102 0x0, req = 0x9b,  clk_settle = 0x60fe, 
+[ 6553.353664] [name:spm&] Pending Wakeup Sources: ttyC0 USB suspend lock 
+[ 6553.407777] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6553.409775] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6553.410435] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6553.827362] [ccci1/dpmf]dpmaif-txq: 0-3(status=0xf)[2048]: 1024-0-0, 1024-0-0, 1024-0-0, 2048-0-0
+[ 6553.827466] [ccci1/dpmf]dpmaif-txq pos: w/r/rel=(0,0,0)(0,0,0)(0,0,0)(0,0,0), tx_busy=0,0,0,0, last_isr=0,0,0,0, now=006553.8272
+[ 6553.827529] [ccci1/dpmf]dpmaif-rxq0: received:0; q_state=1; budget:1023; w/r=(0,0)
+[ 6553.828598] [ccci1/cif]total cnt=3677;rxq0 isr_cnt=92;rxq1 isr_cnt=98;rxq2 isr_cnt=0;rxq3 isr_cnt=0;rxq4 isr_cnt=1548;rxq5 isr_cnt=1919;rxq6 isr_cnt=20;rxq7 isr_cnt=3;rxq8 isr_cnt=0;rxq9 isr_cnt=0;rxq10 isr_cnt=0;rxq11 isr_cnt=0;rxq12 isr_cnt=0;rxq13 isr_cnt=0;rxq14 isr_cnt=0;rxq15 isr_cnt=1;rxq16 isr_cnt=0;rxq17 isr_cnt=0;rxq18 isr_cnt=0;rxq19 isr_cnt=0;rxq20 isr_cnt=0;rxq21 isr_cnt=0;rxq22 isr_cnt=0;rxq23 isr_cnt=0;
+[ 6554.388807] hang_detect HANG_KICK ( 300)
+[ 6554.388877] [Hang_Detect] hang_detect enabled 10
+[ 6554.416119] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6554.418064] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6554.418523] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6554.755581] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6555.424663] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6555.426828] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6555.427283] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6555.619848] [thermal]soc/nr/lte/skin/tpcb/conn/chg/cam/c_ttj/g_ttj/a_ttj=29128/-274000/27904/-274000/56000/21000/-127000/-274000/85000/85000/85000
+[ 6555.619980] [thermal][C(l)(c)][G(l)(c)][A(l)(c)][TH][D]=[(666666/666666/666666)(500/725/666666)][(666666)(666666)][(666666666)(666666666)][0][800]
+[ 6555.620020] [thermal][cl_dbg]=[0,0,0,0/0,0,0,0/0,0,0,0/0,0,0,0]
+[ 6555.620066] kernel_thermal_hint: get soc-bot0 thermal zone error
+[ 6555.620092] kernel_thermal_hint: get soc-smap0 thermal zone error
+[ 6555.620116] kernel_thermal_hint: get soc-smap1 thermal zone error
+[ 6556.433390] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6556.435398] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6556.435826] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6556.560643] [wdk-c] cpu=0 o_k=0 lbit=0x1 cbit=0xff,fe,7,1,601788231,ff,0,0,0,0,[6556557041400,15000000] 16 ffffffff s_cpu 0 - 0 0 0 0 0 0 0 0
+
+[ 6556.560703] CPU:0 CNTCV_CTL:1 CNTCV_TVAL:180e CNTVCT:13e18feb5f SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13e18feb54 sc:6556557001477
+[ 6556.609798] [wdk-c] cpu=7 o_k=7 lbit=0x81 cbit=0xff,7e,7,1,601788231,ff,0,0,0,0,[6556609725477,14946598] 16 ffffffff  
+[ 6556.609824] CPU:7 CNTCV_CTL:1 CNTCV_TVAL:9f0d6 CNTVCT:13e18ff8ec SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13e18ff8e4 sc:6556557268169
+[ 6556.610510] [wdk-c] cpu=3 o_k=3 lbit=0x89 cbit=0xff,76,7,1,601788231,ff,0,0,0,0,[6556610438708,14945950] 16 ffffffff  
+[ 6556.610560] CPU:3 CNTCV_CTL:1 CNTCV_TVAL:a0530 CNTVCT:13e18ff6b8 SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13e18ff6af sc:6556557225092
+[ 6556.610781] [wdk-c] cpu=6 o_k=6 lbit=0xc9 cbit=0xff,36,7,1,601788231,ff,0,0,0,0,[6556610756477,14945227] 16 ffffffff  
+[ 6556.610798] CPU:6 CNTCV_CTL:1 CNTCV_TVAL:a3d9a CNTVCT:13e18ff86f SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13e18ff868 sc:6556557258400
+[ 6556.611655] [wdk-c] cpu=2 o_k=2 lbit=0xcd cbit=0xff,32,7,1,601788231,ff,0,0,0,0,[6556611476169,14944925] 16 ffffffff  
+[ 6556.611696] CPU:2 CNTCV_CTL:1 CNTCV_TVAL:a0faf CNTVCT:13e18ff653 SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13e18ff648 sc:6556557217169
+[ 6556.612195] [wdk-c] cpu=1 o_k=1 lbit=0xcf cbit=0xff,30,7,1,601788231,ff,0,0,0,0,[6556612119938,14944190] 16 ffffffff  
+[ 6556.612230] CPU:1 CNTCV_CTL:1 CNTCV_TVAL:a0b8c CNTVCT:13e18ff430 SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13e18ff428 sc:6556557175015
+[ 6556.612818] [wdk-c] cpu=4 o_k=4 lbit=0xdf cbit=0xff,20,7,1,601788231,ff,0,0,0,0,[6556612748169,14943548] 16 ffffffff  
+[ 6556.612852] CPU:4 CNTCV_CTL:1 CNTCV_TVAL:a0b77 CNTVCT:13e18ff79c SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13e18ff794 sc:6556557242631
+[ 6556.613455] [wdk-k] cpu=5 o_k=5 lbit=0xff cbit=0xff,0,7,1,601788231,ff,0,0,0,0,[6556613365169,14942921] 16 ffffffff  
+[ 6556.613551] [thread:131] 2026-12-22 22:31:49.040022 UTC;android time 2026-12-22 22:31:49.040022
+[ 6556.613575] CPU:5 CNTCV_CTL:1 CNTCV_TVAL:a05d7 CNTVCT:13e18ff894 SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13e18ff88c sc:6556557261708
+[ 6556.771590] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6557.441917] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6557.443843] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6557.444282] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6557.812608] [wdtk] kick watchdog
+[ 6558.435198] [name:spm&][SPM] system_bus wake up by  R12_SYSTIMER, timer_out = 1019, r13 = 0x84000a80, debug_flag = 0xf8001800 0x40000002, r12 = 0x10000, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x101b3, req_sta =  0x1c00000 0x180000 0x50000011 0x1f0000 0x0, cg_check_sta =0x0, isr = 0x0, rt_req_sta0 = 0x0 rt_req_sta1 = 0x0 rt_req_sta2 = 0xffffffff rt_req_sta3 = 0xffffffff rt_req_sta4 = 0x2c0010, raw_ext_sta = 0x4255, wake_misc = 0x390000, pcm_flag = 0x4c70502 0x0 0x4c70102 0x0, req = 0x9b,  clk_settle = 0x60fe, 
+[ 6558.435297] [name:spm&] Pending Wakeup Sources: USB suspend lock 
+[ 6558.450548] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6558.452439] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6558.452867] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6558.691783] [thermal]soc/nr/lte/skin/tpcb/conn/chg/cam/c_ttj/g_ttj/a_ttj=29220/-274000/27904/-274000/56000/21000/-127000/-274000/85000/85000/85000
+[ 6558.691916] [thermal][C(l)(c)][G(l)(c)][A(l)(c)][TH][D]=[(666666/666666/666666)(500/725/666666)][(666666)(666666)][(666666666)(666666666)][0][800]
+[ 6558.691958] [thermal][cl_dbg]=[0,0,0,0/0,0,0,0/0,0,0,0/0,0,0,0]
+[ 6558.692005] kernel_thermal_hint: get soc-bot0 thermal zone error
+[ 6558.692030] kernel_thermal_hint: get soc-smap0 thermal zone error
+[ 6558.692054] kernel_thermal_hint: get soc-smap1 thermal zone error
+[ 6558.787610] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6559.459012] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6559.460944] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6559.461383] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6560.467438] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6560.469395] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6560.469931] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6560.803740] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6561.475885] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6561.477891] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6561.478438] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6561.763913] [thermal]soc/nr/lte/skin/tpcb/conn/chg/cam/c_ttj/g_ttj/a_ttj=28853/-274000/27904/-274000/56000/21000/-127000/-274000/85000/85000/85000
+[ 6561.764045] [thermal][C(l)(c)][G(l)(c)][A(l)(c)][TH][D]=[(666666/666666/666666)(500/725/666666)][(666666)(666666)][(666666666)(666666666)][0][800]
+[ 6561.764086] [thermal][cl_dbg]=[0,0,0,0/0,0,0,0/0,0,0,0/0,0,0,0]
+[ 6561.764133] kernel_thermal_hint: get soc-bot0 thermal zone error
+[ 6561.764158] kernel_thermal_hint: get soc-smap0 thermal zone error
+[ 6561.764182] kernel_thermal_hint: get soc-smap1 thermal zone error
+[ 6562.484302] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6562.486283] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6562.486747] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6562.819633] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6563.299528] timesync boot 6563294044006 sched 6563299518339 android 12-22 22:31:55.726154
+[ 6563.492654] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6563.494587] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6563.495036] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6564.067482] [ccci1/dpmf]dpmaif-txq: 0-3(status=0xf)[2048]: 1024-0-0, 1024-0-0, 1024-0-0, 2048-0-0
+[ 6564.067585] [ccci1/dpmf]dpmaif-txq pos: w/r/rel=(0,0,0)(0,0,0)(0,0,0)(0,0,0), tx_busy=0,0,0,0, last_isr=0,0,0,0, now=006564.0674
+[ 6564.067648] [ccci1/dpmf]dpmaif-rxq0: received:0; q_state=1; budget:1023; w/r=(0,0)
+[ 6564.068409] [ccci1/cif]total cnt=3678;rxq0 isr_cnt=92;rxq1 isr_cnt=98;rxq2 isr_cnt=0;rxq3 isr_cnt=0;rxq4 isr_cnt=1548;rxq5 isr_cnt=1920;rxq6 isr_cnt=20;rxq7 isr_cnt=3;rxq8 isr_cnt=0;rxq9 isr_cnt=0;rxq10 isr_cnt=0;rxq11 isr_cnt=0;rxq12 isr_cnt=0;rxq13 isr_cnt=0;rxq14 isr_cnt=0;rxq15 isr_cnt=1;rxq16 isr_cnt=0;rxq17 isr_cnt=0;rxq18 isr_cnt=0;rxq19 isr_cnt=0;rxq20 isr_cnt=0;rxq21 isr_cnt=0;rxq22 isr_cnt=0;rxq23 isr_cnt=0;
+[ 6564.449757] [name:spm&][SPM] system_bus wake up by  R12_SYSTIMER, timer_out = 137, r13 = 0x84000a80, debug_flag = 0xf8001800 0x40000002, r12 = 0x10000, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x101b3, req_sta =  0x1c00000 0x180000 0x50000011 0x1f0000 0x0, cg_check_sta =0x0, isr = 0x0, rt_req_sta0 = 0x0 rt_req_sta1 = 0x0 rt_req_sta2 = 0xffffffff rt_req_sta3 = 0xffffffff rt_req_sta4 = 0x2c0010, raw_ext_sta = 0x4255, wake_misc = 0x390000, pcm_flag = 0x4c70502 0x0 0x4c70102 0x0, req = 0x9b,  clk_settle = 0x60fe, 
+[ 6564.449857] [name:spm&] Pending Wakeup Sources: USB suspend lock 
+[ 6564.501039] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6564.503038] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6564.503474] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6564.835849] [thermal]soc/nr/lte/skin/tpcb/conn/chg/cam/c_ttj/g_ttj/a_ttj=28777/-274000/27857/-274000/56000/21000/-127000/-274000/85000/85000/85000
+[ 6564.835981] [thermal][C(l)(c)][G(l)(c)][A(l)(c)][TH][D]=[(666666/666666/666666)(500/725/666666)][(666666)(666666)][(666666666)(666666666)][0][800]
+[ 6564.836023] [thermal][cl_dbg]=[0,0,0,0/0,0,0,0/0,0,0,0/0,0,0,0]
+[ 6564.836069] kernel_thermal_hint: get soc-bot0 thermal zone error
+[ 6564.836094] kernel_thermal_hint: get soc-smap0 thermal zone error
+[ 6564.836118] kernel_thermal_hint: get soc-smap1 thermal zone error
+[ 6564.836234] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6565.509583] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6565.511608] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6565.512039] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6565.630398] SCV89602D_INFO:get_adc channel: 2 val: 4440
+[ 6565.630440] SCV89602D_INFO:scv89602d_get_constant_voltage
+[ 6565.631028] mtk_charger_start_timer: alarm timer start:0, 6585 625551698
+[ 6565.656090] SCV89602D_INFO:get_adc channel: 1 val: 5100
+[ 6565.678520] SCV89602D_INFO:get_adc channel: 1 val: 5100
+[ 6565.678596] tmp:28 (jeita:0 sm:0 cv:0 en:0) (sm:1) en:1 c:0 s:0 ov:0 0 sc:0 1 1 saf_cmd:-1 bat_mon:0 0 bc_enable:0
+[ 6565.679083] SCV89602D_INFO:charger is charging
+[ 6565.679120] mtk_adapter_switch_control pd_type:2, ufcs_type:1, ret:2, state: 0, set_pri:0, cnt:0
+[ 6565.679151] mtk_check_ta_status ret_ta_switch:2, prtocol_state:0
+[ 6565.680977] vbat_out_old=44570, vthr=707, T_curr=296, vbat_out=44582
+[ 6565.708145] SCV89602D_INFO:get_adc channel: 1 val: 5100
+[ 6565.732171] SCV89602D_INFO:get_adc channel: 0 val: 33
+[ 6565.732438] fgauge:[reg_to_current], is_charging=0
+[ 6565.756035] SCV89602D_INFO:get_adc channel: 3 val: 0
+[ 6565.756077] Vbat=4458 vbats=4440 vbus:5100 ibus:0 I=0 T=28 uisoc:100 type:usb>usb idx:0 ta_stat:2 swchg_ibat:0 cv:4500000 cmd_pp:-1
+[ 6565.756628] SCV89602D_INFO:scv89602d_check_charge_done: chg_stat=5 sw_full=1 bat_psy=found uisoc=100
+[ 6565.756671] SCV89602D_INFO:scv89602d_is_charging_done: charge is done
+[ 6565.756698] chg_alg_set_current_limit
+[ 6565.756731] chg_alg_set_current_limit
+[ 6565.756769] chg_alg_set_current_limit
+[ 6565.756808] SCV89602D_ERR:scv89602d_get_min_ichg
+[ 6565.756831] m:0 chg1:-1,-1,500,500 chg2:-1,-1,0,0 dvchg1:-1 sc:-1 -1 0 type:4:2 usb_unlimited:0 usbif:0 usbsm:0 ii:-1,-1 aicl:-1 atm:0 bm:0 b:1
+[ 6565.756880] do_algorithm is_basic:1
+[ 6565.756910] pd_adapter pd-adapter: pd_set_cap type:2 5000mV 3000mA
+[ 6565.757009] TCPC-TIMER:Enable PD_TIMER_DEFERRED_EVT
+[ 6566.518112] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6566.520027] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6566.520486] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6566.851751] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6567.267600] TCPC-TCPM:bk_event_cb -> BKTOUT
+[ 6567.292103] SCV89602D_INFO:get_adc channel: 1 val: 5100
+[ 6567.292146] SCV89602D_INFO:scv89602d_set_input_current: F_IINDPM curr = 500000uA
+[ 6567.292629] SCV89602D_INFO:scv89602d_set_charging_current: charge curr = 500000uA
+[ 6567.293209] SCV89602D_INFO:scv89602d_set_constant_voltage: charge volt = 4500000uV
+[ 6567.294197] SCV89602D_INFO:enable charger failed
+[ 6567.294234] SCV89602D_INFO:scv89602d_dump_registers
+[ 6567.294561] SCV89602D_INFO:scv89602d_dump_register reg[0x04] = 0x03
+[ 6567.294881] SCV89602D_INFO:scv89602d_dump_register reg[0x05] = 0x00
+[ 6567.295207] SCV89602D_INFO:scv89602d_dump_register reg[0x06] = 0x00
+[ 6567.295524] SCV89602D_INFO:scv89602d_dump_register reg[0x07] = 0x00
+[ 6567.295839] SCV89602D_INFO:scv89602d_dump_register reg[0x08] = 0x00
+[ 6567.296205] SCV89602D_INFO:scv89602d_dump_register reg[0x09] = 0x1e
+[ 6567.296523] SCV89602D_INFO:scv89602d_dump_register reg[0x0a] = 0x10
+[ 6567.296839] SCV89602D_INFO:scv89602d_dump_register reg[0x0b] = 0x60
+[ 6567.297216] SCV89602D_INFO:scv89602d_dump_register reg[0x0c] = 0x00
+[ 6567.297661] SCV89602D_INFO:scv89602d_dump_register reg[0x0d] = 0x00
+[ 6567.297990] SCV89602D_INFO:scv89602d_dump_register reg[0x0e] = 0x38
+[ 6567.298320] SCV89602D_INFO:scv89602d_dump_register reg[0x0f] = 0x40
+[ 6567.298641] SCV89602D_INFO:scv89602d_dump_register reg[0x30] = 0x05
+[ 6567.298959] SCV89602D_INFO:scv89602d_dump_register reg[0x31] = 0x61
+[ 6567.299290] SCV89602D_INFO:scv89602d_dump_register reg[0x32] = 0x08
+[ 6567.299605] SCV89602D_INFO:scv89602d_dump_register reg[0x33] = 0x04
+[ 6567.299922] SCV89602D_INFO:scv89602d_dump_register reg[0x34] = 0x04
+[ 6567.300284] SCV89602D_INFO:scv89602d_dump_register reg[0x35] = 0x00
+[ 6567.300601] SCV89602D_INFO:scv89602d_dump_register reg[0x36] = 0x42
+[ 6567.300918] SCV89602D_INFO:scv89602d_dump_register reg[0x37] = 0x82
+[ 6567.301285] SCV89602D_INFO:scv89602d_dump_register reg[0x38] = 0x60
+[ 6567.301647] SCV89602D_INFO:scv89602d_dump_register reg[0x39] = 0x63
+[ 6567.302244] SCV89602D_INFO:scv89602d_dump_register reg[0x3a] = 0x00
+[ 6567.302734] SCV89602D_INFO:scv89602d_dump_register reg[0x3b] = 0x0c
+[ 6567.303194] SCV89602D_INFO:scv89602d_dump_register reg[0x3c] = 0x05
+[ 6567.303665] SCV89602D_INFO:scv89602d_dump_register reg[0x3d] = 0x41
+[ 6567.304200] SCV89602D_INFO:scv89602d_dump_register reg[0x3e] = 0x75
+[ 6567.304668] SCV89602D_INFO:scv89602d_dump_register reg[0x3f] = 0xbc
+[ 6567.305191] SCV89602D_INFO:scv89602d_dump_register reg[0x40] = 0x34
+[ 6567.305600] SCV89602D_INFO:scv89602d_dump_register reg[0x41] = 0x01
+[ 6567.305919] SCV89602D_INFO:scv89602d_dump_register reg[0x42] = 0xa4
+[ 6567.306287] SCV89602D_INFO:scv89602d_dump_register reg[0x43] = 0x00
+[ 6567.306602] SCV89602D_INFO:scv89602d_dump_register reg[0x44] = 0x00
+[ 6567.306916] SCV89602D_INFO:scv89602d_dump_register reg[0x45] = 0x00
+[ 6567.307296] SCV89602D_INFO:scv89602d_dump_register reg[0x46] = 0x00
+[ 6567.307610] SCV89602D_INFO:scv89602d_dump_register reg[0x47] = 0x00
+[ 6567.307923] SCV89602D_INFO:scv89602d_dump_register reg[0x48] = 0x00
+[ 6567.308285] SCV89602D_INFO:scv89602d_dump_register reg[0x49] = 0xd3
+[ 6567.308597] SCV89602D_INFO:scv89602d_dump_register reg[0x4a] = 0x00
+[ 6567.308911] SCV89602D_INFO:scv89602d_dump_register reg[0x4b] = 0x00
+[ 6567.309291] SCV89602D_INFO:scv89602d_dump_register reg[0x4c] = 0x00
+[ 6567.309631] SCV89602D_INFO:scv89602d_dump_register reg[0x4d] = 0x28
+[ 6567.309953] SCV89602D_INFO:scv89602d_dump_register reg[0x4e] = 0x00
+[ 6567.310285] SCV89602D_INFO:scv89602d_dump_register reg[0x4f] = 0x00
+[ 6567.310602] SCV89602D_INFO:scv89602d_dump_register reg[0x50] = 0x00
+[ 6567.310917] SCV89602D_INFO:scv89602d_dump_register reg[0x51] = 0x00
+[ 6567.311293] SCV89602D_INFO:scv89602d_dump_register reg[0x52] = 0x00
+[ 6567.311609] SCV89602D_INFO:scv89602d_dump_register reg[0x53] = 0x00
+[ 6567.311923] SCV89602D_INFO:scv89602d_dump_register reg[0x54] = 0x00
+[ 6567.312284] SCV89602D_INFO:scv89602d_dump_register reg[0x55] = 0x00
+[ 6567.312601] SCV89602D_INFO:scv89602d_dump_register reg[0x56] = 0x04
+[ 6567.312918] SCV89602D_INFO:scv89602d_dump_register reg[0x57] = 0x02
+[ 6567.313285] SCV89602D_INFO:scv89602d_dump_register reg[0x58] = 0x00
+[ 6567.313612] SCV89602D_INFO:scv89602d_dump_register reg[0x59] = 0x00
+[ 6567.313931] SCV89602D_INFO:scv89602d_dump_register reg[0x5a] = 0x04
+[ 6567.314283] SCV89602D_INFO:scv89602d_dump_register reg[0x5b] = 0x04
+[ 6567.314597] SCV89602D_INFO:scv89602d_dump_register reg[0x5c] = 0x00
+[ 6567.314916] SCV89602D_INFO:scv89602d_dump_register reg[0x90] = 0x62
+[ 6567.315282] SCV89602D_INFO:scv89602d_dump_register reg[0x91] = 0x00
+[ 6567.315598] SCV89602D_INFO:scv89602d_dump_register reg[0x92] = 0x00
+[ 6567.315919] SCV89602D_INFO:scv89602d_dump_register reg[0x93] = 0x00
+[ 6567.316291] SCV89602D_INFO:scv89602d_dump_register reg[0x94] = 0x20
+[ 6567.316326] SCV89602D_INFO:scv89602d_kick_wdt
+[ 6567.317170] [sc]disable_charger: 0
+[ 6567.342070] SCV89602D_INFO:get_adc channel: 0 val: 44
+[ 6567.342093] [sc1]en:0 t:0,80000,81119,0 t:3600,-3600,-1,-1 c:0,2000 ibus:0 uisoc: 100,80 s:3000 ans:ignore
+[ 6567.526567] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6567.528486] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6567.528926] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6567.907764] [thermal]soc/nr/lte/skin/tpcb/conn/chg/cam/c_ttj/g_ttj/a_ttj=28731/-274000/27857/-274000/56000/21000/-127000/-274000/85000/85000/85000
+[ 6567.907898] [thermal][C(l)(c)][G(l)(c)][A(l)(c)][TH][D]=[(666666/666666/666666)(500/725/666666)][(666666)(666666)][(666666666)(666666666)][0][800]
+[ 6567.907939] [thermal][cl_dbg]=[0,0,0,0/0,0,0,0/0,0,0,0/0,0,0,0]
+[ 6567.907986] kernel_thermal_hint: get soc-bot0 thermal zone error
+[ 6567.908011] kernel_thermal_hint: get soc-smap0 thermal zone error
+[ 6567.908034] kernel_thermal_hint: get soc-smap1 thermal zone error
+[ 6568.534972] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6568.536869] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6568.537298] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6568.867589] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6569.389947] hang_detect HANG_KICK ( 300)
+[ 6569.390018] [Hang_Detect] hang_detect enabled 10
+[ 6569.541163] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6569.543000] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6569.543419] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6570.497769] [name:spm&][SPM] system_bus wake up by  R12_SYSTIMER, timer_out = 41, r13 = 0x84000a80, debug_flag = 0xf8001800 0x40000002, r12 = 0x10000, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x101b3, req_sta =  0x1c00000 0x180000 0x7c000011 0x1f0000 0x0, cg_check_sta =0x0, isr = 0x0, rt_req_sta0 = 0x0 rt_req_sta1 = 0x0 rt_req_sta2 = 0xffffffff rt_req_sta3 = 0xffffffff rt_req_sta4 = 0x2c0010, raw_ext_sta = 0x4255, wake_misc = 0x390000, pcm_flag = 0x4c70502 0x0 0x4c70102 0x0, req = 0x9b,  clk_settle = 0x60fe, 
+[ 6570.497867] [name:spm&] Pending Wakeup Sources: USB suspend lock 
+[ 6570.549592] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6570.551539] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6570.551974] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6570.759000] TCPC-TIMER:Trigger PD_TIMER_DEFERRED_EVT
+[ 6570.759069] TCPC-TIMER:Disable PD_TIMER_DEFERRED_EVT
+[ 6570.759377] TCPC-PE-EVT:timer
+[ 6570.759416] TCPC-TCPM:bk_event_cb_dummy: expect:0 real:12
+[ 6570.883586] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6570.979838] [thermal]soc/nr/lte/skin/tpcb/conn/chg/cam/c_ttj/g_ttj/a_ttj=28777/-274000/27857/-274000/56000/21000/-127000/-274000/85000/85000/85000
+[ 6570.979983] [thermal][C(l)(c)][G(l)(c)][A(l)(c)][TH][D]=[(666666/666666/666666)(500/725/666666)][(666666)(666666)][(666666666)(666666666)][0][800]
+[ 6570.980023] [thermal][cl_dbg]=[0,0,0,0/0,0,0,0/0,0,0,0/0,0,0,0]
+[ 6570.980069] kernel_thermal_hint: get soc-bot0 thermal zone error
+[ 6570.980094] kernel_thermal_hint: get soc-smap0 thermal zone error
+[ 6570.980118] kernel_thermal_hint: get soc-smap1 thermal zone error
+[ 6571.558075] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6571.559964] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6571.560407] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6571.608766] [wdk-c] cpu=0 o_k=0 lbit=0x1 cbit=0xff,fe,7,1,601788231,ff,0,0,0,0,[6571605172897,15000000] 17 ffffffff s_cpu 0 - 0 0 0 0 0 0 0 0
+
+[ 6571.608829] CPU:0 CNTCV_CTL:1 CNTCV_TVAL:1163 CNTVCT:13ed38ee47 SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13ed38ee3f sc:6571605132590
+[ 6571.659081] [wdk-c] cpu=6 o_k=6 lbit=0x41 cbit=0xff,be,7,1,601788231,ff,0,0,0,0,[6571659061205,14945364] 17 ffffffff  
+[ 6571.659105] CPU:6 CNTCV_CTL:1 CNTCV_TVAL:a3143 CNTVCT:13ed38fb90 SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13ed38fb8b sc:6571605394051
+[ 6571.659852] [wdk-c] cpu=2 o_k=2 lbit=0x45 cbit=0xff,ba,7,1,601788231,ff,0,0,0,0,[6571659820897,14944755] 17 ffffffff  
+[ 6571.659902] CPU:2 CNTCV_CTL:1 CNTCV_TVAL:a52f3 CNTVCT:13ed38f93f SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13ed38f937 sc:6571605348820
+[ 6571.660481] [wdk-c] cpu=3 o_k=3 lbit=0x4d cbit=0xff,b2,7,1,601788231,ff,0,0,0,0,[6571660455282,14943985] 17 ffffffff  
+[ 6571.660514] CPU:3 CNTCV_CTL:1 CNTCV_TVAL:a4c94 CNTVCT:13ed38f9ab SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13ed38f9a3 sc:6571605356897
+[ 6571.660769] [wdk-c] cpu=7 o_k=7 lbit=0xcd cbit=0xff,32,7,1,601788231,ff,0,0,0,0,[6571660759051,14943356] 17 ffffffff  
+[ 6571.660782] CPU:7 CNTCV_CTL:1 CNTCV_TVAL:a4530 CNTVCT:13ed38fbdb SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13ed38fbd4 sc:6571605399666
+[ 6571.661660] [wdk-c] cpu=1 o_k=1 lbit=0xcf cbit=0xff,30,7,1,601788231,ff,0,0,0,0,[6571661588282,14943064] 17 ffffffff  
+[ 6571.661719] CPU:1 CNTCV_CTL:1 CNTCV_TVAL:a4aa6 CNTVCT:13ed38f710 SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13ed38f708 sc:6571605305513
+[ 6571.662288] [wdk-c] cpu=5 o_k=5 lbit=0xef cbit=0xff,10,7,1,601788231,ff,0,0,0,0,[6571662226359,14942217] 17 ffffffff  
+[ 6571.662322] CPU:5 CNTCV_CTL:1 CNTCV_TVAL:a49c9 CNTVCT:13ed38fbac SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13ed38fba4 sc:6571605396513
+[ 6571.662932] [wdk-k] cpu=4 o_k=4 lbit=0xff cbit=0xff,0,7,1,601788231,ff,0,0,0,0,[6571662849744,14941583] 17 ffffffff  
+[ 6571.662964] [thread:130] 2026-12-22 22:32:04.089506 UTC;android time 2026-12-22 22:32:04.089506
+[ 6571.662986] CPU:4 CNTCV_CTL:1 CNTCV_TVAL:a4632 CNTVCT:13ed38fa7b SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13ed38fa73 sc:6571605372897
+[ 6572.566559] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6572.568487] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6572.568947] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6572.899581] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6573.027731] [Hang_Detect] hang_detect thread counts down 10:10, status 1.
+[ 6573.314632] [wdtk] kick watchdog
+[ 6573.537798] timesync boot 6573532314237 sched 6573537788594 android 12-22 22:32:05.964424
+[ 6573.574695] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6573.576485] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6573.576905] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6574.051820] [thermal]soc/nr/lte/skin/tpcb/conn/chg/cam/c_ttj/g_ttj/a_ttj=29342/-274000/27904/-274000/56000/21000/-127000/-274000/85000/85000/85000
+[ 6574.051951] [thermal][C(l)(c)][G(l)(c)][A(l)(c)][TH][D]=[(666666/666666/666666)(500/725/666666)][(666666)(666666)][(666666666)(666666666)][0][800]
+[ 6574.051993] [thermal][cl_dbg]=[0,0,0,0/0,0,0,0/0,0,0,0/0,0,0,0]
+[ 6574.052039] kernel_thermal_hint: get soc-bot0 thermal zone error
+[ 6574.052064] kernel_thermal_hint: get soc-smap0 thermal zone error
+[ 6574.052088] kernel_thermal_hint: get soc-smap1 thermal zone error
+[ 6574.307347] [ccci1/dpmf]dpmaif-txq: 0-3(status=0xf)[2048]: 1024-0-0, 1024-0-0, 1024-0-0, 2048-0-0
+[ 6574.307452] [ccci1/dpmf]dpmaif-txq pos: w/r/rel=(0,0,0)(0,0,0)(0,0,0)(0,0,0), tx_busy=0,0,0,0, last_isr=0,0,0,0, now=006574.3072
+[ 6574.307514] [ccci1/dpmf]dpmaif-rxq0: received:0; q_state=1; budget:1023; w/r=(0,0)
+[ 6574.308329] [ccci1/cif]total cnt=3680;rxq0 isr_cnt=92;rxq1 isr_cnt=98;rxq2 isr_cnt=0;rxq3 isr_cnt=0;rxq4 isr_cnt=1548;rxq5 isr_cnt=1922;rxq6 isr_cnt=20;rxq7 isr_cnt=3;rxq8 isr_cnt=0;rxq9 isr_cnt=0;rxq10 isr_cnt=0;rxq11 isr_cnt=0;rxq12 isr_cnt=0;rxq13 isr_cnt=0;rxq14 isr_cnt=0;rxq15 isr_cnt=1;rxq16 isr_cnt=0;rxq17 isr_cnt=0;rxq18 isr_cnt=0;rxq19 isr_cnt=0;rxq20 isr_cnt=0;rxq21 isr_cnt=0;rxq22 isr_cnt=0;rxq23 isr_cnt=0;
+[ 6574.581042] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6574.582981] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6574.583397] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6574.913587] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6575.589734] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6575.591664] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6575.592106] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6575.892783] fgauge:[reg_to_current], is_charging=0
+[ 6575.894671] vbat_out_old=44570, vthr=707, T_curr=296, vbat_out=44582
+[ 6575.894913] fgauge:[reg_to_current], is_charging=0
+[ 6575.895142] fgauge:[fgauge] car[0,255,-255,510,-51] tmp:27 soc:98 uisoc:100 vbat:4458 ibat:0 baton:774 algo:0 gm3:0 0 0 0 0 0, get_prop:0 60 6 0 7 0 1 0, boot:0 rac:0
+[ 6576.121363] vbat_out_old=44570, vthr=706, T_curr=302, vbat_out=44584
+[ 6576.121692] fgauge:[fg_drv_update_daemon]ui_ht_gap:510 ui_lt_gap:51 sw_iavg:0 0 1 nafg_m:416 0 0
+[ 6576.123933] vbat_out_old=44570, vthr=707, T_curr=296, vbat_out=44582
+[ 6576.129421] vbat_out_old=44570, vthr=706, T_curr=302, vbat_out=44584
+[ 6576.131147] fgauge:[reg_to_current], is_charging=0
+[ 6576.131522] [fgauged]{FGADC}soc:9793 fg_c_soc:9793 fg_v_soc:9793 ui_soc:10000 vc_diff:0 vc_mode 1 VBAT 44580 T:[27 V 28 C 28] D0_C 9793 D0_V 9793 CAR[c:0 v:0]Q:[51000 51000 51000 51000] aging 10000 bat_cycle 0 Trk[0:0:0] UI[1:1] Chr[1:9793:9976] pseudo1 0 DC_ratio 100 vboot:34960 34960 dod_init[9]
+[ 6576.545802] [name:spm&][SPM] system_bus wake up by  R12_SYSTIMER, timer_out = 3857, r13 = 0x84000a80, debug_flag = 0xf8001800 0x40000002, r12 = 0x10000, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x101b3, req_sta =  0x1c00000 0x180000 0x50000011 0x1f0000 0x0, cg_check_sta =0x0, isr = 0x0, rt_req_sta0 = 0x0 rt_req_sta1 = 0x0 rt_req_sta2 = 0xffffffff rt_req_sta3 = 0xffffffff rt_req_sta4 = 0x2c0010, raw_ext_sta = 0x4255, wake_misc = 0x390000, pcm_flag = 0x4c70502 0x0 0x4c70102 0x0, req = 0x9b,  clk_settle = 0x60fe, 
+[ 6576.545901] [name:spm&] Pending Wakeup Sources: USB suspend lock 
+[ 6576.598236] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6576.600139] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6576.600579] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6576.931624] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6577.126233] [thermal]soc/nr/lte/skin/tpcb/conn/chg/cam/c_ttj/g_ttj/a_ttj=29342/-274000/28000/-274000/56000/21000/-127000/-274000/85000/85000/85000
+[ 6577.126376] [thermal][C(l)(c)][G(l)(c)][A(l)(c)][TH][D]=[(666666/666666/666666)(500/725/666666)][(666666)(666666)][(666666666)(666666666)][0][800]
+[ 6577.126416] [thermal][cl_dbg]=[0,0,0,0/0,0,0,0/0,0,0,0/0,0,0,0]
+[ 6577.126463] kernel_thermal_hint: get soc-bot0 thermal zone error
+[ 6577.126487] kernel_thermal_hint: get soc-smap0 thermal zone error
+[ 6577.126511] kernel_thermal_hint: get soc-smap1 thermal zone error
+[ 6577.606990] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6577.609795] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6577.611054] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6578.615609] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6578.617457] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6578.617976] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6578.949985] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6579.622084] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6579.623935] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6579.624378] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6580.195924] [thermal]soc/nr/lte/skin/tpcb/conn/chg/cam/c_ttj/g_ttj/a_ttj=29342/-274000/27952/-274000/56000/21000/-127000/-274000/85000/85000/85000
+[ 6580.196057] [thermal][C(l)(c)][G(l)(c)][A(l)(c)][TH][D]=[(666666/666666/666666)(500/725/666666)][(666666)(666666)][(666666666)(666666666)][0][800]
+[ 6580.196098] [thermal][cl_dbg]=[0,0,0,0/0,0,0,0/0,0,0,0/0,0,0,0]
+[ 6580.196145] kernel_thermal_hint: get soc-bot0 thermal zone error
+[ 6580.196171] kernel_thermal_hint: get soc-smap0 thermal zone error
+[ 6580.196194] kernel_thermal_hint: get soc-smap1 thermal zone error
+[ 6580.630640] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6580.632601] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6580.633057] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6580.965914] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6581.639004] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6581.640950] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6581.641394] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6582.593737] [name:spm&][SPM] system_bus wake up by  R12_SYSTIMER, timer_out = 134, r13 = 0x84000a80, debug_flag = 0xf8001800 0x40000002, r12 = 0x10000, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x101b3, req_sta =  0x1c00000 0x180000 0x50000011 0x1f0000 0x0, cg_check_sta =0x0, isr = 0x0, rt_req_sta0 = 0x0 rt_req_sta1 = 0x0 rt_req_sta2 = 0xffffffff rt_req_sta3 = 0xffffffff rt_req_sta4 = 0x2c0010, raw_ext_sta = 0x4255, wake_misc = 0x390000, pcm_flag = 0x4c70502 0x0 0x4c70102 0x0, req = 0x9b,  clk_settle = 0x60fe, 
+[ 6582.593837] [name:spm&] Pending Wakeup Sources: USB suspend lock 
+[ 6582.647491] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6582.649398] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6582.649922] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6582.979636] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6583.267893] [thermal]soc/nr/lte/skin/tpcb/conn/chg/cam/c_ttj/g_ttj/a_ttj=28685/-274000/27904/-274000/56000/21000/-127000/-274000/85000/85000/85000
+[ 6583.268038] [thermal][C(l)(c)][G(l)(c)][A(l)(c)][TH][D]=[(666666/666666/666666)(500/725/666666)][(666666)(666666)][(666666666)(666666666)][0][800]
+[ 6583.268078] [thermal][cl_dbg]=[0,0,0,0/0,0,0,0/0,0,0,0/0,0,0,0]
+[ 6583.268124] kernel_thermal_hint: get soc-bot0 thermal zone error
+[ 6583.268149] kernel_thermal_hint: get soc-smap0 thermal zone error
+[ 6583.268173] kernel_thermal_hint: get soc-smap1 thermal zone error
+[ 6583.656036] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6583.658082] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6583.658541] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6583.779595] timesync boot 6583774111084 sched 6583779585849 android 12-22 22:32:16.206222
+[ 6584.392896] hang_detect HANG_KICK ( 300)
+[ 6584.392968] [Hang_Detect] hang_detect enabled 10
+[ 6584.547503] [ccci1/dpmf]dpmaif-txq: 0-3(status=0xf)[2048]: 1024-0-0, 1024-0-0, 1024-0-0, 2048-0-0
+[ 6584.547605] [ccci1/dpmf]dpmaif-txq pos: w/r/rel=(0,0,0)(0,0,0)(0,0,0)(0,0,0), tx_busy=0,0,0,0, last_isr=0,0,0,0, now=006584.5474
+[ 6584.547668] [ccci1/dpmf]dpmaif-rxq0: received:0; q_state=1; budget:1023; w/r=(0,0)
+[ 6584.548832] [ccci1/cif]total cnt=3682;rxq0 isr_cnt=92;rxq1 isr_cnt=98;rxq2 isr_cnt=0;rxq3 isr_cnt=0;rxq4 isr_cnt=1548;rxq5 isr_cnt=1924;rxq6 isr_cnt=20;rxq7 isr_cnt=3;rxq8 isr_cnt=0;rxq9 isr_cnt=0;rxq10 isr_cnt=0;rxq11 isr_cnt=0;rxq12 isr_cnt=0;rxq13 isr_cnt=0;rxq14 isr_cnt=0;rxq15 isr_cnt=1;rxq16 isr_cnt=0;rxq17 isr_cnt=0;rxq18 isr_cnt=0;rxq19 isr_cnt=0;rxq20 isr_cnt=0;rxq21 isr_cnt=0;rxq22 isr_cnt=0;rxq23 isr_cnt=0;
+[ 6584.662444] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6584.664206] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6584.664632] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6584.993672] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6585.662412] SCV89602D_INFO:get_adc channel: 2 val: 4440
+[ 6585.662487] SCV89602D_INFO:scv89602d_get_constant_voltage
+[ 6585.662997] mtk_charger_start_timer: alarm timer start:0, 6605 657520392
+[ 6585.669106] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6585.671155] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6585.671585] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6585.690520] SCV89602D_INFO:get_adc channel: 1 val: 5040
+[ 6585.716267] SCV89602D_INFO:get_adc channel: 1 val: 5100
+[ 6585.716345] tmp:28 (jeita:0 sm:0 cv:0 en:0) (sm:1) en:1 c:0 s:0 ov:0 0 sc:0 1 1 saf_cmd:-1 bat_mon:0 0 bc_enable:0
+[ 6585.716835] SCV89602D_INFO:charger is charging
+[ 6585.716872] mtk_adapter_switch_control pd_type:2, ufcs_type:1, ret:2, state: 0, set_pri:0, cnt:0
+[ 6585.716903] mtk_check_ta_status ret_ta_switch:2, prtocol_state:0
+[ 6585.718561] vbat_out_old=44570, vthr=706, T_curr=302, vbat_out=44584
+[ 6585.743929] SCV89602D_INFO:get_adc channel: 1 val: 5040
+[ 6585.768213] SCV89602D_INFO:get_adc channel: 0 val: 33
+[ 6585.792042] SCV89602D_INFO:get_adc channel: 3 val: 0
+[ 6585.792116] Vbat=4458 vbats=4440 vbus:5040 ibus:0 I=1 T=28 uisoc:100 type:usb>usb idx:0 ta_stat:2 swchg_ibat:0 cv:4500000 cmd_pp:-1
+[ 6585.792349] SCV89602D_INFO:scv89602d_check_charge_done: chg_stat=5 sw_full=1 bat_psy=found uisoc=100
+[ 6585.792386] SCV89602D_INFO:scv89602d_is_charging_done: charge is done
+[ 6585.792412] chg_alg_set_current_limit
+[ 6585.792444] chg_alg_set_current_limit
+[ 6585.792482] chg_alg_set_current_limit
+[ 6585.792521] SCV89602D_ERR:scv89602d_get_min_ichg
+[ 6585.792544] m:0 chg1:-1,-1,500,500 chg2:-1,-1,0,0 dvchg1:-1 sc:-1 -1 0 type:4:2 usb_unlimited:0 usbif:0 usbsm:0 ii:-1,-1 aicl:-1 atm:0 bm:0 b:1
+[ 6585.792594] do_algorithm is_basic:1
+[ 6585.792625] pd_adapter pd-adapter: pd_set_cap type:2 5000mV 3000mA
+[ 6585.792732] TCPC-TIMER:Enable PD_TIMER_DEFERRED_EVT
+[ 6586.342004] [thermal]soc/nr/lte/skin/tpcb/conn/chg/cam/c_ttj/g_ttj/a_ttj=29342/-274000/27904/-274000/56000/21000/-127000/-274000/85000/85000/85000
+[ 6586.342138] [thermal][C(l)(c)][G(l)(c)][A(l)(c)][TH][D]=[(666666/666666/666666)(500/725/666666)][(666666)(666666)][(666666666)(666666666)][0][800]
+[ 6586.342179] [thermal][cl_dbg]=[0,0,0,0/0,0,0,0/0,0,0,0/0,0,0,0]
+[ 6586.342226] kernel_thermal_hint: get soc-bot0 thermal zone error
+[ 6586.342251] kernel_thermal_hint: get soc-smap0 thermal zone error
+[ 6586.342274] kernel_thermal_hint: get soc-smap1 thermal zone error
+[ 6586.623891] [wdk-c] cpu=6 o_k=6 lbit=0x40 cbit=0xff,bf,7,1,601788231,ff,0,0,0,0,[6586622699933,15000000] 17 ffffffff s_cpu 6 - 0 0 0 0 0 0 0 0
+
+[ 6586.623917] CPU:6 CNTCV_CTL:1 CNTCV_TVAL:8d8f CNTVCT:13f8dbe07b SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13f8dbe073 sc:6586622687010
+[ 6586.648621] [wdk-c] cpu=0 o_k=0 lbit=0x41 cbit=0xff,be,7,1,601788231,ff,0,0,0,0,[6586648581241,14974853] 17 ffffffff  
+[ 6586.648681] CPU:0 CNTCV_CTL:1 CNTCV_TVAL:472cc CNTVCT:13f8dbe870 SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13f8dbe868 sc:6586622844318
+[ 6586.673924] [wdk-c] cpu=5 o_k=5 lbit=0x61 cbit=0xff,9e,7,1,601788231,ff,0,0,0,0,[6586673792241,14949731] 17 ffffffff  
+[ 6586.673983] CPU:5 CNTCV_CTL:1 CNTCV_TVAL:967c9 CNTVCT:13f8dbed43 SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13f8dbed3b sc:6586622939087
+[ 6586.679261] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6586.681201] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6586.681696] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6586.696862] [wdk-c] cpu=2 o_k=2 lbit=0x65 cbit=0xff,9a,7,1,601788231,ff,0,0,0,0,[6586696821472,14926572] 17 ffffffff  
+[ 6586.696923] CPU:2 CNTCV_CTL:1 CNTCV_TVAL:e08eb CNTVCT:13f8dbea4b SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13f8dbea43 sc:6586622880625
+[ 6586.707202] [wdk-c] cpu=7 o_k=7 lbit=0xe5 cbit=0xff,1a,7,1,601788231,ff,0,0,0,0,[6586707182779,14915500] 17 ffffffff  
+[ 6586.707228] CPU:7 CNTCV_CTL:1 CNTCV_TVAL:104230 CNTVCT:13f8dbecaf SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13f8dbeca7 sc:6586622927395
+[ 6586.707956] [wdk-c] cpu=4 o_k=4 lbit=0xf5 cbit=0xff,a,7,1,601788231,ff,0,0,0,0,[6586707924626,14914894] 17 ffffffff  
+[ 6586.708005] CPU:4 CNTCV_CTL:1 CNTCV_TVAL:105a35 CNTVCT:13f8dbeb30 SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13f8dbeb28 sc:6586622898395
+[ 6586.708569] [wdk-c] cpu=3 o_k=3 lbit=0xfd cbit=0xff,2,7,1,601788231,ff,0,0,0,0,[6586708544626,14914143] 17 ffffffff  
+[ 6586.708601] CPU:3 CNTCV_CTL:1 CNTCV_TVAL:105628 CNTVCT:13f8dbebbb SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13f8dbebb3 sc:6586622908933
+[ 6586.709210] [wdk-k] cpu=1 o_k=1 lbit=0xff cbit=0xff,0,7,1,601788231,ff,0,0,0,0,[6586709166779,14913527] 17 ffffffff  
+[ 6586.709241] [thread:127] 2026-12-22 22:32:19.135823 UTC;android time 2026-12-22 22:32:19.135823
+[ 6586.709263] CPU:1 CNTCV_CTL:1 CNTCV_TVAL:10661d CNTVCT:13f8dbea40 SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:13f8dbea38 sc:6586622879933
+[ 6587.013950] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6587.299609] TCPC-TCPM:bk_event_cb -> BKTOUT
+[ 6587.324186] SCV89602D_INFO:get_adc channel: 1 val: 5100
+[ 6587.324229] SCV89602D_INFO:scv89602d_set_input_current: F_IINDPM curr = 500000uA
+[ 6587.324441] SCV89602D_INFO:scv89602d_set_charging_current: charge curr = 500000uA
+[ 6587.324616] SCV89602D_INFO:scv89602d_set_constant_voltage: charge volt = 4500000uV
+[ 6587.324983] SCV89602D_INFO:enable charger failed
+[ 6587.325014] SCV89602D_INFO:scv89602d_dump_registers
+[ 6587.325156] SCV89602D_INFO:scv89602d_dump_register reg[0x04] = 0x03
+[ 6587.325323] SCV89602D_INFO:scv89602d_dump_register reg[0x05] = 0x00
+[ 6587.325472] SCV89602D_INFO:scv89602d_dump_register reg[0x06] = 0x00
+[ 6587.325715] SCV89602D_INFO:scv89602d_dump_register reg[0x07] = 0x00
+[ 6587.326036] SCV89602D_INFO:scv89602d_dump_register reg[0x08] = 0x00
+[ 6587.326357] SCV89602D_INFO:scv89602d_dump_register reg[0x09] = 0x1e
+[ 6587.326674] SCV89602D_INFO:scv89602d_dump_register reg[0x0a] = 0x10
+[ 6587.326994] SCV89602D_INFO:scv89602d_dump_register reg[0x0b] = 0x60
+[ 6587.327310] SCV89602D_INFO:scv89602d_dump_register reg[0x0c] = 0x00
+[ 6587.327627] SCV89602D_INFO:scv89602d_dump_register reg[0x0d] = 0x00
+[ 6587.327944] SCV89602D_INFO:scv89602d_dump_register reg[0x0e] = 0x38
+[ 6587.328272] SCV89602D_INFO:scv89602d_dump_register reg[0x0f] = 0x40
+[ 6587.328441] SCV89602D_INFO:scv89602d_dump_register reg[0x30] = 0x05
+[ 6587.328592] SCV89602D_INFO:scv89602d_dump_register reg[0x31] = 0x61
+[ 6587.328760] SCV89602D_INFO:scv89602d_dump_register reg[0x32] = 0x08
+[ 6587.328911] SCV89602D_INFO:scv89602d_dump_register reg[0x33] = 0x04
+[ 6587.329092] SCV89602D_INFO:scv89602d_dump_register reg[0x34] = 0x04
+[ 6587.329242] SCV89602D_INFO:scv89602d_dump_register reg[0x35] = 0x00
+[ 6587.329406] SCV89602D_INFO:scv89602d_dump_register reg[0x36] = 0x42
+[ 6587.329766] SCV89602D_INFO:scv89602d_dump_register reg[0x37] = 0x82
+[ 6587.329999] SCV89602D_INFO:scv89602d_dump_register reg[0x38] = 0x60
+[ 6587.330180] SCV89602D_INFO:scv89602d_dump_register reg[0x39] = 0x63
+[ 6587.330332] SCV89602D_INFO:scv89602d_dump_register reg[0x3a] = 0x00
+[ 6587.330499] SCV89602D_INFO:scv89602d_dump_register reg[0x3b] = 0x0c
+[ 6587.330650] SCV89602D_INFO:scv89602d_dump_register reg[0x3c] = 0x05
+[ 6587.330814] SCV89602D_INFO:scv89602d_dump_register reg[0x3d] = 0x41
+[ 6587.330967] SCV89602D_INFO:scv89602d_dump_register reg[0x3e] = 0x75
+[ 6587.331135] SCV89602D_INFO:scv89602d_dump_register reg[0x3f] = 0xbc
+[ 6587.331284] SCV89602D_INFO:scv89602d_dump_register reg[0x40] = 0x34
+[ 6587.331449] SCV89602D_INFO:scv89602d_dump_register reg[0x41] = 0x01
+[ 6587.331599] SCV89602D_INFO:scv89602d_dump_register reg[0x42] = 0xa4
+[ 6587.331762] SCV89602D_INFO:scv89602d_dump_register reg[0x43] = 0x00
+[ 6587.331912] SCV89602D_INFO:scv89602d_dump_register reg[0x44] = 0x00
+[ 6587.332091] SCV89602D_INFO:scv89602d_dump_register reg[0x45] = 0x00
+[ 6587.332243] SCV89602D_INFO:scv89602d_dump_register reg[0x46] = 0x00
+[ 6587.332407] SCV89602D_INFO:scv89602d_dump_register reg[0x47] = 0x00
+[ 6587.332556] SCV89602D_INFO:scv89602d_dump_register reg[0x48] = 0x00
+[ 6587.332722] SCV89602D_INFO:scv89602d_dump_register reg[0x49] = 0xd3
+[ 6587.332871] SCV89602D_INFO:scv89602d_dump_register reg[0x4a] = 0x00
+[ 6587.333037] SCV89602D_INFO:scv89602d_dump_register reg[0x4b] = 0x00
+[ 6587.333187] SCV89602D_INFO:scv89602d_dump_register reg[0x4c] = 0x00
+[ 6587.333351] SCV89602D_INFO:scv89602d_dump_register reg[0x4d] = 0x28
+[ 6587.333541] SCV89602D_INFO:scv89602d_dump_register reg[0x4e] = 0x00
+[ 6587.333714] SCV89602D_INFO:scv89602d_dump_register reg[0x4f] = 0x00
+[ 6587.333867] SCV89602D_INFO:scv89602d_dump_register reg[0x50] = 0x00
+[ 6587.334035] SCV89602D_INFO:scv89602d_dump_register reg[0x51] = 0x00
+[ 6587.334186] SCV89602D_INFO:scv89602d_dump_register reg[0x52] = 0x00
+[ 6587.334351] SCV89602D_INFO:scv89602d_dump_register reg[0x53] = 0x00
+[ 6587.334502] SCV89602D_INFO:scv89602d_dump_register reg[0x54] = 0x00
+[ 6587.334666] SCV89602D_INFO:scv89602d_dump_register reg[0x55] = 0x00
+[ 6587.334815] SCV89602D_INFO:scv89602d_dump_register reg[0x56] = 0x04
+[ 6587.334982] SCV89602D_INFO:scv89602d_dump_register reg[0x57] = 0x02
+[ 6587.335130] SCV89602D_INFO:scv89602d_dump_register reg[0x58] = 0x00
+[ 6587.335300] SCV89602D_INFO:scv89602d_dump_register reg[0x59] = 0x00
+[ 6587.335454] SCV89602D_INFO:scv89602d_dump_register reg[0x5a] = 0x04
+[ 6587.335625] SCV89602D_INFO:scv89602d_dump_register reg[0x5b] = 0x04
+[ 6587.335779] SCV89602D_INFO:scv89602d_dump_register reg[0x5c] = 0x00
+[ 6587.335948] SCV89602D_INFO:scv89602d_dump_register reg[0x90] = 0x62
+[ 6587.336119] SCV89602D_INFO:scv89602d_dump_register reg[0x91] = 0x00
+[ 6587.336289] SCV89602D_INFO:scv89602d_dump_register reg[0x92] = 0x00
+[ 6587.336445] SCV89602D_INFO:scv89602d_dump_register reg[0x93] = 0x00
+[ 6587.336615] SCV89602D_INFO:scv89602d_dump_register reg[0x94] = 0x20
+[ 6587.336646] SCV89602D_INFO:scv89602d_kick_wdt
+[ 6587.337175] [sc]disable_charger: 0
+[ 6587.358327] SCV89602D_INFO:get_adc channel: 0 val: 33
+[ 6587.358349] [sc1]en:0 t:0,80000,81139,0 t:3600,-3600,-1,-1 c:0,2000 ibus:0 uisoc: 100,80 s:3000 ans:ignore
+[ 6587.633761] [name:spm&][SPM] system_bus wake up by  R12_SYSTIMER, timer_out = 349, r13 = 0x84000a80, debug_flag = 0xf8001800 0x40000002, r12 = 0x10000, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x101b3, req_sta =  0x3c00000 0x180000 0x50000011 0x1f0000 0x0, cg_check_sta =0x0, isr = 0x0, rt_req_sta0 = 0x0 rt_req_sta1 = 0x0 rt_req_sta2 = 0xffffffff rt_req_sta3 = 0xffffffff rt_req_sta4 = 0x2c0010, raw_ext_sta = 0x4255, wake_misc = 0x390000, pcm_flag = 0x4c70502 0x0 0x4c70102 0x0, req = 0x9b,  clk_settle = 0x60fe, 
+[ 6587.633860] [name:spm&] Pending Wakeup Sources: USB suspend lock 
+[ 6587.687701] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6587.689670] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6587.690121] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6588.696079] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6588.698015] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6588.698465] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6588.816657] [wdtk] kick watchdog
+[ 6589.027544] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6589.414216] [thermal]soc/nr/lte/skin/tpcb/conn/chg/cam/c_ttj/g_ttj/a_ttj=29082/-274000/27904/-274000/56000/21000/-127000/-274000/85000/85000/85000
+[ 6589.414358] [thermal][C(l)(c)][G(l)(c)][A(l)(c)][TH][D]=[(666666/666666/666666)(500/725/666666)][(666666)(666666)][(666666666)(666666666)][0][800]
+[ 6589.414399] [thermal][cl_dbg]=[0,0,0,0/0,0,0,0/0,0,0,0/0,0,0,0]
+[ 6589.414445] kernel_thermal_hint: get soc-bot0 thermal zone error
+[ 6589.414470] kernel_thermal_hint: get soc-smap0 thermal zone error
+[ 6589.414494] kernel_thermal_hint: get soc-smap1 thermal zone error
+[ 6589.704467] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6589.706527] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6589.706977] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6590.713019] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6590.715069] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6590.715523] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6590.794721] TCPC-TIMER:Trigger PD_TIMER_DEFERRED_EVT
+[ 6590.794791] TCPC-TIMER:Disable PD_TIMER_DEFERRED_EVT
+[ 6590.795106] TCPC-PE-EVT:timer
+[ 6590.795147] TCPC-TCPM:bk_event_cb_dummy: expect:0 real:12
+[ 6591.043573] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6591.721622] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6591.723517] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6591.723950] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6592.483825] [thermal]soc/nr/lte/skin/tpcb/conn/chg/cam/c_ttj/g_ttj/a_ttj=29296/-274000/27857/-274000/56000/21000/-127000/-274000/85000/85000/85000
+[ 6592.483957] [thermal][C(l)(c)][G(l)(c)][A(l)(c)][TH][D]=[(666666/666666/666666)(500/725/666666)][(666666)(666666)][(666666666)(666666666)][0][800]
+[ 6592.483999] [thermal][cl_dbg]=[0,0,0,0/0,0,0,0/0,0,0,0/0,0,0,0]
+[ 6592.484045] kernel_thermal_hint: get soc-bot0 thermal zone error
+[ 6592.484070] kernel_thermal_hint: get soc-smap0 thermal zone error
+[ 6592.484094] kernel_thermal_hint: get soc-smap1 thermal zone error
+[ 6592.730122] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6592.732158] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6592.732597] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6593.059383] [name:spm&][SPM] system_bus wake up by  R12_SYSTIMER, timer_out = 537, r13 = 0x84000a80, debug_flag = 0xf8001800 0x40000002, r12 = 0x10000, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x101b3, req_sta =  0x1c00000 0x180000 0x50000013 0x1f0000 0x0, cg_check_sta =0x0, isr = 0x0, rt_req_sta0 = 0x0 rt_req_sta1 = 0x0 rt_req_sta2 = 0xffffffff rt_req_sta3 = 0xffffffff rt_req_sta4 = 0x2c0010, raw_ext_sta = 0x4255, wake_misc = 0x390000, pcm_flag = 0x4c70502 0x0 0x4c70102 0x0, req = 0x9b,  clk_settle = 0x60fe, 
+[ 6593.059485] [name:spm&] Pending Wakeup Sources: USB suspend lock 
+[ 6593.061834] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6593.736954] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6593.739090] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6593.739542] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6594.019570] timesync boot 6594014086162 sched 6594019560643 android 12-22 22:32:26.446196
+[ 6594.745724] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6594.747613] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6594.748061] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6594.789658] [ccci1/dpmf]dpmaif-txq: 0-3(status=0xf)[2048]: 1024-0-0, 1024-0-0, 1024-0-0, 2048-0-0
+[ 6594.789760] [ccci1/dpmf]dpmaif-txq pos: w/r/rel=(0,0,0)(0,0,0)(0,0,0)(0,0,0), tx_busy=0,0,0,0, last_isr=0,0,0,0, now=006594.7896
+[ 6594.789824] [ccci1/dpmf]dpmaif-rxq0: received:0; q_state=1; budget:1023; w/r=(0,0)
+[ 6594.790338] [ccci1/cif]total cnt=3683;rxq0 isr_cnt=92;rxq1 isr_cnt=98;rxq2 isr_cnt=0;rxq3 isr_cnt=0;rxq4 isr_cnt=1548;rxq5 isr_cnt=1925;rxq6 isr_cnt=20;rxq7 isr_cnt=3;rxq8 isr_cnt=0;rxq9 isr_cnt=0;rxq10 isr_cnt=0;rxq11 isr_cnt=0;rxq12 isr_cnt=0;rxq13 isr_cnt=0;rxq14 isr_cnt=0;rxq15 isr_cnt=1;rxq16 isr_cnt=0;rxq17 isr_cnt=0;rxq18 isr_cnt=0;rxq19 isr_cnt=0;rxq20 isr_cnt=0;rxq21 isr_cnt=0;rxq22 isr_cnt=0;rxq23 isr_cnt=0;
+[ 6595.078010] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6595.555824] [thermal]soc/nr/lte/skin/tpcb/conn/chg/cam/c_ttj/g_ttj/a_ttj=28822/-274000/27857/-274000/56000/21000/-127000/-274000/85000/85000/85000
+[ 6595.555967] [thermal][C(l)(c)][G(l)(c)][A(l)(c)][TH][D]=[(666666/666666/666666)(500/725/666666)][(666666)(666666)][(666666666)(666666666)][0][800]
+[ 6595.556008] [thermal][cl_dbg]=[0,0,0,0/0,0,0,0/0,0,0,0/0,0,0,0]
+[ 6595.556055] kernel_thermal_hint: get soc-bot0 thermal zone error
+[ 6595.556080] kernel_thermal_hint: get soc-smap0 thermal zone error
+[ 6595.556104] kernel_thermal_hint: get soc-smap1 thermal zone error
+[ 6595.754116] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6595.756025] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6595.756480] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6596.762631] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6596.764551] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6596.764993] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6597.091604] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6597.771183] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6597.773080] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6597.773640] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6598.627855] [thermal]soc/nr/lte/skin/tpcb/conn/chg/cam/c_ttj/g_ttj/a_ttj=29174/-274000/27904/-274000/56000/21000/-127000/-274000/85000/85000/85000
+[ 6598.627985] [thermal][C(l)(c)][G(l)(c)][A(l)(c)][TH][D]=[(666666/666666/666666)(500/725/666666)][(666666)(666666)][(666666666)(666666666)][0][800]
+[ 6598.628027] [thermal][cl_dbg]=[0,0,0,0/0,0,0,0/0,0,0,0/0,0,0,0]
+[ 6598.628074] kernel_thermal_hint: get soc-bot0 thermal zone error
+[ 6598.628099] kernel_thermal_hint: get soc-smap0 thermal zone error
+[ 6598.628122] kernel_thermal_hint: get soc-smap1 thermal zone error
+[ 6598.725732] [name:spm&][SPM] system_bus wake up by  R12_SYSTIMER, timer_out = 13, r13 = 0x84000a80, debug_flag = 0xf8001000 0x40000002, r12 = 0x10000, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x101b3, req_sta =  0x1c00000 0x180000 0x50000011 0x1f0000 0x0, cg_check_sta =0x0, isr = 0x0, rt_req_sta0 = 0x0 rt_req_sta1 = 0x0 rt_req_sta2 = 0xffffffff rt_req_sta3 = 0xffffffff rt_req_sta4 = 0x2c0010, raw_ext_sta = 0x4255, wake_misc = 0x390000, pcm_flag = 0x4c70502 0x0 0x4c70102 0x0, req = 0x9b,  clk_settle = 0x60fe, 
+[ 6598.725831] [name:spm&] Pending Wakeup Sources: USB suspend lock 
+[ 6598.779499] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6598.781413] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6598.781986] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6599.107672] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6599.396056] hang_detect HANG_KICK ( 300)
+[ 6599.396139] [Hang_Detect] hang_detect enabled 10
+[ 6599.651670] [ccci1/fsm]poll MD status send msg 0
+[ 6599.654972] [ccci1/pot]received MD status response 0x80560043
+[ 6599.655225] [ccci1/fsm]poll MD status wait done 3749
+[ 6599.787903] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6599.789915] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6599.790424] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6600.796455] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6600.798504] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6600.798936] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6601.125920] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6601.672537] [wdk-c] cpu=2 o_k=2 lbit=0x4 cbit=0xff,fb,7,1,601788231,ff,0,0,0,0,[6601669004661,15000000] 18 ffffffff s_cpu 2 - 0 0 0 0 0 0 0 0
+
+[ 6601.672609] CPU:2 CNTCV_CTL:1 CNTCV_TVAL:1992 CNTVCT:1404848598 SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:1404848590 sc:6601668971661
+[ 6601.696276] [wdk-c] cpu=0 o_k=0 lbit=0x5 cbit=0xff,fa,7,1,601788231,ff,0,0,0,0,[6601696235738,14972766] 18 ffffffff  
+[ 6601.696336] CPU:0 CNTCV_CTL:1 CNTCV_TVAL:4b64f CNTVCT:1404848d4f SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:1404848d44 sc:6601669123430
+[ 6601.698030] [thermal]soc/nr/lte/skin/tpcb/conn/chg/cam/c_ttj/g_ttj/a_ttj=29220/-274000/27857/-274000/56000/21000/-127000/-274000/85000/85000/85000
+[ 6601.698134] [thermal][C(l)(c)][G(l)(c)][A(l)(c)][TH][D]=[(666666/666666/666666)(500/725/666666)][(666666)(666666)][(666666666)(666666666)][0][800]
+[ 6601.698174] [thermal][cl_dbg]=[0,0,0,0/0,0,0,0/0,0,0,0/0,0,0,0]
+[ 6601.698222] kernel_thermal_hint: get soc-bot0 thermal zone error
+[ 6601.698247] kernel_thermal_hint: get soc-smap0 thermal zone error
+[ 6601.698271] kernel_thermal_hint: get soc-smap1 thermal zone error
+[ 6601.725884] [wdk-c] cpu=7 o_k=7 lbit=0x85 cbit=0xff,7a,7,1,601788231,ff,0,0,0,0,[6601725812892,14942487] 18 ffffffff  
+[ 6601.725910] CPU:7 CNTCV_CTL:1 CNTCV_TVAL:ac3f1 CNTVCT:14048491a3 SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:140484919c sc:6601669208354
+[ 6601.726624] [wdk-c] cpu=4 o_k=4 lbit=0x95 cbit=0xff,6a,7,1,601788231,ff,0,0,0,0,[6601726545584,14941833] 18 ffffffff  
+[ 6601.726675] CPU:4 CNTCV_CTL:1 CNTCV_TVAL:acef5 CNTVCT:140484901b SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:1404849013 sc:6601669178507
+[ 6601.726883] [wdk-c] cpu=6 o_k=6 lbit=0xd5 cbit=0xff,2a,7,1,601788231,ff,0,0,0,0,[6601726860354,14941090] 18 ffffffff  
+[ 6601.726898] CPU:6 CNTCV_CTL:1 CNTCV_TVAL:b00ad CNTVCT:1404849140 SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:140484913b sc:6601669200892
+[ 6601.727608] [wdk-c] cpu=3 o_k=3 lbit=0xdd cbit=0xff,22,7,1,601788231,ff,0,0,0,0,[6601727571431,14940791] 18 ffffffff  
+[ 6601.727647] CPU:3 CNTCV_CTL:1 CNTCV_TVAL:ac7d2 CNTVCT:1404848f64 SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:1404848f5c sc:6601669164354
+[ 6601.728282] [wdk-c] cpu=1 o_k=1 lbit=0xdf cbit=0xff,20,7,1,601788231,ff,0,0,0,0,[6601728212277,14940066] 18 ffffffff  
+[ 6601.728315] CPU:1 CNTCV_CTL:1 CNTCV_TVAL:acb18 CNTVCT:1404848e57 SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:1404848e4f sc:6601669143738
+[ 6601.728920] [wdk-k] cpu=5 o_k=5 lbit=0xff cbit=0xff,0,7,1,601788231,ff,0,0,0,0,[6601728832277,14939428] 18 ffffffff  
+[ 6601.728953] [thread:131] 2026-12-22 22:32:34.155489 UTC;android time 2026-12-22 22:32:34.155489
+[ 6601.728976] CPU:5 CNTCV_CTL:1 CNTCV_TVAL:af744 CNTVCT:1404849128 SYST_CNTCR:4490d SYST_DISTL:0 SYST_CNTCV:1404849120 sc:6601669199430
+[ 6601.804829] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6601.806732] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6601.807158] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6602.813362] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6602.815458] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6602.815903] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6603.138001] core_ctl: en=0 max=6|2|0 min=6|2|0 need=6|2|0 bst=0|0|0 gas=0 act=ff iso=0 f_iso=0
+[ 6603.747587] [Hang_Detect] hang_detect thread counts down 10:10, status 1.
+[ 6603.818697] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Since 'android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 6603.820494] init 26: NtQ Control message: Could not find 'aidl/android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual' for ctl.interface_start from pid: 395 (/system/bin/servicemanager)
+[ 6603.821051] servicemanager: Caller(pid=1668,uid=1000,sid=u:r:system_server:s0) Tried to start aidl service android.hardware.biometrics.face.virtualhal.IVirtualHal/virtual as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 6603.836108] KernelSU: newfstatat su->ksud!
+[ 6603.836195] KernelSU: faccessat su->ksud!
+[ 6603.836221] KernelSU: sys_execve su found
+[ 6603.836276] KernelSU: Already root, don't escape!
+[ 6603.837381] KernelSU: ksu fd installed: 3 for pid 16555
+[ 6603.849575] [name:spm&][SPM] system_bus wake up by  R12_SCP_CIRQ_IRQ_B, timer_out = 1276, r13 = 0x84000a80, debug_flag = 0xf8001800 0x40000002, r12 = 0x400000, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x101b3, req_sta =  0x3c00000 0x180000 0x50000013 0x1f0000 0x0, cg_check_sta =0x0, isr = 0x0, rt_req_sta0 = 0x0 rt_req_sta1 = 0x0 rt_req_sta2 = 0xffffffff rt_req_sta3 = 0xffffffff rt_req_sta4 = 0x2c0010, raw_ext_sta = 0x4255, wake_misc = 0x390000, pcm_flag = 0x4c70502 0x0 0x4c70102 0x0, req = 0x9b,  clk_settle = 0x60fe, 
+[ 6603.849679] [name:spm&] Pending Wakeup Sources: USB suspend lock 
+[ 6603.849731] KernelSU: ksu fd released
+
+
+./gpt_metadata_sdc.hex
+===============
+od: bad -t x1z
+
+
+./ip_route6_all.txt
+===============
+fe80::/64 dev dummy0 table dummy0 proto kernel metric 256 pref medium
+default dev dummy0 table dummy0 proto static metric 1024 pref medium
+local ::1 dev lo table local proto kernel metric 0 pref medium
+local fe80::40a:38ff:fe50:71a1 dev dummy0 table local proto kernel metric 0 pref medium
+multicast ff00::/8 dev dummy0 table local proto kernel metric 256 pref medium
+
+
+./ip_route_all.txt
+===============
+default dev dummy0 table dummy0 proto static scope link 
+local 127.0.0.0/8 dev lo table local proto kernel scope host src 127.0.0.1 
+local 127.0.0.1 dev lo table local proto kernel scope host src 127.0.0.1 
+broadcast 127.255.255.255 dev lo table local proto kernel scope link src 127.0.0.1 
+fe80::/64 dev dummy0 table dummy0 proto kernel metric 256 pref medium
+default dev dummy0 table dummy0 proto static metric 1024 pref medium
+local ::1 dev lo table local proto kernel metric 0 pref medium
+local fe80::40a:38ff:fe50:71a1 dev dummy0 table local proto kernel metric 0 pref medium
+multicast ff00::/8 dev dummy0 table local proto kernel metric 256 pref medium
+
+
+./ip_rule.txt
+===============
+0:	from all lookup local 
+10000:	from all fwmark 0xc0000/0xd0000 lookup legacy_system 
+11000:	from all iif lo oif dummy0 uidrange 0-0 lookup dummy0 
+15040:	from all fwmark 0x10034/0x1ffff iif lo uidrange 10116-10116 unreachable
+15040:	from all fwmark 0x10034/0x1ffff iif lo uidrange 10124-10124 unreachable
+15040:	from all fwmark 0x10034/0x1ffff iif lo uidrange 10129-10129 unreachable
+15040:	from all fwmark 0x10034/0x1ffff iif lo uidrange 10130-10130 unreachable
+15040:	from all fwmark 0x10034/0x1ffff iif lo uidrange 10143-10143 unreachable
+15040:	from all fwmark 0x10034/0x1ffff iif lo uidrange 10118-10118 unreachable
+16000:	from all fwmark 0x10063/0x1ffff iif lo lookup local_network 
+17000:	from all iif lo oif dummy0 lookup dummy0 
+18000:	from all fwmark 0x0/0x10000 lookup legacy_system 
+19000:	from all fwmark 0x0/0x10000 lookup legacy_network 
+20000:	from all fwmark 0x0/0x10000 lookup local_network 
+22040:	from all fwmark 0x34/0x1ffff iif lo uidrange 10116-10116 unreachable
+22040:	from all fwmark 0x34/0x1ffff iif lo uidrange 10124-10124 unreachable
+22040:	from all fwmark 0x34/0x1ffff iif lo uidrange 10129-10129 unreachable
+22040:	from all fwmark 0x34/0x1ffff iif lo uidrange 10130-10130 unreachable
+22040:	from all fwmark 0x34/0x1ffff iif lo uidrange 10143-10143 unreachable
+22040:	from all fwmark 0x34/0x1ffff iif lo uidrange 10118-10118 unreachable
+30040:	from all fwmark 0x0/0xffff iif lo uidrange 10116-10116 unreachable
+30040:	from all fwmark 0x0/0xffff iif lo uidrange 10124-10124 unreachable
+30040:	from all fwmark 0x0/0xffff iif lo uidrange 10129-10129 unreachable
+30040:	from all fwmark 0x0/0xffff iif lo uidrange 10130-10130 unreachable
+30040:	from all fwmark 0x0/0xffff iif lo uidrange 10143-10143 unreachable
+30040:	from all fwmark 0x0/0xffff iif lo uidrange 10118-10118 unreachable
+32000:	from all unreachable
+
+
+./partitions.txt
+===============
+== /proc/partitions ==
+major minor  #blocks  name
+
+   1        0       8192 ram0
+   1        1       8192 ram1
+   1        2       8192 ram2
+   1        3       8192 ram3
+   1        4       8192 ram4
+   1        5       8192 ram5
+   1        6       8192 ram6
+   1        7       8192 ram7
+   1        8       8192 ram8
+   1        9       8192 ram9
+   1       10       8192 ram10
+   1       11       8192 ram11
+   1       12       8192 ram12
+   1       13       8192 ram13
+   1       14       8192 ram14
+   1       15       8192 ram15
+   7        0      90560 loop0
+   7        8        836 loop1
+   7       16       8072 loop2
+   7       24      36804 loop3
+   7       32       4744 loop4
+   7       40       4744 loop5
+   7       48      26868 loop6
+   7       56      20904 loop7
+   7       64       4760 loop8
+   7       72       3632 loop9
+   7       80      28040 loop10
+   7       88      23744 loop11
+   7       96        884 loop12
+   7      104      22708 loop13
+   7      112      30068 loop14
+   7      120       6520 loop15
+   8        0       4096 sda
+   8       16       4096 sdb
+   8       32  249921536 sdc
+   8       33        512 sdc1
+   8       34       4096 sdc2
+   8       35        512 sdc3
+   8       36     131072 sdc4
+   8       37       1024 sdc5
+   8       38      32768 sdc6
+   8       39      65536 sdc7
+   8       40       8192 sdc8
+   8       41      49152 sdc9
+   8       42       8192 sdc10
+   8       43       8192 sdc11
+   8       44       8192 sdc12
+   8       45       8192 sdc13
+   8       46       8192 sdc14
+   8       47       8192 sdc15
+ 259        0      65536 sdc16
+ 259        1       8192 sdc17
+ 259        2      10208 sdc18
+ 259        3       8192 sdc19
+ 259        4      44032 sdc20
+ 259        5     136192 sdc21
+ 259        6     204800 sdc22
+ 259        7       1024 sdc23
+ 259        8       1024 sdc24
+ 259        9       4096 sdc25
+ 259       10       6144 sdc26
+ 259       11       1024 sdc27
+ 259       12       1024 sdc28
+ 259       13      32768 sdc29
+ 259       14       4096 sdc30
+ 259       15      65536 sdc31
+ 259       16      65536 sdc32
+ 259       17       8192 sdc33
+ 259       18       8192 sdc34
+ 259       19       6144 sdc35
+ 259       20      24576 sdc36
+ 259       21       2048 sdc37
+ 259       22       3072 sdc38
+ 259       23      65536 sdc39
+ 259       24       1024 sdc40
+ 259       25      34816 sdc41
+ 259       26     204800 sdc42
+ 259       27       1024 sdc43
+ 259       28       1024 sdc44
+ 259       29       4096 sdc45
+ 259       30       6144 sdc46
+ 259       31       1024 sdc47
+ 259       32       1024 sdc48
+ 259       33      32768 sdc49
+ 259       34       4096 sdc50
+ 259       35      65536 sdc51
+ 259       36      65536 sdc52
+ 259       37       8192 sdc53
+ 259       38       8192 sdc54
+ 259       39      24576 sdc55
+ 259       40       6144 sdc56
+ 259       41   12582912 sdc57
+ 259       42  235732960 sdc58
+ 259       43      16384 sdc59
+ 254        0        340 dm-0
+ 254        1    1664640 dm-1
+ 254        2    1776552 dm-2
+ 254        3     566576 dm-3
+ 254        4       7880 dm-4
+ 254        5     691080 dm-5
+ 254        6     528324 dm-6
+ 254        7      14224 dm-7
+   7      128       7380 loop16
+   7      136      36804 loop17
+   7      144      27224 loop18
+   7      152       5400 loop19
+   7      160       6072 loop20
+   7      168       3252 loop21
+   7      176       1456 loop22
+   7      184        384 loop23
+   7      192       1928 loop24
+   7      200        268 loop25
+   7      208       7748 loop26
+   7      216       3528 loop27
+   7      224      30040 loop28
+   7      232       9308 loop29
+   7      240       8072 loop30
+   7      248       5352 loop31
+   7      256        836 loop32
+   7      264      24252 loop33
+   7      272       4328 loop34
+   7      280       1168 loop35
+   7      288        268 loop36
+   7      296       5576 loop37
+   7      304       5184 loop38
+   7      312      16764 loop39
+   7      320      90560 loop40
+   7      328        268 loop41
+   7      336      10884 loop42
+   7      344      13964 loop43
+   7      352       5880 loop44
+   7      360      28916 loop45
+   7      368      24380 loop46
+ 252        0    3201784 zram0
+ 254       50  235732960 dm-50
+ 254       51       4092 dm-51
+ 254       52       4092 dm-52
+== lsblk ==
+/data/local/tmp/audit_extra.sh[72]: lsblk: inaccessible or not found
+== sysfs block devices ==
+== /sys/block/sda ==
+size=8192
+ro=0
+removable=0
+dev=8:0
+queue/logical_block_size=4096
+queue/physical_block_size=4096
+queue/rotational=0
+device/vendor=MICRON  
+device/model=MT256GBCAV4U31  
+== /sys/block/sdb ==
+size=8192
+ro=0
+removable=0
+dev=8:16
+queue/logical_block_size=4096
+queue/physical_block_size=4096
+queue/rotational=0
+device/vendor=MICRON  
+device/model=MT256GBCAV4U31  
+== /sys/block/sdc ==
+size=499843072
+ro=0
+removable=0
+dev=8:32
+queue/logical_block_size=4096
+queue/physical_block_size=4096
+queue/rotational=0
+device/vendor=MICRON  
+device/model=MT256GBCAV4U31  
+== /dev/block/sda ==
+4194304
+/data/local/tmp/audit_extra.sh[72]: sfdisk: inaccessible or not found
+/data/local/tmp/audit_extra.sh[72]: fdisk: inaccessible or not found
+/data/local/tmp/audit_extra.sh[72]: gdisk: inaccessible or not found
+/data/local/tmp/audit_extra.sh[72]: parted: inaccessible or not found
+sgdisk: invalid option -- p
+sgdisk: invalid option -- p
+Creating new GPT entries in memory.
+== /dev/block/sdb ==
+4194304
+/data/local/tmp/audit_extra.sh[72]: sfdisk: inaccessible or not found
+/data/local/tmp/audit_extra.sh[72]: fdisk: inaccessible or not found
+/data/local/tmp/audit_extra.sh[72]: gdisk: inaccessible or not found
+/data/local/tmp/audit_extra.sh[72]: parted: inaccessible or not found
+sgdisk: invalid option -- p
+sgdisk: invalid option -- p
+Creating new GPT entries in memory.
+== /dev/block/sdc ==
+255919652864
+/data/local/tmp/audit_extra.sh[72]: sfdisk: inaccessible or not found
+/data/local/tmp/audit_extra.sh[72]: fdisk: inaccessible or not found
+/data/local/tmp/audit_extra.sh[72]: gdisk: inaccessible or not found
+/data/local/tmp/audit_extra.sh[72]: parted: inaccessible or not found
+sgdisk: invalid option -- p
+sgdisk: invalid option -- p
+
+
+./root_init_ls.txt
+===============
+-rwxr-x--- 1 root shell 621 2009-01-01 03:00 /init.environ.rc
+
+
+./root_init_rc.txt
+===============
+== /init.environ.rc
+# set up the global environment
+on early-init
+    export ANDROID_BOOTLOGO 1
+    export ANDROID_ROOT /system
+    export ANDROID_ASSETS /system/app
+    export ANDROID_DATA /data
+    export ANDROID_STORAGE /storage
+    export ANDROID_ART_ROOT /apex/com.android.art
+    export ANDROID_I18N_ROOT /apex/com.android.i18n
+    export ANDROID_TZDATA_ROOT /apex/com.android.tzdata
+    export EXTERNAL_STORAGE /sdcard
+    export ASEC_MOUNTPOINT /mnt/asec
+    # Additional environment variables will be appended here during build (see Android.bp).
+    # DO NOT ADD additional sections like 'on <event>' here.
+    
+    
+    
+    
+    
+
