@@ -9,8 +9,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from prepare_stock import CONFIG_FILES, is_drvfs, parse_superblock
+from prepare_stock import CONFIG_FILES, copy_lp_extent, is_drvfs, parse_superblock
 from common import PlanError, require_executable
+from super_layout import analyze
 
 PARTITION_SIZES = {
     "odm_dlkm_a": 512,
@@ -39,17 +40,17 @@ def layout_fixture():
         )
         layout.append(f"super: {start} .. {start + sectors}: {name} ({sectors} sectors)")
         start += sectors + 2048
-    total = start + 2048
+    total_bytes = (start + 2048) * 512
     used = sum(PARTITION_SIZES.values())
     data = {
         "partitions": partitions,
         "groups": [
             {"name": "default"},
-            {"name": "main_a", "maximum_size": str(total)},
-            {"name": "main_b", "maximum_size": str(total)},
+            {"name": "main_a", "maximum_size": str(total_bytes)},
+            {"name": "main_b", "maximum_size": str(total_bytes)},
         ],
-        "block_devices": [{"name": "super", "size": str(total), "block_size": "4096", "alignment": "512"}],
-        "super_device": {"name": "super", "used_size": str(used), "total_size": str(total)},
+        "block_devices": [{"name": "super", "size": str(total_bytes), "block_size": "4096", "alignment": "512"}],
+        "super_device": {"name": "super", "used_size": str(used), "total_size": str(total_bytes)},
     }
     text = "Slot 0:\nPartition table:\n" + "\n".join(table)
     text += "Super partition layout:\n" + "\n".join(layout)
@@ -93,6 +94,27 @@ Filesystem blocks:                            10
             link = root / "linked-tools"
             link.symlink_to(real_dir, target_is_directory=True)
             self.assertEqual(require_executable(link / "tool"), tool.resolve())
+
+    def test_lp_extent_fallback_copies_exact_bytes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            data, text = layout_fixture()
+            report = analyze(data, text, [])
+            total = int(data["block_devices"][0]["size"])
+            payload = bytes(index % 251 for index in range(total))
+            super_img = root / "super.img"
+            super_img.write_bytes(payload)
+            partition = next(item for item in data["partitions"] if item["name"] == "system_b")
+            size = int(partition["size"])
+            destination = root / "system_b.img"
+            copy_lp_extent(super_img, report, "system_b", size, destination)
+            start = report["text_partitions"]["system_b"]["extents"][0]["linear_sector"] * 512
+            self.assertEqual(destination.read_bytes(), payload[start:start + size])
+            existing = root / "existing.img"
+            existing.write_bytes(b"keep")
+            with self.assertRaises(FileExistsError):
+                copy_lp_extent(super_img, report, "system_b", size, existing)
+            self.assertEqual(existing.read_bytes(), b"keep")
 
     def test_full_dry_run_plan(self):
         with tempfile.TemporaryDirectory() as temporary:
