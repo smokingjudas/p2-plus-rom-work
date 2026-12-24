@@ -127,6 +127,14 @@ Filesystem blocks:                            10
             with self.assertRaisesRegex(PlanError, "output files"):
                 locate_image(images, "product_a", 512)
 
+    def test_slot_stripped_image_alias(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            images = Path(temporary) / "images"
+            images.mkdir()
+            image = images / "odm_dlkm.img"
+            image.write_bytes(b"x" * 512)
+            self.assertEqual(locate_image(images, "odm_dlkm_a", 512), image)
+
     def test_multiple_lp_extents(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

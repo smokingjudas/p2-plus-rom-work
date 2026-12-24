@@ -151,6 +151,9 @@ def inventory_images(images):
 def locate_image(images, partition_name, expected_size):
     entries = inventory_images(images)
     accepted_names = {partition_name, partition_name + ".img", partition_name + ".fs.img"}
+    if partition_name.endswith(("_a", "_b")):
+        base_name = partition_name[:-2]
+        accepted_names.update({base_name, base_name + ".img", base_name + ".fs.img"})
     candidates = [entry for entry in entries if entry[0].name in accepted_names]
     details = ", ".join(f"{relative} ({size} bytes)" for _, relative, size in entries) or "none"
     if not candidates:
@@ -272,27 +275,31 @@ class PrepareStock:
         image_paths = {}
         standard_names = sorted(set(self.populated) - LP_FALLBACK_PARTITIONS)
         for name in standard_names:
-            command = [self.tool, "unpack", "-i", self.super_img, "-o", images, "-l", "1", "-p", name]
+            partition_dir = images / name
+            partition_dir.mkdir()
+            command = [self.tool, "unpack", "-i", self.super_img, "-o", partition_dir, "-l", "1", "-p", name]
             result = self.run(command)
             (staging / f"logs/imgkit_{name}.log").write_text(result.stdout + result.stderr, encoding="utf-8")
-            image_paths[name] = locate_image(images, name, self.populated[name]["size"])
+            image_paths[name] = locate_image(partition_dir, name, self.populated[name]["size"])
         for name in sorted(set(self.populated) & LP_FALLBACK_PARTITIONS):
-            command = [self.tool, "unpack", "-i", self.super_img, "-o", images, "-l", "1", "-p", name]
+            partition_dir = images / name
+            partition_dir.mkdir(exist_ok=True)
+            command = [self.tool, "unpack", "-i", self.super_img, "-o", partition_dir, "-l", "1", "-p", name]
             try:
                 result = self.run(command)
                 (staging / f"logs/imgkit_{name}.log").write_text(result.stdout + result.stderr, encoding="utf-8")
-                image_paths[name] = locate_image(images, name, self.populated[name]["size"])
+                image_paths[name] = locate_image(partition_dir, name, self.populated[name]["size"])
             except PlanError as exc:
                 message = str(exc)
                 fallback_allowed = "not found in super image" in message or message.startswith("image not found")
                 if not fallback_allowed:
                     raise
                 print(f"WARNING: {exc}")
-                destination = images / f"{name}.img"
+                destination = partition_dir / f"{name}.img"
                 copy_lp_extent(self.super_img, self.report, name, self.populated[name]["size"], destination)
                 image_paths[name] = destination
         for name, item in self.populated.items():
-            path = image_paths.get(name) or locate_image(images, name, item["size"])
+            path = image_paths.get(name) or locate_image(images / name, name, item["size"])
             if path.stat().st_size != item["size"]:
                 raise PlanError(f"extracted {name} size {path.stat().st_size} != LP size {item['size']}")
             image_paths[name] = path
