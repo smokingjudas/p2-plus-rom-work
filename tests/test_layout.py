@@ -1,7 +1,9 @@
 import argparse
 import hashlib
+import io
 import json
 import os
+import shutil
 import sys
 import tempfile
 import unittest
@@ -13,6 +15,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from airgap import run as run_airgap
 from common import PlanError
+from fstab import run as run_fstab
 from init_manifest import collect_services
 from install_files import Installer
 from layout import PARTITION_NAMES, detect_layout, layout_request, parse_layout
@@ -53,6 +56,12 @@ def make_work(root, kind):
             f"service {name}.test /{name}/bin/test\n",
         )
     return work
+
+
+def sar_etc_symlink(work, target):
+    root_etc = work / "system/etc"
+    shutil.rmtree(root_etc)
+    root_etc.symlink_to(target, target_is_directory=True)
 
 
 class LayoutTests(unittest.TestCase):
@@ -309,6 +318,68 @@ class LayoutTests(unittest.TestCase):
             conflicting = write(root / "repack-conflict.json", json.dumps(value))
             with self.assertRaisesRegex(PlanError, "does not match the declared layout"):
                 Repack(argparse.Namespace(manifest=str(conflicting), apply=False, replace=False, layout=None))
+
+    def test_sar_relative_alias_uses_canonical_file(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            work = make_work(Path(temporary), "sar")
+            sar_etc_symlink(work, "system/etc")
+            layout = detect_layout(work)
+            self.assertEqual(
+                layout.resolve("system/etc/init/system.rc"),
+                work / "system/system/etc/init/system.rc",
+            )
+
+    def test_sar_alias_rejects_outside_symlink(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            work = make_work(Path(temporary), "sar")
+            sar_etc_symlink(work, "/system/etc")
+            layout = detect_layout(work)
+            with self.assertRaisesRegex(PlanError, "symlink in path is refused"):
+                layout.resolve("system/etc/init/system.rc")
+
+    def test_sar_alias_rejects_mismatched_internal_target(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            work = make_work(Path(temporary), "sar")
+            (work / "system/other").mkdir()
+            sar_etc_symlink(work, "system/other")
+            layout = detect_layout(work)
+            with self.assertRaisesRegex(PlanError, "symlink in path is refused"):
+                layout.resolve("system/etc/init/system.rc")
+
+    def test_sar_alias_rejects_final_file_symlink(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            work = make_work(Path(temporary), "sar")
+            link = work / "system/etc/init/root.rc"
+            link.unlink()
+            link.symlink_to("system.rc")
+            layout = detect_layout(work)
+            with self.assertRaisesRegex(PlanError, "symlink in path is refused"):
+                layout.resolve("system/etc/init/root.rc")
+
+    def test_fstab_manifest_retries_sar_alias(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            work = make_work(root, "sar")
+            sar_etc_symlink(work, "system/etc")
+            fstab = write(
+                work / "system/system/etc/fstab.test",
+                "/dev/x /data f2fs defaults,fileencryption=ice 0 0\n",
+            )
+            manifest = write(
+                root / "dfe.json",
+                json.dumps({"files": ["system/etc/fstab.test"], "remove_options": ["fileencryption"]}),
+            )
+            args = argparse.Namespace(
+                work_root=str(work),
+                backup_root=str(root / "backup"),
+                manifest=str(manifest),
+                apply=False,
+                layout=None,
+            )
+            with patch.dict(os.environ, {"P2_WORK_LAYOUT": ""}), patch("sys.stdout", new_callable=io.StringIO) as output:
+                run_fstab(args)
+            self.assertIn("WOULD UPDATE", output.getvalue())
+            self.assertIn("fileencryption=ice", fstab.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

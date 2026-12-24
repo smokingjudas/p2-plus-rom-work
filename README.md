@@ -41,7 +41,7 @@ Prepare the stock extraction directory first. The command is a dry run by defaul
 ./02_dfe.sh --manifest /absolute/path/to/dfe_manifest.json
 ./03_debloat.sh --manifest /absolute/path/to/debloat_manifest.json
 ./03b_firstboot.sh --manifest /absolute/path/to/firstboot_manifest.json
-python3 scripts/content_inventory.py "$WORK/work" --aapt /absolute/path/to/aapt --output "$W/logs/content_inventory.json"
+python3 scripts/content_inventory.py "$WORK" --aapt /absolute/path/to/aapt --output "$W/logs/content_inventory.json"
 ./05_hosts.sh --manifest /absolute/path/to/hosts_manifest.json
 ./04_repack.sh --manifest /absolute/path/to/repack_manifest.json
 ```

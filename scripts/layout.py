@@ -5,7 +5,7 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
-from common import PlanError, absolute, load_json, reject_symlink_path, require_directory, resolve_under, safe_relative, write_text_atomic
+from common import PlanError, absolute, load_json, reject_symlink_path, require_directory, require_regular_file, resolve_under, safe_relative, write_text_atomic
 
 
 PARTITION_NAMES = ("product", "system", "system_ext", "vendor")
@@ -198,7 +198,42 @@ class WorkspaceLayout:
             raise PlanError(f"path must be a non-empty string: {value!r}")
         if value.startswith("/"):
             return self.resolve_android(value)
-        return resolve_under(self.work_root, value)
+        relative = safe_relative(value)
+        try:
+            return resolve_under(self.work_root, relative)
+        except PlanError as error:
+            return self._resolve_sar_alias(relative, error)
+
+    def _resolve_sar_alias(self, relative, original_error):
+        if self.kind != "sar" or not relative.parts or relative.parts[0] != "system":
+            raise original_error
+        parts = relative.parts
+        current = self.work_root
+        link = None
+        link_index = -1
+        for index, part in enumerate(parts):
+            current = current / part
+            if current.is_symlink():
+                link = current
+                link_index = index
+                break
+        if link is None or link_index == len(parts) - 1:
+            raise original_error
+        system_root = resolve_under(self.work_root, self.partition("system").tree)
+        try:
+            target = link.resolve()
+            target.relative_to(system_root.resolve())
+        except (OSError, RuntimeError, ValueError):
+            raise original_error
+        if target == system_root.resolve() or not target.is_dir():
+            raise original_error
+        candidate = self.resolve_android("/" + relative.as_posix())
+        if candidate != target.joinpath(*parts[link_index + 1:]):
+            raise original_error
+        if candidate == absolute(self.work_root / relative):
+            raise original_error
+        require_regular_file(candidate)
+        return candidate
 
     def workspace_relative(self, path):
         target = absolute(path)
@@ -318,8 +353,8 @@ def layout_request(manifest, cli_value=None):
 
 
 def layout_from_manifest(work_root, manifest, cli_value=None):
-    value, _requested = layout_request(manifest, cli_value)
-    return parse_layout(work_root, value)
+    value, requested = layout_request(manifest, cli_value)
+    return parse_layout(work_root, value if requested else None)
 
 
 def main():

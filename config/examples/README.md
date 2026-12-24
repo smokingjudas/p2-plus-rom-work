@@ -21,7 +21,7 @@ These files are templates, not device-specific configuration. Replace every plac
 Generate a service-only starting point from an extracted tree with:
 
 ```bash
-python3 scripts/init_manifest.py --work-root "$WORK/work" --output "$W/cfg/init_services.json"
+python3 scripts/init_manifest.py --work-root "$WORK" --output "$W/cfg/init_services.json"
 ```
 
 Its `files` entries are absolute Android paths. Merge the reviewed entries into the air-gap manifest and add property entries separately; do not copy placeholder filenames into an apply run.

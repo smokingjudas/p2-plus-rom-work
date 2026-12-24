@@ -92,7 +92,16 @@ def run(args):
             layout = layout_from_manifest(work_root, manifest, getattr(args, "layout", None))
         paths = []
         for relative in files:
-            path = layout.resolve(relative) if layout is not None else resolve_under(work_root, relative)
+            if layout is None:
+                try:
+                    path = resolve_under(work_root, relative)
+                except PlanError as error:
+                    if not str(error).startswith("symlink in path is refused:"):
+                        raise
+                    layout = layout_from_manifest(work_root, manifest, getattr(args, "layout", None))
+                    path = layout.resolve(relative)
+            else:
+                path = layout.resolve(relative)
             require_regular_file(path)
             relative = layout.workspace_relative(path) if layout is not None else relative
             paths.append((path, relative))
