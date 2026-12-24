@@ -66,3 +66,15 @@ Every EROFS partition requires `uuid` plus `expected.file_uuid`, `expected.dump_
 A group may have size zero. A zero-sized `default` group is accepted for layout validation but omitted from the pack command because imgkit creates it automatically. `super.expected_listing` optionally names partitions that must appear in the imgkit listing. If it is omitted, listing omissions are reported but are not fatal; this is important because imgkit can omit populated B-slot partitions such as `system_b`. Set the field explicitly when strict listing verification is required.
 
 Apply mode packs into a private temporary directory, inspects every EROFS image, checks the requested super listing, and only then replaces final outputs. Existing outputs require `--apply --replace`; symlinks and non-regular outputs are refused.
+
+### Direct Android `mkfs.erofs`
+
+After reviewing the manifest and completing the required no-change round trip, the direct packer can be inspected with:
+
+```bash
+./04_repack_android.sh --mkfs /absolute/path/to/android/mkfs.erofs
+```
+
+It reuses the existing `Repack` parser, output transaction, and strict expected-metadata checks, but invokes `mkfs.erofs` for EROFS and ImgKit only for the super image. The selected binary must expose `--fs-config-file`, a file-contexts option, `--mount-point`, and `--mkfs-time`; otherwise the driver refuses to pack rather than dropping SELinux or other Android metadata. It passes the manifest's fs_config and file_contexts explicitly and uses `--mkfs-time` so `-T` does not replace every source file's mtime.
+
+Compression must be explicitly selected. `erofs.extra_args` and `erofs.mkfs_extra_args` are refused by this driver, so dedupe, fragments, big-pcluster, and other experimental flags are not enabled implicitly. LP slot sizes and base images are not changed; raising a slot size requires a separate reviewed LP geometry recalculation. Direct apply additionally requires `--roundtrip-verified`, an explicit attestation that a real no-change EROFS/super comparison passed; the script cannot perform that verification itself.

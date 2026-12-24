@@ -95,6 +95,8 @@ def validate_expected(expected, field, erofs, block_size=None):
 
 
 class Repack:
+    requires_compress_level_option = True
+
     def __init__(self, args):
         self.args = args
         self.manifest = load_json(args.manifest)
@@ -105,7 +107,7 @@ class Repack:
         self.output_root = absolute(self.manifest.get("output_root"))
         if not disjoint(self.work_root, self.output_root):
             raise PlanError("work_root and output_root must be disjoint")
-        self.tool = tool_path(self.manifest.get("tool"), "tool")
+        self.tool = tool_path(getattr(args, "img", None) or self.manifest.get("tool"), "tool")
         self.file_tool = tool_path(self.manifest.get("file_tool", "file"), "file_tool")
         self.dump_erofs = tool_path(self.manifest.get("dump_erofs", "dump.erofs"), "dump_erofs")
         self.block_size = positive_int(self.manifest.get("block_size"), "block_size")
@@ -120,7 +122,7 @@ class Repack:
         if self.compress_level is not None:
             positive_int(self.compress_level, "erofs.compress_level", allow_zero=True)
         self.compress_level_option = erofs.get("compress_level_option")
-        if self.compress_level is not None and not self.compress_level_option:
+        if self.compress_level is not None and self.requires_compress_level_option and not self.compress_level_option:
             raise PlanError("compress_level_option is required when compress_level is set")
         if self.compress_level_option is not None and (not isinstance(self.compress_level_option, str) or not self.compress_level_option.startswith("-")):
             raise PlanError("compress_level_option must be a command-line option")
