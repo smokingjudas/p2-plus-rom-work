@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+    printf 'ERROR: source this file instead of executing it: source ./envsetup.sh\n' >&2
+    exit 1
+fi
+
+P2_ENVSETUP_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+export P2_ENVSETUP_ROOT
+
+export W="${W:-/home/end/work/p2_plus_2026}"
+export STOCK_ROM="${STOCK_ROM:-/mnt/f/_ejor/p2_plus/P2Plus_StockRom}"
+export DUMP="${DUMP:-$W/stock_dump}"
+export SUPER_IMG="${SUPER_IMG:-$STOCK_ROM/super.img}"
+
+source "$P2_ENVSETUP_ROOT/00_env.sh"
+
+p2_env_check() {
+    p2_require_workspace
+    p2_require_dir "$STOCK_ROM"
+    p2_require_file "$SUPER_IMG"
+    if [[ "$DUMP" == "$STOCK_ROM" ]]; then
+        p2_die "DUMP must be a prepared extraction directory, not the raw STOCK_ROM folder"
+    fi
+    printf 'workspace=%s\nstock_rom=%s\nprepared_dump=%s\nsuper_img=%s\n' \
+        "$W" "$STOCK_ROM" "$DUMP" "$SUPER_IMG"
+    printf 'note: setup_2nd.sh expects extracted trees/configs under DUMP\n'
+}
