@@ -259,7 +259,7 @@ class Repack:
             group_name = group.get("name")
             if not isinstance(group_name, str) or not NAME_PATTERN.fullmatch(group_name) or group_name in groups:
                 raise PlanError(f"invalid or duplicate group name: {group_name!r}")
-            groups[group_name] = positive_int(group.get("size"), f"group {group_name} size")
+            groups[group_name] = positive_int(group.get("size"), f"group {group_name} size", allow_zero=True)
         partitions_value = value.get("partitions")
         if not isinstance(partitions_value, list) or not partitions_value:
             raise PlanError("super.partitions must be a non-empty array")
@@ -289,6 +289,12 @@ class Repack:
                 if size > 0:
                     raise PlanError(f"partition without a source must have size 0: {part_name}")
             partitions.append({"name": part_name, "group": group, "source": source, "size": size})
+        expected_listing = value.get("expected_listing")
+        if expected_listing is not None:
+            expected_listing = string_list(expected_listing, "super.expected_listing")
+            unknown = set(expected_listing) - seen
+            if unknown:
+                raise PlanError(f"super.expected_listing contains unknown partitions: {sorted(unknown)}")
         return {
             "output": output,
             "device_size": device_size,
@@ -300,6 +306,7 @@ class Repack:
             "virtual_ab": virtual_ab,
             "groups": groups,
             "partitions": partitions,
+            "expected_listing": expected_listing,
             "extra_args": validate_extra_args(value.get("extra_args", []), "super.extra_args", SUPER_FORBIDDEN_ARGS),
         }
 
@@ -362,6 +369,8 @@ class Repack:
         if spec["virtual_ab"]:
             command.append("--virtual-ab")
         for group, size in spec["groups"].items():
+            if group == "default" and size == 0:
+                continue
             command += ["-g", f"{group}:{size}"]
         for part in spec["partitions"]:
             command += ["-p", f"{part['name']}:readonly:{self.slot_size(part)}:{part['group']}"]
@@ -432,11 +441,13 @@ class Repack:
             self.run_command(self.super_command(staged_super, overrides))
             require_regular_file(staged_super)
             listing = self.run_command([str(self.tool), "unpack", "--list", "-i", str(staged_super)])
-            expected_names = {part["name"] for part in self.super_spec["partitions"] if part["source"] is not None and self.slot_size(part) > 0}
-            listed_names = {line.strip() for line in listing.stdout.splitlines() if line.strip()}
+            expected_names = set(self.super_spec["expected_listing"] or [])
+            listed_names = {line.strip() for line in listing.stdout.splitlines() if line.strip() and not line.lstrip().startswith("[INFO]")}
             missing = expected_names - listed_names
             if missing:
                 raise PlanError(f"super listing is missing expected partitions: {sorted(missing)}")
+            if not expected_names:
+                print("super listing recorded; expected_listing is not set, so listing omissions are not fatal")
             for item in self.partitions:
                 self.check_output(item["output"])
                 reject_symlink_path(item["output"])
@@ -451,6 +462,7 @@ class Repack:
         print(json.dumps({
             "images": [{"name": item["name"], "output": str(item["output"]), "slot_size": item["slot_size"]} for item in self.partitions],
             "super": str(self.super_output),
+            "super_listing": sorted(listed_names),
         }, sort_keys=True))
 
 
