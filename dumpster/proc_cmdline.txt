@@ -1,0 +1,4 @@
+./proc_cmdline.txt
+===============
+rcu_nocbs=all rcutree.enable_rcu_lazy=1 rcupdate.rcu_cpu_stall_cputime=1 console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig  console=tty0 root=/dev/ram loglevel=8 8250.nr_uarts=4 initcall_debug=1 transparent_hugepage=never vmalloc=400M swiotlb=noforce android_arch_task_struct_size=512 firmware_class.path=/vendor/firmware pelt=8 loop.max_part=7 gpt=1 loop.max_part=7 ufshcd_core.poll_queues=0 mtk_printk_ctrl.disable_uart=1 has_battery_removed=0 PMIC_UVLO=NoUVLO usb2jtag_mode=0 root=/dev/ram bootopt=64S3,32N2,64N2 bootconfig esim_switch_gpio.status=2 ramoops.mem_address=0x48090000 ramoops.mem_size=0xe0000 ramoops.pmsg_size=0x80000 ramoops.console_size=0x40000 bootconfig
+
