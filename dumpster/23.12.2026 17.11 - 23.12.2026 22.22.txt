@@ -1,0 +1,2691 @@
+root in λ mount
+none on /usr/lib/modules/6.18.58.1-microsoft-standard-WSL2 type overlay (rw,nosuid,nodev,noatime,lowerdir=/modules/6.18.
+58.1-microsoft-standard-WSL2/modules,upperdir=/lib/modules/6.18.58.1-microsoft-standard-WSL2/rw/upper,workdir=/lib/modul
+es/6.18.58.1-microsoft-standard-WSL2/rw/work,uuid=on)
+/dev/sdb on /usr/src/linux-headers-6.18.58.1-microsoft-standard-WSL2 type ext4 (ro,relatime)
+none on /mnt/wsl type tmpfs (rw,relatime)
+drivers on /usr/lib/wsl/drivers type 9p (ro,nosuid,nodev,noatime,aname=drivers;fmask=222;dmask=222,cache=0x5,access=clie
+nt,msize=65536,trans=fd,rfd=8,wfd=8)
+/dev/sdd on / type ext4 (rw,relatime,discard,errors=remount-ro,data=ordered)
+none on /mnt/wslg type tmpfs (rw,relatime)
+/dev/sdd on /mnt/wslg/distro type ext4 (ro,relatime,discard,errors=remount-ro,data=ordered)
+none on /usr/lib/wsl/lib type overlay (rw,nosuid,nodev,noatime,lowerdir=/gpu_lib_packaged:/gpu_lib_inbox,upperdir=/gpu_l
+ib/rw/upper,workdir=/gpu_lib/rw/work,uuid=on)
+rootfs on /init type rootfs (ro,size=1465628k,nr_inodes=366407)
+none on /dev type devtmpfs (rw,nosuid,relatime,size=1465628k,nr_inodes=366407,mode=755)
+sysfs on /sys type sysfs (rw,nosuid,nodev,noexec,noatime)
+proc on /proc type proc (rw,nosuid,nodev,noexec,noatime)
+devpts on /dev/pts type devpts (rw,nosuid,noexec,noatime,gid=5,mode=620,ptmxmode=000)
+none on /run type tmpfs (rw,nosuid,nodev,mode=755)
+none on /run/lock type tmpfs (rw,nosuid,nodev,noexec,noatime)
+none on /run/shm type tmpfs (rw,nosuid,nodev,noatime)
+none on /dev/shm type tmpfs (rw,nosuid,nodev,noatime)
+none on /run/user type tmpfs (rw,nosuid,nodev,noexec,noatime,mode=755)
+binfmt_misc on /proc/sys/fs/binfmt_misc type binfmt_misc (rw,relatime)
+cgroup2 on /sys/fs/cgroup type cgroup2 (rw,nosuid,nodev,noexec,relatime,nsdelegate)
+none on /mnt/wslg/versions.txt type overlay (rw,relatime,lowerdir=/systemvhd,upperdir=/system/rw/upper,workdir=/system/r
+w/work,uuid=on)
+none on /mnt/wslg/doc type overlay (rw,relatime,lowerdir=/systemvhd,upperdir=/system/rw/upper,workdir=/system/rw/work,uu
+id=on)
+none on /tmp/.X11-unix type tmpfs (ro,relatime)
+C:\ on /mnt/c type 9p (rw,noatime,aname=drvfs;path=C:\;uid=1000;gid=1000;symlinkroot=/mnt/,cache=0x5,access=client,msize
+=65536,trans=fd,rfd=5,wfd=5)
+D:\ on /mnt/d type 9p (rw,noatime,aname=drvfs;path=D:\;uid=1000;gid=1000;symlinkroot=/mnt/,cache=0x5,access=client,msize
+=65536,trans=fd,rfd=5,wfd=5)
+F:\ on /mnt/f type 9p (rw,noatime,aname=drvfs;path=F:\;uid=1000;gid=1000;symlinkroot=/mnt/,cache=0x5,access=client,msize
+=65536,trans=fd,rfd=5,wfd=5)
+root in λ ls -la /mnt
+total 12
+drwxr-xr-x  8 root root 4096 Dec 16 00:15 .
+drwxr-xr-x 19 root root 4096 Dec 23 05:32 ..
+drwxrwxrwx  1 end  end  4096 Dec 23 02:14 c
+drwxrwxrwx  1 end  end  4096 Dec 15 22:23 d
+drwxrwxrwx  2 root root 4096 Dec 23 02:11 e
+d?????????  ? ?    ?       ?            ? f
+drwxrwxrwt  2 root root   60 Dec 23 05:32 wsl
+drwxrwxrwt  6 root root  240 Dec 23 05:32 wslg
+root in λ
+PS C:\Users\Acer> wsl
+end in /mnt/c/Users/Acer λ sudo -i
+[sudo: authenticate] Password:
+root in ~ λ cd /mnt/f/
+root in /mnt/f λ cd _ejor/_ejor/MIO-KITCHEN/errrr/
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ ls -la
+total 13809948
+drwxrwxrwx 1 end end        4096 Dec 23 14:59 .
+drwxrwxrwx 1 end end        4096 Dec 23 09:17 ..
+drwxrwxrwx 1 end end        4096 Dec 23 09:44 boot
+-rwxrwxrwx 1 end end    67108864 Dec 11 23:15 boot.img
+drwxrwxrwx 1 end end        4096 Dec 23 10:14 config
+-rwxrwxrwx 1 end end     4194304 Dec 11 23:15 dpm.img
+-rwxrwxrwx 1 end end    35651584 Dec 11 23:15 dram_para.img
+-rwxrwxrwx 1 end end     8388608 Dec 11 23:15 dtbo.img
+-rwxrwxrwx 1 end end      676009 Dec 23 14:59 errrr.txt
+-rwxrwxrwx 1 end end   134217728 Dec 11 23:14 expdb.img
+-rwxrwxrwx 1 end end    33554432 Dec 11 23:15 gz.img
+drwxrwxrwx 1 end end        4096 Dec 23 09:44 init_boot
+-rwxrwxrwx 1 end end     8388608 Dec 11 23:15 init_boot.img
+-rwxrwxrwx 1 end end     4194304 Dec 11 23:15 lk.img
+-rwxrwxrwx 1 end end    25165824 Dec 11 23:15 logo.img
+-rwxrwxrwx 1 end end     1048576 Dec 11 23:15 mcupm.img
+-rwxrwxrwx 1 end end     8388608 Dec 11 23:14 md_sec.img
+-rwxrwxrwx 1 end end   209715200 Dec 11 23:14 modem.img
+-rwxrwxrwx 1 end end      348160 Dec 23 09:36 odm_dlkm.img
+-rwxrwxrwx 1 end end       32768 Dec 11 23:14 pgpt.img
+-rwxrwxrwx 1 end end     1048576 Dec 11 23:15 pi_img.img
+-rwxrwxrwx 1 end end      367428 Dec 11 23:14 preloader_0.img
+drwxrwxrwx 1 end end        4096 Dec 23 09:44 product
+-rwxrwxrwx 1 end end     6291456 Dec 11 23:15 scp.img
+-rwxrwxrwx 1 end end       32768 Dec 11 23:14 sgpt.img
+-rwxrwxrwx 1 end end     1048576 Dec 11 23:15 spmfw.img
+-rwxrwxrwx 1 end end     1048576 Dec 11 23:15 sspm.img
+-rwxrwxrwx 1 end end 12884901888 Dec 11 23:15 super.img
+drwxrwxrwx 1 end end        4096 Dec 23 09:57 system
+-rwxrwxrwx 1 end end   580173824 Dec 23 09:40 system_b.img
+-rwxrwxrwx 1 end end     8069120 Dec 23 09:40 system_dlkm.img
+drwxrwxrwx 1 end end        4096 Dec 23 10:08 system_ext
+-rwxrwxrwx 1 end end     6291456 Dec 11 23:15 tee.img
+-rwxrwxrwx 1 end end     4194304 Dec 11 23:14 vb.img
+-rwxrwxrwx 1 end end     8388608 Dec 11 23:14 vbmeta.img
+-rwxrwxrwx 1 end end     8388608 Dec 11 23:14 vbmeta_system.img
+-rwxrwxrwx 1 end end     8388608 Dec 11 23:14 vbmeta_vendor.img
+drwxrwxrwx 1 end end        4096 Dec 23 10:19 vendor
+drwxrwxrwx 1 end end        4096 Dec 23 10:14 vendor_boot
+-rwxrwxrwx 1 end end    67108864 Dec 11 23:15 vendor_boot.img
+-rwxrwxrwx 1 end end    14565376 Dec 23 09:41 vendor_dlkm.img
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ ls ~/
+android-tools  collect.sh  tools
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ ls /home/end/
+android-tools  erofs-utils                           libtinfo5_6.3-2ubuntu0.1_i386.deb  work_oukitel_p2
+bin            filelisting.txt.gz                    p2_native                          workdir_wsl_ls.txt.gz
+builds         libncurses5_6.3-2ubuntu0.1_amd64.deb  partition
+del.sh         libncurses5_6.3-2ubuntu0.1_i386.deb   partition_tools.tar.gz
+del2.sh        libtinfo5_6.3-2ubuntu0.1_amd64.deb    work
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ sudo sshd -T
+Missing privilege separation directory: /run/sshd
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ cat /etc/ssh/sshd_config
+
+# This is the sshd server system-wide configuration file.  See
+# sshd_config(5) for more information.
+
+# This sshd was compiled with PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games
+
+# The strategy used for options in the default sshd_config shipped with
+# OpenSSH is to specify options with their default value where
+# possible, but leave them commented.  Uncommented options override the
+# default value.
+
+# In general, the first uncommented definition of an option takes precedence.
+# For options that accept multiple values, like 'Port', subsequent definitions
+# are appended to the configuration.
+#
+# Note that the above implies that configuration options from snippets in
+# /etc/ssh/sshd_config.d/*.conf take precedence over those defined in this
+# file. In addition, configuration snippet files are processed in lexical
+# order, so options defined in files with names that sort earlier take
+# precedence.
+#
+# Such configuration snippets may be present in default installations of
+# Ubuntu.
+Include /etc/ssh/sshd_config.d/*.conf
+
+# When systemd socket activation is used (the default), the socket
+# configuration must be re-generated after changing Port, AddressFamily, or
+# ListenAddress.
+#
+# For changes to take effect, run:
+#
+#   systemctl daemon-reload
+#   systemctl restart ssh.socket
+#
+#Port 22
+#AddressFamily any
+#ListenAddress 0.0.0.0
+#ListenAddress ::
+
+#HostKey /etc/ssh/ssh_host_rsa_key
+#HostKey /etc/ssh/ssh_host_ecdsa_key
+#HostKey /etc/ssh/ssh_host_ed25519_key
+
+# Ciphers and keying
+#RekeyLimit default none
+
+# Logging
+#SyslogFacility AUTH
+#LogLevel INFO
+
+# Authentication:
+
+#LoginGraceTime 2m
+#PermitRootLogin prohibit-password
+#StrictModes yes
+#MaxAuthTries 6
+#MaxSessions 10
+
+#PubkeyAuthentication yes
+
+# Expect .ssh/authorized_keys2 to be disregarded by default in future.
+#AuthorizedKeysFile     .ssh/authorized_keys .ssh/authorized_keys2
+
+#AuthorizedPrincipalsFile none
+
+#AuthorizedKeysCommand none
+#AuthorizedKeysCommandUser nobody
+
+# For this to work you will also need host keys in /etc/ssh/ssh_known_hosts
+#HostbasedAuthentication no
+# Change to yes if you don't trust ~/.ssh/known_hosts for
+# HostbasedAuthentication
+#IgnoreUserKnownHosts no
+# Don't read the user's ~/.rhosts and ~/.shosts files
+#IgnoreRhosts yes
+
+# To disable tunneled clear text passwords, change to "no" here!
+#PasswordAuthentication yes
+#PermitEmptyPasswords no
+
+# Change to "yes" to enable keyboard-interactive authentication.  Depending on
+# the system's configuration, this may involve passwords, challenge-response,
+# one-time passwords or some combination of these and other methods.
+# Beware issues with some PAM modules and threads.
+KbdInteractiveAuthentication no
+
+# Kerberos options
+#KerberosAuthentication no
+#KerberosOrLocalPasswd yes
+#KerberosTicketCleanup yes
+#KerberosGetAFSToken no
+
+# GSSAPI options
+#GSSAPIAuthentication no
+#GSSAPICleanupCredentials yes
+#GSSAPIStrictAcceptorCheck yes
+#GSSAPIKeyExchange no
+
+# Set this to 'yes' to enable PAM authentication, account processing,
+# and session processing. If this is enabled, PAM authentication will
+# be allowed through the KbdInteractiveAuthentication and
+# PasswordAuthentication.  Depending on your PAM configuration,
+# PAM authentication via KbdInteractiveAuthentication may bypass
+# the setting of "PermitRootLogin prohibit-password".
+# If you just want the PAM account and session checks to run without
+# PAM authentication, then enable this but set PasswordAuthentication
+# and KbdInteractiveAuthentication to 'no'.
+UsePAM yes
+
+#AllowAgentForwarding yes
+#AllowTcpForwarding yes
+#GatewayPorts no
+X11Forwarding yes
+#X11DisplayOffset 10
+#X11UseLocalhost yes
+#PermitTTY yes
+PrintMotd no
+#PrintLastLog yes
+#TCPKeepAlive yes
+#PermitUserEnvironment no
+#Compression delayed
+#ClientAliveInterval 0
+#ClientAliveCountMax 3
+#UseDNS no
+#PidFile /run/sshd.pid
+#MaxStartups 10:30:100
+#PermitTunnel no
+#ChrootDirectory none
+#VersionAddendum none
+
+# no default banner path
+#Banner none
+
+# Allow client to pass locale and color environment variables
+AcceptEnv LANG LC_* COLORTERM NO_COLOR
+
+# override default of no subsystems
+Subsystem       sftp    /usr/lib/openssh/sftp-server
+
+# Example of overriding settings on a per-user basis
+#Match User anoncvs
+#       X11Forwarding no
+#       AllowTcpForwarding no
+#       PermitTTY no
+#       ForceCommand cvs server
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ sudo mkdir -p /run/sshd
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ sudo chmod 0755 /run/sshd
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ sudo sshd -T
+port 22
+addressfamily any
+listenaddress 0.0.0.0:22
+usepam yes
+pamservicename sshd
+logingracetime 120
+x11displayoffset 10
+maxauthtries 6
+maxsessions 10
+clientaliveinterval 0
+clientalivecountmax 3
+requiredrsasize 1024
+streamlocalbindmask 0177
+unusedconnectiontimeout none
+permitrootlogin no
+ignorerhosts yes
+ignoreuserknownhosts no
+hostbasedauthentication no
+hostbasedusesnamefrompacketonly no
+pubkeyauthentication yes
+kerberosauthentication no
+kerberosorlocalpasswd yes
+kerberosticketcleanup yes
+gssapiauthentication no
+gssapicleanupcredentials yes
+gssapikeyexchange no
+gssapistrictacceptorcheck yes
+gssapistorecredentialsonrekey no
+gssapikexalgorithms gss-group14-sha256-,gss-group16-sha512-,gss-nistp256-sha256-,gss-curve25519-sha256-,gss-group14-sha1
+-,gss-gex-sha1-
+passwordauthentication yes
+kbdinteractiveauthentication no
+printmotd no
+printlastlog yes
+x11forwarding yes
+x11uselocalhost yes
+permittty yes
+permituserrc yes
+strictmodes yes
+tcpkeepalive yes
+permitemptypasswords no
+compression yes
+gatewayports no
+usedns no
+allowtcpforwarding yes
+allowagentforwarding yes
+disableforwarding no
+allowstreamlocalforwarding yes
+streamlocalbindunlink no
+fingerprinthash SHA256
+exposeauthinfo no
+refuseconnection no
+debianbanner yes
+pidfile /run/sshd.pid
+modulifile /etc/ssh/moduli
+xauthlocation /usr/bin/xauth
+ciphers chacha20-poly1305@openssh.com,aes128-gcm@openssh.com,aes256-gcm@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr
+macs umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-s
+ha1-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-sha1
+banner none
+forcecommand none
+chrootdirectory none
+trustedusercakeys none
+revokedkeys none
+securitykeyprovider internal
+authorizedprincipalsfile none
+versionaddendum none
+authorizedkeyscommand none
+authorizedkeyscommanduser none
+authorizedprincipalscommand none
+authorizedprincipalscommanduser none
+hostkeyagent none
+kexalgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve255
+19-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521
+casignaturealgorithms ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com
+,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
+hostbasedacceptedalgorithms ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp38
+4-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp2
+56-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-ed25519,ecdsa-sha2-nistp
+256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,r
+sa-sha2-256
+hostkeyalgorithms ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01
+@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v0
+1@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-
+sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-25
+6
+pubkeyacceptedalgorithms ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-c
+ert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-
+cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-ed25519,ecdsa-sha2-nistp256
+,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-
+sha2-256
+sshdsessionpath /usr/lib/openssh/sshd-session
+sshdauthpath /usr/lib/openssh/sshd-auth
+persourcepenaltyexemptlist none
+loglevel INFO
+syslogfacility AUTH
+authorizedkeysfile .ssh/authorized_keys .ssh/authorized_keys2
+hostkey /etc/ssh/ssh_host_rsa_key
+hostkey /etc/ssh/ssh_host_ecdsa_key
+hostkey /etc/ssh/ssh_host_ed25519_key
+acceptenv LANG
+acceptenv LC_*
+acceptenv COLORTERM
+acceptenv NO_COLOR
+authenticationmethods any
+channeltimeout none
+subsystem sftp /usr/lib/openssh/sftp-server
+maxstartups 10:30:100
+persourcemaxstartups none
+persourcenetblocksize 32:128
+permittunnel no
+ipqos lowdelay throughput
+rekeylimit 0 0
+permitopen any
+permitlisten any
+permituserenvironment no
+pubkeyauthoptions none
+persourcepenalties crash:90 authfail:5 noauth:1 grace-exceeded:10 refuseconnection:10 max:600 min:15 max-sources4:65536
+max-sources6:65536 overflow:permissive overflow6:permissive
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ nano -w /etc/wsl.conf
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ sudo systemctl start ssh
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to system scope bus via local transport: Host is down
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ exit
+logout
+end in /mnt/c/Users/Acer λ exit
+logout
+PS C:\Users\Acer> wsl
+end in /mnt/c/Users/Acer λ sudo -i
+[sudo: authenticate] Password:
+root in ~ λ sudo systemctl start ssh
+root in ~ λ pwd
+/root
+root in ~ λ cd /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ NEW=/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr
+"$NEW" | head -50
+
+echo
+echo "=== 2-level dirs ==="
+find "$NEW" -maxdepth 2 -type d 2>/dev/null | head -80
+
+echo
+echo "=== partition images ==="
+find "$NEW" -maxdepth 3 \( -iname '*super*.img' -o -iname 'prodroot in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ echo "=== top level ==="
+uct*.img' -o -iname 'vendor*.img' -o -iname 'system*.img' -o -iname 'system_ext*.img' -o -iname 'odm*.img' -o -iname '*d
+lkm*.img' \) -exec ls -la {} \; 2>/dev/null
+
+echo
+echo "=== superblock params of super (if present) ==="
+SUPER=$(find "$NEW" -maxdepth 3 -iname 'super*.img' 2>/dev/null=== top level ===
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ ls -la "$NEW" | head -50
+total 13809948
+drwxrwxrwx 1 end end        4096 Dec 23 14:59 .
+drwxrwxrwx 1 end end        4096 Dec 23 09:17 ..
+drwxrwxrwx 1 end end        4096 Dec 23 09:44 boot
+-rwxrwxrwx 1 end end    67108864 Dec 11 23:15 boot.img
+drwxrwxrwx 1 end end        4096 Dec 23 10:14 config
+-rwxrwxrwx 1 end end     4194304 Dec 11 23:15 dpm.img
+-rwxrwxrwx 1 end end    35651584 Dec 11 23:15 dram_para.img
+-rwxrwxrwx 1 end end     8388608 Dec 11 23:15 dtbo.img
+-rwxrwxrwx 1 end end      676009 Dec 23 14:59 errrr.txt
+-rwxrwxrwx 1 end end   134217728 Dec 11 23:14 expdb.img
+-rwxrwxrwx 1 end end    33554432 Dec 11 23:15 gz.img
+drwxrwxrwx 1 end end        4096 Dec 23 09:44 init_boot
+-rwxrwxrwx 1 end end     8388608 Dec 11 23:15 init_boot.img
+-rwxrwxrwx 1 end end     4194304 Dec 11 23:15 lk.img
+-rwxrwxrwx 1 end end    25165824 Dec 11 23:15 logo.img
+-rwxrwxrwx 1 end end     1048576 Dec 11 23:15 mcupm.img
+-rwxrwxrwx 1 end end     8388608 Dec 11 23:14 md_sec.img
+-rwxrwxrwx 1 end end   209715200 Dec 11 23:14 modem.img
+-rwxrwxrwx 1 end end      348160 Dec 23 09:36 odm_dlkm.img
+-rwxrwxrwx 1 end end       32768 Dec 11 23:14 pgpt.img
+-rwxrwxrwx 1 end end     1048576 Dec 11 23:15 pi_img.img
+-rwxrwxrwx 1 end end      367428 Dec 11 23:14 preloader_0.img
+drwxrwxrwx 1 end end        4096 Dec 23 09:44 product
+-rwxrwxrwx 1 end end     6291456 Dec 11 23:15 scp.img
+-rwxrwxrwx 1 end end       32768 Dec 11 23:14 sgpt.img
+-rwxrwxrwx 1 end end     1048576 Dec 11 23:15 spmfw.img
+-rwxrwxrwx 1 end end     1048576 Dec 11 23:15 sspm.img
+-rwxrwxrwx 1 end end 12884901888 Dec 11 23:15 super.img
+drwxrwxrwx 1 end end        4096 Dec 23 09:57 system
+-rwxrwxrwx 1 end end   580173824 Dec 23 09:40 system_b.img
+-rwxrwxrwx 1 end end     8069120 Dec 23 09:40 system_dlkm.img
+drwxrwxrwx 1 end end        4096 Dec 23 10:08 system_ext
+-rwxrwxrwx 1 end end     6291456 Dec 11 23:15 tee.img
+-rwxrwxrwx 1 end end     4194304 Dec 11 23:14 vb.img
+-rwxrwxrwx 1 end end     8388608 Dec 11 23:14 vbmeta.img
+-rwxrwxrwx 1 end end     8388608 Dec 11 23:14 vbmeta_system.img
+-rwxrwxrwx 1 end end     8388608 Dec 11 23:14 vbmeta_vendor.img
+drwxrwxrwx 1 end end        4096 Dec 23 10:19 vendor
+drwxrwxrwx 1 end end        4096 Dec 23 10:14 vendor_boot
+-rwxrwxrwx 1 end end    67108864 Dec 11 23:15 vendor_boot.img
+-rwxrwxrwx 1 end end    14565376 Dec 23 09:41 vendor_dlkm.img
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ echo
+
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ echo "=== 2-level dirs ==="
+=== 2-level dirs ===
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ find "$NEW" -maxdepth 2 -type d 2>/dev/null | head -80
+ | head -1)
+echo "SUPER=$SUPER"
+[ -n "$SUPER" ] && { file "$SUPER"; /home/end/android-tools/bin/imgkit_scuti unpack -i "$SUPER" --list 2>/dev/null | hea
+d -40; }
+
+echo
+echo "=== existing config/fs_config hints ==="
+find "$NEW" -maxdepth 4 \( -name '*fs_config*' -o -name '*file_contexts*' \) 2>/dev/null | head -40
+
+echo
+echo "=== kitchens present ==="
+find "$NEW" -maxdepth 3 -iname '*mio*' -o -iname '*kitchen*' 2>/dev/null | head
+
+echo
+echo "=== disk + mount info for /mnt/f ==="
+df -hT /mnt/f 2>/dev/null
+mount | grep -E ' /mnt/f' || true/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/boot
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/config
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/init_boot
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/init_boot/ramdisk
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/product
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/product/app
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/product/etc
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/product/framework
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/product/media
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/product/overlay
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/product/priv-app
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/product/usr
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system/apex
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system/bootstrap-apex
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system/config
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system/data
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system/data_mirror
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system/debug_ramdisk
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system/dev
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system/linkerconfig
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system/metadata
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system/mnt
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system/odm
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system/odm_dlkm
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system/oem
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system/postinstall
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system/proc
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system/product
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system/second_stage_resources
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system/storage
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system/sys
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system/system
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system/system_dlkm
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system/system_ext
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system/tmp
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system/vendor
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system/vendor_dlkm
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system_ext
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system_ext/apex
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system_ext/app
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system_ext/bin
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system_ext/etc
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system_ext/framework
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system_ext/lib64
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system_ext/overlay
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system_ext/priv-app
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system_ext/usp
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/vendor
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/vendor/apex
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/vendor/app
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/vendor/bin
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/vendor/etc
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/vendor/firmware
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/vendor/lib
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/vendor/lib64
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/vendor/odm
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/vendor/overlay
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/vendor/res
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/vendor_boot
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/vendor_boot/ramdisk
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ echo
+
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ echo "=== partition images ==="
+=== partition images ===
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ find "$NEW" -maxdepth 3 \( -iname '*super*.img' -o -iname 'product*.img'
+-o -iname 'vendor*.img' -o -iname 'system*.img' -o -iname 'system_ext*.img' -o -iname 'odm*.img' -o -iname '*dlkm*.img'
+\) -exec ls -la {} \; 2>/dev/null
+-rwxrwxrwx 1 end end 348160 Dec 23 09:36 /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/odm_dlkm.img
+-rwxrwxrwx 1 end end 12884901888 Dec 11 23:15 /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/super.img
+-rwxrwxrwx 1 end end 580173824 Dec 23 09:40 /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system_b.img
+-rwxrwxrwx 1 end end 8069120 Dec 23 09:40 /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system_dlkm.img
+-rwxrwxrwx 1 end end 67108864 Dec 11 23:15 /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/vendor_boot.img
+-rwxrwxrwx 1 end end 14565376 Dec 23 09:41 /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/vendor_dlkm.img
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ echo
+
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ echo "=== superblock params of super (if present) ==="
+=== superblock params of super (if present) ===
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ SUPER=$(find "$NEW" -maxdepth 3 -iname 'super*.img' 2>/dev/null | head -1
+)
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ echo "SUPER=$SUPER"
+SUPER=/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/super.img
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ [ -n "$SUPER" ] && { file "$SUPER"; /home/end/android-tools/bin/imgkit_sc
+uti unpack -i "$SUPER" --list 2>/dev/null | head -40; }
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/super.img: data
+odm_dlkm_a
+product_a
+system_a
+system_dlkm_a
+system_ext_a
+vendor_a
+vendor_dlkm_a
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ echo
+
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ echo "=== existing config/fs_config hints ==="
+=== existing config/fs_config hints ===
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ find "$NEW" -maxdepth 4 \( -name '*fs_config*' -o -name '*file_contexts*'
+ \) 2>/dev/null | head -40
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/config/product_file_contexts
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/config/product_fs_config
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/config/system_ext_file_contexts
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/config/system_ext_fs_config
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/config/system_file_contexts
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/config/system_fs_config
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/config/vendor_file_contexts
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/config/vendor_fs_config
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/product/etc/fs_config_dirs
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/product/etc/fs_config_files
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/product/etc/selinux/product_file_contexts
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system/system/etc/fs_config_dirs
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system/system/etc/fs_config_files
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system_ext/etc/fs_config_dirs
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system_ext/etc/fs_config_files
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system_ext/etc/selinux/system_ext_file_contexts
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/vendor/etc/fs_config_dirs
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/vendor/etc/fs_config_files
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/vendor/etc/selinux/vendor_file_contexts
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/vendor_boot/ramdisk/odm_file_contexts
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/vendor_boot/ramdisk/plat_file_contexts
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/vendor_boot/ramdisk/product_file_contexts
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/vendor_boot/ramdisk/system_ext_file_contexts
+/mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/vendor_boot/ramdisk/vendor_file_contexts
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ echo
+
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ echo "=== kitchens present ==="
+=== kitchens present ===
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ find "$NEW" -maxdepth 3 -iname '*mio*' -o -iname '*kitchen*' 2>/dev/null
+| head
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ echo
+
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ echo "=== disk + mount info for /mnt/f ==="
+=== disk + mount info for /mnt/f ===
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ df -hT /mnt/f 2>/dev/null
+Filesystem     Type  Size  Used Avail Use% Mounted on
+F:\            9p    1.9T  765G  1.1T  42% /mnt/f
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ mount | grep -E ' /mnt/f' || true
+F:\ on /mnt/f type 9p (rw,noatime,aname=drvfs;path=F:\;uid=1000;gid=1000;symlinkroot=/mnt/,cache=0x5,access=client,msize
+=65536,trans=fd,rfd=6,wfd=6)
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ ls /home/end/
+android-tools  erofs-utils                           libtinfo5_6.3-2ubuntu0.1_i386.deb  work_oukitel_p2
+bin            filelisting.txt.gz                    p2_native                          workdir_wsl_ls.txt.gz
+builds         libncurses5_6.3-2ubuntu0.1_amd64.deb  partition
+del.sh         libncurses5_6.3-2ubuntu0.1_i386.deb   partition_tools.tar.gz
+del2.sh        libtinfo5_6.3-2ubuntu0.1_amd64.deb    work
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ ls /home/end/work_oukitel_p2/
+build_and_stage_super.sh  del3.sh   dip5.sh   pack_super_with_gsi.sh  rebuild_from_blueprint.sh  sipdick.sh
+build_product_a.sh        del4.sh   meta      preloads                sipd2.sh                   src
+build_provision           delme.sh  mod_work  prep_product_tree.sh    sipd3.sh                   step1_21.sh
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ ls -lah /home/end/work_oukitel_p2/
+total 132K
+drwxr-xr-x  7 root root 4.0K Dec 23 04:01 .
+drwxrwxrwx 20 end  end  4.0K Dec 23 04:18 ..
+-rwxr-xr-x  1 root root 2.2K Dec 21 00:43 build_and_stage_super.sh
+-rwxr-xr-x  1 root root  11K Dec 21 04:09 build_product_a.sh
+drwxr-xr-x  7 root root 4.0K Dec 18 23:53 build_provision
+-rw-r--r--  1 root root 8.3K Dec 20 02:18 del3.sh
+-rw-r--r--  1 root root 4.8K Dec 20 23:05 del4.sh
+-rw-r--r--  1 root root 5.4K Dec 17 00:46 delme.sh
+-rw-r--r--  1 root root 5.5K Dec 21 06:00 dip5.sh
+drwxr-xr-x  5 root root 4.0K Dec 21 05:26 meta
+drwxr-xr-x  7 root root 4.0K Dec 17 00:38 mod_work
+-rwxr-xr-x  1 root root 5.3K Dec 21 06:00 pack_super_with_gsi.sh
+drwxr-xr-x  2 root root 4.0K Dec 19 03:30 preloads
+-rwxr-xr-x  1 root root 6.4K Dec 21 02:38 prep_product_tree.sh
+-rwxr-xr-x  1 root root 7.8K Dec 21 05:33 rebuild_from_blueprint.sh
+-rw-r--r--  1 root root 2.5K Dec 21 05:36 sipd2.sh
+-rw-r--r--  1 root root 2.3K Dec 21 05:37 sipd3.sh
+-rw-r--r--  1 root root 7.9K Dec 21 05:33 sipdick.sh
+drwxr-xr-x  2 root root 4.0K Dec 16 02:36 src
+-rw-r--r--  1 root root  11K Dec 21 04:08 step1_21.sh
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ printf '%s\n' "$PATH" | tr ':' '\n' | while IFS= read -r dir; do [ -d "$d
+ir" ] && { printf '\n%s:\n' "$dir"; ls -la "$dir"; }; done
+
+/root/android-tools/bin:
+total 28716
+drwxr-xr-x 2 end end     4096 Dec 23 08:44 .
+drwxr-xr-x 6 end end     4096 Dec 16 00:29 ..
+-rwxr-xr-x 1 end end   291768 Dec 16 00:28 append2simg
+lrwxrwxrwx 1 end end       35 Dec 16 00:29 avbtool -> /home/end/android-tools/avb/avbtool
+-rwxr-xr-x 1 end end   861472 Dec 16 00:28 ext2simg
+-rwxr-xr-x 1 end end   291080 Dec 16 00:28 img2simg
+-rwxr-xr-x 1 end end  3332848 Dec 16 00:27 imgkit_scuti
+-rwxr-xr-x 1 end end  4072272 Dec 16 00:28 lpadd
+-rwxr-xr-x 1 end end 11065400 Dec 16 00:28 lpdumps
+-rwxr-xr-x 1 end end  4105840 Dec 16 00:28 lpmake
+-rwxr-xr-x 1 end end  3691112 Dec 16 00:28 lpunpack
+-rwxr-xr-x 1 end end  1369992 Dec 23 08:45 magiskboot
+-rwxr-xr-x 1 end end   290152 Dec 16 00:28 simg2img
+
+/root/android-tools/dfe_ro2rw:
+total 112
+drwxr-xr-x 4 end end  4096 Dec 16 00:29 .
+drwxr-xr-x 6 end end  4096 Dec 16 00:29 ..
+drwxr-xr-x 7 end end  4096 Dec 16 00:29 .git
+-rw-r--r-- 1 end end    15 Dec 16 00:29 .gitignore
+-rw-r--r-- 1 end end  1100 Dec 16 00:29 LICENSE
+-rw-r--r-- 1 end end  7676 Dec 16 00:29 README.md
+drwxr-xr-x 5 end end  4096 Dec 16 00:29 bin
+-rwxr-xr-x 1 end end 77988 Dec 16 00:29 dfe_ro2rw.sh
+
+/usr/local/sbin:
+total 192
+drwxr-xr-x  2 root root   4096 Feb 28  2026 .
+drwxr-xr-x 10 root root   4096 Feb 10  2026 ..
+-rwxr-xr-x  1 root root 187496 Feb 28  2026 mount.erofs
+
+/usr/local/bin:
+total 21836
+drwxr-xr-x  2 root root     4096 Dec 17 00:02 .
+drwxr-xr-x 10 root root     4096 Feb 10  2026 ..
+-rwxr-xr-x  1 root root       74 Dec 17 00:02 apktool
+-rwxr-xr-x  1 root root   967456 Feb 28  2026 dump.erofs
+-rwxr-xr-x  1 root root   967392 Feb 28  2026 fsck.erofs
+-rwxr-xr-x  1 root root  1105384 Feb 28  2026 mkfs.erofs
+-rwxr-xr-x  1 root root 19296418 Feb 22  2026 oh-my-posh
+
+/usr/sbin:
+total 14160
+drwxr-xr-x  2 root root     12288 Dec 22 01:30 .
+drwxr-xr-x 14 root root      4096 Feb 24  2026 ..
+-rwxr-xr-x  1 root root     39760 Oct 20  2025 aa-load
+-rwxr-xr-x  1 root root      3228 Oct 20  2025 aa-remove-unknown
+-rwxr-xr-x  1 root root     43520 Oct 20  2025 aa-status
+-rwxr-xr-x  1 root root       137 Jul 31  2025 aa-teardown
+-rwxr-xr-x  1 root root     14984 May  2  2025 accessdb
+-rwxr-xr-x  1 root root      1053 Jul 27  2025 add-shell
+-rwxr-xr-x  1 root root      3075 Jan  6  2026 addgnupghome
+lrwxrwxrwx  1 root root         7 May 23  2025 addgroup -> adduser
+-rwxr-xr-x  1 root root     63165 May 23  2025 adduser
+-rwxr-xr-x  1 root root     68064 Mar  6  2026 agetty
+-rwxr-xr-x  1 root root   1763256 Oct 20  2025 apparmor_parser
+lrwxrwxrwx  1 root root         9 Oct 20  2025 apparmor_status -> aa-status
+-rwxr-xr-x  1 root root      2217 Jan  6  2026 applygnupgdefaults
+-rwxr-xr-x  1 root root     27040 Nov  5  2025 arpd
+-rwxr-xr-x  1 root root     35288 Sep  3  2025 badblocks
+-rwxr-xr-x  1 root root     16351 Sep  6  2025 blkdeactivate
+-rwxr-xr-x  1 root root     27160 Mar  6  2026 blkdiscard
+-rwxr-xr-x  1 root root     55872 Mar  6  2026 blkid
+-rwxr-xr-x  1 root root     35352 Mar  6  2026 blkzone
+-rwxr-xr-x  1 root root     35352 Mar  6  2026 blockdev
+-rwxr-xr-x  1 root root    131656 Nov  5  2025 bridge
+-rwxr-xr-x  1 root root     58568 Apr  9  2026 capsh
+-rwxr-xr-x  1 root root     97160 Mar  6  2026 cfdisk
+-rwxr-xr-x  1 root root    170560 Jul 20  2024 cgdisk
+-rwxr-xr-x  1 root root     31256 Mar  6  2026 chcpu
+-rwxr-xr-x  1 root root     59952 Sep  6  2025 chgpasswd
+-rwxr-xr-x  1 root root     35352 Mar  6  2026 chmem
+-rwxr-xr-x  1 root root     77040 Sep  6  2025 chpasswd
+-rwxr-xr-x  1 root root     60232 Sep  3  2025 cron
+-rwxr-xr-x  1 root root     94816 Nov  5  2025 dcb
+-rwxr-xr-x  1 root root    243728 Sep  3  2025 debugfs
+lrwxrwxrwx  1 root root         9 Sep  6  2025 defrag.f2fs -> fsck.f2fs
+lrwxrwxrwx  1 root root         7 May 23  2025 delgroup -> deluser
+-rwxr-xr-x  1 root root     22116 May 23  2025 deluser
+lrwxrwxrwx  1 root root        11 Apr 30  2026 depmod -> ../bin/kmod
+-rwxr-xr-x  1 root root    166880 Nov  5  2025 devlink
+-rwxr-xr-x  1 root root    421560 Aug 29  2025 dhcpcd
+-rwxr-xr-x  1 root root    182696 Sep  6  2025 dmsetup
+lrwxrwxrwx  1 root root         7 Sep  6  2025 dmstats -> dmsetup
+-rwxr-xr-x  1 root root      4563 Mar 10  2025 dpkg-preconfigure
+-rwxr-xr-x  1 root root      4536 Mar 10  2025 dpkg-reconfigure
+lrwxrwxrwx  1 root root         9 Sep  6  2025 dump.f2fs -> fsck.f2fs
+-rwxr-xr-x  1 root root     35360 Sep  3  2025 dumpe2fs
+-rwxr-xr-x  1 root root     18968 Sep  3  2025 e2freefrag
+-rwxr-xr-x  1 root root    397968 Sep  3  2025 e2fsck
+-rwxr-xr-x  1 root root     43552 Sep  3  2025 e2image
+lrwxrwxrwx  1 root root         7 Sep  3  2025 e2label -> tune2fs
+lrwxrwxrwx  1 root root         8 Sep  3  2025 e2mmpstatus -> dumpe2fs
+-rwxr-xr-x  1 root root      7535 Sep  3  2025 e2scrub
+-rwxr-xr-x  1 root root      5024 Sep  3  2025 e2scrub_all
+-rwxr-xr-x  1 root root     23064 Sep  3  2025 e2undo
+-rwxr-xr-x  1 root root     31256 Sep  3  2025 e4crypt
+-rwxr-xr-x  1 root root     39368 Sep  3  2025 e4defrag
+-rwxr-xr-x  1 root root   1023848 Aug 24  2025 ethtool
+-rwxr-xr-x  1 root root     43544 Sep  6  2025 f2fs_io
+-rwxr-xr-x  1 root root     35352 Sep  6  2025 f2fscrypt
+lrwxrwxrwx  1 root root         9 Sep  6  2025 f2fslabel -> fsck.f2fs
+-rwxr-xr-x  1 root root     22992 Sep  6  2025 faillock
+-rwxr-xr-x  1 root root    121416 Mar  6  2026 fdisk
+-rwxr-xr-x  1 root root     14792 Sep  6  2025 fibmap.f2fs
+-rwxr-xr-x  1 root root     18904 Sep  3  2025 filefrag
+-rwxr-xr-x  1 root root     14872 Mar  6  2026 findfs
+-rwxr-xr-x  1 root root     59960 Jul 20  2024 fixparts
+-rwxr-xr-x  1 root root     43552 Mar  6  2026 fsck
+lrwxrwxrwx  1 root root         6 Sep  3  2025 fsck.ext2 -> e2fsck
+lrwxrwxrwx  1 root root         6 Sep  3  2025 fsck.ext3 -> e2fsck
+lrwxrwxrwx  1 root root         6 Sep  3  2025 fsck.ext4 -> e2fsck
+-rwxr-xr-x  1 root root    338960 Sep  6  2025 fsck.f2fs
+-rwxr-xr-x  1 root root     14872 Mar  6  2026 fsfreeze
+-rwxr-xr-x  1 root root     14728 May 21  2025 fstab-decode
+-rwxr-xr-x  1 root root     43544 Mar  6  2026 fstrim
+-rwxr-xr-x  1 root root    203328 Jul 20  2024 gdisk
+-rwxr-xr-x  1 root root    129696 Nov  5  2025 genl
+-rwxr-xr-x  1 root root     14720 Apr  9  2026 getcap
+-rwxr-xr-x  1 root root     14720 Apr  9  2026 getpcaps
+lrwxrwxrwx  1 root root         6 Mar  6  2026 getty -> agetty
+-rwxr-xr-x  1 root root     39592 Sep 25  2025 gnuchroot
+-rwxr-xr-x  1 root root     77168 Sep  6  2025 groupadd
+-rwxr-xr-x  1 root root     72848 Sep  6  2025 groupdel
+-rwxr-xr-x  1 root root     77072 Sep  6  2025 groupmod
+-rwxr-xr-x  1 root root     59952 Sep  6  2025 grpck
+-rwxr-xr-x  1 root root     55696 Sep  6  2025 grpconv
+-rwxr-xr-x  1 root root     55696 Sep  6  2025 grpunconv
+lrwxrwxrwx  1 root root        16 Jun  5  2026 halt -> ../bin/systemctl
+-rwxr-xr-x  1 root root     39544 Jan 30  2026 iconvconfig
+lrwxrwxrwx  1 root root        22 Jun  5  2026 init -> ../lib/systemd/systemd
+lrwxrwxrwx  1 root root        11 Apr 30  2026 insmod -> ../bin/kmod
+-rwxr-xr-x  1 root root      4551 Apr 16  2025 install-sgmlcatalog
+-rwxr-xr-x  1 root root      2711 Jul 27  2025 installkernel
+-rwxr-xr-x  1 root root     16517 Dec 29  2024 invoke-rc.d
+lrwxrwxrwx  1 root root         9 Nov  5  2025 ip -> ../bin/ip
+-rwxr-xr-x  1 root root     14872 Mar  6  2026 isosize
+-rwxr-xr-x  1 root root     18824 Feb 19  2025 kbdrate
+-rwxr-xr-x  1 root root     27096 May 21  2025 killall5
+-rwxr-xr-x  1 root root     27160 Mar  6  2026 ldattach
+-rwxr-xr-x  1 root root       387 Jan 30  2026 ldconfig
+-rwxr-xr-x  1 root root   1165984 Jan 30  2026 ldconfig.real
+-rwxr-xr-x  1 root root     14792 Aug 28  2025 libgvc6-config-update
+-rwxr-xr-x  1 root root      4142 Sep  4  2025 locale-gen
+-rwxr-xr-x  1 root root     96576 Jul 14  2024 logrotate
+-rwxr-xr-x  1 root root     14648 Sep  3  2025 logsave
+-rwxr-xr-x  1 root root     76496 Mar  6  2026 losetup
+lrwxrwxrwx  1 root root        11 Apr 30  2026 lsmod -> ../bin/kmod
+-rwxr-xr-x  1 root root    150304 Sep  3  2025 mke2fs
+-rwxr-xr-x  1 root root     14872 Mar  6  2026 mkfs
+lrwxrwxrwx  1 root root         6 Sep  3  2025 mkfs.ext2 -> mke2fs
+lrwxrwxrwx  1 root root         6 Sep  3  2025 mkfs.ext3 -> mke2fs
+lrwxrwxrwx  1 root root         6 Sep  3  2025 mkfs.ext4 -> mke2fs
+-rwxr-xr-x  1 root root    138408 Sep  6  2025 mkfs.f2fs
+-rwxr-xr-x  1 root root     14816 Sep  6  2025 mkhomedir_helper
+-rwxr-xr-x  1 root root     14792 Sep  3  2025 mklost+found
+-rwxr-xr-x  1 root root     55840 Mar  6  2026 mkswap
+lrwxrwxrwx  1 root root        11 Apr 30  2026 modinfo -> ../bin/kmod
+lrwxrwxrwx  1 root root        11 Apr 30  2026 modprobe -> ../bin/kmod
+lrwxrwxrwx  1 root root         5 Feb 16  2026 mount.drvfs -> /init
+lrwxrwxrwx  1 root root        11 Aug 20  2025 mount.fuse -> mount.fuse3
+-rwxr-xr-x  1 root root     18968 Aug 20  2025 mount.fuse3
+lrwxrwxrwx  1 root root        31 Nov 25  2025 netplan -> ../share/netplan/netplan.script
+-rwxr-xr-x  1 root root     89200 Sep  6  2025 newusers
+-rwxr-xr-x  1 root root     14800 Mar  6  2026 nologin
+-rwxr-xr-x  1 root root     21465 Jul  3  2025 pam-auth-update
+-rwxr-sr-x  1 root shadow   27088 Sep  6  2025 pam_extrausers_chkpwd
+-rwxr-xr-x  1 root root     35288 Sep  6  2025 pam_extrausers_update
+-rwxr-xr-x  1 root root      2890 Jul  3  2025 pam_getenv
+-rwxr-xr-x  1 root root       467 Sep  6  2025 pam_namespace_helper
+-rwxr-xr-x  1 root root     14800 Sep  6  2025 pam_timestamp_check
+-rwxr-xr-x  1 root root     14880 Sep  6  2025 parse.f2fs
+-rwxr-xr-x  1 root root     14872 Mar  6  2026 pivot_root
+lrwxrwxrwx  1 root root        16 Jun  5  2026 poweroff -> ../bin/systemctl
+-rwxr-xr-x  1 root root     59920 Sep  6  2025 pwck
+-rwxr-xr-x  1 root root     51600 Sep  6  2025 pwconv
+-rwxr-xr-x  1 root root     22992 Sep  6  2025 pwhistory_helper
+-rwxr-xr-x  1 root root     51600 Sep  6  2025 pwunconv
+-rwxr-xr-x  1 root root     27192 Mar  6  2026 readprofile
+lrwxrwxrwx  1 root root        16 Jun  5  2026 reboot -> ../bin/systemctl
+-rwxr-xr-x  1 root root      1111 Jul 27  2025 remove-shell
+lrwxrwxrwx  1 root root         9 Sep  6  2025 resize.f2fs -> fsck.f2fs
+-rwxr-xr-x  1 root root     72216 Sep  3  2025 resize2fs
+lrwxrwxrwx  1 root root        17 Jun  5  2026 resolvconf -> ../bin/resolvectl
+lrwxrwxrwx  1 root root        11 Apr 30  2026 rmmod -> ../bin/kmod
+lrwxrwxrwx  1 root root        21 Apr  8  2024 rmt -> /etc/alternatives/rmt
+-rwxr-xr-x  1 root root     56104 Sep 22  2025 rmt-tar
+-rwxr-xr-x  1 root root    803200 Sep 17  2025 rsyslogd
+-rwxr-xr-x  1 root root     29072 Nov  5  2025 rtacct
+-rwxr-xr-x  1 root root     35352 Mar  6  2026 rtcwake
+-rwxr-xr-x  1 root root    129632 Nov  5  2025 rtmon
+lrwxrwxrwx  1 root root        16 Jun  5  2026 runlevel -> ../bin/systemctl
+-rwxr-xr-x  1 root root     55832 Mar  6  2026 runuser
+-rwxr-xr-x  1 root root      9207 Dec 29  2024 service
+-rwxr-xr-x  1 root root     14720 Apr  9  2026 setcap
+-rwxr-xr-x  1 root root     14792 Feb 19  2025 setvesablank
+-rwxr-xr-x  1 root root     14856 Feb 19  2025 setvtrgb
+-rwxr-xr-x  1 root root    109080 Mar  6  2026 sfdisk
+-rwxr-xr-x  1 root root    182848 Jul 20  2024 sgdisk
+-rwxr-xr-x  1 root root      1983 May  7  2025 shadowconfig
+lrwxrwxrwx  1 root root        16 Jun  5  2026 shutdown -> ../bin/systemctl
+lrwxrwxrwx  1 root root         9 Sep  6  2025 sload.f2fs -> fsck.f2fs
+-rwxr-xr-x  1 root root    408536 Apr 28  2026 sshd
+-rwxr-xr-x  1 root root     48784 May  6  2026 start-stop-daemon
+-rwxr-xr-x  1 root root    254544 Mar  2  2026 sudo_logsrvd
+-rwxr-xr-x  1 root root    134912 Mar  2  2026 sudo_sendlog.ws
+-rwxr-xr-x  1 root root     43552 Mar  6  2026 sulogin
+-rwxr-xr-x  1 root root     18968 Mar  6  2026 swaplabel
+-rwxr-xr-x  1 root root     23064 Mar  6  2026 swapoff
+-rwxr-xr-x  1 root root     43544 Mar  6  2026 swapon
+-rwxr-xr-x  1 root root     23064 Mar  6  2026 switch_root
+-rwxr-xr-x  1 root root     31264 Aug 29  2025 sysctl
+-rwxr-xr-x  1 root root       936 Dec 18  2024 tarcat
+-rwxr-xr-x  1 root root    646944 Nov  5  2025 tc
+lrwxrwxrwx  1 root root        16 Jun  5  2026 telinit -> ../bin/systemctl
+-rwxr-xr-x  1 root root     92768 Nov  5  2025 tipc
+-rwxr-xr-x  1 root root    117456 Sep  3  2025 tune2fs
+-rwxr-sr-x  1 root shadow   31184 Sep  6  2025 unix_chkpwd
+-rwxr-xr-x  1 root root     39376 Sep  6  2025 unix_update
+-rwxr-xr-x  1 root root      5672 Jun 15  2026 update-ca-certificates
+-rwxr-xr-x  1 root root      9393 Apr 16  2025 update-catalog
+-rwxr-xr-x  1 root root      1904 Apr 20  2025 update-ccache-symlinks
+-rwxr-xr-x  1 root root       596 Sep 12  2025 update-icon-caches
+-rwxr-xr-x  1 root root      1700 Sep 18  2025 update-info-dir
+-rwxr-xr-x  1 root root      3168 Jul 11  2024 update-java-alternatives
+-rwxr-xr-x  1 root root      3089 Sep  4  2025 update-locale
+-rwxr-xr-x  1 root root     10070 Jul  2 21:00 update-mime
+-rwxr-xr-x  1 root root      1438 Nov 28  2023 update-motd
+-rwxr-xr-x  1 root root     35472 Mar 23  2025 update-passwd
+-rwxr-xr-x  1 root root     18147 Dec 29  2024 update-rc.d
+-rwxr-xr-x  1 root root      4066 Jul 27  2025 update-shells
+-rwxr-xr-x  1 root root     17284 Dec 12  2023 update-xmlcatalog
+-rwxr-xr-x  1 root root    143448 Sep  6  2025 useradd
+-rwxr-xr-x  1 root root     93424 Sep  6  2025 userdel
+-rwxr-xr-x  1 root root    135056 Sep  6  2025 usermod
+-rwxr-xr-x  1 root root      1773 Aug  5  2025 validlocale
+-rwxr-xr-x  1 root root     14712 Feb 19  2025 vcstime
+-rwxr-xr-x  1 root root     35472 Nov  5  2025 vdpa
+lrwxrwxrwx  1 root root         4 Sep  6  2025 vigr -> vipw
+-rwxr-xr-x  1 root root     58256 Sep  6  2025 vipw
+lrwxrwxrwx  1 root root        24 Sep 25  2025 visudo -> /etc/alternatives/visudo
+-rwxr-xr-x  1 root root    259000 Mar  2  2026 visudo.ws
+-rwxr-xr-x  1 root root     35352 Mar  6  2026 wipefs
+-rwxr-xr-x  1 root root     72232 Jan 30  2026 zic
+-rwxr-xr-x  1 root root     55984 Mar  6  2026 zramctl
+
+/usr/bin:
+total 213068
+drwxr-xr-x   2 root root       36864 Dec 22 01:30  .
+drwxr-xr-x  14 root root        4096 Feb 24  2026  ..
+lrwxrwxrwx   1 root root           4 Mar  3  2025  NF -> col1
+lrwxrwxrwx   1 root root           1 Apr  8  2024  X11 -> .
+lrwxrwxrwx   1 root root          28 Sep 26  2025  '[' -> '../lib/cargo/bin/coreutils/['
+-rwxr-xr-x   1 root root       18816 Oct 20  2025  aa-enabled
+-rwxr-xr-x   1 root root       18816 Oct 20  2025  aa-exec
+-rwxr-xr-x   1 root root       18816 Oct 20  2025  aa-features-abi
+lrwxrwxrwx   1 root root          25 Jun  5  2025  aclocal -> /etc/alternatives/aclocal
+-rwxr-xr-x   1 root root       37738 Jun  5  2025  aclocal-1.17
+-rwxr-xr-x   1 root root       14792 Aug 28  2025  acyclic
+lrwxrwxrwx   1 root root          37 Apr  4  2025  adb -> ../lib/android-sdk/platform-tools/adb
+-rwxr-xr-x   1 root root       25004 Sep 24  2025  add-apt-repository
+lrwxrwxrwx   1 root root          26 Dec  3  2025  addr2line -> x86_64-linux-gnu-addr2line
+-rwxr-xr-x   1 root root        8984 Apr  4  2025  append2simg
+-rwxr-xr-x   1 root root        2322 Jul  4  2025  apport-bug
+-rwxr-xr-x   1 root root       13938 Oct  3  2025  apport-cli
+lrwxrwxrwx   1 root root          10 Oct  3  2025  apport-collect -> apport-bug
+-rwxr-xr-x   1 root root        3798 Oct  3  2025  apport-unpack
+-rwxr-xr-x   1 root root       14720 Aug 29  2024  appres
+-rwxr-xr-x   1 root root      145784 Aug 28  2025  appstreamcli
+lrwxrwxrwx   1 root root           6 May  2  2025  apropos -> whatis
+-rwxr-xr-x   1 root root       23072 Sep 30  2025  apt
+lrwxrwxrwx   1 root root          18 Sep 24  2025  apt-add-repository -> add-apt-repository
+-rwxr-xr-x   1 root root      100904 Sep 30  2025  apt-cache
+-rwxr-xr-x   1 root root       27176 Sep 30  2025  apt-cdrom
+-rwxr-xr-x   1 root root       31200 Sep 30  2025  apt-config
+lrwxrwxrwx   1 root root          29 Sep 30  2025  apt-extracttemplates -> /lib/apt/apt-extracttemplates
+-rwxr-xr-x   1 root root      248368 Sep 30  2025  apt-ftparchive
+-rwxr-xr-x   1 root root       59944 Sep 30  2025  apt-get
+-rwxr-xr-x   1 root root       76328 Sep 30  2025  apt-mark
+-rwxr-xr-x   1 root root       43488 Sep 30  2025  apt-sortpkgs
+lrwxrwxrwx   1 root root          19 Dec  3  2025  ar -> x86_64-linux-gnu-ar
+lrwxrwxrwx   1 root root          31 Sep 26  2025  arch -> ../lib/cargo/bin/coreutils/arch
+lrwxrwxrwx   1 root root          19 Dec  3  2025  as -> x86_64-linux-gnu-as
+-rwxr-xr-x   1 root root        6694 Jun  3  2025  autoconf
+-rwxr-xr-x   1 root root        9098 Jun  3  2025  autoheader
+-rwxr-xr-x   1 root root       34929 Jun  3  2025  autom4te
+lrwxrwxrwx   1 root root          26 Jun  5  2025  automake -> /etc/alternatives/automake
+-rwxr-xr-x   1 root root      265082 Jun  5  2025  automake-1.17
+-rwxr-xr-x   1 root root         217 May  1  2025  automat-visualize3
+-rwxr-xr-x   1 root root       26873 Jun  3  2025  autoreconf
+-rwxr-xr-x   1 root root       17182 Jun  3  2025  autoscan
+-rwxr-xr-x   1 root root       34022 Jun  3  2025  autoupdate
+lrwxrwxrwx   1 root root          21 Apr  8  2024  awk -> /etc/alternatives/awk
+lrwxrwxrwx   1 root root          32 Sep 26  2025  b2sum -> ../lib/cargo/bin/coreutils/b2sum
+lrwxrwxrwx   1 root root          32 Sep 26  2025  b3sum -> ../lib/cargo/bin/coreutils/b3sum
+lrwxrwxrwx   1 root root          33 Sep 26  2025  base32 -> ../lib/cargo/bin/coreutils/base32
+lrwxrwxrwx   1 root root          33 Sep 26  2025  base64 -> ../lib/cargo/bin/coreutils/base64
+lrwxrwxrwx   1 root root          35 Sep 26  2025  basename -> ../lib/cargo/bin/coreutils/basename
+lrwxrwxrwx   1 root root          33 Sep 26  2025  basenc -> ../lib/cargo/bin/coreutils/basenc
+-rwxr-xr-x   1 root root     1544408 Sep  8  2025  bash
+-rwxr-xr-x   1 root root        7037 Sep  8  2025  bashbug
+-rwxr-xr-x   1 root root       93000 Mar 13  2024  bc
+-rwxr-xr-x   1 root root       23032 Aug 28  2025  bcomps
+-rwxr-xr-x   1 root root      516480 Sep 22  2025  bison
+-rwxr-xr-x   1 root root        4214 Sep 22  2025  bison.yacc
+-rwxr-xr-x   1 root root      129568 Sep  5  2025  broadwayd
+-rwxr-xr-x   1 root root        1320 Feb 20  2024  btfdiff
+lrwxrwxrwx   1 root root           5 Sep  3  2025  bunzip2 -> bzip2
+-rwxr-xr-x   1 root root      100968 Jun  5  2026  busctl
+-rwxr-xr-x   1 root root     1117024 Dec  5  2024  busybox
+-rwxr-xr-x   1 root root        8703 Mar  3  2025  byobu
+-rwxr-xr-x   1 root root         996 Mar  3  2025  byobu-config
+-rwxr-xr-x   1 root root        4774 Mar  3  2025  byobu-ctrl-a
+-rwxr-xr-x   1 root root        1295 Mar  3  2025  byobu-disable
+-rwxr-xr-x   1 root root        1341 Mar  3  2025  byobu-disable-prompt
+-rwxr-xr-x   1 root root        1182 Mar  3  2025  byobu-enable
+-rwxr-xr-x   1 root root        1453 Mar  3  2025  byobu-enable-prompt
+-rwxr-xr-x   1 root root        1421 Mar  3  2025  byobu-export
+-rwxr-xr-x   1 root root        7209 Mar  3  2025  byobu-janitor
+-rwxr-xr-x   1 root root        1506 Mar  3  2025  byobu-keybindings
+-rwxr-xr-x   1 root root        3329 Mar  3  2025  byobu-launch
+-rwxr-xr-x   1 root root        1910 Mar  3  2025  byobu-launcher
+-rwxr-xr-x   1 root root        2529 Mar  3  2025  byobu-launcher-install
+-rwxr-xr-x   1 root root        1561 Mar  3  2025  byobu-launcher-uninstall
+-rwxr-xr-x   1 root root        3348 Mar  3  2025  byobu-layout
+-rwxr-xr-x   1 root root        1156 Mar  3  2025  byobu-prompt
+-rwxr-xr-x   1 root root        1410 Mar  3  2025  byobu-quiet
+-rwxr-xr-x   1 root root        3298 Mar  3  2025  byobu-reconnect-sockets
+lrwxrwxrwx   1 root root           5 Mar  3  2025  byobu-screen -> byobu
+-rwxr-xr-x   1 root root        1452 Mar  3  2025  byobu-select-backend
+-rwxr-xr-x   1 root root        5180 Mar  3  2025  byobu-select-profile
+-rwxr-xr-x   1 root root        1012 Mar  3  2025  byobu-select-session
+-rwxr-xr-x   1 root root        1697 Mar  3  2025  byobu-shell
+-rwxr-xr-x   1 root root        1306 Mar  3  2025  byobu-silent
+-rwxr-xr-x   1 root root        6015 Mar  3  2025  byobu-status
+-rwxr-xr-x   1 root root        1207 Mar  3  2025  byobu-status-detail
+lrwxrwxrwx   1 root root           5 Mar  3  2025  byobu-tmux -> byobu
+-rwxr-xr-x   1 root root        4667 Mar  3  2025  byobu-ugraph
+-rwxr-xr-x   1 root root       11996 Mar  3  2025  byobu-ulevel
+lrwxrwxrwx   1 root root           5 Sep  3  2025  bzcat -> bzip2
+lrwxrwxrwx   1 root root           6 Sep  3  2025  bzcmp -> bzdiff
+-rwxr-xr-x   1 root root        2225 Sep  3  2025  bzdiff
+lrwxrwxrwx   1 root root           6 Sep  3  2025  bzegrep -> bzgrep
+-rwxr-xr-x   1 root root        4893 Aug 18  2024  bzexe
+lrwxrwxrwx   1 root root           6 Sep  3  2025  bzfgrep -> bzgrep
+-rwxr-xr-x   1 root root        3775 Sep  3  2025  bzgrep
+-rwxr-xr-x   1 root root       39448 Sep  3  2025  bzip2
+-rwxr-xr-x   1 root root       18888 Sep  3  2025  bzip2recover
+lrwxrwxrwx   1 root root           6 Sep  3  2025  bzless -> bzmore
+-rwxr-xr-x   1 root root        1297 Sep  3  2025  bzmore
+lrwxrwxrwx   1 root root          21 Jan 31  2024  c++ -> /etc/alternatives/c++
+lrwxrwxrwx   1 root root          24 Dec  3  2025  c++filt -> x86_64-linux-gnu-c++filt
+lrwxrwxrwx   1 root root          21 Nov 17  2020  c89 -> /etc/alternatives/c89
+-rwxr-xr-x   1 root root         428 Nov 17  2020  c89-gcc
+lrwxrwxrwx   1 root root          21 Nov 17  2020  c99 -> /etc/alternatives/c99
+-rwxr-xr-x   1 root root         454 Nov 17  2020  c99-gcc
+-rwxr-xr-x   1 root root        6888 Jun  2  2026  c_rehash
+lrwxrwxrwx   1 root root           3 Jul  1 00:25  captoinfo -> tic
+lrwxrwxrwx   1 root root          30 Sep 26  2025  cat -> ../lib/cargo/bin/coreutils/cat
+-rwxr-xr-x   1 root root       35760 May  2  2025  catman
+-rwxr-xr-x   1 root root         758 Jul  2 21:00  cautious-launcher
+lrwxrwxrwx   1 root root          20 Jan 31  2024  cc -> /etc/alternatives/cc
+-rwxr-xr-x   1 root root     1277496 Apr 20  2025  ccache
+-rwxr-xr-x   1 root root       31304 Aug 28  2025  ccomps
+-rwxr-xr-x   1 root root         224 May 22  2026  cftp3
+-rwxr-sr-x   1 root shadow     89424 Sep  6  2025  chage
+lrwxrwxrwx   1 root root          10 Jan 13  2025  chardet -> chardetect
+-rwxr-xr-x   1 root root         221 Jan 13  2025  chardetect
+-rwxr-xr-x   1 root root       14800 Sep  3  2025  chattr
+lrwxrwxrwx   1 root root          32 Sep 26  2025  chcon -> ../lib/cargo/bin/coreutils/chcon
+-rwsr-xr-x   1 root root       77008 Sep  6  2025  chfn
+lrwxrwxrwx   1 root root          32 Sep 26  2025  chgrp -> ../lib/cargo/bin/coreutils/chgrp
+lrwxrwxrwx   1 root root           8 Sep 26  2025  chmod -> gnuchmod
+-rwxr-xr-x   1 root root       23064 Mar  6  2026  choom
+lrwxrwxrwx   1 root root           8 Sep 26  2025  chown -> gnuchown
+lrwxrwxrwx   1 root root          33 Sep 26  2025  chroot -> ../lib/cargo/bin/coreutils/chroot
+-rwxr-xr-x   1 root root       31256 Mar  6  2026  chrt
+-rwsr-xr-x   1 root root       53104 Sep  6  2025  chsh
+-rwxr-xr-x   1 root root       14792 Feb 19  2025  chvt
+lrwxrwxrwx   1 root root           3 Aug 28  2025  circo -> dot
+-rwxr-xr-x   1 root root      150684 Jun  4  2025  ckbcomp
+-rwxr-xr-x   1 root root         227 May 22  2026  ckeygen3
+lrwxrwxrwx   1 root root          32 Sep 26  2025  cksum -> ../lib/cargo/bin/coreutils/cksum
+-rwxr-xr-x   1 root root       14728 Jul  1 00:25  clear
+-rwxr-xr-x   1 root root       14712 Sep  8  2025  clear_console
+-rwxr-xr-x   1 root root         134 Dec 11  2025  cloud-id
+-rwxr-xr-x   1 root root         124 Dec 11  2025  cloud-init
+-rwxr-xr-x   1 root root        2108 Sep 26  2025  cloud-init-per
+-rwxr-xr-x   1 root root     3121320 Aug 28  2025  cluster
+-rwxr-xr-x   1 root root       47584 Apr 20  2025  cmp
+-rwxr-xr-x   1 root root       14712 Feb 19  2025  codepage
+-rwxr-xr-x   1 root root      122016 Aug 28  2025  codiff
+-rwxr-xr-x   1 root root       23072 Mar  6  2026  col
+-rwxr-xr-x   1 root root         963 Mar  3  2025  col1
+lrwxrwxrwx   1 root root           4 Mar  3  2025  col2 -> col1
+lrwxrwxrwx   1 root root           4 Mar  3  2025  col3 -> col1
+lrwxrwxrwx   1 root root           4 Mar  3  2025  col4 -> col1
+lrwxrwxrwx   1 root root           4 Mar  3  2025  col5 -> col1
+lrwxrwxrwx   1 root root           4 Mar  3  2025  col6 -> col1
+lrwxrwxrwx   1 root root           4 Mar  3  2025  col7 -> col1
+lrwxrwxrwx   1 root root           4 Mar  3  2025  col8 -> col1
+lrwxrwxrwx   1 root root           4 Mar  3  2025  col9 -> col1
+-rwxr-xr-x   1 root root       18976 Mar  6  2026  colcrt
+-rwxr-xr-x   1 root root       14880 Mar  6  2026  colrm
+-rwxr-xr-x   1 root root       39456 Mar  6  2026  column
+lrwxrwxrwx   1 root root          31 Sep 26  2025  comm -> ../lib/cargo/bin/coreutils/comm
+lrwxrwxrwx   1 root root          11 Jul  2 21:00  compose -> run-mailcap
+-rwxr-xr-x   1 root root         225 May 22  2026  conch3
+-rwxr-xr-x   1 root root       15375 Jun 12  2026  corelist
+-rwxr-xr-x 115 root root    10832184 Oct 22  2025  coreutils
+lrwxrwxrwx   1 root root           5 Sep 26  2025  cp -> gnucp
+-rwxr-xr-x   1 root root        8360 Jun 12  2026  cpan
+-rwxr-xr-x   1 root root        8381 Jun 12  2026  cpan5.40-x86_64-linux-gnu
+-rwxr-xr-x   1 root root      153624 Sep 17  2025  cpio
+lrwxrwxrwx   1 root root           6 Sep 14  2025  cpp -> cpp-15
+lrwxrwxrwx   1 root root          23 Sep 10  2025  cpp-13 -> x86_64-linux-gnu-cpp-13
+lrwxrwxrwx   1 root root          23 Sep 17  2025  cpp-15 -> x86_64-linux-gnu-cpp-15
+-rwxr-sr-x   1 root crontab    43912 Sep  3  2025  crontab
+lrwxrwxrwx   1 root root          33 Sep 26  2025  csplit -> ../lib/cargo/bin/coreutils/csplit
+-rwxr-xr-x   1 root root         960 Mar  3  2025  ctail
+-rwxr-xr-x   1 root root      146568 Aug 28  2025  ctracer
+lrwxrwxrwx   1 root root           6 Nov  5  2025  ctstat -> lnstat
+-rwxr-xr-x   1 root root      317960 Jul  6 19:59  curl
+lrwxrwxrwx   1 root root          30 Sep 26  2025  cut -> ../lib/cargo/bin/coreutils/cut
+-rwxr-xr-x   1 root root      341328 Mar  2  2026  cvtsudoers.ws
+-rwxr-xr-x   1 root root      138120 Sep  3  2025  dash
+lrwxrwxrwx   1 root root          31 Sep 26  2025  date -> ../lib/cargo/bin/coreutils/date
+-rwxr-xr-x   1 root root       14712 Sep  3  2025  dbus-cleanup-sockets
+-rwxr-xr-x   1 root root      236256 Sep  3  2025  dbus-daemon
+-rwxr-xr-x   1 root root       30944 Sep  3  2025  dbus-launch
+-rwxr-xr-x   1 root root       27000 Sep  3  2025  dbus-monitor
+-rwxr-xr-x   1 root root       14712 Sep  3  2025  dbus-run-session
+-rwxr-xr-x   1 root root       35192 Sep  3  2025  dbus-send
+-rwxr-xr-x   1 root root       14712 Sep  3  2025  dbus-update-activation-environment
+-rwxr-xr-x   1 root root       14712 Sep  3  2025  dbus-uuidgen
+lrwxrwxrwx   1 root root          29 Sep 26  2025  dd -> ../lib/cargo/bin/coreutils/dd
+-rwxr-xr-x   1 root root       14792 Feb 19  2025  deallocvt
+-rwxr-xr-x   1 root root       24358 Dec 29  2024  deb-systemd-helper
+-rwxr-xr-x   1 root root        7135 Dec 29  2024  deb-systemd-invoke
+-rwxr-xr-x   1 root root        2870 Mar 10  2025  debconf
+-rwxr-xr-x   1 root root       11846 Mar 10  2025  debconf-apt-progress
+-rwxr-xr-x   1 root root         623 Mar 10  2025  debconf-communicate
+-rwxr-xr-x   1 root root        1718 Mar 10  2025  debconf-copydb
+-rwxr-xr-x   1 root root         668 Mar 10  2025  debconf-escape
+-rwxr-xr-x   1 root root        3216 Mar 10  2025  debconf-set-selections
+-rwxr-xr-x   1 root root        1825 Mar 10  2025  debconf-show
+-rwxr-xr-x   1 root root       31776 Jul  7  2025  debian-distro-info
+-rwxr-xr-x   1 root root       31560 Mar 31  2024  delaunay
+-rwxr-xr-x   1 root root       62952 May 21  2026  delv
+lrwxrwxrwx   1 root root           5 Sep 26  2025  df -> gnudf
+-rwxr-xr-x   1 root root        1836 Mar 23  2025  dh_autotools-dev_restoreconfig
+-rwxr-xr-x   1 root root        1850 Mar 23  2025  dh_autotools-dev_updateconfig
+-rwxr-xr-x   1 root root        4527 Jan 12  2025  dh_bash-completion
+-rwxr-xr-x   1 root root        9444 Dec 12  2023  dh_installxmlcatalogs
+-rwxr-xr-x   1 root root       63808 Jan 23  2025  dialog
+-rwxr-xr-x   1 root root      146048 Apr 20  2025  diff
+-rwxr-xr-x   1 root root       60000 Apr 20  2025  diff3
+-rwxr-xr-x   1 root root       14792 Aug 28  2025  diffimg
+-rwxr-xr-x   1 root root      150480 May 21  2026  dig
+-rwxr-xr-x   1 root root       19000 Aug 28  2025  dijkstra
+lrwxrwxrwx   1 root root          30 Sep 26  2025  dir -> ../lib/cargo/bin/coreutils/dir
+lrwxrwxrwx   1 root root          36 Sep 26  2025  dircolors -> ../lib/cargo/bin/coreutils/dircolors
+-rwxr-xr-x   1 root root      493480 Jan  6  2026  dirmngr
+-rwxr-xr-x   1 root root       56392 Jan  6  2026  dirmngr-client
+lrwxrwxrwx   1 root root          34 Sep 26  2025  dirname -> ../lib/cargo/bin/coreutils/dirname
+lrwxrwxrwx   1 root root          18 Jul  7  2025  distro-info -> ubuntu-distro-info
+-rwxr-xr-x   1 root root       74600 Mar  6  2026  dmesg
+lrwxrwxrwx   1 root root          45 Sep  2  2025  dmtracedump -> ../lib/android-sdk/platform-tools/dmtracedump
+lrwxrwxrwx   1 root root           8 Oct 11  2024  dnsdomainname -> hostname
+-rwxr-xr-x   1 root root        9268 Oct  3  2025  do-release-upgrade
+lrwxrwxrwx   1 root root           8 Oct 11  2024  domainname -> hostname
+lrwxrwxrwx   1 root root          29 Aug 28  2025  dot -> ../sbin/libgvc6-config-update
+lrwxrwxrwx   1 root root           6 Aug 28  2025  dot2gxl -> gxl2gv
+-rwxr-xr-x   1 root root       19016 Aug 28  2025  dot_builtins
+-rwxr-xr-x   1 root root        2085 Aug 28  2025  dotty
+-rwxr-xr-x   1 root root      322728 May  6  2026  dpkg
+-rwxr-xr-x   1 root root       15199 May  6  2026  dpkg-architecture
+-rwxr-xr-x   1 root root        1831 May  6  2026  dpkg-buildapi
+-rwxr-xr-x   1 root root        8334 May  6  2026  dpkg-buildflags
+-rwxr-xr-x   1 root root       32614 May  6  2026  dpkg-buildpackage
+-rwxr-xr-x   1 root root        2168 May  6  2026  dpkg-buildtree
+-rwxr-xr-x   1 root root        7628 May  6  2026  dpkg-checkbuilddeps
+-rwxr-xr-x   1 root root      150176 May  6  2026  dpkg-deb
+-rwxr-xr-x   1 root root        2783 May  6  2026  dpkg-distaddfile
+-rwxr-xr-x   1 root root      125768 May  6  2026  dpkg-divert
+-rwxr-xr-x   1 root root       19308 May  6  2026  dpkg-genbuildinfo
+-rwxr-xr-x   1 root root       18105 May  6  2026  dpkg-genchanges
+-rwxr-xr-x   1 root root       15358 May  6  2026  dpkg-gencontrol
+-rwxr-xr-x   1 root root       10919 May  6  2026  dpkg-gensymbols
+-rwxr-xr-x   1 root root       21124 May  6  2026  dpkg-maintscript-helper
+-rwxr-xr-x   1 root root        8905 May  6  2026  dpkg-mergechangelogs
+-rwxr-xr-x   1 root root        6741 May  6  2026  dpkg-name
+-rwxr-xr-x   1 root root        4947 May  6  2026  dpkg-parsechangelog
+-rwxr-xr-x   1 root root      142160 May  6  2026  dpkg-query
+-rwxr-xr-x   1 root root       35280 May  6  2026  dpkg-realpath
+-rwxr-xr-x   1 root root        8656 May  6  2026  dpkg-scanpackages
+-rwxr-xr-x   1 root root        9365 May  6  2026  dpkg-scansources
+-rwxr-xr-x   1 root root       33371 May  6  2026  dpkg-shlibdeps
+-rwxr-xr-x   1 root root       23740 May  6  2026  dpkg-source
+-rwxr-xr-x   1 root root      100976 May  6  2026  dpkg-split
+-rwxr-xr-x   1 root root       55936 May  6  2026  dpkg-statoverride
+-rwxr-xr-x   1 root root       47728 May  6  2026  dpkg-trigger
+-rwxr-xr-x   1 root root        3256 May  6  2026  dpkg-vendor
+-rwxr-xr-x   1 root root      105504 Aug 28  2025  dtagnames
+lrwxrwxrwx   1 root root          29 Sep 26  2025  du -> ../lib/cargo/bin/coreutils/du
+-rwxr-xr-x   1 root root       80560 Jul 30  2025  dump.erofs
+-rwxr-xr-x   1 root root      166840 Feb 19  2025  dumpkeys
+lrwxrwxrwx   1 root root           7 Sep 16  2024  e2cp -> e2tools
+lrwxrwxrwx   1 root root           7 Sep 16  2024  e2ln -> e2tools
+lrwxrwxrwx   1 root root           7 Sep 16  2024  e2ls -> e2tools
+lrwxrwxrwx   1 root root           7 Sep 16  2024  e2mkdir -> e2tools
+lrwxrwxrwx   1 root root           7 Sep 16  2024  e2mv -> e2tools
+lrwxrwxrwx   1 root root           7 Sep 16  2024  e2rm -> e2tools
+lrwxrwxrwx   1 root root           7 Sep 16  2024  e2tail -> e2tools
+-rwxr-xr-x   1 root root       63848 Sep 16  2024  e2tools
+-rwxr-xr-x   1 root root        2806 Apr 17  2021  eatmydata
+-rwxr-xr-x   1 root root        8583 Jun  3  2022  ec2metadata
+lrwxrwxrwx   1 root root          31 Sep 26  2025  echo -> ../lib/cargo/bin/coreutils/echo
+-rwxr-xr-x   1 root root       59768 Aug 22  2025  ed
+-rwxr-xr-x   1 root root     2579016 Aug 28  2025  edgepaint
+lrwxrwxrwx   1 root root          11 Jul  2 21:00  edit -> run-mailcap
+lrwxrwxrwx   1 root root          24 Mar 31  2024  editor -> /etc/alternatives/editor
+-rwxr-xr-x   1 root root       74512 Aug 29  2024  editres
+-rwxr-xr-x   1 root root          41 Apr  8  2024  egrep
+-rwxr-xr-x   1 root root       43384 Mar  6  2026  eject
+lrwxrwxrwx   1 root root          24 Dec  3  2025  elfedit -> x86_64-linux-gnu-elfedit
+-rwxr-xr-x   1 root root       41953 Jun 12  2026  enc2xs
+-rwxr-xr-x   1 root root        3065 Jun 12  2026  encguess
+lrwxrwxrwx   1 root root          30 Sep 26  2025  env -> ../lib/cargo/bin/coreutils/env
+-rwxr-xr-x   1 root root       39456 Sep  5  2025  envsubst
+-rwxr-xr-x   1 root root      197136 Jun  3  2025  eqn
+lrwxrwxrwx   1 root root          42 Apr  4  2025  etc1tool -> ../lib/android-sdk/platform-tools/etc1tool
+lrwxrwxrwx   1 root root          20 Mar 31  2024  ex -> /etc/alternatives/ex
+lrwxrwxrwx   1 root root          33 Sep 26  2025  expand -> ../lib/cargo/bin/coreutils/expand
+-rwxr-sr-x   1 root shadow     23240 Sep  6  2025  expiry
+lrwxrwxrwx   1 root root          31 Sep 26  2025  expr -> ../lib/cargo/bin/coreutils/expr
+lrwxrwxrwx   1 root root          33 Sep 26  2025  factor -> ../lib/cargo/bin/coreutils/factor
+-rwxr-xr-x   1 root root       31200 May 13  2025  faked-sysv
+-rwxr-xr-x   1 root root       35288 May 13  2025  faked-tcp
+lrwxrwxrwx   1 root root          26 Jan 21  2024  fakeroot -> /etc/alternatives/fakeroot
+-rwxr-xr-x   1 root root        3999 May 13  2025  fakeroot-sysv
+-rwxr-xr-x   1 root root        3994 May 13  2025  fakeroot-tcp
+-rwxr-xr-x   1 root root       27160 Mar  6  2026  fallocate
+lrwxrwxrwx   1 root root          32 Sep 26  2025  false -> ../lib/cargo/bin/coreutils/false
+lrwxrwxrwx   1 root root          42 Apr  4  2025  fastboot -> ../lib/android-sdk/platform-tools/fastboot
+-rwxr-xr-x   1 root root       22992 Jul  4  2025  fc-cache
+-rwxr-xr-x   1 root root       18896 Jul  4  2025  fc-cat
+-rwxr-xr-x   1 root root       14800 Jul  4  2025  fc-conflist
+-rwxr-xr-x   1 root root       14800 Jul  4  2025  fc-list
+-rwxr-xr-x   1 root root       14800 Jul  4  2025  fc-match
+-rwxr-xr-x   1 root root       14800 Jul  4  2025  fc-pattern
+-rwxr-xr-x   1 root root       14800 Jul  4  2025  fc-query
+-rwxr-xr-x   1 root root       14800 Jul  4  2025  fc-scan
+-rwxr-xr-x   1 root root       14800 Jul  4  2025  fc-validate
+lrwxrwxrwx   1 root root           3 Aug 28  2025  fdp -> dot
+-rwxr-xr-x   1 root root       14792 Feb 19  2025  fgconsole
+-rwxr-xr-x   1 root root          41 Apr  8  2024  fgrep
+-rwxr-xr-x   1 root root       31520 Sep  3  2025  file
+-rwxr-xr-x   1 root root      233088 Sep  3  2025  find
+-rwxr-xr-x   1 root root       86056 Mar  6  2026  findmnt
+-rwxr-xr-x   1 root root      423096 Apr  8  2024  flex
+lrwxrwxrwx   1 root root           4 Apr  8  2024  flex++ -> flex
+-rwxr-xr-x   1 root root       27272 Mar  6  2026  flock
+lrwxrwxrwx   1 root root          30 Sep 26  2025  fmt -> ../lib/cargo/bin/coreutils/fmt
+lrwxrwxrwx   1 root root          31 Sep 26  2025  fold -> ../lib/cargo/bin/coreutils/fold
+-rwxr-xr-x   1 root root       27160 Aug 29  2025  free
+-rwxr-xr-x   1 root root       89040 Jul 30  2025  fsck.erofs
+-rwxr-xr-x   1 root root        1425 Feb  5  2024  fullcircle
+-rwxr-xr-x   1 root root       27088 Sep 19  2025  funzip
+-rwxr-xr-x   1 root root       44544 Jun 13  2025  fuser
+lrwxrwxrwx   1 root root          11 Aug 20  2025  fusermount -> fusermount3
+-rwsr-xr-x   1 root root       39448 Aug 20  2025  fusermount3
+lrwxrwxrwx   1 root root           6 Sep 14  2025  g++ -> g++-15
+lrwxrwxrwx   1 root root          23 Sep 17  2025  g++-15 -> x86_64-linux-gnu-g++-15
+-rwxr-xr-x   1 root root       23000 Jan 28  2026  gapplication
+-rwxr-xr-x   1 root root      930456 Aug 28  2025  gawk
+-rwxr-xr-x   1 root root        6938 Aug 28  2025  gawkbug
+-rwxr-xr-x   1 root root       19016 Aug 28  2025  gc
+lrwxrwxrwx   1 root root           6 Sep 14  2025  gcc -> gcc-15
+lrwxrwxrwx   1 root root          23 Sep 10  2025  gcc-13 -> x86_64-linux-gnu-gcc-13
+lrwxrwxrwx   1 root root          23 Sep 17  2025  gcc-15 -> x86_64-linux-gnu-gcc-15
+lrwxrwxrwx   1 root root           9 Sep 14  2025  gcc-ar -> gcc-ar-15
+lrwxrwxrwx   1 root root          26 Sep 10  2025  gcc-ar-13 -> x86_64-linux-gnu-gcc-ar-13
+lrwxrwxrwx   1 root root          26 Sep 17  2025  gcc-ar-15 -> x86_64-linux-gnu-gcc-ar-15
+lrwxrwxrwx   1 root root           9 Sep 14  2025  gcc-nm -> gcc-nm-15
+lrwxrwxrwx   1 root root          26 Sep 10  2025  gcc-nm-13 -> x86_64-linux-gnu-gcc-nm-13
+lrwxrwxrwx   1 root root          26 Sep 17  2025  gcc-nm-15 -> x86_64-linux-gnu-gcc-nm-15
+lrwxrwxrwx   1 root root          13 Sep 14  2025  gcc-ranlib -> gcc-ranlib-15
+lrwxrwxrwx   1 root root          30 Sep 10  2025  gcc-ranlib-13 -> x86_64-linux-gnu-gcc-ranlib-13
+lrwxrwxrwx   1 root root          30 Sep 17  2025  gcc-ranlib-15 -> x86_64-linux-gnu-gcc-ranlib-15
+lrwxrwxrwx   1 root root           7 Sep 14  2025  gcov -> gcov-15
+lrwxrwxrwx   1 root root          24 Sep 10  2025  gcov-13 -> x86_64-linux-gnu-gcov-13
+lrwxrwxrwx   1 root root          24 Sep 17  2025  gcov-15 -> x86_64-linux-gnu-gcov-15
+lrwxrwxrwx   1 root root          12 Sep 14  2025  gcov-dump -> gcov-dump-15
+lrwxrwxrwx   1 root root          29 Sep 10  2025  gcov-dump-13 -> x86_64-linux-gnu-gcov-dump-13
+lrwxrwxrwx   1 root root          29 Sep 17  2025  gcov-dump-15 -> x86_64-linux-gnu-gcov-dump-15
+lrwxrwxrwx   1 root root          12 Sep 14  2025  gcov-tool -> gcov-tool-15
+lrwxrwxrwx   1 root root          29 Sep 10  2025  gcov-tool-13 -> x86_64-linux-gnu-gcov-tool-13
+lrwxrwxrwx   1 root root          29 Sep 17  2025  gcov-tool-15 -> x86_64-linux-gnu-gcov-tool-15
+-rwxr-xr-x   1 root root       55768 Jan 28  2026  gdbus
+-rwxr-xr-x   1 root root       14744 Apr  2  2026  gdk-pixbuf-csource
+-rwxr-xr-x   1 root root       14728 Apr  2  2026  gdk-pixbuf-pixdata
+-rwxr-xr-x   1 root root       18912 Apr  2  2026  gdk-pixbuf-thumbnailer
+-rwxr-xr-x   1 root root       31320 Jan 30  2026  gencat
+lrwxrwxrwx   1 root root           3 Jun  3  2025  geqn -> eqn
+-rwxr-xr-x   1 root root       27144 Jan 30  2026  getconf
+-rwxr-xr-x   1 root root       39800 Jan 30  2026  getent
+-rwxr-xr-x   1 root root       14792 Feb 19  2025  getkeycodes
+-rwxr-xr-x   1 root root       27160 Mar  6  2026  getopt
+-rwxr-xr-x   1 root root       39456 Sep  5  2025  gettext
+-rwxr-xr-x   1 root root        5167 Sep  5  2025  gettext.sh
+lrwxrwxrwx   1 root root          12 Sep 18  2025  ginstall-info -> install-info
+-rwxr-xr-x   1 root root      104936 Jan 28  2026  gio
+lrwxrwxrwx   1 root root          49 Jan 28  2026  gio-querymodules -> ../lib/x86_64-linux-gnu/glib-2.0/gio-querymodules
+-rwxr-xr-x   1 root root     4695000 Aug 28  2025  git
+lrwxrwxrwx   1 root root           3 Aug 28  2025  git-receive-pack -> git
+-rwxr-xr-x   1 root root      876584 Aug 28  2025  git-shell
+lrwxrwxrwx   1 root root           3 Aug 28  2025  git-upload-archive -> git
+lrwxrwxrwx   1 root root           3 Aug 28  2025  git-upload-pack -> git
+lrwxrwxrwx   1 root root          53 Jan 28  2026  glib-compile-schemas -> ../lib/x86_64-linux-gnu/glib-2.0/glib-compile
+-schemas
+lrwxrwxrwx   1 root root           4 Apr  6  2025  gmake -> make
+-rwxr-xr-x   1 root root       47840 Aug 28  2025  gml2gv
+-rwxr-xr-x   1 root root       47704 Sep 25  2025  'gnu['
+-rwxr-xr-x   1 root root       35496 Sep 25  2025  gnuarch
+-rwxr-xr-x   1 root root       55976 Sep 25  2025  gnub2sum
+-rwxr-xr-x   1 root root       39592 Sep 25  2025  gnubase32
+-rwxr-xr-x   1 root root       39592 Sep 25  2025  gnubase64
+-rwxr-xr-x   1 root root       35496 Sep 25  2025  gnubasename
+-rwxr-xr-x   1 root root       47784 Sep 25  2025  gnubasenc
+-rwxr-xr-x   1 root root       39544 Sep 25  2025  gnucat
+-rwxr-xr-x   1 root root       64168 Sep 25  2025  gnuchcon
+-rwxr-xr-x   1 root root       64136 Sep 25  2025  gnuchgrp
+-rwxr-xr-x   1 root root       60072 Sep 25  2025  gnuchmod
+-rwxr-xr-x   1 root root       68232 Sep 25  2025  gnuchown
+-rwxr-xr-x   1 root root      105144 Sep 25  2025  gnucksum
+-rwxr-xr-x   1 root root       39600 Sep 25  2025  gnucomm
+-rwxr-xr-x   1 root root      133816 Sep 25  2025  gnucp
+-rwxr-xr-x   1 root root       51880 Sep 25  2025  gnucsplit
+-rwxr-xr-x   1 root root       43688 Sep 25  2025  gnucut
+-rwxr-xr-x   1 root root      101032 Sep 25  2025  gnudate
+-rwxr-xr-x   1 root root       64200 Sep 25  2025  gnudd
+-rwxr-xr-x   1 root root       72848 Sep 25  2025  gnudf
+-rwxr-xr-x   1 root root      146544 Sep 25  2025  gnudir
+-rwxr-xr-x   1 root root       47792 Sep 25  2025  gnudircolors
+-rwxr-xr-x   1 root root       35360 Sep 25  2025  gnudirname
+-rwxr-xr-x   1 root root      101032 Sep 25  2025  gnudu
+-rwxr-xr-x   1 root root       31264 Sep 25  2025  gnuecho
+-rwxr-xr-x   1 root root       48200 Sep 25  2025  gnuenv
+-rwxr-xr-x   1 root root       39616 Sep 25  2025  gnuexpand
+-rwxr-xr-x   1 root root       43592 Sep 25  2025  gnuexpr
+-rwxr-xr-x   1 root root       64168 Sep 25  2025  gnufactor
+-rwxr-xr-x   1 root root       27168 Sep 25  2025  gnufalse
+-rwxr-xr-x   1 root root       39560 Sep 25  2025  gnufmt
+-rwxr-xr-x   1 root root       35496 Sep 25  2025  gnufold
+-rwxr-xr-x   1 root root       35496 Sep 25  2025  gnugroups
+-rwxr-xr-x   1 root root       43688 Sep 25  2025  gnuhead
+-rwxr-xr-x   1 root root       35496 Sep 25  2025  gnuhostid
+-rwxr-xr-x   1 root root       43688 Sep 25  2025  gnuid
+-rwxr-xr-x   1 root root      142008 Sep 25  2025  gnuinstall
+-rwxr-xr-x   1 root root       51928 Sep 25  2025  gnujoin
+-rwxr-xr-x   1 root root       35496 Sep 25  2025  gnulink
+-rwxr-xr-x   1 root root       60072 Sep 25  2025  gnuln
+-rwxr-xr-x   1 root root       35496 Sep 25  2025  gnulogname
+-rwxr-xr-x   1 root root      146544 Sep 25  2025  gnuls
+-rwxr-xr-x   1 root root       39496 Sep 25  2025  gnumd5sum
+-rwxr-xr-x   1 root root       51880 Sep 25  2025  gnumkdir
+-rwxr-xr-x   1 root root       43688 Sep 25  2025  gnumkfifo
+-rwxr-xr-x   1 root root       43656 Sep 25  2025  gnumknod
+-rwxr-xr-x   1 root root       35464 Sep 25  2025  gnumktemp
+-rwxr-xr-x   1 root root      129720 Sep 25  2025  gnumv
+-rwxr-xr-x   1 root root       35496 Sep 25  2025  gnunice
+-rwxr-xr-x   1 root root       43784 Sep 25  2025  gnunl
+-rwxr-xr-x   1 root root       35400 Sep 25  2025  gnunohup
+-rwxr-xr-x   1 root root       35496 Sep 25  2025  gnunproc
+-rwxr-xr-x   1 root root       60104 Sep 25  2025  gnunumfmt
+-rwxr-xr-x   1 root root       60072 Sep 25  2025  gnuod
+-rwxr-xr-x   1 root root       39496 Sep 25  2025  gnupaste
+-rwxr-xr-x   1 root root       35496 Sep 25  2025  gnupathchk
+-rwxr-xr-x   1 root root       43592 Sep 25  2025  gnupinky
+-rwxr-xr-x   1 root root       72432 Sep 25  2025  gnupr
+-rwxr-xr-x   1 root root       35360 Sep 25  2025  gnuprintenv
+-rwxr-xr-x   1 root root       43688 Sep 25  2025  gnuprintf
+-rwxr-xr-x   1 root root       56008 Sep 25  2025  gnuptx
+-rwxr-xr-x   1 root root       35464 Sep 25  2025  gnupwd
+-rwxr-xr-x   1 root root       39496 Sep 25  2025  gnureadlink
+-rwxr-xr-x   1 root root       43592 Sep 25  2025  gnurealpath
+-rwxr-xr-x   1 root root       60072 Sep 25  2025  gnurm
+-rwxr-xr-x   1 root root       35400 Sep 25  2025  gnurmdir
+-rwxr-xr-x   1 root root       35464 Sep 25  2025  gnuruncon
+-rwxr-xr-x   1 root root       39592 Sep 25  2025  gnuseq
+-rwxr-xr-x   1 root root       39496 Sep 25  2025  gnusha1sum
+-rwxr-xr-x   1 root root       39496 Sep 25  2025  gnusha224sum
+-rwxr-xr-x   1 root root       39496 Sep 25  2025  gnusha256sum
+-rwxr-xr-x   1 root root       39496 Sep 25  2025  gnusha384sum
+-rwxr-xr-x   1 root root       39496 Sep 25  2025  gnusha512sum
+-rwxr-xr-x   1 root root       55976 Sep 25  2025  gnushred
+-rwxr-xr-x   1 root root       47784 Sep 25  2025  gnushuf
+-rwxr-xr-x   1 root root       35496 Sep 25  2025  gnusleep
+-rwxr-xr-x   1 root root      105432 Sep 25  2025  gnusort
+-rwxr-xr-x   1 root root       56416 Sep 25  2025  gnusplit
+-rwxr-xr-x   1 root root       76464 Sep 25  2025  gnustat
+-rwxr-xr-x   1 root root       39560 Sep 25  2025  gnustdbuf
+-rwxr-xr-x   1 root root       64184 Sep 25  2025  gnustty
+-rwxr-xr-x   1 root root       39496 Sep 25  2025  gnusum
+-rwxr-xr-x   1 root root       35400 Sep 25  2025  gnusync
+-rwxr-xr-x   1 root root       39496 Sep 25  2025  gnutac
+-rwxr-xr-x   1 root root       68288 Sep 25  2025  gnutail
+-rwxr-xr-x   1 root root       39592 Sep 25  2025  gnutee
+-rwxr-xr-x   1 root root       39512 Sep 25  2025  gnutest
+-rwxr-xr-x   1 root root       40040 Sep 25  2025  gnutimeout
+-rwxr-xr-x   1 root root       80552 Sep 25  2025  gnutouch
+-rwxr-xr-x   1 root root       47752 Sep 25  2025  gnutr
+-rwxr-xr-x   1 root root       27168 Sep 25  2025  gnutrue
+-rwxr-xr-x   1 root root       39592 Sep 25  2025  gnutruncate
+-rwxr-xr-x   1 root root       47784 Sep 25  2025  gnutsort
+-rwxr-xr-x   1 root root       35496 Sep 25  2025  gnutty
+-rwxr-xr-x   1 root root       35496 Sep 25  2025  gnuuname
+-rwxr-xr-x   1 root root       39616 Sep 25  2025  gnuunexpand
+-rwxr-xr-x   1 root root       47800 Sep 25  2025  gnuuniq
+-rwxr-xr-x   1 root root       35496 Sep 25  2025  gnuunlink
+-rwxr-xr-x   1 root root       43688 Sep 25  2025  gnuusers
+-rwxr-xr-x   1 root root      146544 Sep 25  2025  gnuvdir
+-rwxr-xr-x   1 root root       55992 Sep 25  2025  gnuwc
+-rwxr-xr-x   1 root root       47800 Sep 25  2025  gnuwho
+-rwxr-xr-x   1 root root       35496 Sep 25  2025  gnuwhoami
+-rwxr-xr-x   1 root root       35360 Sep 25  2025  gnuyes
+lrwxrwxrwx   1 root root          15 Dec  3  2025  gp-archive -> gprofng-archive
+lrwxrwxrwx   1 root root          19 Dec  3  2025  gp-collect-app -> gprofng-collect-app
+lrwxrwxrwx   1 root root          20 Dec  3  2025  gp-display-html -> gprofng-display-html
+lrwxrwxrwx   1 root root          19 Dec  3  2025  gp-display-src -> gprofng-display-src
+lrwxrwxrwx   1 root root          20 Dec  3  2025  gp-display-text -> gprofng-display-text
+-rwsr-xr-x   1 root root       80496 Sep  6  2025  gpasswd
+-rwxr-xr-x   1 root root     1186528 Jan  6  2026  gpg
+-rwxr-xr-x   1 root root      390824 Jan  6  2026  gpg-agent
+-rwxr-xr-x   1 root root       89552 Jan  6  2026  gpg-connect-agent
+-rwxr-xr-x   1 root root       60456 Jan  6  2026  gpg-mail-tube
+-rwxr-xr-x   1 root root      146984 Jan  6  2026  gpg-wks-client
+-rwxr-xr-x   1 root root      118568 Jan  6  2026  gpgconf
+-rwxr-xr-x   1 root root       35280 Jan  6  2026  gpgparsemail
+-rwxr-xr-x   1 root root      534056 Jan  6  2026  gpgsm
+-rwxr-xr-x   1 root root       31504 Jan  6  2026  gpgsplit
+-rwxr-xr-x   1 root root       77800 Jan  6  2026  gpgtar
+-rwxr-xr-x   1 root root      302368 Jan  6  2026  gpgv
+lrwxrwxrwx   1 root root           3 Jun  3  2025  gpic -> pic
+lrwxrwxrwx   1 root root          22 Dec  3  2025  gprof -> x86_64-linux-gnu-gprof
+-rwxr-xr-x   1 root root       22944 Dec  3  2025  gprofng
+-rwxr-xr-x   1 root root       35416 Dec  3  2025  gprofng-archive
+-rwxr-xr-x   1 root root       55728 Dec  3  2025  gprofng-collect-app
+-rwxr-xr-x   1 root root      645479 Dec  3  2025  gprofng-display-html
+-rwxr-xr-x   1 root root       31136 Dec  3  2025  gprofng-display-src
+-rwxr-xr-x   1 root root      170416 Dec  3  2025  gprofng-display-text
+-rwxr-xr-x   1 root root       31288 Aug 28  2025  graphml2gv
+-rwxr-xr-x   1 root root      186824 Apr  8  2024  grep
+-rwxr-xr-x   1 root root       27016 Jan 28  2026  gresource
+-rwxr-xr-x   1 root root       96848 Jun  3  2025  groff
+-rwxr-xr-x   1 root root       19195 Jun  3  2025  grog
+-rwxr-xr-x   1 root root      170624 Jun  3  2025  grops
+-rwxr-xr-x   1 root root      125520 Jun  3  2025  grotty
+lrwxrwxrwx   1 root root          33 Sep 26  2025  groups -> ../lib/cargo/bin/coreutils/groups
+-rwxr-xr-x   1 root root       29895 Jun  3  2022  growpart
+-rwxr-xr-x   1 root root       31192 Jan 28  2026  gsettings
+lrwxrwxrwx   1 root root           3 Jun  3  2025  gtbl -> tbl
+-rwxr-xr-x   1 root root       35408 Sep  5  2025  gtk-builder-tool
+-rwxr-xr-x   1 root root       19000 Sep  5  2025  gtk-encode-symbolic-svg
+-rwxr-xr-x   1 root root       19048 Sep  5  2025  gtk-launch
+-rwxr-xr-x   1 root root       14792 Sep  5  2025  gtk-query-settings
+lrwxrwxrwx   1 root root          22 Sep 12  2025  gtk-update-icon-cache -> gtk4-update-icon-cache
+-rwxr-xr-x   1 root root       39648 Sep 12  2025  gtk4-update-icon-cache
+-rwxr-xr-x   1 root root        2748 Mar 31  2024  gts-config
+-rwxr-xr-x   1 root root       14648 Mar 31  2024  gts2dxf
+-rwxr-xr-x   1 root root       31912 Mar 31  2024  gts2oogl
+-rwxr-xr-x   1 root root       14792 Mar 31  2024  gts2stl
+-rwxr-xr-x   1 root root       14648 Mar 31  2024  gts2xyz
+-rwxr-xr-x   1 root root       14760 Mar 31  2024  gtscheck
+-rwxr-xr-x   1 root root       27240 Mar 31  2024  gtscompare
+-rwxr-xr-x   1 root root        6110 Mar 31  2024  gtstemplate
+-rwxr-xr-x   1 root root        2335 Sep  5  2025  gunzip
+-rwxr-xr-x   1 root root       27128 Aug 28  2025  gv2gml
+lrwxrwxrwx   1 root root           6 Aug 28  2025  gv2gxl -> gxl2gv
+-rwxr-xr-x   1 root root       49880 Aug 28  2025  gvcolor
+-rwxr-xr-x   1 root root       27088 Aug 28  2025  gvgen
+-rwxr-xr-x   1 root root     3129512 Aug 28  2025  gvmap
+-rwxr-xr-x   1 root root        2181 Aug 28  2025  gvmap.sh
+-rwxr-xr-x   1 root root       31416 Aug 28  2025  gvpack
+-rwxr-xr-x   1 root root       14792 Aug 28  2025  gvpr
+lrwxrwxrwx   1 root root           6 Aug 28  2025  gxl2dot -> gxl2gv
+-rwxr-xr-x   1 root root       43704 Aug 28  2025  gxl2gv
+-rwxr-xr-x   1 root root        6436 Sep  5  2025  gzexe
+-rwxr-xr-x   1 root root      101760 Sep  5  2025  gzip
+-rwxr-xr-x   1 root root       28826 Jun 12  2026  h2ph
+-rwxr-xr-x   1 root root       60934 Jun 12  2026  h2xs
+-rwxr-xr-x   1 root root       47744 Mar  6  2026  hardlink
+lrwxrwxrwx   1 root root          34 Sep 26  2025  hashsum -> ../lib/cargo/bin/coreutils/hashsum
+lrwxrwxrwx   1 root root           7 Mar  6  2026  hd -> hexdump
+lrwxrwxrwx   1 root root          31 Sep 26  2025  head -> ../lib/cargo/bin/coreutils/head
+-rwxr-xr-x   1 root root        2514 Dec 29  2024  helpztags
+-rwxr-xr-x   1 root root       51752 Mar  6  2026  hexdump
+-rwxr-xr-x   1 root root      113632 May 21  2026  host
+lrwxrwxrwx   1 root root          33 Sep 26  2025  hostid -> ../lib/cargo/bin/coreutils/hostid
+-rwxr-xr-x   1 root root       22832 Oct 11  2024  hostname
+-rwxr-xr-x   1 root root       35288 Jun  5  2026  hostnamectl
+-rwxr-xr-x   1 root root       11512 Sep 22  2025  hwe-support-status
+lrwxrwxrwx   1 root root           7 Mar  6  2026  i386 -> setarch
+-rwxr-xr-x   1 root root       72352 Jan 30  2026  iconv
+lrwxrwxrwx   1 root root          29 Sep 26  2025  id -> ../lib/cargo/bin/coreutils/id
+-rwxr-xr-x   1 root root        4188 Jun  3  2025  ifnames
+-rwxr-xr-x   1 root root        8200 Apr  4  2025  img2simg
+-rwxr-xr-x   1 root root      251736 Sep 18  2025  info
+lrwxrwxrwx   1 root root          29 Mar 31  2024  infobrowser -> /etc/alternatives/infobrowser
+-rwxr-xr-x   1 root root       68040 Jul  1 00:25  infocmp
+lrwxrwxrwx   1 root root           3 Jul  1 00:25  infotocap -> tic
+lrwxrwxrwx   1 root root          34 Sep 26  2025  install -> ../lib/cargo/bin/coreutils/install
+-rwxr-xr-x   1 root root       48448 Sep 18  2025  install-info
+-rwxr-xr-x   1 root root        4373 Jun 12  2026  instmodsh
+-rwxr-xr-x   1 root root       18968 Mar  6  2026  ionice
+-rwxr-xr-x   1 root root      795616 Nov  5  2025  ip
+-rwxr-xr-x   1 root root       27232 Mar  6  2026  ipcmk
+-rwxr-xr-x   1 root root       31256 Mar  6  2026  ipcrm
+-rwxr-xr-x   1 root root       39448 Mar  6  2026  ipcs
+-rwxr-xr-x   1 root root       14896 Jul 27  2025  ischroot
+lrwxrwxrwx   1 root root          21 Jan 29  2026  jar -> /etc/alternatives/jar
+lrwxrwxrwx   1 root root          27 Jan 29  2026  jarsigner -> /etc/alternatives/jarsigner
+lrwxrwxrwx   1 root root          22 Jan 29  2026  java -> /etc/alternatives/java
+lrwxrwxrwx   1 root root          23 Jan 29  2026  javac -> /etc/alternatives/javac
+lrwxrwxrwx   1 root root          25 Jan 29  2026  javadoc -> /etc/alternatives/javadoc
+lrwxrwxrwx   1 root root          23 Jan 29  2026  javap -> /etc/alternatives/javap
+lrwxrwxrwx   1 root root          22 Jan 29  2026  jcmd -> /etc/alternatives/jcmd
+lrwxrwxrwx   1 root root          26 Jan 29  2026  jconsole -> /etc/alternatives/jconsole
+lrwxrwxrwx   1 root root          21 Jan 29  2026  jdb -> /etc/alternatives/jdb
+lrwxrwxrwx   1 root root          27 Jan 29  2026  jdeprscan -> /etc/alternatives/jdeprscan
+lrwxrwxrwx   1 root root          23 Jan 29  2026  jdeps -> /etc/alternatives/jdeps
+lrwxrwxrwx   1 root root          23 Jan 29  2026  jexec -> /etc/alternatives/jexec
+lrwxrwxrwx   1 root root          21 Jan 29  2026  jfr -> /etc/alternatives/jfr
+lrwxrwxrwx   1 root root          23 Jan 29  2026  jhsdb -> /etc/alternatives/jhsdb
+lrwxrwxrwx   1 root root          24 Jan 29  2026  jimage -> /etc/alternatives/jimage
+lrwxrwxrwx   1 root root          23 Jan 29  2026  jinfo -> /etc/alternatives/jinfo
+lrwxrwxrwx   1 root root          23 Jan 29  2026  jlink -> /etc/alternatives/jlink
+lrwxrwxrwx   1 root root          22 Jan 29  2026  jmap -> /etc/alternatives/jmap
+lrwxrwxrwx   1 root root          22 Jan 29  2026  jmod -> /etc/alternatives/jmod
+lrwxrwxrwx   1 root root          31 Sep 26  2025  join -> ../lib/cargo/bin/coreutils/join
+-rwxr-xr-x   1 root root       93376 Jun  5  2026  journalctl
+lrwxrwxrwx   1 root root          26 Jan 29  2026  jpackage -> /etc/alternatives/jpackage
+lrwxrwxrwx   1 root root          21 Jan 29  2026  jps -> /etc/alternatives/jps
+lrwxrwxrwx   1 root root          28 Jan 29  2026  jrunscript -> /etc/alternatives/jrunscript
+lrwxrwxrwx   1 root root          24 Jan 29  2026  jshell -> /etc/alternatives/jshell
+-rwxr-xr-x   1 root root        1004 Dec 19  2024  json-patch-jsondiff
+-rwxr-xr-x   1 root root        5021 Jun 12  2026  json_pp
+lrwxrwxrwx   1 root root          26 Aug 21  2023  jsondiff -> /etc/alternatives/jsondiff
+-rwxr-xr-x   1 root root        3859 Dec 19  2024  jsonpatch
+-rwxr-xr-x   1 root root        1838 Dec 19  2024  jsonpointer
+-rwxr-xr-x   1 root root         213 Feb  3  2025  jsonschema
+lrwxrwxrwx   1 root root          24 Jan 29  2026  jstack -> /etc/alternatives/jstack
+lrwxrwxrwx   1 root root          23 Jan 29  2026  jstat -> /etc/alternatives/jstat
+lrwxrwxrwx   1 root root          24 Jan 29  2026  jstatd -> /etc/alternatives/jstatd
+-rwxr-xr-x   1 root root       15096 Feb 19  2025  kbd_mode
+-rwxr-xr-x   1 root root       18888 Feb 19  2025  kbdinfo
+-rwxr-xr-x   1 root root       64488 Jan  6  2026  kbxutil
+lrwxrwxrwx   1 root root           7 Jul 29  2022  keep-one-running -> run-one
+-rwxr-xr-x   1 root root       56024 Jun  5  2026  kernel-install
+lrwxrwxrwx   1 root root          25 Jan 29  2026  keytool -> /etc/alternatives/keytool
+-rwxr-xr-x   1 root root       23064 Aug 29  2025  kill
+-rwxr-xr-x   1 root root       32176 Jun 13  2025  killall
+-rwxr-xr-x   1 root root      174472 Apr 30  2026  kmod
+-rwxr-xr-x   1 root root         215 Aug 11  2025  landscape-broker
+-rwxr-xr-x   1 root root         530 Aug 11  2025  landscape-client
+-rwxr-xr-x   1 root root         331 Aug 11  2025  landscape-config
+-rwxr-xr-x   1 root root         216 Aug 11  2025  landscape-manager
+-rwxr-xr-x   1 root root         216 Aug 11  2025  landscape-monitor
+-rwxr-xr-x   1 root root         254 Aug 11  2025  landscape-package-changer
+-rwxr-xr-x   1 root root         255 Aug 11  2025  landscape-package-reporter
+-rwxr-xr-x   1 root root         262 Aug 11  2025  landscape-release-upgrader
+-rwxr-xr-x   1 root root         647 Aug 11  2025  landscape-sysinfo
+lrwxrwxrwx   1 root root          19 Dec  3  2025  ld -> x86_64-linux-gnu-ld
+lrwxrwxrwx   1 root root          23 Dec  3  2025  ld.bfd -> x86_64-linux-gnu-ld.bfd
+lrwxrwxrwx   1 root root          29 Jan 30  2026  ld.so -> ../lib64/ld-linux-x86-64.so.2
+-rwxr-xr-x   1 root root        5382 Jan 30  2026  ldd
+-rwxr-xr-x   1 root root      315992 Aug 28  2025  lefty
+-rwxr-xr-x   1 root root      245304 Apr  6  2025  less
+-rwxr-xr-x   1 root root       14728 Apr  6  2025  lessecho
+lrwxrwxrwx   1 root root           8 Apr  6  2025  lessfile -> lesspipe
+-rwxr-xr-x   1 root root       27096 Apr  6  2025  lesskey
+-rwxr-xr-x   1 root root        9047 Apr  5  2025  lesspipe
+lrwxrwxrwx   1 root root           4 Apr  8  2024  lex -> flex
+-rwxr-xr-x   1 root root      101976 May  2  2025  lexgrog
+-rwxr-xr-x   1 root root       15778 Jun 12  2026  libnetcfg
+-rwxr-xr-x   1 root root      137238 Sep  6  2025  libtoolize
+lrwxrwxrwx   1 root root          31 Sep 26  2025  link -> ../lib/cargo/bin/coreutils/link
+lrwxrwxrwx   1 root root           7 Mar  6  2026  linux32 -> setarch
+lrwxrwxrwx   1 root root           7 Mar  6  2026  linux64 -> setarch
+-rwxr-xr-x   1 root root       15152 Aug 29  2024  listres
+lrwxrwxrwx   1 root root          29 Sep 26  2025  ln -> ../lib/cargo/bin/coreutils/ln
+-rwxr-xr-x   1 root root        1547 Aug 28  2025  lneato
+-rwxr-xr-x   1 root root       23280 Nov  5  2025  lnstat
+-rwxr-xr-x   1 root root      211944 Feb 19  2025  loadkeys
+-rwxr-xr-x   1 root root       35368 Feb 19  2025  loadunimap
+-rwxr-xr-x   1 root root       50976 Jan 30  2026  locale
+-rwxr-xr-x   1 root root       14568 Oct  3  2025  locale-check
+-rwxr-xr-x   1 root root       31176 Jun  5  2026  localectl
+-rwxr-xr-x   1 root root      347416 Jan 30  2026  localedef
+-rwxr-xr-x   1 root root       44152 Mar  6  2026  logger
+-rwxr-xr-x   1 root root       43472 Mar  6  2026  login
+-rwxr-xr-x   1 root root       68192 Jun  5  2026  loginctl
+lrwxrwxrwx   1 root root          34 Sep 26  2025  logname -> ../lib/cargo/bin/coreutils/logname
+-rwxr-xr-x   1 root root       18976 Mar  6  2026  look
+lrwxrwxrwx   1 root root          29 Sep 26  2025  ls -> ../lib/cargo/bin/coreutils/ls
+-rwxr-xr-x   1 root root       14800 Sep  3  2025  lsattr
+-rwxr-xr-x   1 root root        2834 Jun 20  2024  lsb_release
+-rwxr-xr-x   1 root root      174624 Mar  6  2026  lsblk
+-rwxr-xr-x   1 root root      117280 Mar  6  2026  lscpu
+-rwxr-xr-x   1 root root      803320 Feb 13  2025  lshw
+-rwxr-xr-x   1 root root       64024 Mar  6  2026  lsipc
+-rwxr-xr-x   1 root root       43976 Mar  6  2026  lslocks
+-rwxr-xr-x   1 root root       51736 Mar  6  2026  lslogins
+-rwxr-xr-x   1 root root       39448 Mar  6  2026  lsmem
+lrwxrwxrwx   1 root root           4 Apr 30  2026  lsmod -> kmod
+-rwxr-xr-x   1 root root       51744 Mar  6  2026  lsns
+-rwxr-xr-x   1 root root      200584 Sep  6  2025  lsof
+-rwxr-xr-x   1 root root        1081 May 15  2024  lspgpot
+lrwxrwxrwx   1 root root          11 Sep 14  2025  lto-dump -> lto-dump-15
+lrwxrwxrwx   1 root root          28 Sep 10  2025  lto-dump-13 -> x86_64-linux-gnu-lto-dump-13
+lrwxrwxrwx   1 root root          28 Sep 17  2025  lto-dump-15 -> x86_64-linux-gnu-lto-dump-15
+-rwxr-xr-x   1 root root      103304 Sep 14  2024  luit
+-rwxr-xr-x   1 root root      115032 Sep 22  2025  lz4
+lrwxrwxrwx   1 root root           3 Sep 22  2025  lz4c -> lz4
+lrwxrwxrwx   1 root root           3 Sep 22  2025  lz4cat -> lz4
+lrwxrwxrwx   1 root root          23 Mar 31  2025  lzcat -> /etc/alternatives/lzcat
+lrwxrwxrwx   1 root root          23 Mar 31  2025  lzcmp -> /etc/alternatives/lzcmp
+lrwxrwxrwx   1 root root          24 Mar 31  2025  lzdiff -> /etc/alternatives/lzdiff
+lrwxrwxrwx   1 root root          25 Mar 31  2025  lzegrep -> /etc/alternatives/lzegrep
+lrwxrwxrwx   1 root root          25 Mar 31  2025  lzfgrep -> /etc/alternatives/lzfgrep
+lrwxrwxrwx   1 root root          24 Mar 31  2025  lzgrep -> /etc/alternatives/lzgrep
+lrwxrwxrwx   1 root root          24 Mar 31  2025  lzless -> /etc/alternatives/lzless
+lrwxrwxrwx   1 root root          22 Mar 31  2025  lzma -> /etc/alternatives/lzma
+-rwxr-xr-x   1 root root       18896 May 28  2026  lzmainfo
+lrwxrwxrwx   1 root root          24 Mar 31  2025  lzmore -> /etc/alternatives/lzmore
+-rwxr-xr-x   1 root root       76256 Apr  8  2024  lzop
+-rwxr-xr-x   1 root root      256456 Apr 20  2025  m4
+-rwxr-xr-x   1 root root         227 May 22  2026  mailmail3
+-rwxr-xr-x   1 root root      299112 Apr  6  2025  make
+-rwxr-xr-x   1 root root        4905 Nov  6  2024  make-first-existing-target
+-rwxr-xr-x   1 root root      128496 May  2  2025  man
+-rwxr-xr-x   1 root root       36408 May  2  2025  man-recode
+-rwxr-xr-x   1 root root      147200 May  2  2025  mandb
+-rwxr-xr-x   1 root root        1942 Mar  3  2025  manifest
+-rwxr-xr-x   1 root root       31680 May  2  2025  manpath
+-rwxr-xr-x   1 root root       35368 Feb 19  2025  mapscrn
+-rwxr-xr-x   1 root root         221 May 20  2025  markdown-it
+-rwxr-xr-x   1 root root      195416 Feb  4  2025  mawk
+-rwxr-xr-x   1 root root     1243456 Aug 26  2025  mc
+lrwxrwxrwx   1 root root           2 Aug 26  2025  mcdiff -> mc
+lrwxrwxrwx   1 root root           2 Aug 26  2025  mcedit -> mc
+-rwxr-xr-x   1 root root       27232 Mar  6  2026  mcookie
+lrwxrwxrwx   1 root root           2 Aug 26  2025  mcview -> mc
+lrwxrwxrwx   1 root root          33 Sep 26  2025  md5sum -> ../lib/cargo/bin/coreutils/md5sum
+-rwxr-xr-x   1 root root       51688 May 21  2026  mdig
+-rwxr-xr-x   1 root root        5725 Dec  4  2025  mesa-overlay-control.py
+-rwxr-xr-x   1 root root        3071 Aug 13  2025  migrate-pubring-from-classic-gpg
+-rwxr-xr-x   1 root root       80544 Aug 28  2025  mingle
+-rwxr-xr-x   1 root root       16163 Feb 19  2025  mk_modmap
+lrwxrwxrwx   1 root root          32 Sep 26  2025  mkdir -> ../lib/cargo/bin/coreutils/mkdir
+lrwxrwxrwx   1 root root          33 Sep 26  2025  mkfifo -> ../lib/cargo/bin/coreutils/mkfifo
+-rwxr-xr-x   1 root root      213200 Jul 30  2025  mkfs.erofs
+lrwxrwxrwx   1 root root          32 Sep 26  2025  mknod -> ../lib/cargo/bin/coreutils/mknod
+-rwxr-xr-x   1 root root      293832 Apr  8  2024  mksquashfs
+lrwxrwxrwx   1 root root          33 Sep 26  2025  mktemp -> ../lib/cargo/bin/coreutils/mktemp
+-rwxr-xr-x   1 root root       39448 Aug 28  2025  mm2gv
+-rwxr-xr-x   1 root root       51744 Mar  6  2026  more
+-rwsr-xr-x   1 root root       51736 Mar  6  2026  mount
+-rwxr-xr-x   1 root root       18968 Mar  6  2026  mountpoint
+lrwxrwxrwx   1 root root          20 Apr  8  2024  mt -> /etc/alternatives/mt
+-rwxr-xr-x   1 root root       76888 Sep 17  2025  mt-gnu
+lrwxrwxrwx   1 root root           5 Sep 26  2025  mv -> gnumv
+-rwxr-xr-x   1 root root       23064 Mar  6  2026  namei
+-rwxr-xr-x   1 root root      281424 Jun  4  2026  nano
+lrwxrwxrwx   1 root root          22 Apr  8  2024  nawk -> /etc/alternatives/nawk
+lrwxrwxrwx   1 root root          20 Apr  8  2024  nc -> /etc/alternatives/nc
+-rwxr-xr-x   1 root root       43328 Sep  6  2025  nc.openbsd
+-rwxr-xr-x   1 root root        9351 Jul  1 00:25  ncurses6-config
+-rwxr-xr-x   1 root root        9354 Jul  1 00:25  ncursesw6-config
+lrwxrwxrwx   1 root root           3 Aug 28  2025  neato -> dot
+-rwxr-xr-x   1 root root         913 Jun  3  2025  neqn
+lrwxrwxrwx   1 root root          24 Apr  8  2024  netcat -> /etc/alternatives/netcat
+-rwxr-xr-x   1 root root      133720 Jun  5  2026  networkctl
+-rwxr-xr-x   1 root root       20362 Jul 11  2024  networkd-dispatcher
+-rwsr-xr-x   1 root root       18968 Mar  6  2026  newgrp
+-rwxr-xr-x   1 root root       39456 Sep  5  2025  ngettext
+lrwxrwxrwx   1 root root          31 Sep 26  2025  nice -> ../lib/cargo/bin/coreutils/nice
+lrwxrwxrwx   1 root root           8 Oct 11  2024  nisdomainname -> hostname
+lrwxrwxrwx   1 root root          29 Sep 26  2025  nl -> ../lib/cargo/bin/coreutils/nl
+lrwxrwxrwx   1 root root          19 Dec  3  2025  nm -> x86_64-linux-gnu-nm
+lrwxrwxrwx   1 root root          32 Sep 26  2025  nohup -> ../lib/cargo/bin/coreutils/nohup
+-rwxr-xr-x   1 root root       14840 Aug 28  2025  nop
+lrwxrwxrwx   1 root root          32 Sep 26  2025  nproc -> ../lib/cargo/bin/coreutils/nproc
+-rwxr-xr-x   1 root root        5718 Jun  3  2025  nroff
+-rwxr-xr-x   1 root root       35616 Mar  6  2026  nsenter
+-rwxr-xr-x   1 root root      117736 May 21  2026  nslookup
+-rwxr-xr-x   1 root root       31184 Nov  5  2025  nstat
+-rwxr-xr-x   1 root root       84680 May 21  2026  nsupdate
+lrwxrwxrwx   1 root root          33 Sep 26  2025  numfmt -> ../lib/cargo/bin/coreutils/numfmt
+lrwxrwxrwx   1 root root          24 Dec  3  2025  objcopy -> x86_64-linux-gnu-objcopy
+lrwxrwxrwx   1 root root          24 Dec  3  2025  objdump -> x86_64-linux-gnu-objdump
+lrwxrwxrwx   1 root root          29 Sep 26  2025  od -> ../lib/cargo/bin/coreutils/od
+-rwxr-xr-x   1 root root        8504 Oct  3  2025  oem-getlogs
+lrwxrwxrwx   1 root root          22 Dec 11  2021  open -> /etc/alternatives/open
+-rwxr-xr-x   1 root root     1128032 Jun  2  2026  openssl
+-rwxr-xr-x   1 root root       23352 Feb 19  2025  openvt
+lrwxrwxrwx   1 root root           3 Aug 28  2025  osage -> dot
+lrwxrwxrwx   1 root root          23 Apr  9  2024  pager -> /etc/alternatives/pager
+-rwxr-xr-x   1 root root      233264 Aug 28  2025  pahole
+-rwxr-xr-x   1 root root       64032 Mar  6  2026  partx
+-rwsr-xr-x   1 root root       97808 Sep  6  2025  passwd
+lrwxrwxrwx   1 root root          32 Sep 26  2025  paste -> ../lib/cargo/bin/coreutils/paste
+-rwxr-xr-x   1 root root       18630 Nov 14  2024  pastebinit
+-rwxr-xr-x   1 root root      166728 Jun 13  2025  patch
+lrwxrwxrwx   1 root root           3 Aug 28  2025  patchwork -> dot
+lrwxrwxrwx   1 root root          34 Sep 26  2025  pathchk -> ../lib/cargo/bin/coreutils/pathchk
+lrwxrwxrwx   1 root root           5 Nov 14  2024  pbget -> pbput
+-rwxr-xr-x   1 root root        2569 Nov 14  2024  pbput
+lrwxrwxrwx   1 root root           5 Nov 14  2024  pbputs -> pbput
+-rwxr-xr-x   1 root root        1995 Aug 28  2025  pcre2-config
+lrwxrwxrwx   1 root root           7 Aug 21  2025  pdb3 -> pdb3.13
+lrwxrwxrwx   1 root root          24 Mar  3  2026  pdb3.13 -> ../lib/python3.13/pdb.py
+-rwxr-xr-x   1 root root      142600 Aug 28  2025  pdwtags
+-rwxr-xr-x   1 root root       14720 Jun 13  2025  peekfd
+-rwxr-xr-x   2 root root     4064520 Jun 12  2026  perl
+-rwxr-xr-x   1 root root       14792 Jun 12  2026  perl5.40-x86_64-linux-gnu
+-rwxr-xr-x   2 root root     4064520 Jun 12  2026  perl5.40.1
+-rwxr-xr-x   2 root root       45593 Jun 12  2026  perlbug
+-rwxr-xr-x   1 root root         125 Oct  1  2024  perldoc
+-rwxr-xr-x   1 root root       10867 Jun 12  2026  perlivp
+-rwxr-xr-x   2 root root       45593 Jun 12  2026  perlthanks
+-rwxr-xr-x   1 root root      154824 Aug 28  2025  pfunct
+-rwxr-xr-x   1 root root      138496 Aug 28  2025  pglobal
+-rwxr-xr-x   1 root root       39544 Aug 29  2025  pgrep
+-rwxr-xr-x   1 root root      200840 Jun  3  2025  pic
+lrwxrwxrwx   1 root root          22 Oct 10  2024  pico -> /etc/alternatives/pico
+-rwxr-xr-x   1 root root        8360 Jun 12  2026  piconv
+lrwxrwxrwx   1 root root          16 May 21  2025  pidof -> ../sbin/killall5
+-rwxr-xr-x   1 root root       39544 Aug 29  2025  pidwait
+lrwxrwxrwx   1 root root          26 Mar 31  2024  pinentry -> /etc/alternatives/pinentry
+-rwxr-xr-x   1 root root       72416 Mar 15  2025  pinentry-curses
+-rwxr-xr-x   1 root root      163648 Sep  5  2025  ping
+lrwxrwxrwx   1 root root           4 Sep  5  2025  ping4 -> ping
+lrwxrwxrwx   1 root root           4 Sep  5  2025  ping6 -> ping
+lrwxrwxrwx   1 root root          32 Sep 26  2025  pinky -> ../lib/cargo/bin/coreutils/pinky
+-rwxr-xr-x   1 root root         222 Sep 22  2025  pip
+-rwxr-xr-x   1 root root         222 Sep 22  2025  pip3
+-rwxr-xr-x   1 root root       18896 Apr 10  2026  pkaction
+-rwxr-xr-x   1 root root       27088 Apr 10  2026  pkcheck
+-rwxr-xr-x   1 root root       59784 Apr 20  2026  pkcon
+lrwxrwxrwx   1 root root           7 Sep  6  2025  pkg-config -> pkgconf
+-rwxr-xr-x   1 root root       47504 Sep  6  2025  pkgconf
+lrwxrwxrwx   1 root root           5 Aug 29  2025  pkill -> pgrep
+-rwxr-xr-x   1 root root       22920 Apr 20  2026  pkmon
+-rwxr-xr-x   1 root root       22992 Apr 10  2026  pkttyagent
+-rwxr-xr-x   1 root root        4536 Jun 12  2026  pl2pm
+-rwxr-xr-x   1 root root       23128 Jan 30  2026  pldd
+-rwxr-xr-x   1 root root       35376 Aug 29  2025  pmap
+-rwxr-xr-x   1 root root        4041 Jun 12  2026  pod2html
+-rwxr-xr-x   1 root root       18898 Jun 12  2026  pod2man
+-rwxr-xr-x   1 root root       13112 Jun 12  2026  pod2text
+-rwxr-xr-x   1 root root        4107 Jun 12  2026  pod2usage
+-rwxr-xr-x   1 root root        3730 Jun 12  2026  podchecker
+lrwxrwxrwx   1 root root          29 Sep 26  2025  pr -> ../lib/cargo/bin/coreutils/pr
+-rwxr-xr-x   1 root root       59952 Jun  3  2025  preconv
+-rwxr-xr-x   1 root root      134240 Aug 28  2025  prefcnt
+lrwxrwxrwx   1 root root          11 Jul  2 21:00  print -> run-mailcap
+lrwxrwxrwx   1 root root          35 Sep 26  2025  printenv -> ../lib/cargo/bin/coreutils/printenv
+lrwxrwxrwx   1 root root          33 Sep 26  2025  printf -> ../lib/cargo/bin/coreutils/printf
+-rwxr-xr-x   1 root root       27688 Mar  6  2026  prlimit
+lrwxrwxrwx   1 root root          16 Oct 27  2025  pro -> ubuntu-advantage
+-rwxr-xr-x   1 root root       13677 Jun 12  2026  prove
+-rwxr-xr-x   1 root root       22992 Jun 13  2025  prtstat
+-rwxr-xr-x   1 root root       18936 Aug 28  2025  prune
+-rwxr-xr-x   1 root root      150672 Aug 29  2025  ps
+lrwxrwxrwx   1 root root           9 Feb 19  2025  psfaddtable -> psfxtable
+lrwxrwxrwx   1 root root           9 Feb 19  2025  psfgettable -> psfxtable
+lrwxrwxrwx   1 root root           9 Feb 19  2025  psfstriptable -> psfxtable
+-rwxr-xr-x   1 root root       27080 Feb 19  2025  psfxtable
+-rwxr-xr-x   1 root root       14720 Jun 13  2025  pslog
+-rwxr-xr-x   1 root root       36248 Jun 13  2025  pstree
+lrwxrwxrwx   1 root root           6 Jun 13  2025  pstree.x11 -> pstree
+-rwxr-xr-x   1 root root        3566 Jun 12  2026  ptar
+-rwxr-xr-x   1 root root        2645 Jun 12  2026  ptardiff
+-rwxr-xr-x   1 root root        4395 Jun 12  2026  ptargrep
+lrwxrwxrwx   1 root root          30 Sep 26  2025  ptx -> ../lib/cargo/bin/coreutils/ptx
+-rwxr-xr-x   1 root root        1149 Mar  3  2025  purge-old-kernels
+lrwxrwxrwx   1 root root          30 Sep 26  2025  pwd -> ../lib/cargo/bin/coreutils/pwd
+-rwxr-xr-x   1 root root       14872 Aug 29  2025  pwdx
+-rwxr-xr-x   1 root root        7224 Aug 21  2025  py3clean
+-rwxr-xr-x   1 root root       13305 Aug 21  2025  py3compile
+lrwxrwxrwx   1 root root          31 Aug 21  2025  py3versions -> ../share/python3/py3versions.py
+lrwxrwxrwx   1 root root          25 Nov 24  2023  pybabel -> /etc/alternatives/pybabel
+-rwxr-xr-x   1 root root         956 Feb  3  2025  pybabel-python3
+lrwxrwxrwx   1 root root           9 Aug 21  2025  pydoc3 -> pydoc3.13
+-rwxr-xr-x   1 root root          80 Mar  3  2026  pydoc3.13
+lrwxrwxrwx   1 root root          13 Aug 21  2025  pygettext3 -> pygettext3.13
+-rwxr-xr-x   1 root root       24439 Mar  3  2026  pygettext3.13
+-rwxr-xr-x   1 root root         215 Jan 13  2025  pygmentize
+-rwxr-xr-x   1 root root         222 May 22  2026  pyhtmlizer3
+-rwxr-xr-x   1 root root         975 Nov 24  2023  pyserial-miniterm
+-rwxr-xr-x   1 root root         969 Nov 24  2023  pyserial-ports
+lrwxrwxrwx   1 root root          10 Aug 21  2025  python3 -> python3.13
+lrwxrwxrwx   1 root root          17 Aug 21  2025  python3-config -> python3.13-config
+-rwxr-xr-x   1 root root     6894448 Mar  3  2026  python3.13
+lrwxrwxrwx   1 root root          34 Mar  3  2026  python3.13-config -> x86_64-linux-gnu-python3.13-config
+-rwxr-xr-x   1 root root      760432 Sep  6  2025  pzstd
+lrwxrwxrwx   1 root root          23 Dec  3  2025  ranlib -> x86_64-linux-gnu-ranlib
+lrwxrwxrwx   1 root root           4 Sep  8  2025  rbash -> bash
+-rwxr-xr-x   1 root root      113256 Nov  5  2025  rdma
+lrwxrwxrwx   1 root root          24 Dec  3  2025  readelf -> x86_64-linux-gnu-readelf
+lrwxrwxrwx   1 root root          35 Sep 26  2025  readlink -> ../lib/cargo/bin/coreutils/readlink
+lrwxrwxrwx   1 root root          35 Sep 26  2025  realpath -> ../lib/cargo/bin/coreutils/realpath
+-rwxr-xr-x   1 root root          89 Aug 22  2025  red
+-rwxr-xr-x   1 root root       23064 Mar  6  2026  rename.ul
+-rwxr-xr-x   1 root root       14872 Mar  6  2026  renice
+-rwxr-xr-x   1 root root       44949 Apr 24  2025  repo
+lrwxrwxrwx   1 root root           4 Jul  1 00:25  reset -> tset
+-rwxr-xr-x   1 root root       31272 Feb 19  2025  resizecons
+-rwxr-xr-x   1 root root      178872 Jun  5  2026  resolvectl
+-rwxr-xr-x   1 root root       14872 Mar  6  2026  rev
+-rwxr-xr-x   1 root root          30 Jul 21  2023  rgrep
+lrwxrwxrwx   1 root root           5 Sep 26  2025  rm -> gnurm
+lrwxrwxrwx   1 root root          32 Sep 26  2025  rmdir -> ../lib/cargo/bin/coreutils/rmdir
+lrwxrwxrwx   1 root root          29 Jan 29  2026  rmiregistry -> /etc/alternatives/rmiregistry
+lrwxrwxrwx   1 root root           4 Jun  4  2026  rnano -> nano
+-rwxr-xr-x   1 root root        1658 Nov  5  2025  routel
+-rwxr-xr-x   1 root root      101032 Dec  3  2022  rpcgen
+-rwxr-xr-x   1 root root       13005 Jun  8  2026  rrsync
+-rwxr-xr-x   1 root root      547008 Jun  8  2026  rsync
+-rwxr-xr-x   1 root root        5128 Jun  8  2026  rsync-ssl
+lrwxrwxrwx   1 root root           6 Nov  5  2025  rtstat -> lnstat
+-rwxr-xr-x   1 root root       19013 Jul  2 21:00  run-mailcap
+-rwxr-xr-x   1 root root        3592 Jul 29  2022  run-one
+lrwxrwxrwx   1 root root           7 Jul 29  2022  run-one-constantly -> run-one
+lrwxrwxrwx   1 root root           7 Jul 29  2022  run-one-until-failure -> run-one
+lrwxrwxrwx   1 root root           7 Jul 29  2022  run-one-until-success -> run-one
+-rwxr-xr-x   1 root root       31632 Jul 27  2025  run-parts
+lrwxrwxrwx   1 root root           7 Jul 29  2022  run-this-one -> run-one
+lrwxrwxrwx   1 root root          11 Jun  5  2026  run0 -> systemd-run
+lrwxrwxrwx   1 root root          33 Sep 26  2025  runcon -> ../lib/cargo/bin/coreutils/runcon
+lrwxrwxrwx   1 root root          23 Mar 31  2024  rview -> /etc/alternatives/rview
+lrwxrwxrwx   1 root root          22 Sep  5  2025  rvim -> /etc/alternatives/rvim
+lrwxrwxrwx   1 root root           3 Sep  6  2025  rzsh -> zsh
+-rwxr-xr-x   1 root root       10487 Jul 27  2025  savelog
+-rwxr-xr-x   1 root root      934136 Aug 28  2025  scalar
+-rwxr-xr-x   1 root root       23032 Aug 28  2025  sccmap
+-rwxr-xr-x   1 root root       18888 Aug 28  2025  scncopy
+-rwxr-xr-x   1 root root      137976 Apr 28  2026  scp
+-rwxr-xr-x   1 root root      497936 Sep 19  2025  screen
+-rwxr-xr-x   1 root root       18808 Feb 19  2025  screendump
+-rwxr-xr-x   1 root root       55832 Mar  6  2026  script
+-rwxr-xr-x   1 root root       47640 Mar  6  2026  scriptlive
+-rwxr-xr-x   1 root root       35352 Mar  6  2026  scriptreplay
+-rwxr-xr-x   1 root root       51680 Apr 20  2025  sdiff
+-rwxr-xr-x   1 root root      117464 Apr 17  2026  sed
+lrwxrwxrwx   1 root root          11 Jul  2 21:00  see -> run-mailcap
+-rwxr-xr-x   1 root root        2678 Apr 21  2025  select-editor
+-rwxr-xr-x   1 root root        1085 Apr 21  2025  sensible-browser
+-rwxr-xr-x   1 root root        1551 Apr 21  2025  sensible-editor
+-rwxr-xr-x   1 root root         824 Apr 21  2025  sensible-pager
+-rwxr-xr-x   1 root root        1109 Apr 21  2025  sensible-terminal
+lrwxrwxrwx   1 root root          30 Sep 26  2025  seq -> ../lib/cargo/bin/coreutils/seq
+lrwxrwxrwx   1 root root          27 Jan 29  2026  serialver -> /etc/alternatives/serialver
+-rwxr-xr-x   1 root root       27440 Mar  6  2026  setarch
+-rwxr-xr-x   1 root root       56232 Feb 19  2025  setfont
+-rwxr-xr-x   1 root root       14792 Feb 19  2025  setkeycodes
+-rwxr-xr-x   1 root root       18952 Feb 19  2025  setleds
+-rwxr-xr-x   1 root root       14792 Feb 19  2025  setlogcons
+-rwxr-xr-x   1 root root       14824 Feb 19  2025  setmetamode
+-rwxr-xr-x   1 root root       47648 Mar  6  2026  setpriv
+-rwxr-xr-x   1 root root       14872 Mar  6  2026  setsid
+-rwxr-xr-x   1 root root       39448 Mar  6  2026  setterm
+-rwxr-xr-x   1 root root       37856 Jun  4  2025  setupcon
+lrwxrwxrwx   1 root root           3 Aug 28  2025  sfdp -> dot
+-rwxr-xr-x   1 root root      154336 Apr 28  2026  sftp
+lrwxrwxrwx   1 root root           6 Mar  6  2026  sg -> newgrp
+lrwxrwxrwx   1 root root           4 Sep  3  2025  sh -> dash
+lrwxrwxrwx   1 root root          34 Sep 26  2025  sha1sum -> ../lib/cargo/bin/coreutils/sha1sum
+lrwxrwxrwx   1 root root          36 Sep 26  2025  sha224sum -> ../lib/cargo/bin/coreutils/sha224sum
+lrwxrwxrwx   1 root root          36 Sep 26  2025  sha256sum -> ../lib/cargo/bin/coreutils/sha256sum
+lrwxrwxrwx   1 root root          38 Sep 26  2025  sha3-224sum -> ../lib/cargo/bin/coreutils/sha3-224sum
+lrwxrwxrwx   1 root root          38 Sep 26  2025  sha3-256sum -> ../lib/cargo/bin/coreutils/sha3-256sum
+lrwxrwxrwx   1 root root          38 Sep 26  2025  sha3-384sum -> ../lib/cargo/bin/coreutils/sha3-384sum
+lrwxrwxrwx   1 root root          38 Sep 26  2025  sha3-512sum -> ../lib/cargo/bin/coreutils/sha3-512sum
+lrwxrwxrwx   1 root root          36 Sep 26  2025  sha384sum -> ../lib/cargo/bin/coreutils/sha384sum
+lrwxrwxrwx   1 root root          34 Sep 26  2025  sha3sum -> ../lib/cargo/bin/coreutils/sha3sum
+lrwxrwxrwx   1 root root          36 Sep 26  2025  sha512sum -> ../lib/cargo/bin/coreutils/sha512sum
+lrwxrwxrwx   1 root root          38 Sep 26  2025  shake128sum -> ../lib/cargo/bin/coreutils/shake128sum
+lrwxrwxrwx   1 root root          38 Sep 26  2025  shake256sum -> ../lib/cargo/bin/coreutils/shake256sum
+-rwxr-xr-x   1 root root        9982 Jun 12  2026  shasum
+-rwxr-xr-x   1 root root       18888 Feb 19  2025  showconsolefont
+-rwxr-xr-x   1 root root       18888 Feb 19  2025  showkey
+lrwxrwxrwx   1 root root          32 Sep 26  2025  shred -> ../lib/cargo/bin/coreutils/shred
+lrwxrwxrwx   1 root root          31 Sep 26  2025  shuf -> ../lib/cargo/bin/coreutils/shuf
+-rwxr-xr-x   1 root root        8944 Apr  4  2025  simg2img
+-rwxr-xr-x   1 root root        9120 Apr  4  2025  simg2simg
+-rwxr-xr-x   1 root root        6536 Apr  4  2025  simg_dump
+lrwxrwxrwx   1 root root          21 Dec  3  2025  size -> x86_64-linux-gnu-size
+-rwxr-xr-x   1 root root       27200 Aug 29  2025  skill
+-rwxr-xr-x   1 root root       27224 Aug 29  2025  slabtop
+lrwxrwxrwx   1 root root          32 Sep 26  2025  sleep -> ../lib/cargo/bin/coreutils/sleep
+-rwxr-xr-x   1 root root    23361792 Mar 12  2026  snap
+lrwxrwxrwx   1 root root          20 Mar 12  2026  snapctl -> ../lib/snapd/snapctl
+-rwxr-xr-x   1 root root       43312 Mar 12  2026  snapfuse
+lrwxrwxrwx   1 root root           5 Aug 29  2025  snice -> skill
+-rwxr-xr-x   1 root root       39472 Jun  3  2025  soelim
+lrwxrwxrwx   1 root root          31 Sep 26  2025  sort -> ../lib/cargo/bin/coreutils/sort
+-rwxr-xr-x   1 root root       19459 Jun 12  2026  splain
+lrwxrwxrwx   1 root root          32 Sep 26  2025  split -> ../lib/cargo/bin/coreutils/split
+-rwxr-xr-x   1 root root       14712 Feb 19  2025  splitfont
+lrwxrwxrwx   1 root root          10 Apr  8  2024  sqfscat -> unsquashfs
+lrwxrwxrwx   1 root root          10 Apr  8  2024  sqfstar -> mksquashfs
+-rwxr-xr-x   1 root root      344432 Jun 16  2026  sqlite3
+-rwxr-xr-x   1 root root      136072 Nov  5  2025  ss
+-rwxr-xr-x   1 root root      924800 Apr 28  2026  ssh
+-rwxr-xr-x   1 root root      297472 Apr 28  2026  ssh-add
+-rwxr-sr-x   1 root _ssh      313864 Apr 28  2026  ssh-agent
+-rwxr-xr-x   1 root root        1455 Sep 26  2025  ssh-argv0
+-rwxr-xr-x   1 root root       14170 Apr  9  2025  ssh-copy-id
+-rwxr-xr-x   1 root root         985 Oct 30  2024  ssh-import-id
+-rwxr-xr-x   1 root root         785 Dec  7  2020  ssh-import-id-gh
+-rwxr-xr-x   1 root root         785 Dec  7  2020  ssh-import-id-lp
+-rwxr-xr-x   1 root root      457232 Apr 28  2026  ssh-keygen
+-rwxr-xr-x   1 root root      399888 Apr 28  2026  ssh-keyscan
+lrwxrwxrwx   1 root root          31 Sep 26  2025  stat -> ../lib/cargo/bin/coreutils/stat
+lrwxrwxrwx   1 root root          33 Sep 26  2025  stdbuf -> ../lib/cargo/bin/coreutils/stdbuf
+-rwxr-xr-x   1 root root       23016 Mar 31  2024  stl2gts
+-rwxr-xr-x   1 root root        8061 Jun 12  2026  streamzip
+lrwxrwxrwx   1 root root          24 Dec  3  2025  strings -> x86_64-linux-gnu-strings
+lrwxrwxrwx   1 root root          22 Dec  3  2025  strip -> x86_64-linux-gnu-strip
+lrwxrwxrwx   1 root root          31 Sep 26  2025  stty -> ../lib/cargo/bin/coreutils/stty
+-rwsr-xr-x   1 root root       55832 Mar  6  2026  su
+lrwxrwxrwx   1 root root          19 Jan  9  2026  su-rs -> ../lib/cargo/bin/su
+lrwxrwxrwx   1 root root          22 Sep 25  2025  sudo -> /etc/alternatives/sudo
+lrwxrwxrwx   1 root root          21 Jan  9  2026  sudo-rs -> ../lib/cargo/bin/sudo
+-rwsr-xr-x   1 root root      282080 Mar  2  2026  sudo.ws
+lrwxrwxrwx   1 root root          26 Dec 16 00:45  sudoedit -> /etc/alternatives/sudoedit
+-rwxr-xr-x   1 root root       98368 Mar  2  2026  sudoreplay.ws
+lrwxrwxrwx   1 root root          30 Sep 26  2025  sum -> ../lib/cargo/bin/coreutils/sum
+lrwxrwxrwx   1 root root          31 Sep 26  2025  sync -> ../lib/cargo/bin/coreutils/sync
+-rwxr-xr-x   1 root root      105576 Aug 28  2025  syscse
+-rwxr-xr-x   1 root root      297984 Jun  5  2026  systemctl
+-rwxr-xr-x   1 root root       14792 Jun  5  2026  systemd-ac-power
+-rwxr-xr-x   1 root root      224128 Jun  5  2026  systemd-analyze
+-rwxr-xr-x   1 root root       19032 Jun  5  2026  systemd-ask-password
+-rwxr-xr-x   1 root root       18896 Jun  5  2026  systemd-cat
+-rwxr-xr-x   1 root root       23112 Jun  5  2026  systemd-cgls
+-rwxr-xr-x   1 root root       39392 Jun  5  2026  systemd-cgtop
+lrwxrwxrwx   1 root root          14 Jun  5  2026  systemd-confext -> systemd-sysext
+-rwxr-xr-x   1 root root       51960 Jun  5  2026  systemd-creds
+-rwxr-xr-x   1 root root       80896 Jun  5  2026  systemd-cryptenroll
+-rwxr-xr-x   1 root root       80952 Jun  5  2026  systemd-cryptsetup
+-rwxr-xr-x   1 root root       27080 Jun  5  2026  systemd-delta
+-rwxr-xr-x   1 root root       18888 Jun  5  2026  systemd-detect-virt
+-rwxr-xr-x   1 root root       22984 Jun  5  2026  systemd-escape
+-rwxr-xr-x   1 root root       60296 Jun  5  2026  systemd-firstboot
+-rwxr-xr-x   1 root root       14784 Jun  5  2026  systemd-hwdb
+-rwxr-xr-x   1 root root       35280 Jun  5  2026  systemd-id128
+-rwxr-xr-x   1 root root       23008 Jun  5  2026  systemd-inhibit
+-rwxr-xr-x   1 root root       19072 Jun  5  2026  systemd-machine-id-setup
+-rwxr-xr-x   1 root root       52008 Jun  5  2026  systemd-mount
+-rwxr-xr-x   1 root root       31464 Jun  5  2026  systemd-notify
+-rwxr-xr-x   1 root root       18888 Jun  5  2026  systemd-path
+-rwxr-xr-x   1 root root       88976 Jun  5  2026  systemd-run
+-rwxr-xr-x   1 root root       31176 Jun  5  2026  systemd-socket-activate
+-rwxr-xr-x   1 root root       22992 Jun  5  2026  systemd-stdio-bridge
+-rwxr-xr-x   1 root root       76440 Jun  5  2026  systemd-sysext
+-rwxr-xr-x   1 root root       68224 Jun  5  2026  systemd-sysusers
+-rwxr-xr-x   1 root root      121544 Jun  5  2026  systemd-tmpfiles
+-rwxr-xr-x   1 root root       35272 Jun  5  2026  systemd-tty-ask-password-agent
+lrwxrwxrwx   1 root root          13 Jun  5  2026  systemd-umount -> systemd-mount
+-rwxr-xr-x   1 root root       27280 Jun  5  2026  systemd-vpick
+-rwxr-xr-x   1 root root       18816 Jul  1 00:25  tabs
+lrwxrwxrwx   1 root root          30 Sep 26  2025  tac -> ../lib/cargo/bin/coreutils/tac
+lrwxrwxrwx   1 root root          31 Sep 26  2025  tail -> ../lib/cargo/bin/coreutils/tail
+-rwxr-xr-x   1 root root      448528 Sep 22  2025  tar
+-rwxr-xr-x   1 root root       31256 Mar  6  2026  taskset
+-rwxr-xr-x   1 root root      137776 Jun  3  2025  tbl
+lrwxrwxrwx   1 root root          30 Sep 26  2025  tee -> ../lib/cargo/bin/coreutils/tee
+-rwxr-xr-x   1 root root       14720 Jul 27  2025  tempfile
+lrwxrwxrwx   1 root root          31 Sep 26  2025  test -> ../lib/cargo/bin/coreutils/test
+-rwxr-xr-x   1 root root       96832 Jul  1 00:25  tic
+-rwxr-xr-x   1 root root       27232 Sep 13  2025  time
+-rwxr-xr-x   1 root root       47560 Jun  5  2026  timedatectl
+lrwxrwxrwx   1 root root          34 Sep 26  2025  timeout -> ../lib/cargo/bin/coreutils/timeout
+-rwxr-xr-x   1 root root         227 May 22  2026  tkconch3
+-rwxr-xr-x   1 root root       18984 Aug 29  2025  tload
+-rwxr-xr-x   1 root root     1180480 Sep  6  2025  tmux
+-rwxr-xr-x   1 root root       22912 Jul  1 00:25  toe
+-rwxr-xr-x   1 root root      139160 Aug 29  2025  top
+lrwxrwxrwx   1 root root          32 Sep 26  2025  touch -> ../lib/cargo/bin/coreutils/touch
+-rwxr-xr-x   1 root root       27040 Jul  1 00:25  tput
+lrwxrwxrwx   1 root root          29 Sep 26  2025  tr -> ../lib/cargo/bin/coreutils/tr
+-rwxr-xr-x   1 root root       15144 Mar 31  2024  transform
+-rwxr-xr-x   1 root root       18936 Aug 28  2025  tred
+-rwxr-xr-x   1 root root       89576 Oct 27  2025  tree
+-rwxr-xr-x   1 root root         219 May 22  2026  trial3
+-rwxr-xr-x   1 root root      752320 Jun  3  2025  troff
+lrwxrwxrwx   1 root root           7 Sep 26  2025  true -> gnutrue
+lrwxrwxrwx   1 root root          35 Sep 26  2025  truncate -> ../lib/cargo/bin/coreutils/truncate
+-rwxr-xr-x   1 root root       31112 Jul  1 00:25  tset
+lrwxrwxrwx   1 root root          32 Sep 26  2025  tsort -> ../lib/cargo/bin/coreutils/tsort
+lrwxrwxrwx   1 root root          30 Sep 26  2025  tty -> ../lib/cargo/bin/coreutils/tty
+-rwxr-xr-x   1 root root         239 May 22  2026  twist3
+-rwxr-xr-x   1 root root         220 May 22  2026  twistd3
+lrwxrwxrwx   1 root root           3 Aug 28  2025  twopi -> dot
+-rwxr-xr-x   1 root root       21903 Jan 30  2026  tzselect
+lrwxrwxrwx   1 root root          16 Oct 27  2025  ua -> ubuntu-advantage
+-rwxr-xr-x   1 root root        1004 Oct 27  2025  ubuntu-advantage
+lrwxrwxrwx   1 root root          10 Oct  3  2025  ubuntu-bug -> apport-bug
+-rwxr-xr-x   1 root root       27616 Jul  7  2025  ubuntu-distro-info
+-rwxr-xr-x   1 root root     8977608 Jan  5  2026  ubuntu-insights
+-rwxr-xr-x   1 root root       22784 Sep 22  2025  ubuntu-security-status
+-rwxr-xr-x   1 root root       36475 May 19  2025  ucf
+-rwxr-xr-x   1 root root       18906 May 19  2025  ucfq
+-rwxr-xr-x   1 root root       10173 May 19  2025  ucfr
+-rwxr-xr-x   1 root root       31256 Mar  6  2026  uclampset
+-rwxr-xr-x   1 root root      625496 Jun  5  2026  udevadm
+-rwxr-xr-x   1 root root       23072 Mar  6  2026  ul
+-rwsr-xr-x   1 root root       39448 Mar  6  2026  umount
+lrwxrwxrwx   1 root root          32 Sep 26  2025  uname -> ../lib/cargo/bin/coreutils/uname
+-rwxr-xr-x   1 root root      119336 Feb 19  2025  unattended-upgrade
+lrwxrwxrwx   1 root root          18 Feb 19  2025  unattended-upgrades -> unattended-upgrade
+lrwxrwxrwx   1 root root           6 Sep  5  2025  uncompress -> gunzip
+lrwxrwxrwx   1 root root          35 Sep 26  2025  unexpand -> ../lib/cargo/bin/coreutils/unexpand
+-rwxr-xr-x   1 root root       14840 Aug 28  2025  unflatten
+-rwxr-xr-x   1 root root        2772 Feb 19  2025  unicode_start
+-rwxr-xr-x   1 root root         528 Feb 19  2025  unicode_stop
+lrwxrwxrwx   1 root root          31 Sep 26  2025  uniq -> ../lib/cargo/bin/coreutils/uniq
+lrwxrwxrwx   1 root root          33 Sep 26  2025  unlink -> ../lib/cargo/bin/coreutils/unlink
+lrwxrwxrwx   1 root root           3 Sep 22  2025  unlz4 -> lz4
+lrwxrwxrwx   1 root root          24 Mar 31  2025  unlzma -> /etc/alternatives/unlzma
+-rwxr-xr-x   1 root root       47872 Mar  6  2026  unshare
+-rwxr-xr-x   1 root root      151448 Apr  8  2024  unsquashfs
+lrwxrwxrwx   1 root root           2 May 28  2026  unxz -> xz
+-rwxr-xr-x   2 root root      195184 Sep 19  2025  unzip
+-rwxr-xr-x   1 root root       96896 Sep 19  2025  unzipsfx
+lrwxrwxrwx   1 root root           4 Sep  6  2025  unzstd -> zstd
+-rwxr-xr-x   1 root root       59864 May  6  2026  update-alternatives
+-rwxr-xr-x   1 root root       80288 May 21  2025  update-mime-database
+-rwxr-xr-x   1 root root       14872 Aug 29  2025  uptime
+lrwxrwxrwx   1 root root          32 Sep 26  2025  users -> ../lib/cargo/bin/coreutils/users
+-rwxr-xr-x   1 root root       39496 Jun  5  2026  varlinkctl
+-rwxr-xr-x   1 root root        6912 Jun  3  2022  vcs-run
+lrwxrwxrwx   1 root root          31 Sep 26  2025  vdir -> ../lib/cargo/bin/coreutils/vdir
+lrwxrwxrwx   1 root root          20 Mar 31  2024  vi -> /etc/alternatives/vi
+lrwxrwxrwx   1 root root          22 Mar 31  2024  view -> /etc/alternatives/view
+-rwxr-xr-x   1 root root       32048 Aug 29  2024  viewres
+-rwxr-xr-x   1 root root        2640 Mar  3  2025  vigpg
+lrwxrwxrwx   1 root root          21 Sep  5  2025  vim -> /etc/alternatives/vim
+-rwxr-xr-x   1 root root     4361832 Jun 30 20:36  vim.basic
+-rwxr-xr-x   1 root root     1845928 Jun 30 20:36  vim.tiny
+lrwxrwxrwx   1 root root          25 Sep  5  2025  vimdiff -> /etc/alternatives/vimdiff
+-rwxr-xr-x   1 root root        1082 Aug 28  2025  vimdot
+-rwxr-xr-x   1 root root        4858 Jun 30 20:36  vimtutor
+lrwxrwxrwx   1 root root          23 Jan  9  2026  visudo-rs -> ../lib/cargo/bin/visudo
+-rwxr-xr-x   1 root root       39864 Aug 29  2025  vmstat
+-rwxr-xr-x   1 root root       35352 Aug 29  2025  w
+-rwxr-xr-x   1 root root       27160 Mar  6  2026  wall
+-rwxr-xr-x   1 root root       31736 Aug 29  2025  watch
+-rwxr-xr-x   1 root root       22912 Jan  6  2026  watchgnupg
+lrwxrwxrwx   1 root root          29 Sep 26  2025  wc -> ../lib/cargo/bin/coreutils/wc
+-rwxr-xr-x   1 root root       11229 Jul  6 19:59  wcurl
+-rwxr-xr-x   1 root root       35352 Mar  6  2026  wdctl
+-rwxr-xr-x   1 root root      531536 Oct  2  2025  wget
+-rwxr-xr-x   1 root root       48576 May  2  2025  whatis
+-rwxr-xr-x   1 root root       31256 Mar  6  2026  whereis
+lrwxrwxrwx   1 root root          23 Mar 31  2024  which -> /etc/alternatives/which
+-rwxr-xr-x   1 root root        1080 Jul 27  2025  which.debianutils
+-rwxr-xr-x   1 root root       30968 Jun 17  2025  whiptail
+lrwxrwxrwx   1 root root          30 Sep 26  2025  who -> ../lib/cargo/bin/coreutils/who
+lrwxrwxrwx   1 root root          33 Sep 26  2025  whoami -> ../lib/cargo/bin/coreutils/whoami
+-rwxr-xr-x   1 root root        2107 Mar  3  2025  wifi-status
+lrwxrwxrwx   1 root root           5 Feb 16  2026  wslinfo -> /init
+lrwxrwxrwx   1 root root           5 Feb 16  2026  wslpath -> /init
+lrwxrwxrwx   1 root root           7 Mar  6  2026  x86_64 -> setarch
+-rwxr-xr-x   1 root root       31592 Dec  3  2025  x86_64-linux-gnu-addr2line
+-rwxr-xr-x   1 root root       55944 Dec  3  2025  x86_64-linux-gnu-ar
+-rwxr-xr-x   1 root root      826608 Dec  3  2025  x86_64-linux-gnu-as
+-rwxr-xr-x   1 root root       26976 Dec  3  2025  x86_64-linux-gnu-c++filt
+lrwxrwxrwx   1 root root          23 Sep 14  2025  x86_64-linux-gnu-cpp -> x86_64-linux-gnu-cpp-15
+-rwxr-xr-x   1 root root     1027200 Sep 10  2025  x86_64-linux-gnu-cpp-13
+-rwxr-xr-x   1 root root     1305304 Sep 17  2025  x86_64-linux-gnu-cpp-15
+-rwxr-xr-x   1 root root       35624 Dec  3  2025  x86_64-linux-gnu-elfedit
+lrwxrwxrwx   1 root root          23 Sep 14  2025  x86_64-linux-gnu-g++ -> x86_64-linux-gnu-g++-15
+-rwxr-xr-x   1 root root     1305304 Sep 17  2025  x86_64-linux-gnu-g++-15
+lrwxrwxrwx   1 root root          23 Sep 14  2025  x86_64-linux-gnu-gcc -> x86_64-linux-gnu-gcc-15
+-rwxr-xr-x   1 root root     1023104 Sep 10  2025  x86_64-linux-gnu-gcc-13
+-rwxr-xr-x   1 root root     1305304 Sep 17  2025  x86_64-linux-gnu-gcc-15
+lrwxrwxrwx   1 root root          26 Sep 14  2025  x86_64-linux-gnu-gcc-ar -> x86_64-linux-gnu-gcc-ar-15
+-rwxr-xr-x   1 root root       27288 Sep 10  2025  x86_64-linux-gnu-gcc-ar-13
+-rwxr-xr-x   1 root root       31400 Sep 17  2025  x86_64-linux-gnu-gcc-ar-15
+lrwxrwxrwx   1 root root          26 Sep 14  2025  x86_64-linux-gnu-gcc-nm -> x86_64-linux-gnu-gcc-nm-15
+-rwxr-xr-x   1 root root       27288 Sep 10  2025  x86_64-linux-gnu-gcc-nm-13
+-rwxr-xr-x   1 root root       31400 Sep 17  2025  x86_64-linux-gnu-gcc-nm-15
+lrwxrwxrwx   1 root root          30 Sep 14  2025  x86_64-linux-gnu-gcc-ranlib -> x86_64-linux-gnu-gcc-ranlib-15
+-rwxr-xr-x   1 root root       27288 Sep 10  2025  x86_64-linux-gnu-gcc-ranlib-13
+-rwxr-xr-x   1 root root       31400 Sep 17  2025  x86_64-linux-gnu-gcc-ranlib-15
+lrwxrwxrwx   1 root root          24 Sep 14  2025  x86_64-linux-gnu-gcov -> x86_64-linux-gnu-gcov-15
+-rwxr-xr-x   1 root root      442568 Sep 10  2025  x86_64-linux-gnu-gcov-13
+-rwxr-xr-x   1 root root      569040 Sep 17  2025  x86_64-linux-gnu-gcov-15
+lrwxrwxrwx   1 root root          29 Sep 14  2025  x86_64-linux-gnu-gcov-dump -> x86_64-linux-gnu-gcov-dump-15
+-rwxr-xr-x   1 root root      356504 Sep 10  2025  x86_64-linux-gnu-gcov-dump-13
+-rwxr-xr-x   1 root root      429696 Sep 17  2025  x86_64-linux-gnu-gcov-dump-15
+lrwxrwxrwx   1 root root          29 Sep 14  2025  x86_64-linux-gnu-gcov-tool -> x86_64-linux-gnu-gcov-tool-15
+-rwxr-xr-x   1 root root      311424 Sep 10  2025  x86_64-linux-gnu-gcov-tool-13
+-rwxr-xr-x   1 root root      458480 Sep 17  2025  x86_64-linux-gnu-gcov-tool-15
+-rwxr-xr-x   1 root root      106352 Dec  3  2025  x86_64-linux-gnu-gprof
+lrwxrwxrwx   1 root root          23 Dec  3  2025  x86_64-linux-gnu-ld -> x86_64-linux-gnu-ld.bfd
+-rwxr-xr-x   1 root root     1885960 Dec  3  2025  x86_64-linux-gnu-ld.bfd
+lrwxrwxrwx   1 root root          28 Sep 14  2025  x86_64-linux-gnu-lto-dump -> x86_64-linux-gnu-lto-dump-15
+-rwxr-xr-x   1 root root    29480152 Sep 10  2025  x86_64-linux-gnu-lto-dump-13
+-rwxr-xr-x   1 root root    36184272 Sep 17  2025  x86_64-linux-gnu-lto-dump-15
+-rwxr-xr-x   1 root root       52808 Dec  3  2025  x86_64-linux-gnu-nm
+-rwxr-xr-x   1 root root      161456 Dec  3  2025  x86_64-linux-gnu-objcopy
+-rwxr-xr-x   1 root root      415760 Dec  3  2025  x86_64-linux-gnu-objdump
+lrwxrwxrwx   1 root root           7 Sep  6  2025  x86_64-linux-gnu-pkg-config -> pkgconf
+lrwxrwxrwx   1 root root           7 Sep  6  2025  x86_64-linux-gnu-pkgconf -> pkgconf
+lrwxrwxrwx   1 root root          34 Aug 21  2025  x86_64-linux-gnu-python3-config -> x86_64-linux-gnu-python3.13-config
+-rwxr-xr-x   1 root root        3136 Mar  3  2026  x86_64-linux-gnu-python3.13-config
+-rwxr-xr-x   1 root root       31368 Dec  3  2025  x86_64-linux-gnu-ranlib
+-rwxr-xr-x   1 root root      810088 Dec  3  2025  x86_64-linux-gnu-readelf
+-rwxr-xr-x   1 root root       31336 Dec  3  2025  x86_64-linux-gnu-size
+-rwxr-xr-x   1 root root       35592 Dec  3  2025  x86_64-linux-gnu-strings
+-rwxr-xr-x   1 root root      130504 Dec  3  2025  x86_64-linux-gnu-strip
+-rwxr-xr-x   1 root root       72256 Sep  3  2025  xargs
+-rwxr-xr-x   1 root root       56352 Dec  2  2024  xauth
+-rwxr-xr-x   1 root root         234 Aug 27  2025  xdg-user-dir
+-rwxr-xr-x   1 root root       27008 Aug 27  2025  xdg-user-dirs-update
+-rwxr-xr-x   1 root root       40064 Aug 29  2024  xdpyinfo
+-rwxr-xr-x   1 root root       14720 Aug 29  2024  xdriinfo
+-rwxr-xr-x   1 root root       35536 Aug 29  2024  xev
+-rwxr-xr-x   1 root root       41040 Aug 29  2024  xfd
+-rwxr-xr-x   1 root root       49072 Aug 29  2024  xfontsel
+-rwxr-xr-x   1 root root       14720 Aug 29  2024  xkill
+-rwxr-xr-x   1 root root       14720 Aug 29  2024  xlsatoms
+-rwxr-xr-x   1 root root       18824 Aug 29  2024  xlsclients
+-rwxr-xr-x   1 root root       27112 Aug 29  2024  xlsfonts
+-rwxr-xr-x   1 root root       23824 Aug 29  2024  xmessage
+-rwxr-xr-x   1 root root       22920 Jun 19  2026  xmlcatalog
+-rwxr-xr-x   1 root root       88536 Jun 19  2026  xmllint
+-rwxr-xr-x   1 root root       49848 Aug 29  2024  xprop
+-rwxr-xr-x   1 root root       31104 Aug 13  2025  xsltproc
+-rwxr-xr-x   1 root root        5167 Jun 12  2026  xsubpp
+-rwxr-xr-x   1 root root       18816 Aug 29  2024  xvinfo
+-rwxr-xr-x   1 root root       51672 Aug 29  2024  xwininfo
+-rwxr-xr-x   1 root root       22896 Jun 30 20:36  xxd
+-rwxr-xr-x   1 root root      101392 May 28  2026  xz
+lrwxrwxrwx   1 root root           2 May 28  2026  xzcat -> xz
+lrwxrwxrwx   1 root root           6 May 28  2026  xzcmp -> xzdiff
+-rwxr-xr-x   1 root root        7588 May 28  2026  xzdiff
+lrwxrwxrwx   1 root root           6 May 28  2026  xzegrep -> xzgrep
+lrwxrwxrwx   1 root root           6 May 28  2026  xzfgrep -> xzgrep
+-rwxr-xr-x   1 root root       10413 May 28  2026  xzgrep
+-rwxr-xr-x   1 root root        2383 May 28  2026  xzless
+-rwxr-xr-x   1 root root        2234 May 28  2026  xzmore
+lrwxrwxrwx   1 root root          22 Apr  8  2024  yacc -> /etc/alternatives/yacc
+lrwxrwxrwx   1 root root          30 Sep 26  2025  yes -> ../lib/cargo/bin/coreutils/yes
+lrwxrwxrwx   1 root root           8 Oct 11  2024  ypdomainname -> hostname
+-rwxr-xr-x   1 root root        1973 Sep  5  2025  zcat
+-rwxr-xr-x   1 root root        1678 Sep  5  2025  zcmp
+-rwxr-xr-x   1 root root        6449 Sep  5  2025  zdiff
+-rwxr-xr-x   1 root root       35256 Jan 30  2026  zdump
+-rwxr-xr-x   1 root root          29 Sep  5  2025  zegrep
+-rwxr-xr-x   1 root root          29 Sep  5  2025  zfgrep
+-rwxr-xr-x   1 root root        2076 Sep  5  2025  zforce
+-rwxr-xr-x   1 root root        8199 Sep  5  2025  zgrep
+-rwxr-xr-x   1 root root      216232 Sep  6  2025  zip
+-rwxr-xr-x   1 root root       76336 Sep  6  2025  zipcloak
+-rwxr-xr-x   1 root root      236604 Jun 12  2026  zipdetails
+-rwxr-xr-x   1 root root        2959 Sep 19  2025  zipgrep
+-rwxr-xr-x   2 root root      195184 Sep 19  2025  zipinfo
+-rwxr-xr-x   1 root root       68144 Sep  6  2025  zipnote
+-rwxr-xr-x   1 root root       64048 Sep  6  2025  zipsplit
+-rwxr-xr-x   1 root root        2434 Sep  5  2025  zless
+-rwxr-xr-x   1 root root        1837 Sep  5  2025  zmore
+-rwxr-xr-x   1 root root        4572 Sep  5  2025  znew
+-rwxr-xr-x   1 root root     1017448 Sep  6  2025  zsh
+-rwxr-xr-x   1 root root         852 May 16  2025  zsh5
+-rwxr-xr-x   1 root root     1136280 Sep  6  2025  zstd
+lrwxrwxrwx   1 root root           4 Sep  6  2025  zstdcat -> zstd
+-rwxr-xr-x   1 root root        3869 Sep  6  2025  zstdgrep
+-rwxr-xr-x   1 root root         197 Sep  6  2025  zstdless
+lrwxrwxrwx   1 root root           4 Sep  6  2025  zstdmt -> zstd
+
+/sbin:
+lrwxrwxrwx 1 root root 8 Apr 22  2024 /sbin -> usr/sbin
+
+/bin:
+lrwxrwxrwx 1 root root 7 Apr 22  2024 /bin -> usr/bin
+
+/snap/bin:
+total 8
+drwxr-xr-x 2 root root 4096 Dec 16 00:22 .
+drwxr-xr-x 6 root root 4096 Feb 28  2026 ..
+lrwxrwxrwx 1 root root   13 Dec 16 00:22 android-studio -> /usr/bin/snap
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ nano -w /home/end/work/setup_p2.sh
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ imgkit_scuti pack --type super --help
+Pack an image (supports Super/F2FS/EXT4/EROFS)
+
+Usage: imgkit_scuti pack [OPTIONS] --type <TYPE> --output <OUTPUT>
+
+Options:
+  -t, --type <TYPE>
+          Image type: super, f2fs, ext4, erofs
+  -o, --output <OUTPUT>
+          Path to the output image file
+  -s, --source <SOURCE>
+          Source directory path (required for f2fs/ext4)
+  -z, --size <SIZE>
+          Image size in bytes (required for f2fs/ext4)
+  -m, --mount-point <MOUNT_POINT>
+          Mount point path (f2fs/ext4) [default: /]
+      --file-contexts <FILE_CONTEXTS>
+          file_contexts file path (SELinux contexts)
+      --fs-config <FS_CONFIG>
+          fs_config file path (permission config)
+      --label <LABEL>
+          Volume label
+      --timestamp <TIMESTAMP>
+          Fixed timestamp (Unix epoch)
+      --root-uid <ROOT_UID>
+          Root user UID [default: 0]
+      --root-gid <ROOT_GID>
+          Root user GID [default: 0]
+      --readonly
+          Enable read-only mode (f2fs)
+      --project-quota
+          Enable project quota (f2fs)
+      --casefold
+          Enable case folding (f2fs)
+      --compression
+          Enable compression (f2fs)
+      --compress <COMPRESS>
+          Compression algorithm (erofs): lz4, lz4hc, lzma, deflate, zstd
+      --compress-level <COMPRESS_LEVEL>
+          Compression level (erofs): lz4hc=0-12, lzma=0-9/100-109, deflate=0-9, zstd=0-22
+      --uuid <UUID>
+          UUID (erofs, format: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx)
+  -d, --device-size <DEVICE_SIZE>
+          Device size in bytes, or 'auto' (super)
+      --metadata-size <METADATA_SIZE>
+          Maximum metadata size in bytes (super) [default: 65536]
+      --slots <SLOTS>
+          Number of metadata slots (super, usually 2) [default: 2]
+  -n, --name <NAME>
+          Block device name (super) [default: super]
+  -b, --block-size <BLOCK_SIZE>
+          Logical block size in bytes [default: 4096]
+  -a, --alignment <ALIGNMENT>
+          Partition alignment size in bytes (super) [default: 1048576]
+  -O, --alignment-offset <ALIGNMENT_OFFSET>
+          Alignment offset in bytes (super) [default: 0]
+  -g, --group <GROUP>
+          Partition group definition (super, format: name:max_size), repeatable
+  -p, --partition <PARTITION>
+          Partition definition (super, format: name:attrs:size:group), repeatable
+  -i, --image <IMAGE>
+          Partition image mapping (super, format: name=path), repeatable
+  -x, --auto-slot-suffixing
+          Enable automatic slot suffixing (super, A/B)
+      --virtual-ab
+          Enable Virtual A/B flag (super)
+  -F, --force-full-image
+          Force full (non-sparse) image output (super)
+  -S, --sparse
+          Output in sparse image format
+  -l, --level <LEVEL>
+          Log level: 0=silent 1=basic 2=verbose 3=debug [default: 1]
+  -h, --help
+          Print help
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ cat logs/super_list.txt
+cat: logs/super_list.txt: No such file or directory (os error 2)
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ ls
+boot           dtbo.img   init_boot.img  modem.img        product    super.img        tee.img            vendor
+boot.img       errrr.txt  lk.img         odm_dlkm.img     scp.img    system           vb.img             vendor_boot
+config         expdb.img  logo.img       pgpt.img         sgpt.img   system_b.img     vbmeta.img         vendor_boot.img
+dpm.img        gz.img     mcupm.img      pi_img.img       spmfw.img  system_dlkm.img  vbmeta_system.img  vendor_dlkm.img
+dram_para.img  init_boot  md_sec.img     preloader_0.img  sspm.img   system_ext       vbmeta_vendor.img
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ chmod 755 /home/end/work/setup_p2.sh
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ /home/end/work/setup_p2.sh
+  2,644,787,054 100%   20.26MB/s    0:02:04 (xfr#433, to-chk=0/528)
+  2,186,264,454 100%   11.68MB/s    0:02:58 (xfr#4679, to-chk=0/4963)
+  1,025,692,355 100%   16.86MB/s    0:00:58 (xfr#555, to-chk=0/633)
+    915,234,359 100%    6.24MB/s    0:02:19 (xfr#2530, to-chk=0/2682)
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ head -80 /root/android-tools/dfe_ro2rw/dfe_ro2rw.sh
+#!/usr/bin/env sh
+
+###############################################################################
+# DFE + RO2RW Universal Script
+# Disable Force Encryption (DFE) + Read-Only to Read-Write (RO2RW)
+# For rooted Android 10+ devices with dynamic super partitions
+#
+# References:
+#   DFE-NEO v2  - https://github.com/leegarchat/dfe-neo-v2
+#   SystemRW    - https://github.com/lebigmac1/System-RW-Super-RW-v1.36-featuring-Make-RW-ro-2-rw-v1.1
+#   RO2RW       - https://forum.xda-developers.com/t/4521131/
+#   SuperRW     - https://forum.xda-developers.com/t/4247311/
+#
+# Requirements:
+#   - Root access (Magisk/KernelSU)
+#   - Android 10+ (dynamic partitions)
+#   - arm64 device
+###############################################################################
+
+set -e
+(set -o pipefail 2>/dev/null) && set -o pipefail || true
+
+###############################################################################
+# Platform Detection
+###############################################################################
+# IS_ANDROID: root shell on Android (also true in Termux, where /system is
+#             readable). Gates Android-only paths and tools.
+# IS_TERMUX:  $PREFIX points at a Termux install.
+# Anything else is a regular Linux shell (desktop/server): block devices,
+# magiskboot, getprop and resetprop are simply absent there.
+IS_ANDROID=0
+IS_TERMUX=0
+if [ "$(uname -o 2>/dev/null || true)" = "Android" ] || [ -e /system/build.prop ]; then
+    IS_ANDROID=1
+fi
+case "${PREFIX:-}" in
+    *termux*) IS_TERMUX=1 ;;
+esac
+
+# Base workspace directory — every temp path derives from this.
+# Override everything at once with SUPERRW_TMPDIR.
+_sys_tmpdir="${TMPDIR:-/tmp}"
+if [ "${IS_TERMUX}" = "1" ] && [ -n "${PREFIX}" ] && [ -d "${PREFIX}" ]; then
+    BASE_TMP="${SUPERRW_TMPDIR:-${PREFIX}/tmp/superrw}"
+    INTERNAL_TMP="${BASE_TMP}"
+elif [ "${IS_ANDROID}" = "1" ]; then
+    BASE_TMP="${SUPERRW_TMPDIR:-/data/local/tmp/superrw}"
+    # Internal /data scratch: dev-capable, used for intermediates when the
+    # chosen workspace sits on a nodev filesystem (SD card / /sdcard).
+    INTERNAL_TMP="/data/local/tmp/superrw"
+elif [ "${IS_TERMUX}" = "1" ]; then
+    # Termux with an unusable $PREFIX — fall back to $HOME.
+    BASE_TMP="${SUPERRW_TMPDIR:-${HOME:-${_sys_tmpdir}}/superrw}"
+    INTERNAL_TMP="${BASE_TMP}"
+else
+    BASE_TMP="${SUPERRW_TMPDIR:-${_sys_tmpdir}/superrw}"
+    INTERNAL_TMP="${BASE_TMP}"
+fi
+unset _sys_tmpdir
+mkdir -p "${BASE_TMP}" 2>/dev/null || true
+
+###############################################################################
+# Environment & Paths
+###############################################################################
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+export SCRIPT_DIR
+ARCH="$(uname -m)"
+export ARCH
+
+###############################################################################
+# Logging & Utilities
+###############################################################################
+# Terminal palette — display only, ${LOGFILE} always receives plain text.
+# One capped set of styles: section titles, dim rules, menu numbers, prompts,
+# success, warning and error. Every value stays empty (plain output) when
+# stdout or stderr is not a tty, when NO_COLOR is set, or when TERM=dumb.
+C_HDR="" C_RULE="" C_NUM="" C_PROMPT="" C_OK="" C_WARN="" C_ERR="" C_OFF=""
+if [ -t 1 ] && [ -t 2 ] && [ -z "${NO_COLOR+set}" ] && [ "${TERM:-}" != "dumb" ]; then
+    _esc=$(printf '\033')
+    C_HDR="${_esc}[1;36m"     # bold cyan    — section titles
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ ls
+boot           dtbo.img   init_boot.img  modem.img        product    super.img        tee.img            vendor
+boot.img       errrr.txt  lk.img         odm_dlkm.img     scp.img    system           vb.img             vendor_boot
+config         expdb.img  logo.img       pgpt.img         sgpt.img   system_b.img     vbmeta.img         vendor_boot.img
+dpm.img        gz.img     mcupm.img      pi_img.img       spmfw.img  system_dlkm.img  vbmeta_system.img  vendor_dlkm.img
+dram_para.img  init_boot  md_sec.img     preloader_0.img  sspm.img   system_ext       vbmeta_vendor.img
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ ls /home/end/
+android-tools  erofs-utils                           libtinfo5_6.3-2ubuntu0.1_i386.deb  work_oukitel_p2
+bin            filelisting.txt.gz                    p2_native                          workdir_wsl_ls.txt.gz
+builds         libncurses5_6.3-2ubuntu0.1_amd64.deb  partition
+del.sh         libncurses5_6.3-2ubuntu0.1_i386.deb   partition_tools.tar.gz
+del2.sh        libtinfo5_6.3-2ubuntu0.1_amd64.deb    work
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ ls /home/end/work_oukitel_p2/
+build_and_stage_super.sh  del3.sh   dip5.sh   pack_super_with_gsi.sh  rebuild_from_blueprint.sh  sipdick.sh
+build_product_a.sh        del4.sh   meta      preloads                sipd2.sh                   src
+build_provision           delme.sh  mod_work  prep_product_tree.sh    sipd3.sh                   step1_21.sh
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ ls /home/end/work/
+p2_plus_2026  setup_p2.sh
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ ls /home/end/work/p2_plus_2026/
+base  cfg  logs  out  scripts  src  tmp  work
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ ls /home/end/work/p2_plus_2026/logs/
+super_list.txt  super_lpdump.txt
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ cat /home/end/work/p2_plus_2026/logs/super_list.txt
+[INFO] 2026/12/23 17:02:11 detected filesystem type: super
+odm_dlkm_a
+product_a
+system_a
+system_dlkm_a
+system_ext_a
+vendor_a
+vendor_dlkm_a
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ cat /home/end/work/p2_plus_2026/logs/super_lpdump.txt
+Slot 0:
+Metadata version: 10.2
+Metadata size: 1384 bytes
+Metadata max size: 65536 bytes
+Metadata slot count: 3
+Header flags: virtual_ab_device
+Partition table:
+------------------------
+  Name: odm_dlkm_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 679 linear super 2048
+------------------------
+  Name: odm_dlkm_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: product_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 3329279 linear super 4096
+------------------------
+  Name: product_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: system_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 3553103 linear super 3334144
+------------------------
+  Name: system_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+    0 .. 1133151 linear super 6887424
+------------------------
+  Name: system_dlkm_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 15759 linear super 8022016
+------------------------
+  Name: system_dlkm_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: system_ext_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 1382159 linear super 8038400
+------------------------
+  Name: system_ext_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: vendor_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 1056647 linear super 9420800
+------------------------
+  Name: vendor_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: vendor_dlkm_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 28447 linear super 10477568
+------------------------
+  Name: vendor_dlkm_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+Super partition layout:
+------------------------
+super: 2048 .. 2728: odm_dlkm_a (680 sectors)
+super: 4096 .. 3333376: product_a (3329280 sectors)
+super: 3334144 .. 6887248: system_a (3553104 sectors)
+super: 6887424 .. 8020576: system_b (1133152 sectors)
+super: 8022016 .. 8037776: system_dlkm_a (15760 sectors)
+super: 8038400 .. 9420560: system_ext_a (1382160 sectors)
+super: 9420800 .. 10477448: vendor_a (1056648 sectors)
+super: 10477568 .. 10506016: vendor_dlkm_a (28448 sectors)
+------------------------
+Block device table:
+------------------------
+  Partition name: super
+  First sector: 2048
+  Size: 12884901888 bytes
+  Flags: none
+------------------------
+Group table:
+------------------------
+  Name: default
+  Maximum size: 0 bytes
+  Flags: none
+------------------------
+  Name: main_a
+  Maximum size: 9661579264 bytes
+  Flags: none
+------------------------
+  Name: main_b
+  Maximum size: 9661579264 bytes
+  Flags: none
+------------------------
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ imgkit_scuti pack --type super --help
+Pack an image (supports Super/F2FS/EXT4/EROFS)
+
+Usage: imgkit_scuti pack [OPTIONS] --type <TYPE> --output <OUTPUT>
+
+Options:
+  -t, --type <TYPE>
+          Image type: super, f2fs, ext4, erofs
+  -o, --output <OUTPUT>
+          Path to the output image file
+  -s, --source <SOURCE>
+          Source directory path (required for f2fs/ext4)
+  -z, --size <SIZE>
+          Image size in bytes (required for f2fs/ext4)
+  -m, --mount-point <MOUNT_POINT>
+          Mount point path (f2fs/ext4) [default: /]
+      --file-contexts <FILE_CONTEXTS>
+          file_contexts file path (SELinux contexts)
+      --fs-config <FS_CONFIG>
+          fs_config file path (permission config)
+      --label <LABEL>
+          Volume label
+      --timestamp <TIMESTAMP>
+          Fixed timestamp (Unix epoch)
+      --root-uid <ROOT_UID>
+          Root user UID [default: 0]
+      --root-gid <ROOT_GID>
+          Root user GID [default: 0]
+      --readonly
+          Enable read-only mode (f2fs)
+      --project-quota
+          Enable project quota (f2fs)
+      --casefold
+          Enable case folding (f2fs)
+      --compression
+          Enable compression (f2fs)
+      --compress <COMPRESS>
+          Compression algorithm (erofs): lz4, lz4hc, lzma, deflate, zstd
+      --compress-level <COMPRESS_LEVEL>
+          Compression level (erofs): lz4hc=0-12, lzma=0-9/100-109, deflate=0-9, zstd=0-22
+      --uuid <UUID>
+          UUID (erofs, format: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx)
+  -d, --device-size <DEVICE_SIZE>
+          Device size in bytes, or 'auto' (super)
+      --metadata-size <METADATA_SIZE>
+          Maximum metadata size in bytes (super) [default: 65536]
+      --slots <SLOTS>
+          Number of metadata slots (super, usually 2) [default: 2]
+  -n, --name <NAME>
+          Block device name (super) [default: super]
+  -b, --block-size <BLOCK_SIZE>
+          Logical block size in bytes [default: 4096]
+  -a, --alignment <ALIGNMENT>
+          Partition alignment size in bytes (super) [default: 1048576]
+  -O, --alignment-offset <ALIGNMENT_OFFSET>
+          Alignment offset in bytes (super) [default: 0]
+  -g, --group <GROUP>
+          Partition group definition (super, format: name:max_size), repeatable
+  -p, --partition <PARTITION>
+          Partition definition (super, format: name:attrs:size:group), repeatable
+  -i, --image <IMAGE>
+          Partition image mapping (super, format: name=path), repeatable
+  -x, --auto-slot-suffixing
+          Enable automatic slot suffixing (super, A/B)
+      --virtual-ab
+          Enable Virtual A/B flag (super)
+  -F, --force-full-image
+          Force full (non-sparse) image output (super)
+  -S, --sparse
+          Output in sparse image format
+  -l, --level <LEVEL>
+          Log level: 0=silent 1=basic 2=verbose 3=debug [default: 1]
+  -h, --help
+          Print help
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ imgkit_scuti pack --type erofs --help
+Pack an image (supports Super/F2FS/EXT4/EROFS)
+
+Usage: imgkit_scuti pack [OPTIONS] --type <TYPE> --output <OUTPUT>
+
+Options:
+  -t, --type <TYPE>
+          Image type: super, f2fs, ext4, erofs
+  -o, --output <OUTPUT>
+          Path to the output image file
+  -s, --source <SOURCE>
+          Source directory path (required for f2fs/ext4)
+  -z, --size <SIZE>
+          Image size in bytes (required for f2fs/ext4)
+  -m, --mount-point <MOUNT_POINT>
+          Mount point path (f2fs/ext4) [default: /]
+      --file-contexts <FILE_CONTEXTS>
+          file_contexts file path (SELinux contexts)
+      --fs-config <FS_CONFIG>
+          fs_config file path (permission config)
+      --label <LABEL>
+          Volume label
+      --timestamp <TIMESTAMP>
+          Fixed timestamp (Unix epoch)
+      --root-uid <ROOT_UID>
+          Root user UID [default: 0]
+      --root-gid <ROOT_GID>
+          Root user GID [default: 0]
+      --readonly
+          Enable read-only mode (f2fs)
+      --project-quota
+          Enable project quota (f2fs)
+      --casefold
+          Enable case folding (f2fs)
+      --compression
+          Enable compression (f2fs)
+      --compress <COMPRESS>
+          Compression algorithm (erofs): lz4, lz4hc, lzma, deflate, zstd
+      --compress-level <COMPRESS_LEVEL>
+          Compression level (erofs): lz4hc=0-12, lzma=0-9/100-109, deflate=0-9, zstd=0-22
+      --uuid <UUID>
+          UUID (erofs, format: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx)
+  -d, --device-size <DEVICE_SIZE>
+          Device size in bytes, or 'auto' (super)
+      --metadata-size <METADATA_SIZE>
+          Maximum metadata size in bytes (super) [default: 65536]
+      --slots <SLOTS>
+          Number of metadata slots (super, usually 2) [default: 2]
+  -n, --name <NAME>
+          Block device name (super) [default: super]
+  -b, --block-size <BLOCK_SIZE>
+          Logical block size in bytes [default: 4096]
+  -a, --alignment <ALIGNMENT>
+          Partition alignment size in bytes (super) [default: 1048576]
+  -O, --alignment-offset <ALIGNMENT_OFFSET>
+          Alignment offset in bytes (super) [default: 0]
+  -g, --group <GROUP>
+          Partition group definition (super, format: name:max_size), repeatable
+  -p, --partition <PARTITION>
+          Partition definition (super, format: name:attrs:size:group), repeatable
+  -i, --image <IMAGE>
+          Partition image mapping (super, format: name=path), repeatable
+  -x, --auto-slot-suffixing
+          Enable automatic slot suffixing (super, A/B)
+      --virtual-ab
+          Enable Virtual A/B flag (super)
+  -F, --force-full-image
+          Force full (non-sparse) image output (super)
+  -S, --sparse
+          Output in sparse image format
+  -l, --level <LEVEL>
+          Log level: 0=silent 1=basic 2=verbose 3=debug [default: 1]
+  -h, --help
+          Print help
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ nano -w /home/end/work/p2_plus_2026/setup_2nd.sh
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ chmod 755 /home/end/work/p2_plus_2026/setup_2nd.sh
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ /home/end/work/p2_plus_2026/setup_2nd.sh
+=== workspace ===
+576M    /home/end/work/p2_plus_2026/base
+1.2M    /home/end/work/p2_plus_2026/cfg
+16K     /home/end/work/p2_plus_2026/logs
+4.0K    /home/end/work/p2_plus_2026/out
+4.0K    /home/end/work/p2_plus_2026/scripts
+4.0K    /home/end/work/p2_plus_2026/setup_2nd.sh
+6.4G    /home/end/work/p2_plus_2026/src
+4.0K    /home/end/work/p2_plus_2026/tmp
+6.4G    /home/end/work/p2_plus_2026/work
+
+=== src vs work trees ===
+drwxrwxrwx  9 end  end  4096 Dec 23 09:44 /home/end/work/p2_plus_2026/src/product
+drwxrwxrwx 27 end  end  4096 Dec 23 09:57 /home/end/work/p2_plus_2026/src/system
+drwxrwxrwx 11 end  end  4096 Dec 23 10:08 /home/end/work/p2_plus_2026/src/system_ext
+drwxrwxrwx 12 end  end  4096 Dec 23 10:19 /home/end/work/p2_plus_2026/src/vendor
+drwxrwxrwx  9 root root 4096 Dec 23 09:44 /home/end/work/p2_plus_2026/work/product
+drwxrwxrwx 27 root root 4096 Dec 23 09:57 /home/end/work/p2_plus_2026/work/system
+drwxrwxrwx 11 root root 4096 Dec 23 10:08 /home/end/work/p2_plus_2026/work/system_ext
+drwxrwxrwx 12 root root 4096 Dec 23 10:19 /home/end/work/p2_plus_2026/work/vendor
+
+=== super files written ===
+-rw-r--r-- 1 root root  994 Dec 23 17:07 /home/end/work/p2_plus_2026/logs/erofs_sb.txt
+-rw-r--r-- 1 root root  139 Dec 23 17:07 /home/end/work/p2_plus_2026/logs/super_list.txt
+-rw-r--r-- 1 root root 2.7K Dec 23 17:07 /home/end/work/p2_plus_2026/logs/super_lpdump.txt
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ ls /home/end/work/p2_plus_2026/logs/
+erofs_sb.txt  super_list.txt  super_lpdump.txt
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ cat /home/end/work/p2_plus_2026/logs/erofs_sb.txt
+### product
+dump.erofs: unrecognized option '--superblock'
+Try 'dump.erofs --help' for more information.
+<E> erofs_io: failed to open /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/product.img: No such file or directory
+<E> erofs: failed to open image file
+
+### system
+dump.erofs: unrecognized option '--superblock'
+Try 'dump.erofs --help' for more information.
+<E> erofs_io: failed to open /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system.img: No such file or directory
+<E> erofs: failed to open image file
+
+### system_ext
+dump.erofs: unrecognized option '--superblock'
+Try 'dump.erofs --help' for more information.
+<E> erofs_io: failed to open /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/system_ext.img: No such file or directory
+<E> erofs: failed to open image file
+
+### vendor
+dump.erofs: unrecognized option '--superblock'
+Try 'dump.erofs --help' for more information.
+<E> erofs_io: failed to open /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr/vendor.img: No such file or directory
+<E> erofs: failed to open image file
+
+root in /mnt/f/_ejor/_ejor/MIO-KITCHEN/errrr λ
