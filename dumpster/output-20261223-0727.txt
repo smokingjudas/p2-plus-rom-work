@@ -1,0 +1,644 @@
+﻿root in /home/end/p2_native λ nano -w gem02.sh
+root in /home/end/p2_native λ bash gem02.sh
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.emmc:9:system /system erofs ro wait,slot
+select,avb=vbmeta_system,logical,first_stage_mount,avb_keys=/avb/q-gsi.avbpubkey:/avb/r-gsi.avbpubkey
+:/avb/s-gsi.avbpubkey
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.emmc:10:system /system ext4 ro wait,slot
+select,avb=vbmeta_system,logical,first_stage_mount,avb_keys=/avb/q-gsi.avbpubkey:/avb/r-gsi.avbpubkey
+:/avb/s-gsi.avbpubkey
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.emmc:11:system_ext /system_ext erofs ro
+wait,slotselect,avb=vbmeta_system,logical,first_stage_mount,avb_keys=/avb/q-gsi.avbpubkey:/avb/r-gsi.
+avbpubkey:/avb/s-gsi.avbpubkey
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.emmc:12:system_ext /system_ext ext4 ro w
+ait,slotselect,avb=vbmeta_system,logical,first_stage_mount,avb_keys=/avb/q-gsi.avbpubkey:/avb/r-gsi.a
+vbpubkey:/avb/s-gsi.avbpubkey
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.emmc:14:vendor /vendor erofs ro wait,slo
+tselect,avb,logical,first_stage_mount
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.emmc:15:vendor /vendor ext4 ro wait,slot
+select,avb,logical,first_stage_mount
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.emmc:18:product /product erofs ro wait,s
+lotselect,avb,logical,first_stage_mount
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.emmc:19:product /product ext4 ro wait,sl
+otselect,avb,logical,first_stage_mount
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.emmc:26:vendor_dlkm /vendor_dlkm erofs r
+o wait,slotselect,avb,logical,first_stage_mount
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.emmc:27:vendor_dlkm /vendor_dlkm ext4 ro
+ wait,slotselect,avb,logical,first_stage_mount
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.emmc:30:odm_dlkm /odm_dlkm erofs ro wait
+,slotselect,avb,logical,first_stage_mount
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.emmc:31:odm_dlkm /odm_dlkm ext4 ro wait,
+slotselect,avb,logical,first_stage_mount
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.emmc:34:system_dlkm /system_dlkm erofs r
+o wait,slotselect,avb,logical,first_stage_mount
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.emmc:35:system_dlkm /system_dlkm ext4 ro
+ wait,slotselect,avb,logical,first_stage_mount
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.emmc:41:/dev/block/by-name/userdata /dat
+a f2fs noatime,nosuid,nodev,discard,noflush_merge,fsync_mode=nobarrier,reserve_root=134217,resgid=106
+5,inlinecrypt wait,check,formattable,quota,latemount,resize,reservedsize=128m,checkpoint=fs,fileencry
+ption=aes-256-xts:aes-256-cts:v2,keydirectory=/metadata/vold/metadata_encryption,fsverity
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.emmc:42:/dev/block/by-name/userdata /dat
+a ext4 noatime,nosuid,nodev,inlinecrypt,errors=panic wait,check,quota,latemount,fileencryption=aes-25
+6-xts:aes-256-cts:v2+inlinecrypt_optimized,keydirectory=/metadata/vold/metadata_encryption
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.emmc:58:/devices/platform/soc/11240000.m
+mc* auto auto defaults voldmanaged=sdcard1:auto,encryptable=userdata
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.emmc:59:/devices/platform/soc/soc:odm/11
+230000.msdc* auto auto defaults voldmanaged=sdcard1:auto,encryptable=userdata
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.emmc:89:/dev/block/by-name/vbmeta_system
+ /vbmeta_system emmc defaults first_stage_mount,nofail,slotselect,avb=vbmeta
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.mt6789:9:system /system erofs ro wait,sl
+otselect,avb=vbmeta_system,logical,first_stage_mount,avb_keys=/avb/q-gsi.avbpubkey:/avb/r-gsi.avbpubk
+ey:/avb/s-gsi.avbpubkey
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.mt6789:10:system /system ext4 ro wait,sl
+otselect,avb=vbmeta_system,logical,first_stage_mount,avb_keys=/avb/q-gsi.avbpubkey:/avb/r-gsi.avbpubk
+ey:/avb/s-gsi.avbpubkey
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.mt6789:11:system_ext /system_ext erofs r
+o wait,slotselect,avb=vbmeta_system,logical,first_stage_mount,avb_keys=/avb/q-gsi.avbpubkey:/avb/r-gs
+i.avbpubkey:/avb/s-gsi.avbpubkey
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.mt6789:12:system_ext /system_ext ext4 ro
+ wait,slotselect,avb=vbmeta_system,logical,first_stage_mount,avb_keys=/avb/q-gsi.avbpubkey:/avb/r-gsi
+.avbpubkey:/avb/s-gsi.avbpubkey
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.mt6789:14:vendor /vendor erofs ro wait,s
+lotselect,avb,logical,first_stage_mount
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.mt6789:15:vendor /vendor ext4 ro wait,sl
+otselect,avb,logical,first_stage_mount
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.mt6789:18:product /product erofs ro wait
+,slotselect,avb,logical,first_stage_mount
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.mt6789:19:product /product ext4 ro wait,
+slotselect,avb,logical,first_stage_mount
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.mt6789:26:vendor_dlkm /vendor_dlkm erofs
+ ro wait,slotselect,avb,logical,first_stage_mount
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.mt6789:27:vendor_dlkm /vendor_dlkm ext4
+ro wait,slotselect,avb,logical,first_stage_mount
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.mt6789:30:odm_dlkm /odm_dlkm erofs ro wa
+it,slotselect,avb,logical,first_stage_mount
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.mt6789:31:odm_dlkm /odm_dlkm ext4 ro wai
+t,slotselect,avb,logical,first_stage_mount
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.mt6789:34:system_dlkm /system_dlkm erofs
+ ro wait,slotselect,avb,logical,first_stage_mount
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.mt6789:35:system_dlkm /system_dlkm ext4
+ro wait,slotselect,avb,logical,first_stage_mount
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.mt6789:41:/dev/block/by-name/userdata /d
+ata f2fs noatime,nosuid,nodev,discard,noflush_merge,fsync_mode=nobarrier,reserve_root=134217,resgid=1
+065,inlinecrypt wait,check,formattable,quota,latemount,resize,reservedsize=128m,checkpoint=fs,fileenc
+ryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,keydirectory=/metadata/vold/metadata_encrypt
+ion,fsverity
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.mt6789:42:/dev/block/by-name/userdata /d
+ata ext4 noatime,nosuid,nodev,inlinecrypt,errors=panic wait,check,quota,latemount,fileencryption=aes-
+256-xts:aes-256-cts:v2+inlinecrypt_optimized,keydirectory=/metadata/vold/metadata_encryption
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.mt6789:58:/devices/platform/soc/11240000
+.mmc* auto auto defaults voldmanaged=sdcard1:auto,encryptable=userdata
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.mt6789:59:/devices/platform/soc/soc:odm/
+11230000.msdc* auto auto defaults voldmanaged=sdcard1:auto,encryptable=userdata
+/home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.mt6789:90:/dev/block/by-name/vbmeta_syst
+em /vbmeta_system emmc defaults first_stage_mount,nofail,slotselect,avb=vbmeta
+=== DIFF: vendor/vendor/etc/fstab.emmc ===
+--- /home/end/p2_native/fstab_work/fstab_orig_backups/vendor/vendor/etc/fstab.emmc      2026-12-23 07
+:23:30.247141170 +0300
++++ /home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.emmc   2026-12-23 07:25:56.446469551
+ +0300
+@@ -6,126 +6,126 @@
+ # 1 "<built-in>" 2
+ # 1 "vendor/mediatek/proprietary/hardware/fstab/mt6789/fstab.in.emmc" 2
+ # 156 "vendor/mediatek/proprietary/hardware/fstab/mt6789/fstab.in.emmc"
+-system /system erofs ro wait,slotselect,avb=vbmeta_system,logical,first_stage_mount,avb_keys=/avb/q-
+gsi.avbpubkey:/avb/r-gsi.avbpubkey:/avb/s-gsi.avbpubkey
+-system /system ext4 ro wait,slotselect,avb=vbmeta_system,logical,first_stage_mount,avb_keys=/avb/q-g
+si.avbpubkey:/avb/r-gsi.avbpubkey:/avb/s-gsi.avbpubkey
+-system_ext /system_ext erofs ro wait,slotselect,avb=vbmeta_system,logical,first_stage_mount,avb_keys
+=/avb/q-gsi.avbpubkey:/avb/r-gsi.avbpubkey:/avb/s-gsi.avbpubkey
+-system_ext /system_ext ext4 ro wait,slotselect,avb=vbmeta_system,logical,first_stage_mount,avb_keys=
+/avb/q-gsi.avbpubkey:/avb/r-gsi.avbpubkey:/avb/s-gsi.avbpubkey
++system /system erofs   ro      wait,slotselect,logical,first_stage_mount
++system /system ext4    ro      wait,slotselect,logical,first_stage_mount
++system_ext     /system_ext     erofs   ro      wait,slotselect,logical,first_stage_mount
++system_ext     /system_ext     ext4    ro      wait,slotselect,logical,first_stage_mount
+
+-vendor /vendor erofs ro wait,slotselect,avb,logical,first_stage_mount
+-vendor /vendor ext4 ro wait,slotselect,avb,logical,first_stage_mount
++vendor /vendor erofs   ro      wait,slotselect,logical,first_stage_mount
++vendor /vendor ext4    ro      wait,slotselect,logical,first_stage_mount
+
+
+-product /product erofs ro wait,slotselect,avb,logical,first_stage_mount
+-product /product ext4 ro wait,slotselect,avb,logical,first_stage_mount
++product        /product        erofs   ro      wait,slotselect,logical,first_stage_mount
++product        /product        ext4    ro      wait,slotselect,logical,first_stage_mount
+
+
+
+
+
+
+-vendor_dlkm /vendor_dlkm erofs ro wait,slotselect,avb,logical,first_stage_mount
+-vendor_dlkm /vendor_dlkm ext4 ro wait,slotselect,avb,logical,first_stage_mount
++vendor_dlkm    /vendor_dlkm    erofs   ro      wait,slotselect,logical,first_stage_mount
++vendor_dlkm    /vendor_dlkm    ext4    ro      wait,slotselect,logical,first_stage_mount
+
+
+-odm_dlkm /odm_dlkm erofs ro wait,slotselect,avb,logical,first_stage_mount
+-odm_dlkm /odm_dlkm ext4 ro wait,slotselect,avb,logical,first_stage_mount
++odm_dlkm       /odm_dlkm       erofs   ro      wait,slotselect,logical,first_stage_mount
++odm_dlkm       /odm_dlkm       ext4    ro      wait,slotselect,logical,first_stage_mount
+
+
+-system_dlkm /system_dlkm erofs ro wait,slotselect,avb,logical,first_stage_mount
+-system_dlkm /system_dlkm ext4 ro wait,slotselect,avb,logical,first_stage_mount
++system_dlkm    /system_dlkm    erofs   ro      wait,slotselect,logical,first_stage_mount
++system_dlkm    /system_dlkm    ext4    ro      wait,slotselect,logical,first_stage_mount
+
+
+-/dev/block/by-name/metadata /metadata f2fs noatime,nosuid,nodev,discard wait,check,formattable,first
+_stage_mount
+-/dev/block/by-name/metadata /metadata ext4 noatime,nosuid,nodev,discard wait,check,formattable,first
+_stage_mount
++/dev/block/by-name/metadata    /metadata       f2fs    noatime,nosuid,nodev,discard    wait,check,fo
+rmattable,first_stage_mount
++/dev/block/by-name/metadata    /metadata       ext4    noatime,nosuid,nodev,discard    wait,check,fo
+rmattable,first_stage_mount
+
+-/dev/block/by-name/userdata /data f2fs noatime,nosuid,nodev,discard,noflush_merge,fsync_mode=nobarri
+er,reserve_root=134217,resgid=1065,inlinecrypt wait,check,formattable,quota,latemount,resize,reserved
+size=128m,checkpoint=fs,fileencryption=aes-256-xts:aes-256-cts:v2,keydirectory=/metadata/vold/metadat
+a_encryption,fsverity
+-/dev/block/by-name/userdata /data ext4 noatime,nosuid,nodev,inlinecrypt,errors=panic wait,check,quot
+a,latemount,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,keydirectory=/metadata/vo
+ld/metadata_encryption
++/dev/block/by-name/userdata    /data   f2fs    noatime,nosuid,nodev,discard,noflush_merge,fsync_mode
+=nobarrier,reserve_root=134217,resgid=1065,inlinecrypt  wait,check,formattable,quota,latemount,resize
+,reservedsize=128m,checkpoint=fs,fsverity
++/dev/block/by-name/userdata    /data   ext4    noatime,nosuid,nodev,inlinecrypt,errors=panic   wait,
+check,quota,latemount
+
+
+
+-/dev/block/by-name/protect1 /mnt/vendor/protect_f ext4 noatime,nosuid,nodev,noauto_da_alloc,commit=1
+,nodelalloc wait,check,formattable
+-/dev/block/by-name/protect2 /mnt/vendor/protect_s ext4 noatime,nosuid,nodev,noauto_da_alloc,commit=1
+,nodelalloc wait,check,formattable
+-/dev/block/by-name/nvdata /mnt/vendor/nvdata ext4 noatime,nosuid,nodev,noauto_da_alloc,commit=1,node
+lalloc wait,check,formattable
+-/dev/block/by-name/nvcfg /mnt/vendor/nvcfg ext4 noatime,nosuid,nodev,noauto_da_alloc,commit=1,nodela
+lloc wait,check,formattable
++/dev/block/by-name/protect1    /mnt/vendor/protect_f   ext4    noatime,nosuid,nodev,noauto_da_alloc,
+commit=1,nodelalloc     wait,check,formattable
++/dev/block/by-name/protect2    /mnt/vendor/protect_s   ext4    noatime,nosuid,nodev,noauto_da_alloc,
+commit=1,nodelalloc     wait,check,formattable
++/dev/block/by-name/nvdata      /mnt/vendor/nvdata      ext4    noatime,nosuid,nodev,noauto_da_alloc,
+commit=1,nodelalloc     wait,check,formattable
++/dev/block/by-name/nvcfg       /mnt/vendor/nvcfg       ext4    noatime,nosuid,nodev,noauto_da_alloc,
+commit=1,nodelalloc     wait,check,formattable
+
+
+-/dev/block/by-name/persist /mnt/vendor/persist ext4 noatime,nosuid,nodev,noauto_da_alloc,commit=1,no
+delalloc wait,check,formattable
++/dev/block/by-name/persist     /mnt/vendor/persist     ext4    noatime,nosuid,nodev,noauto_da_alloc,
+commit=1,nodelalloc     wait,check,formattable
+
+
+
+
+
+-/devices/platform/soc/11240000.mmc* auto auto defaults voldmanaged=sdcard1:auto,encryptable=userdata
+-/devices/platform/soc/soc:odm/11230000.msdc* auto auto defaults voldmanaged=sdcard1:auto,encryptable
+=userdata
++/devices/platform/soc/11240000.mmc*    auto    auto    defaults        voldmanaged=sdcard1:auto
++/devices/platform/soc/soc:odm/11230000.msdc*   auto    auto    defaults        voldmanaged=sdcard1:a
+uto
+
+-/devices/platform/soc/mt_usb* auto vfat defaults voldmanaged=usbotg:auto
++/devices/platform/soc/mt_usb*  auto    vfat    defaults        voldmanaged=usbotg:auto
+
+-/dev/block/by-name/frp /persistent emmc defaults defaults
++/dev/block/by-name/frp /persistent     emmc    defaults        defaults
+
+-/dev/block/by-name/nvram /nvram emmc defaults defaults
+-/dev/block/by-name/proinfo /proinfo emmc defaults defaults
++/dev/block/by-name/nvram       /nvram  emmc    defaults        defaults
++/dev/block/by-name/proinfo     /proinfo        emmc    defaults        defaults
+
+-/dev/block/by-name/lk /bootloader emmc defaults defaults
+-/dev/block/by-name/lk2 /bootloader2 emmc defaults defaults
++/dev/block/by-name/lk  /bootloader     emmc    defaults        defaults
++/dev/block/by-name/lk2 /bootloader2    emmc    defaults        defaults
+
+
+
+
+-/dev/block/by-name/misc /misc emmc defaults defaults
+-/dev/block/by-name/para /para emmc defaults defaults
+-/dev/block/by-name/vendor_boot /vendor_boot emmc defaults defaults
+-/dev/block/by-name/init_boot /init_boot emmc defaults defaults
++/dev/block/by-name/misc        /misc   emmc    defaults        defaults
++/dev/block/by-name/para        /para   emmc    defaults        defaults
++/dev/block/by-name/vendor_boot /vendor_boot    emmc    defaults        defaults
++/dev/block/by-name/init_boot   /init_boot      emmc    defaults        defaults
+
+
+
+
+-/dev/block/by-name/boot /boot emmc defaults first_stage_mount,nofail,slotselect
++/dev/block/by-name/boot        /boot   emmc    defaults        first_stage_mount,nofail,slotselect
+
+
+
+
+
+-/dev/block/by-name/vbmeta_vendor /vbmeta_vendor emmc defaults first_stage_mount,nofail,slotselect
+-/dev/block/by-name/vbmeta_system /vbmeta_system emmc defaults first_stage_mount,nofail,slotselect,av
+b=vbmeta
++/dev/block/by-name/vbmeta_vendor       /vbmeta_vendor  emmc    defaults        first_stage_mount,nof
+ail,slotselect
++/dev/block/by-name/vbmeta_system       /vbmeta_system  emmc    defaults        first_stage_mount,nof
+ail,slotselect
+
+-/dev/block/by-name/logo /logo emmc defaults defaults
+-/dev/block/by-name/expdb /expdb emmc defaults defaults
+-/dev/block/by-name/seccfg /seccfg emmc defaults defaults
++/dev/block/by-name/logo        /logo   emmc    defaults        defaults
++/dev/block/by-name/expdb       /expdb  emmc    defaults        defaults
++/dev/block/by-name/seccfg      /seccfg emmc    defaults        defaults
+
+-/dev/block/by-name/tee1 /tee1 emmc defaults defaults
+-/dev/block/by-name/tee2 /tee2 emmc defaults defaults
++/dev/block/by-name/tee1        /tee1   emmc    defaults        defaults
++/dev/block/by-name/tee2        /tee2   emmc    defaults        defaults
+
+
+-/dev/block/by-name/scp1 /scp1 emmc defaults defaults
+-/dev/block/by-name/scp2 /scp2 emmc defaults defaults
++/dev/block/by-name/scp1        /scp1   emmc    defaults        defaults
++/dev/block/by-name/scp2        /scp2   emmc    defaults        defaults
+
+
+-/dev/block/by-name/sspm_1 /sspm_1 emmc defaults defaults
+-/dev/block/by-name/sspm_2 /sspm_2 emmc defaults defaults
++/dev/block/by-name/sspm_1      /sspm_1 emmc    defaults        defaults
++/dev/block/by-name/sspm_2      /sspm_2 emmc    defaults        defaults
+
+
+-/dev/block/by-name/dpm_1 /dpm_1 emmc defaults defaults
+-/dev/block/by-name/dpm_2 /dpm_2 emmc defaults defaults
++/dev/block/by-name/dpm_1       /dpm_1  emmc    defaults        defaults
++/dev/block/by-name/dpm_2       /dpm_2  emmc    defaults        defaults
+
+-/dev/block/by-name/mcupm_1 /mcupm_1 emmc defaults defaults
+-/dev/block/by-name/mcupm_2 /mcupm_2 emmc defaults defaults
++/dev/block/by-name/mcupm_1     /mcupm_1        emmc    defaults        defaults
++/dev/block/by-name/mcupm_2     /mcupm_2        emmc    defaults        defaults
+
+
+
+-/dev/block/by-name/md1img /md1img emmc defaults defaults
+-/dev/block/by-name/modem /modem emmc defaults defaults
+-/dev/block/by-name/md1dsp /md1dsp emmc defaults defaults
+-/dev/block/by-name/md1arm7 /md1arm7 emmc defaults defaults
+-/dev/block/by-name/md3img /md3img emmc defaults defaults
++/dev/block/by-name/md1img      /md1img emmc    defaults        defaults
++/dev/block/by-name/modem       /modem  emmc    defaults        defaults
++/dev/block/by-name/md1dsp      /md1dsp emmc    defaults        defaults
++/dev/block/by-name/md1arm7     /md1arm7        emmc    defaults        defaults
++/dev/block/by-name/md3img      /md3img emmc    defaults        defaults
+
+
+
+
+
+-/dev/block/by-name/gz1 /gz1 emmc defaults defaults
+-/dev/block/by-name/gz2 /gz2 emmc defaults defaults
++/dev/block/by-name/gz1 /gz1    emmc    defaults        defaults
++/dev/block/by-name/gz2 /gz2    emmc    defaults        defaults
+
+-/dev/block/by-name/spmfw /spmfw emmc defaults defaults
++/dev/block/by-name/spmfw       /spmfw  emmc    defaults        defaults
+
+
+
+@@ -133,12 +133,12 @@
+
+
+
+-/dev/block/by-name/pi_img /pi_img emmc defaults defaults
+-/dev/block/by-name/boot_para /boot_para emmc defaults defaults
+-/dev/block/by-name/odmdtbo /odmdtbo emmc defaults defaults
+-/dev/block/by-name/dtbo /dtbo emmc defaults defaults
++/dev/block/by-name/pi_img      /pi_img emmc    defaults        defaults
++/dev/block/by-name/boot_para   /boot_para      emmc    defaults        defaults
++/dev/block/by-name/odmdtbo     /odmdtbo        emmc    defaults        defaults
++/dev/block/by-name/dtbo        /dtbo   emmc    defaults        defaults
+
+-/dev/block/by-name/otp /otp emmc defaults defaults
++/dev/block/by-name/otp /otp    emmc    defaults        defaults
+
+
+-/dev/block/by-name/vbmeta /vbmeta emmc defaults defaults
++/dev/block/by-name/vbmeta      /vbmeta emmc    defaults        defaults
+=== DIFF: vendor/vendor/etc/fstab.mt6789 ===
+--- /home/end/p2_native/fstab_work/fstab_orig_backups/vendor/vendor/etc/fstab.mt6789    2026-12-23 07
+:23:30.243141170 +0300
++++ /home/end/p2_native/fstab_work/trees/vendor/vendor/etc/fstab.mt6789 2026-12-23 07:25:56.446944151
+ +0300
+@@ -6,136 +6,136 @@
+ # 1 "<built-in>" 2
+ # 1 "vendor/mediatek/proprietary/hardware/fstab/mt6789/fstab.in.mt6789" 2
+ # 156 "vendor/mediatek/proprietary/hardware/fstab/mt6789/fstab.in.mt6789"
+-system /system erofs ro wait,slotselect,avb=vbmeta_system,logical,first_stage_mount,avb_keys=/avb/q-
+gsi.avbpubkey:/avb/r-gsi.avbpubkey:/avb/s-gsi.avbpubkey
+-system /system ext4 ro wait,slotselect,avb=vbmeta_system,logical,first_stage_mount,avb_keys=/avb/q-g
+si.avbpubkey:/avb/r-gsi.avbpubkey:/avb/s-gsi.avbpubkey
+-system_ext /system_ext erofs ro wait,slotselect,avb=vbmeta_system,logical,first_stage_mount,avb_keys
+=/avb/q-gsi.avbpubkey:/avb/r-gsi.avbpubkey:/avb/s-gsi.avbpubkey
+-system_ext /system_ext ext4 ro wait,slotselect,avb=vbmeta_system,logical,first_stage_mount,avb_keys=
+/avb/q-gsi.avbpubkey:/avb/r-gsi.avbpubkey:/avb/s-gsi.avbpubkey
++system /system erofs   ro      wait,slotselect,logical,first_stage_mount
++system /system ext4    ro      wait,slotselect,logical,first_stage_mount
++system_ext     /system_ext     erofs   ro      wait,slotselect,logical,first_stage_mount
++system_ext     /system_ext     ext4    ro      wait,slotselect,logical,first_stage_mount
+
+-vendor /vendor erofs ro wait,slotselect,avb,logical,first_stage_mount
+-vendor /vendor ext4 ro wait,slotselect,avb,logical,first_stage_mount
++vendor /vendor erofs   ro      wait,slotselect,logical,first_stage_mount
++vendor /vendor ext4    ro      wait,slotselect,logical,first_stage_mount
+
+
+-product /product erofs ro wait,slotselect,avb,logical,first_stage_mount
+-product /product ext4 ro wait,slotselect,avb,logical,first_stage_mount
++product        /product        erofs   ro      wait,slotselect,logical,first_stage_mount
++product        /product        ext4    ro      wait,slotselect,logical,first_stage_mount
+
+
+
+
+
+
+-vendor_dlkm /vendor_dlkm erofs ro wait,slotselect,avb,logical,first_stage_mount
+-vendor_dlkm /vendor_dlkm ext4 ro wait,slotselect,avb,logical,first_stage_mount
++vendor_dlkm    /vendor_dlkm    erofs   ro      wait,slotselect,logical,first_stage_mount
++vendor_dlkm    /vendor_dlkm    ext4    ro      wait,slotselect,logical,first_stage_mount
+
+
+-odm_dlkm /odm_dlkm erofs ro wait,slotselect,avb,logical,first_stage_mount
+-odm_dlkm /odm_dlkm ext4 ro wait,slotselect,avb,logical,first_stage_mount
++odm_dlkm       /odm_dlkm       erofs   ro      wait,slotselect,logical,first_stage_mount
++odm_dlkm       /odm_dlkm       ext4    ro      wait,slotselect,logical,first_stage_mount
+
+
+-system_dlkm /system_dlkm erofs ro wait,slotselect,avb,logical,first_stage_mount
+-system_dlkm /system_dlkm ext4 ro wait,slotselect,avb,logical,first_stage_mount
++system_dlkm    /system_dlkm    erofs   ro      wait,slotselect,logical,first_stage_mount
++system_dlkm    /system_dlkm    ext4    ro      wait,slotselect,logical,first_stage_mount
+
+
+-/dev/block/by-name/metadata /metadata f2fs noatime,nosuid,nodev,discard wait,check,formattable,first
+_stage_mount
+-/dev/block/by-name/metadata /metadata ext4 noatime,nosuid,nodev,discard wait,check,formattable,first
+_stage_mount
++/dev/block/by-name/metadata    /metadata       f2fs    noatime,nosuid,nodev,discard    wait,check,fo
+rmattable,first_stage_mount
++/dev/block/by-name/metadata    /metadata       ext4    noatime,nosuid,nodev,discard    wait,check,fo
+rmattable,first_stage_mount
+
+-/dev/block/by-name/userdata /data f2fs noatime,nosuid,nodev,discard,noflush_merge,fsync_mode=nobarri
+er,reserve_root=134217,resgid=1065,inlinecrypt wait,check,formattable,quota,latemount,resize,reserved
+size=128m,checkpoint=fs,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,keydirectory=
+/metadata/vold/metadata_encryption,fsverity
+-/dev/block/by-name/userdata /data ext4 noatime,nosuid,nodev,inlinecrypt,errors=panic wait,check,quot
+a,latemount,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,keydirectory=/metadata/vo
+ld/metadata_encryption
++/dev/block/by-name/userdata    /data   f2fs    noatime,nosuid,nodev,discard,noflush_merge,fsync_mode
+=nobarrier,reserve_root=134217,resgid=1065,inlinecrypt  wait,check,formattable,quota,latemount,resize
+,reservedsize=128m,checkpoint=fs,fsverity
++/dev/block/by-name/userdata    /data   ext4    noatime,nosuid,nodev,inlinecrypt,errors=panic   wait,
+check,quota,latemount
+
+
+
+-/dev/block/by-name/protect1 /mnt/vendor/protect_f ext4 noatime,nosuid,nodev,noauto_da_alloc,commit=1
+,nodelalloc wait,check,formattable
+-/dev/block/by-name/protect2 /mnt/vendor/protect_s ext4 noatime,nosuid,nodev,noauto_da_alloc,commit=1
+,nodelalloc wait,check,formattable
+-/dev/block/by-name/nvdata /mnt/vendor/nvdata ext4 noatime,nosuid,nodev,noauto_da_alloc,commit=1,node
+lalloc wait,check,formattable
+-/dev/block/by-name/nvcfg /mnt/vendor/nvcfg ext4 noatime,nosuid,nodev,noauto_da_alloc,commit=1,nodela
+lloc wait,check,formattable
++/dev/block/by-name/protect1    /mnt/vendor/protect_f   ext4    noatime,nosuid,nodev,noauto_da_alloc,
+commit=1,nodelalloc     wait,check,formattable
++/dev/block/by-name/protect2    /mnt/vendor/protect_s   ext4    noatime,nosuid,nodev,noauto_da_alloc,
+commit=1,nodelalloc     wait,check,formattable
++/dev/block/by-name/nvdata      /mnt/vendor/nvdata      ext4    noatime,nosuid,nodev,noauto_da_alloc,
+commit=1,nodelalloc     wait,check,formattable
++/dev/block/by-name/nvcfg       /mnt/vendor/nvcfg       ext4    noatime,nosuid,nodev,noauto_da_alloc,
+commit=1,nodelalloc     wait,check,formattable
+
+
+-/dev/block/by-name/persist /mnt/vendor/persist ext4 noatime,nosuid,nodev,noauto_da_alloc,commit=1,no
+delalloc wait,check,formattable
++/dev/block/by-name/persist     /mnt/vendor/persist     ext4    noatime,nosuid,nodev,noauto_da_alloc,
+commit=1,nodelalloc     wait,check,formattable
+
+
+
+
+
+-/devices/platform/soc/11240000.mmc* auto auto defaults voldmanaged=sdcard1:auto,encryptable=userdata
+-/devices/platform/soc/soc:odm/11230000.msdc* auto auto defaults voldmanaged=sdcard1:auto,encryptable
+=userdata
++/devices/platform/soc/11240000.mmc*    auto    auto    defaults        voldmanaged=sdcard1:auto
++/devices/platform/soc/soc:odm/11230000.msdc*   auto    auto    defaults        voldmanaged=sdcard1:a
+uto
+
+-/devices/platform/soc/mt_usb* auto vfat defaults voldmanaged=usbotg:auto
++/devices/platform/soc/mt_usb*  auto    vfat    defaults        voldmanaged=usbotg:auto
+
+-/dev/block/by-name/frp /persistent emmc defaults defaults
++/dev/block/by-name/frp /persistent     emmc    defaults        defaults
+
+-/dev/block/by-name/nvram /nvram emmc defaults defaults
+-/dev/block/by-name/proinfo /proinfo emmc defaults defaults
++/dev/block/by-name/nvram       /nvram  emmc    defaults        defaults
++/dev/block/by-name/proinfo     /proinfo        emmc    defaults        defaults
+
+-/dev/block/by-name/lk /bootloader emmc defaults defaults
+-/dev/block/by-name/lk2 /bootloader2 emmc defaults defaults
++/dev/block/by-name/lk  /bootloader     emmc    defaults        defaults
++/dev/block/by-name/lk2 /bootloader2    emmc    defaults        defaults
+
+
+
+
+-/dev/block/by-name/bootloader2 /bootloader2 emmc defaults defaults
+-/dev/block/by-name/misc /misc emmc defaults defaults
+-/dev/block/by-name/para /para emmc defaults defaults
+-/dev/block/by-name/vendor_boot /vendor_boot emmc defaults defaults
+-/dev/block/by-name/init_boot /init_boot emmc defaults defaults
++/dev/block/by-name/bootloader2 /bootloader2    emmc    defaults        defaults
++/dev/block/by-name/misc        /misc   emmc    defaults        defaults
++/dev/block/by-name/para        /para   emmc    defaults        defaults
++/dev/block/by-name/vendor_boot /vendor_boot    emmc    defaults        defaults
++/dev/block/by-name/init_boot   /init_boot      emmc    defaults        defaults
+
+
+
+
+-/dev/block/by-name/boot /boot emmc defaults first_stage_mount,nofail,slotselect
++/dev/block/by-name/boot        /boot   emmc    defaults        first_stage_mount,nofail,slotselect
+
+
+
+
+
+-/dev/block/by-name/vbmeta_vendor /vbmeta_vendor emmc defaults first_stage_mount,nofail,slotselect
+-/dev/block/by-name/vbmeta_system /vbmeta_system emmc defaults first_stage_mount,nofail,slotselect,av
+b=vbmeta
++/dev/block/by-name/vbmeta_vendor       /vbmeta_vendor  emmc    defaults        first_stage_mount,nof
+ail,slotselect
++/dev/block/by-name/vbmeta_system       /vbmeta_system  emmc    defaults        first_stage_mount,nof
+ail,slotselect
+
+-/dev/block/by-name/logo /logo emmc defaults defaults
+-/dev/block/by-name/expdb /expdb emmc defaults defaults
+-/dev/block/by-name/seccfg /seccfg emmc defaults defaults
++/dev/block/by-name/logo        /logo   emmc    defaults        defaults
++/dev/block/by-name/expdb       /expdb  emmc    defaults        defaults
++/dev/block/by-name/seccfg      /seccfg emmc    defaults        defaults
+
+-/dev/block/by-name/tee1 /tee1 emmc defaults defaults
+-/dev/block/by-name/tee2 /tee2 emmc defaults defaults
++/dev/block/by-name/tee1        /tee1   emmc    defaults        defaults
++/dev/block/by-name/tee2        /tee2   emmc    defaults        defaults
+
+
+-/dev/block/by-name/scp1 /scp1 emmc defaults defaults
+-/dev/block/by-name/scp2 /scp2 emmc defaults defaults
++/dev/block/by-name/scp1        /scp1   emmc    defaults        defaults
++/dev/block/by-name/scp2        /scp2   emmc    defaults        defaults
+
+
+-/dev/block/by-name/sspm1 /sspm1 emmc defaults defaults
+-/dev/block/by-name/sspm2 /sspm2 emmc defaults defaults
++/dev/block/by-name/sspm1       /sspm1  emmc    defaults        defaults
++/dev/block/by-name/sspm2       /sspm2  emmc    defaults        defaults
+
+
+-/dev/block/by-name/dpm1 /dpm1 emmc defaults defaults
+-/dev/block/by-name/dpm2 /dpm2 emmc defaults defaults
++/dev/block/by-name/dpm1        /dpm1   emmc    defaults        defaults
++/dev/block/by-name/dpm2        /dpm2   emmc    defaults        defaults
+
+-/dev/block/by-name/mcupm1 /mcupm1 emmc defaults defaults
+-/dev/block/by-name/mcupm2 /mcupm2 emmc defaults defaults
++/dev/block/by-name/mcupm1      /mcupm1 emmc    defaults        defaults
++/dev/block/by-name/mcupm2      /mcupm2 emmc    defaults        defaults
+
+
+
+-/dev/block/by-name/md1img /md1img emmc defaults defaults
+-/dev/block/by-name/modem /modem emmc defaults defaults
+-/dev/block/by-name/md1dsp /md1dsp emmc defaults defaults
+-/dev/block/by-name/md1arm7 /md1arm7 emmc defaults defaults
+-/dev/block/by-name/md3img /md3img emmc defaults defaults
++/dev/block/by-name/md1img      /md1img emmc    defaults        defaults
++/dev/block/by-name/modem       /modem  emmc    defaults        defaults
++/dev/block/by-name/md1dsp      /md1dsp emmc    defaults        defaults
++/dev/block/by-name/md1arm7     /md1arm7        emmc    defaults        defaults
++/dev/block/by-name/md3img      /md3img emmc    defaults        defaults
+
+
+
+
+
+-/dev/block/by-name/gz1 /gz1 emmc defaults defaults
+-/dev/block/by-name/gz2 /gz2 emmc defaults defaults
+-/dev/block/by-name/ccu /ccu emmc defaults defaults
+-/dev/block/by-name/vcp /vcp emmc defaults defaults
+-/dev/block/by-name/gpueb /gpueb emmc defaults defaults
+-/dev/block/by-name/mcf_ota /mcf_ota emmc defaults defaults
+-/dev/block/by-name/vendor_boot /vendor_boot emmc defaults defaults
+-/dev/block/by-name/mvpu_algo1 /mvpu_algo1 emmc defaults defaults
+-/dev/block/by-name/mvpu_algo2 /mvpu_algo2 emmc defaults defaults
+-/dev/block/by-name/apusys1 /apusys1 emmc defaults defaults
+-/dev/block/by-name/apusys2 /apusys2 emmc defaults defaults
++/dev/block/by-name/gz1 /gz1    emmc    defaults        defaults
++/dev/block/by-name/gz2 /gz2    emmc    defaults        defaults
++/dev/block/by-name/ccu /ccu    emmc    defaults        defaults
++/dev/block/by-name/vcp /vcp    emmc    defaults        defaults
++/dev/block/by-name/gpueb       /gpueb  emmc    defaults        defaults
++/dev/block/by-name/mcf_ota     /mcf_ota        emmc    defaults        defaults
++/dev/block/by-name/vendor_boot /vendor_boot    emmc    defaults        defaults
++/dev/block/by-name/mvpu_algo1  /mvpu_algo1     emmc    defaults        defaults
++/dev/block/by-name/mvpu_algo2  /mvpu_algo2     emmc    defaults        defaults
++/dev/block/by-name/apusys1     /apusys1        emmc    defaults        defaults
++/dev/block/by-name/apusys2     /apusys2        emmc    defaults        defaults
+
+-/dev/block/by-name/spmfw /spmfw emmc defaults defaults
++/dev/block/by-name/spmfw       /spmfw  emmc    defaults        defaults
+
+
+
+@@ -143,12 +143,12 @@
+
+
+
+-/dev/block/by-name/pi_img /pi_img emmc defaults defaults
+-/dev/block/by-name/boot_para /boot_para emmc defaults defaults
+-/dev/block/by-name/odmdtbo /odmdtbo emmc defaults defaults
+-/dev/block/by-name/dtbo /dtbo emmc defaults defaults
++/dev/block/by-name/pi_img      /pi_img emmc    defaults        defaults
++/dev/block/by-name/boot_para   /boot_para      emmc    defaults        defaults
++/dev/block/by-name/odmdtbo     /odmdtbo        emmc    defaults        defaults
++/dev/block/by-name/dtbo        /dtbo   emmc    defaults        defaults
+
+-/dev/block/by-name/otp /otp emmc defaults defaults
++/dev/block/by-name/otp /otp    emmc    defaults        defaults
+
+
+-/dev/block/by-name/vbmeta /vbmeta emmc defaults defaults
++/dev/block/by-name/vbmeta      /vbmeta emmc    defaults        defaults
+=== DIFF: system/system/system/etc/fstab.postinstall ===
+--- /home/end/p2_native/fstab_work/fstab_orig_backups/system/system/system/etc/fstab.postinstall    2
+026-12-23 07:23:36.339141533 +0300
++++ /home/end/p2_native/fstab_work/trees/system/system/system/etc/fstab.postinstall     2026-12-23 07
+:25:56.447246251 +0300
+@@ -17,10 +17,10 @@
+ # mount as a physical partition.
+
+ #<src>                    <mnt_point>  <type> <mnt_flags and options> <fs_mgr_flags>
+-system                    /postinstall ext4   ro,nosuid,nodev,noexec  slotselect_other,logical
+-system                    /postinstall erofs  ro,nosuid,nodev,noexec  slotselect_other,logical
+-/dev/block/by-name/system /postinstall ext4   ro,nosuid,nodev,noexec  slotselect_other
+-/dev/block/by-name/system /postinstall erofs  ro,nosuid,nodev,noexec  slotselect_other
+-/dev/block/mapper/system /postinstall ext4   ro,nosuid,nodev,noexec  slotselect_other
+-/dev/block/mapper/system /postinstall erofs  ro,nosuid,nodev,noexec  slotselect_other
++system /postinstall    ext4    ro,nosuid,nodev,noexec  slotselect_other,logical
++system /postinstall    erofs   ro,nosuid,nodev,noexec  slotselect_other,logical
++/dev/block/by-name/system      /postinstall    ext4    ro,nosuid,nodev,noexec  slotselect_other
++/dev/block/by-name/system      /postinstall    erofs   ro,nosuid,nodev,noexec  slotselect_other
++/dev/block/mapper/system       /postinstall    ext4    ro,nosuid,nodev,noexec  slotselect_other
++/dev/block/mapper/system       /postinstall    erofs   ro,nosuid,nodev,noexec  slotselect_other
+
+root in /home/end/p2_native λ ls -la /root/android-tools/dfe_ro2rw /home/end/android-tools/dfe_ro2rw
+2>/dev/null || true
+/home/end/android-tools/dfe_ro2rw:
+total 112
+drwxr-xr-x 4 end end  4096 Dec 16 00:29 .
+drwxr-xr-x 6 end end  4096 Dec 16 00:29 ..
+drwxr-xr-x 7 end end  4096 Dec 16 00:29 .git
+-rw-r--r-- 1 end end    15 Dec 16 00:29 .gitignore
+-rw-r--r-- 1 end end  1100 Dec 16 00:29 LICENSE
+-rw-r--r-- 1 end end  7676 Dec 16 00:29 README.md
+drwxr-xr-x 5 end end  4096 Dec 16 00:29 bin
+-rwxr-xr-x 1 end end 77988 Dec 16 00:29 dfe_ro2rw.sh
+
+/root/android-tools/dfe_ro2rw:
+total 112
+drwxr-xr-x 4 end end  4096 Dec 16 00:29 .
+drwxr-xr-x 6 end end  4096 Dec 16 00:29 ..
+drwxr-xr-x 7 end end  4096 Dec 16 00:29 .git
+-rw-r--r-- 1 end end    15 Dec 16 00:29 .gitignore
+-rw-r--r-- 1 end end  1100 Dec 16 00:29 LICENSE
+-rw-r--r-- 1 end end  7676 Dec 16 00:29 README.md
+drwxr-xr-x 5 end end  4096 Dec 16 00:29 bin
+-rwxr-xr-x 1 end end 77988 Dec 16 00:29 dfe_ro2rw.sh
+root in /home/end/p2_native λ
