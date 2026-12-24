@@ -15,18 +15,21 @@ Offline, manifest-driven helpers for the Oukitel P2 Plus custom ROM workspace. T
 
 ## Quickstart
 
-Source the environment helper from this repository. It defaults to the Oukitel workspace and raw stock folder, but every path can be overridden:
+Source the environment helper from this repository. The raw stock paths are deliberately required rather than inferred from another kitchen's workspace:
 
 ```bash
+export W=/home/end/work/p2_plus_2026
+export STOCK_ROM=/absolute/path/to/raw/images
+export SUPER_IMG="$STOCK_ROM/super.img"
 source ./envsetup.sh
 p2_env_check
 export IMG=/absolute/path/to/imgkit_scuti
 export PYTHON=python3
 ```
 
-`STOCK_ROM` is the read-only raw image folder. `DUMP` is the separate prepared extraction directory expected by `setup_2nd.sh`; it must contain the extracted partition trees, `config/`, and base images before that script is applied. The helper does not unpack or copy anything.
+`STOCK_ROM` is the read-only raw image folder. `DUMP` defaults to `$W/stock_dump` and is the separate prepared extraction directory expected by `setup_2nd.sh`; it must contain the extracted partition trees, `config/`, and base images before that script is applied. The helper does not unpack or copy anything.
 
-Prepare the stock extraction directory first. The command is a dry run by default and uses the original config files from `CONFIG_SRC`; apply mode requires root, a Linux-native `W`/`DUMP`, and `P2_SPACE_CONFIRMED=1` after checking physical free space:
+Prepare the stock extraction directory first. The command is a dry run by default. With no `CONFIG_SRC`, it generates `fs_config` and `file_contexts` from the extracted trees using their actual metadata and the pack source/mount pairs. `CONFIG_SRC` is optional and is used only to copy reference configs for comparison. Apply mode requires root, a Linux-native `W`/`DUMP`, and `P2_SPACE_CONFIRMED=1` after checking physical free space:
 
 ```bash
 ./prepare_stock.sh
@@ -47,7 +50,8 @@ Add `--apply` only after reviewing the dry-run plan and completing the stock/met
 |---|---|
 | `envsetup.sh` | Sourceable path defaults and raw-stock/prepared-dump separation |
 | `00_env.sh` | Shared environment and safety checks |
-| `prepare_stock.sh`, `scripts/prepare_stock.py` | Staged stock extraction with output-path inventory, LP checks, and validated `system_b` extent fallback |
+| `prepare_stock.sh`, `scripts/prepare_stock.py` | Staged stock extraction with output-path inventory, LP checks, validated `system_b` extent fallback, and optional reference configs |
+| `scripts/gen_metadata.py` | Strict generation of exact fs_config/file_contexts entries from extracted ownership, modes, symlinks, and xattrs |
 | `setup_2nd.sh` | Workspace initialization; dry run by default |
 | `01_airgap.sh`, `scripts/airgap.py` | Explicit build-property and init-service edits |
 | `02_dfe.sh`, `scripts/fstab.py` | Fstab audit and exact option removal; not a complete DFE implementation |

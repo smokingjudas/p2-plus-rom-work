@@ -9,14 +9,16 @@ P2_ENVSETUP_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 export P2_ENVSETUP_ROOT
 
 export W="${W:-/home/end/work/p2_plus_2026}"
-export STOCK_ROM="${STOCK_ROM:-/mnt/f/_ejor/p2_plus/P2Plus_StockRom}"
+export STOCK_ROM="${STOCK_ROM:-}"
 export DUMP="${DUMP:-$W/stock_dump}"
-export SUPER_IMG="${SUPER_IMG:-$STOCK_ROM/super.img}"
+export SUPER_IMG="${SUPER_IMG:-}"
 
 source "$P2_ENVSETUP_ROOT/00_env.sh"
 
 p2_env_check() {
     p2_require_workspace
+    [[ -n "$STOCK_ROM" ]] || p2_die "STOCK_ROM must point at a directory containing the raw stock images"
+    [[ -n "$SUPER_IMG" ]] || p2_die "SUPER_IMG must point at the raw stock super.img"
     p2_require_dir "$STOCK_ROM"
     p2_require_file "$SUPER_IMG"
     if [[ "$DUMP" == "$STOCK_ROM" ]]; then
