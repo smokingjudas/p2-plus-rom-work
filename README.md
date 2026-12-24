@@ -43,8 +43,11 @@ Prepare the stock extraction directory first. The command is a dry run by defaul
 ./03b_firstboot.sh --manifest /absolute/path/to/firstboot_manifest.json
 python3 scripts/content_inventory.py "$WORK" --aapt /absolute/path/to/aapt --output "$W/logs/content_inventory.json"
 ./05_hosts.sh --manifest /absolute/path/to/hosts_manifest.json
-./04_repack.sh --manifest /absolute/path/to/repack_manifest.json
+./generate_repack_manifest.sh --partition product --partition system
+./04_repack.sh --manifest "$CFG/repack_manifest.json"
 ```
+
+The generator uses the reviewed configs in `$CFG` by default; use `--config-dir` to select another metadata directory. It reads fresh LP and EROFS metadata from the prepared stock dump and requires every edited partition to be listed explicitly.
 
 Add `--apply` only after reviewing the dry-run plan and completing the stock/metadata verification described in [docs/ROADMAP.md](docs/ROADMAP.md). `04_repack.sh --apply` is an offline image-building operation only; it does not authorize flashing.
 
@@ -67,6 +70,7 @@ Add `--apply` only after reviewing the dry-run plan and completing the stock/met
 | `scripts/content_inventory.py` | Read-only APK, init-service, config, symlink, and package-reference inventory |
 | `payload/` | Disabled firstboot templates and the pinned StevenBlack hosts text payload with its MIT notice |
 | `04_repack.sh`, `scripts/repack.py` | Staged offline EROFS/super pack planner |
+| `generate_repack_manifest.sh`, `scripts/repack_manifest.py` | Generate and validate a repack manifest from prepared stock inventories |
 | `extract_uuids.sh`, `scripts/image_info.py` | Partition inventory using both UUID display forms |
 | `scripts/super_layout.py` | Cross-check LP JSON/text extents, groups, alignment, and imgkit listing omissions |
 | `scripts/apk_audit.py` | Offline static APK inventory using ZIP parsing, optional `aapt`/`apksigner`, and permission classes |
