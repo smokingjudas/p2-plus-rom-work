@@ -51,10 +51,14 @@ Add `--apply` only after reviewing the dry-run plan and completing the stock/met
 | `payload/` | Disabled firstboot payload template; no init triggers |
 | `04_repack.sh`, `scripts/repack.py` | Staged offline EROFS/super pack planner |
 | `extract_uuids.sh`, `scripts/image_info.py` | Partition inventory using both UUID display forms |
+| `scripts/super_layout.py` | Cross-check LP JSON/text extents, groups, alignment, and imgkit listing omissions |
+| `scripts/apk_audit.py` | Offline static APK inventory using ZIP parsing plus optional `aapt`/`apksigner` |
 | `collect-radio-airgap.ps1` | Read-only PowerShell 7 ADB collector |
 | `config/examples/` | Placeholder manifests and field guide |
 | `tests/` | Offline fixture tests |
 | `docs/ROADMAP.md` | Achieved, implemented, reported, and not-achieved work |
+| `docs/SUPER_LAYOUT.md` | Redacted stock LP geometry and imgkit listing discrepancy |
+| `docs/THOUGHTS_SYNTHESIS.md` | Privacy-safe technical synthesis; raw branch logs are not copied |
 | `docs/SCRIPT_REVIEW.md` | Corrections and remaining limitations |
 
 ## Collector
@@ -76,4 +80,4 @@ python3 -m py_compile scripts/*.py
 python3 -m unittest discover -s tests -v
 ```
 
-The fixtures use fake tools and temporary directories. They do not pack or flash a real ROM image. See [docs/SCRIPT_REVIEW.md](docs/SCRIPT_REVIEW.md) for the remaining verification gaps.
+The fixtures use fake tools and temporary directories. They do not pack or flash a real ROM image. The APK auditor is also offline and does not execute APK code; run it against your ROM tree with `python3 scripts/apk_audit.py /path/to/rom --aapt /path/to/aapt --output /path/to/apk-audit.json`. See [docs/SCRIPT_REVIEW.md](docs/SCRIPT_REVIEW.md) for the remaining verification gaps.

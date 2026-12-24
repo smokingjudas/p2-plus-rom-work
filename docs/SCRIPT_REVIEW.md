@@ -16,12 +16,16 @@
 - Made repack outputs transactional at the image level: pack and inspect in a temporary directory, check the super listing, then replace final outputs.
 - Added explicit serial selection and per-command timeouts to the PowerShell collector.
 - Added offline fixtures for traversal, symlinks, metadata, airgap, fstab, debloat, installation, UUID mismatches, and repack transaction behavior.
+- Added a redacted stock LP layout reference and a privacy-safe synthesis of the `thoughts` branch without copying raw logs.
+- Added `scripts/super_layout.py` to cross-check LP JSON/text geometry and flag imgkit listing omissions such as populated `system_b`.
+- Updated repack handling for zero-sized default groups and explicit `expected_listing` requirements.
+- Added `scripts/apk_audit.py` for offline static APK inventory with optional bounded `aapt` and `apksigner` parsing.
 
 ## Verification completed here
 
 - `bash -n` passed for all shell entry points and the payload shell script.
 - `python3 -m py_compile scripts/*.py` passed.
-- `python3 -m unittest discover -s tests -v` passed all 13 fixture tests.
+- `python3 -m unittest discover -s tests -v` passed all 20 fixture tests.
 - The repack fixtures use fake tools; they prove planner and transaction behavior, not imgkit_scuti or EROFS compatibility.
 - Debloat/install fixtures explicitly set `allow_unsupported_xattrs` because the sandbox `/tmp` filesystem does not support xattrs. ROM manifests default to strict xattr preservation.
 
@@ -36,6 +40,9 @@
 7. **ShellCheck was unavailable.** Shell syntax was checked with `bash -n`; shellcheck diagnostics remain pending.
 8. **No real content tree was modified.** Airgap, fstab, debloat, and firstboot fixtures use temporary directories. Actual stock trees still need reviewed manifests and dry-run inspection.
 9. **No flashing or runtime validation.** There is no boot test, clean-data test, DFE/Ro2RW verification, or production root/vbmeta removal in this repository.
+10. **The modified booted image is not available here.** The supplied hash matches the earlier stock image. A fresh dump of the modified image is still required before producing its repack manifest.
+11. **The ROM APK audit has not been run.** The static auditor is fixture-tested, but no ROM APK tree was available in the sandbox.
+12. **No Yandex Drive connector or verified multi-volume downloader is available.** A public link and a supported download method would be required; credentials should not be pasted into the conversation.
 
 ## Review rules for the next iteration
 

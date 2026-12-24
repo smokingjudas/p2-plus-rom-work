@@ -251,6 +251,7 @@ class ImageAndRepackTests(unittest.TestCase):
                 "slots": 1, "alignment": 4096, "block_size": 4096, "name": "super",
                 "groups": [{"name": "main_a", "size": 8192}],
                 "partitions": [{"name": "product_a", "group": "main_a", "source": "product_a"}],
+                "expected_listing": ["product_a"],
             },
         }
         manifest_path = write(root / "repack.json", json.dumps(manifest))
@@ -268,6 +269,30 @@ class ImageAndRepackTests(unittest.TestCase):
             command = plan.super_command(output / "super.img")
             self.assertIn(f"odm_dlkm_a={base}", command)
             self.assertIn("odm_dlkm_a:readonly:4096:main_a", command)
+
+    def test_repack_default_group_and_listing_omission(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root, output, manifest = self.make_repack_fixture(temporary)
+            value = json.loads(manifest.read_text())
+            value["super"]["groups"].insert(0, {"name": "default", "size": 0})
+            base = write(root / "base/system_b.img", "base")
+            value["base_images"] = [{"name": "system_b", "image": str(base), "size": 4096}]
+            value["super"]["groups"].append({"name": "main_b", "size": 4096})
+            value["super"]["partitions"].append({"name": "system_b", "group": "main_b", "source": "system_b"})
+            value["super"].pop("expected_listing")
+            path = write(root / "repack-omission.json", json.dumps(value))
+            plan = Repack(argparse.Namespace(manifest=str(path), apply=False, replace=False))
+            self.assertNotIn("default:0", plan.super_command(output / "super.img"))
+            apply = Repack(argparse.Namespace(manifest=str(path), apply=True, replace=False))
+            apply.preflight()
+            apply.apply()
+            self.assertTrue((output / "super.img").exists())
+            value["super"]["expected_listing"] = ["product_a", "system_b"]
+            strict_path = write(root / "repack-strict.json", json.dumps(value))
+            strict = Repack(argparse.Namespace(manifest=str(strict_path), apply=True, replace=True))
+            strict.preflight()
+            with self.assertRaises(PlanError):
+                strict.apply()
 
     def test_repack_rejects_group_overflow(self):
         with tempfile.TemporaryDirectory() as temporary:

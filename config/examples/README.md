@@ -35,4 +35,6 @@ Every EROFS partition requires `uuid` plus `expected.file_uuid`, `expected.dump_
 
 `erofs.extra_args` and `super.extra_args` are explicit argument arrays. Verify all tool-specific option names against the local `imgkit_scuti pack --help`; the scripts do not assume support for compression levels, dedupe, zstd, or other optional flags.
 
-Apply mode packs into a private temporary directory, inspects every EROFS image, checks the super listing, and only then replaces final outputs. Existing outputs require `--apply --replace`; symlinks and non-regular outputs are refused.
+A group may have size zero. A zero-sized `default` group is accepted for layout validation but omitted from the pack command because imgkit creates it automatically. `super.expected_listing` optionally names partitions that must appear in the imgkit listing. If it is omitted, listing omissions are reported but are not fatal; this is important because imgkit can omit populated B-slot partitions such as `system_b`. Set the field explicitly when strict listing verification is required.
+
+Apply mode packs into a private temporary directory, inspects every EROFS image, checks the requested super listing, and only then replaces final outputs. Existing outputs require `--apply --replace`; symlinks and non-regular outputs are refused.

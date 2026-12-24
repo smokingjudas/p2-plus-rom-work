@@ -31,6 +31,8 @@ This is a reference snapshot, not a claim that a bootable ROM exists. Status lab
 | Firstboot file installer | **Implemented and fixture-tested** | Hash-verified files and explicit metadata. Payload service is disabled and has no triggers; no firstboot runtime behavior is achieved. |
 | EROFS/super repack planner | **Implemented with fake-tool fixtures** | Staging, inspection, slot caps, group checks, and output replacement are tested with fake tools. No real repack has passed. |
 | UUID inventory | **Implemented** | Reports `file` and `dump.erofs` forms without automatic byte reversal. Raw UUID bytes remain a separate verification task. |
+| LP layout cross-check | **Implemented and fixture-tested** | `scripts/super_layout.py` validates JSON/text sizes, extents, groups, alignment, and imgkit listing omissions. The supplied stock geometry is documented in `docs/SUPER_LAYOUT.md`. |
+| Static APK audit | **Implemented and fixture-tested; not run on the ROM** | `scripts/apk_audit.py` performs offline ZIP/hash inspection with optional bounded `aapt` and `apksigner` parsing. No APK code is executed. |
 | Real EROFS round trip | **Not achieved** | The prior small test preserved file content but differed in block count, root NID, timestamp, features, and compression statistics. |
 | Real super rebuild | **Not achieved** | Original LP metadata and a verified pack path are not complete. |
 | Flash and boot test | **Not achieved and not approved** | No flashing, `fastboot -w`, vbmeta patching, or raw disk writes are included. |
@@ -48,6 +50,7 @@ This is a reference snapshot, not a claim that a bootable ROM exists. Status lab
 
 - Establish provenance for every stock image and preserve the original hashes.
 - Capture original LP/super metadata with a tool that understands this super; do not substitute values from the other LLM's status document.
+- Dump the exact modified booted image separately. The supplied `9eaaf1b7…` hash matches the earlier stock image and is not proof of the modified image's layout.
 - Keep the pure-stock source separate from the modified `P2Plus_Work` tree and from the rooted phone audit.
 
 ## Phase 1 — Workspace and tooling
@@ -90,6 +93,7 @@ This is a reference snapshot, not a claim that a bootable ROM exists. Status lab
 **Still required:**
 
 - Populate the actual keep/purge list and reviewed APK source hashes from the pure-stock tree.
+- Run `scripts/apk_audit.py` over the complete ROM APK set and review the resulting package, permission, native-library, and signature inventory.
 - Add the required FOSS apps and their exact fs_config/file_contexts entries. Do not assume a catch-all SELinux rule is sufficient.
 - Review system-partition Google/eUICC/IMS residual packages separately from product-partition debloat.
 - Verify FOSS app launch, default roles, launcher, dialer, messages, browser, WebView, camera, and DocumentsUI behavior on a device.
@@ -109,7 +113,8 @@ This is a reference snapshot, not a claim that a bootable ROM exists. Status lab
 
 - Explicit source trees, configs, outputs, UUIDs, fixed LP slot sizes, packed-size caps, expected superblock fields, and group sizes.
 - Path traversal/symlink refusal and disjoint work/output/backup roots.
-- Staging in a private temporary directory, inspection before output replacement, and super listing checks.
+- Staging in a private temporary directory, inspection before output replacement, and explicit super listing checks.
+- Zero-sized default-group support and explicit handling of imgkit listing omissions such as populated `system_b`.
 - Exact UUID argument passthrough with no automatic byte-order rewrite.
 
 **Still required:**

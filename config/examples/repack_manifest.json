@@ -45,6 +45,10 @@
     "virtual_ab": true,
     "groups": [
       {
+        "name": "default",
+        "size": 0
+      },
+      {
         "name": "main_a",
         "size": 1
       }
@@ -56,6 +60,7 @@
         "source": "product_a"
       }
     ],
+    "expected_listing": ["product_a"],
     "extra_args": []
   }
 }
