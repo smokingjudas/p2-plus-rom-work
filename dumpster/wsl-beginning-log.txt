@@ -1,0 +1,2138 @@
+PowerShell 7.6.11
+PS C:\Users\Acer> wsl
+Welcome to Ubuntu 25.10 (GNU/Linux 6.18.58.1-microsoft-standard-WSL2 x86_64)
+
+ * Documentation:  https://docs.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Wed Dec 16 00:15:12 MSK 2026
+
+  System load:  0.23                Processes:             52
+  Usage of /:   0.5% of 1006.85GB   Users logged in:       0
+  Memory usage: 13%                 IPv4 address for eth0: 172.19.190.18
+  Swap usage:   0%
+
+  => /usr/src/linux-headers-6.18.58.1-microsoft-standard-WSL2 is using 100.0%
+     of 96MB
+
+ * Due to a now-resolved bug in the date command, this system may be unable
+   to automatically check for updates. Manually install the update using:
+
+     sudo apt install --update rust-coreutils
+
+   https://discourse.ubuntu.com/t/enabling-updates-on-ubuntu-25-10-systems/
+
+This message is shown once a day. To disable it please create the
+/home/end/.hushlogin file.
+end in /mnt/c/Users/Acer λ uname -a
+Linux DESKTOP-39I9LT1 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 GNU/Linux
+end in /mnt/c/Users/Acer λ sudo apt update
+[sudo: authenticate] Password:
+sudo: Authentication failed, try again.
+[sudo: authenticate] Password:
+sudo: Authentication failed, try again.
+[sudo: authenticate] Password:
+sudo-rs: Maximum 3 incorrect authentication attempts
+end in /mnt/c/Users/Acer λ sudo apt update
+[sudo: authenticate] Password:
+Ign:1 http://archive.ubuntu.com/ubuntu questing InRelease
+Ign:2 http://security.ubuntu.com/ubuntu questing-security InRelease
+Ign:3 https://ppa.launchpadcontent.net/linuxuprising/java/ubuntu noble InRelease
+Ign:4 http://archive.ubuntu.com/ubuntu questing-updates InRelease
+Ign:3 https://ppa.launchpadcontent.net/linuxuprising/java/ubuntu noble InRelease
+Ign:2 http://security.ubuntu.com/ubuntu questing-security InRelease
+Ign:5 http://archive.ubuntu.com/ubuntu questing-backports InRelease
+Ign:2 http://security.ubuntu.com/ubuntu questing-security InRelease
+Ign:3 https://ppa.launchpadcontent.net/linuxuprising/java/ubuntu noble InRelease
+Ign:1 http://archive.ubuntu.com/ubuntu questing InRelease
+Err:2 http://security.ubuntu.com/ubuntu questing-security InRelease
+  Temporary failure resolving 'security.ubuntu.com'
+Err:3 https://ppa.launchpadcontent.net/linuxuprising/java/ubuntu noble InRelease
+  Temporary failure resolving 'ppa.launchpadcontent.net'
+Ign:4 http://archive.ubuntu.com/ubuntu questing-updates InRelease
+Ign:5 http://archive.ubuntu.com/ubuntu questing-backports InRelease
+Ign:1 http://archive.ubuntu.com/ubuntu questing InRelease
+Ign:4 http://archive.ubuntu.com/ubuntu questing-updates InRelease
+Ign:5 http://archive.ubuntu.com/ubuntu questing-backports InRelease
+Err:1 http://archive.ubuntu.com/ubuntu questing InRelease
+  Temporary failure resolving 'archive.ubuntu.com'
+Err:4 http://archive.ubuntu.com/ubuntu questing-updates InRelease
+  Temporary failure resolving 'archive.ubuntu.com'
+0% [Connecting to archive.ubuntu.com]^C
+end in /mnt/c/Users/Acer λ ^C
+end in /mnt/c/Users/Acer λ ping google.com
+^C
+end in /mnt/c/Users/Acer λ ping 8.8.8.8
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=62 time=3.45 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=62 time=0.332 ms
+^C
+--- 8.8.8.8 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 0.332/1.889/3.447/1.557 ms
+end in /mnt/c/Users/Acer λ nano -w /etc/resolf.conf
+end in /mnt/c/Users/Acer λ
+end in /mnt/c/Users/Acer λ sudo nano -w /etc/resolf.conf
+end in /mnt/c/Users/Acer λ ping google.co
+PING google.co (142.251.39.142) 56(84) bytes of data.
+64 bytes from tzamsa-af-in-f14.1e100.net (142.251.39.142): icmp_seq=1 ttl=62 time=1.82 ms
+64 bytes from tzamsa-af-in-f14.1e100.net (142.251.39.142): icmp_seq=2 ttl=62 time=0.303 ms
+^C
+--- google.co ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 0.303/1.062/1.822/0.759 ms
+end in /mnt/c/Users/Acer λ sudo apt update
+Ign:1 http://security.ubuntu.com/ubuntu questing-security InRelease
+Ign:2 http://archive.ubuntu.com/ubuntu questing InRelease
+Ign:3 https://ppa.launchpadcontent.net/linuxuprising/java/ubuntu noble InRelease
+Ign:4 http://archive.ubuntu.com/ubuntu questing-updates InRelease
+Ign:1 http://security.ubuntu.com/ubuntu questing-security InRelease
+Ign:3 https://ppa.launchpadcontent.net/linuxuprising/java/ubuntu noble InRelease
+Ign:5 http://archive.ubuntu.com/ubuntu questing-backports InRelease
+Ign:3 https://ppa.launchpadcontent.net/linuxuprising/java/ubuntu noble InRelease
+Ign:1 http://security.ubuntu.com/ubuntu questing-security InRelease
+Ign:2 http://archive.ubuntu.com/ubuntu questing InRelease
+Err:3 https://ppa.launchpadcontent.net/linuxuprising/java/ubuntu noble InRelease
+  Temporary failure resolving 'ppa.launchpadcontent.net'
+Err:1 http://security.ubuntu.com/ubuntu questing-security InRelease
+  Temporary failure resolving 'security.ubuntu.com'
+Ign:4 http://archive.ubuntu.com/ubuntu questing-updates InRelease
+Ign:5 http://archive.ubuntu.com/ubuntu questing-backports InRelease
+0% [Working]^C
+end in /mnt/c/Users/Acer λ
+end in /mnt/c/Users/Acer λ
+end in /mnt/c/Users/Acer λ
+end in /mnt/c/Users/Acer λ
+end in /mnt/c/Users/Acer λ nameserver 8.8.8.8
+^C
+end in /mnt/c/Users/Acer λ sudo rm /etc/resolv.conf
+sudo bash -c 'echo "nameserver 8.8.8.8" > /etc/resolv.conf'
+sudo bash -c 'echo "[network]" > /etc/wsl.conf'
+sudo bash -c 'echo "generateResolvConf = false" >> /etc/wsl.conf'
+sudo chattr +i /etc/resolv.conf
+end in /mnt/c/Users/Acer λ ping google.com
+PING google.com (192.178.24.110) 56(84) bytes of data.
+64 bytes from ncamsa-av-in-f14.1e100.net (192.178.24.110): icmp_seq=1 ttl=62 time=2.14 ms
+64 bytes from ncamsa-av-in-f14.1e100.net (192.178.24.110): icmp_seq=2 ttl=62 time=0.510 ms
+64 bytes from ncamsa-av-in-f14.1e100.net (192.178.24.110): icmp_seq=3 ttl=62 time=0.595 ms
+^C
+--- google.com ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2011ms
+rtt min/avg/max/mdev = 0.510/1.082/2.142/0.750 ms
+end in /mnt/c/Users/Acer λ sudo apt update
+Hit:1 http://archive.ubuntu.com/ubuntu questing InRelease
+Get:2 http://archive.ubuntu.com/ubuntu questing-updates InRelease [138 kB]
+Ign:3 https://ppa.launchpadcontent.net/linuxuprising/java/ubuntu noble InRelease
+Get:4 http://security.ubuntu.com/ubuntu questing-security InRelease [137 kB]
+Err:5 https://ppa.launchpadcontent.net/linuxuprising/java/ubuntu noble Release
+  404  Not Found [IP: 185.125.189.186 443]
+Get:6 http://archive.ubuntu.com/ubuntu questing-backports InRelease [134 kB]
+Get:7 http://security.ubuntu.com/ubuntu questing-security/main amd64 Packages [329 kB]
+Get:8 http://archive.ubuntu.com/ubuntu questing-updates/main amd64 Packages [393 kB]
+Get:9 http://archive.ubuntu.com/ubuntu questing-updates/main i386 Packages [250 kB]
+Get:10 http://archive.ubuntu.com/ubuntu questing-updates/main Translation-en [121 kB]
+Get:11 http://archive.ubuntu.com/ubuntu questing-updates/main amd64 Components [60.7 kB]
+Get:12 http://archive.ubuntu.com/ubuntu questing-updates/main amd64 c-n-f Metadata [9608 B]
+Get:13 http://archive.ubuntu.com/ubuntu questing-updates/restricted i386 Packages [7552 B]
+Get:14 http://archive.ubuntu.com/ubuntu questing-updates/restricted amd64 Packages [260 kB]
+Get:15 http://security.ubuntu.com/ubuntu questing-security/main i386 Packages [214 kB]
+Get:16 http://archive.ubuntu.com/ubuntu questing-updates/restricted Translation-en [58.9 kB]
+Get:17 http://security.ubuntu.com/ubuntu questing-security/main Translation-en [100 kB]
+Get:18 http://security.ubuntu.com/ubuntu questing-security/main amd64 Components [26.1 kB]
+Get:19 http://archive.ubuntu.com/ubuntu questing-updates/restricted amd64 Components [212 B]
+Get:20 http://archive.ubuntu.com/ubuntu questing-updates/restricted amd64 c-n-f Metadata [348 B]
+Get:21 http://archive.ubuntu.com/ubuntu questing-updates/universe amd64 Packages [339 kB]
+Get:22 http://security.ubuntu.com/ubuntu questing-security/main amd64 c-n-f Metadata [7356 B]
+Get:23 http://security.ubuntu.com/ubuntu questing-security/restricted i386 Packages [6828 B]
+Get:24 http://security.ubuntu.com/ubuntu questing-security/restricted amd64 Packages [239 kB]
+Get:25 http://security.ubuntu.com/ubuntu questing-security/restricted Translation-en [55.2 kB]
+Get:26 http://security.ubuntu.com/ubuntu questing-security/restricted amd64 Components [212 B]
+Get:27 http://security.ubuntu.com/ubuntu questing-security/universe amd64 Packages [284 kB]
+Get:28 http://archive.ubuntu.com/ubuntu questing-updates/universe i386 Packages [216 kB]
+Get:29 http://security.ubuntu.com/ubuntu questing-security/universe i386 Packages [194 kB]
+Get:30 http://security.ubuntu.com/ubuntu questing-security/universe Translation-en [81.4 kB]
+Get:31 http://security.ubuntu.com/ubuntu questing-security/universe amd64 Components [57.1 kB]
+Get:32 http://security.ubuntu.com/ubuntu questing-security/universe amd64 c-n-f Metadata [6172 B]
+Get:33 http://archive.ubuntu.com/ubuntu questing-updates/universe Translation-en [108 kB]
+Get:34 http://security.ubuntu.com/ubuntu questing-security/multiverse amd64 Packages [15.1 kB]
+Get:35 http://security.ubuntu.com/ubuntu questing-security/multiverse i386 Packages [3668 B]
+Get:36 http://archive.ubuntu.com/ubuntu questing-updates/universe amd64 Components [85.6 kB]
+Get:37 http://archive.ubuntu.com/ubuntu questing-updates/universe amd64 c-n-f Metadata [7376 B]
+Get:38 http://archive.ubuntu.com/ubuntu questing-updates/multiverse amd64 Packages [18.3 kB]
+Get:39 http://archive.ubuntu.com/ubuntu questing-updates/multiverse i386 Packages [4140 B]
+Get:40 http://archive.ubuntu.com/ubuntu questing-updates/multiverse Translation-en [4368 B]
+Get:41 http://security.ubuntu.com/ubuntu questing-security/multiverse Translation-en [3300 B]
+Get:42 http://security.ubuntu.com/ubuntu questing-security/multiverse amd64 Components [212 B]
+Get:43 http://archive.ubuntu.com/ubuntu questing-updates/multiverse amd64 Components [944 B]
+Get:44 http://archive.ubuntu.com/ubuntu questing-updates/multiverse amd64 c-n-f Metadata [576 B]
+Get:45 http://archive.ubuntu.com/ubuntu questing-backports/main amd64 Components [212 B]
+Get:46 http://archive.ubuntu.com/ubuntu questing-backports/restricted amd64 Components [216 B]
+Get:47 http://archive.ubuntu.com/ubuntu questing-backports/universe amd64 Packages [3792 B]
+Get:48 http://archive.ubuntu.com/ubuntu questing-backports/universe i386 Packages [3428 B]
+Get:49 http://archive.ubuntu.com/ubuntu questing-backports/universe amd64 Components [5732 B]
+Get:50 http://archive.ubuntu.com/ubuntu questing-backports/multiverse amd64 Components [216 B]
+Error: The repository 'https://ppa.launchpadcontent.net/linuxuprising/java/ubuntu noble Release' does not have a Release file.
+Notice: Updating from such a repository can't be done securely, and is therefore disabled by default.
+Notice: See apt-secure(8) manpage for repository creation and user configuration details.
+end in /mnt/c/Users/Acer λ cd ~
+end in ~ λ sudo apt update
+sudo apt install -y \
+  git curl wget unzip python3 python3-pip \
+  e2fsprogs erofs-utils android-sdk-libsparse-utils \
+  android-tools-adb android-tools-fastboot \
+  f2fs-tools busybox lz4 zstd file binutils
+
+mkdir -p ~/android-tools/bin
+Hit:1 http://archive.ubuntu.com/ubuntu questing InRelease
+Hit:2 http://security.ubuntu.com/ubuntu questing-security InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu questing-updates InRelease
+Ign:4 https://ppa.launchpadcontent.net/linuxuprising/java/ubuntu noble InRelease
+Err:5 https://ppa.launchpadcontent.net/linuxuprising/java/ubuntu noble Release
+  404  Not Found [IP: 185.125.189.188 443]
+Hit:6 http://archive.ubuntu.com/ubuntu questing-backports InRelease
+Error: The repository 'https://ppa.launchpadcontent.net/linuxuprising/java/ubuntu noble Release' does not have a Release file.
+Notice: Updating from such a repository can't be done securely, and is therefore disabled by default.
+Notice: See apt-secure(8) manpage for repository creation and user configuration details.
+Note, selecting 'adb' instead of 'android-tools-adb'
+Note, selecting 'fastboot' instead of 'android-tools-fastboot'
+git is already the newest version (1:2.51.0-1ubuntu1).
+wget is already the newest version (1.25.0-2ubuntu3).
+wget set to manually installed.
+unzip is already the newest version (6.0-28ubuntu7).
+python3 is already the newest version (3.13.7-1).
+python3-pip is already the newest version (25.1.1+dfsg-1ubuntu2).
+e2fsprogs is already the newest version (1.47.2-3ubuntu2).
+e2fsprogs set to manually installed.
+adb is already the newest version (1:34.0.5-12).
+adb set to manually installed.
+fastboot is already the newest version (1:34.0.5-12).
+fastboot set to manually installed.
+f2fs-tools is already the newest version (1.16.0-2).
+f2fs-tools set to manually installed.
+busybox is already the newest version (1:1.37.0-4ubuntu1).
+file is already the newest version (1:5.46-5build1).
+file set to manually installed.
+binutils is already the newest version (2.45-7ubuntu1.2).
+binutils set to manually installed.
+Upgrading:
+  curl  libcurl4t64
+
+Installing:
+  android-sdk-libsparse-utils  erofs-utils  lz4  zstd
+
+Suggested packages:
+  erofsfuse
+
+Summary:
+  Upgrading: 2, Installing: 4, Removing: 0, Not Upgrading: 131
+  Download size: 1570 kB
+  Space needed: 2672 kB / 1019 GB available
+
+Get:1 http://archive.ubuntu.com/ubuntu questing/universe amd64 android-sdk-libsparse-utils amd64 1:34.0.5-12 [20.0 kB]
+Get:2 http://archive.ubuntu.com/ubuntu questing-updates/main amd64 curl amd64 8.14.1-2ubuntu1.5 [260 kB]
+Get:3 http://archive.ubuntu.com/ubuntu questing-updates/main amd64 libcurl4t64 amd64 8.14.1-2ubuntu1.5 [414 kB]
+Get:4 http://archive.ubuntu.com/ubuntu questing/universe amd64 erofs-utils amd64 1.8.10-1 [139 kB]
+Get:5 http://archive.ubuntu.com/ubuntu questing/universe amd64 lz4 amd64 1.10.0-4build1 [50.9 kB]
+Get:6 http://archive.ubuntu.com/ubuntu questing/main amd64 zstd amd64 1.5.7+dfsg-1build2 [687 kB]
+Fetched 1570 kB in 1s (1312 kB/s)
+Selecting previously unselected package android-sdk-libsparse-utils.
+(Reading database ... 49603 files and directories currently installed.)
+Preparing to unpack .../0-android-sdk-libsparse-utils_1%3a34.0.5-12_amd64.deb ...
+Unpacking android-sdk-libsparse-utils (1:34.0.5-12) ...
+Preparing to unpack .../1-curl_8.14.1-2ubuntu1.5_amd64.deb ...
+Unpacking curl (8.14.1-2ubuntu1.5) over (8.14.1-2ubuntu1.2) ...
+Preparing to unpack .../2-libcurl4t64_8.14.1-2ubuntu1.5_amd64.deb ...
+Unpacking libcurl4t64:amd64 (8.14.1-2ubuntu1.5) over (8.14.1-2ubuntu1.2) ...
+Selecting previously unselected package erofs-utils.
+Preparing to unpack .../3-erofs-utils_1.8.10-1_amd64.deb ...
+Unpacking erofs-utils (1.8.10-1) ...
+Selecting previously unselected package lz4.
+Preparing to unpack .../4-lz4_1.10.0-4build1_amd64.deb ...
+Unpacking lz4 (1.10.0-4build1) ...
+Selecting previously unselected package zstd.
+Preparing to unpack .../5-zstd_1.5.7+dfsg-1build2_amd64.deb ...
+Unpacking zstd (1.5.7+dfsg-1build2) ...
+Setting up erofs-utils (1.8.10-1) ...
+Setting up android-sdk-libsparse-utils (1:34.0.5-12) ...
+Setting up libcurl4t64:amd64 (8.14.1-2ubuntu1.5) ...
+Setting up lz4 (1.10.0-4build1) ...
+Setting up curl (8.14.1-2ubuntu1.5) ...
+Setting up zstd (1.5.7+dfsg-1build2) ...
+Processing triggers for man-db (2.13.1-1) ...
+Processing triggers for libc-bin (2.42-0ubuntu3.1) ...
+end in ~ λ curl -L --fail -o ~/android-tools/bin/imgkit_scuti \
+  https://github.com/Kindness-Kismet/ImgKit-Scuti/releases/download/v1.2.7/imgkit_scuti-linux-x64
+chmod +x ~/android-tools/bin/imgkit_scuti
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100 3254k  100 3254k    0     0  1248k      0  0:00:02  0:00:02 --:--:-- 2754k
+end in ~ λ imgkit_scuti --help
+imgkit_scuti: command not found
+end in ~ λ cd android-tools/
+end in ~/android-tools λ cd bin/
+end in ~/android-tools/bin λ ls
+imgkit_scuti
+end in ~/android-tools/bin λ ./imgkit_scuti --help
+Android image tool with OTA payload unpacking support
+
+Usage: imgkit_scuti <COMMAND>
+
+Commands:
+  unpack  Unpack an image file (supports Super/F2FS/EXT4/EROFS/Payload)
+  pack    Pack an image (supports Super/F2FS/EXT4/EROFS)
+  help    Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help
+
+
+================================================================================
+                              Unpack Command
+================================================================================
+
+Usage: imgkit_scuti unpack [OPTIONS] -i <INPUT> -o <OUTPUT>
+
+Supported formats: Super, F2FS, EXT4, EROFS, OTA payload.bin (auto-detected)
+
+Arguments:
+  -i, --input <FILE>              Path to the input image file
+  -o, --output <DIR>              Path to the output directory (not needed with --list)
+      --fs-config-path <FILE>     Custom fs_config file path (optional)
+      --file-contexts-path <FILE> Custom file_contexts file path (optional)
+  -p, --partition <NAME>          Extract only the named partition, repeatable
+                                  (super and payload only; default: all)
+      --list                      List partition names without extracting
+                                  (super and payload only)
+  -l, --level <0-3>               Log level: 0=silent 1=basic 2=verbose 3=debug [default: 1]
+  -c, --clean                     Remove existing files in the output directory
+
+Examples:
+  imgkit_scuti unpack -i system.img -o output/
+  imgkit_scuti unpack -i super.img -o output/ -l 2
+  imgkit_scuti unpack -i payload.bin -o partitions/
+  imgkit_scuti unpack -i payload.bin --list
+  imgkit_scuti unpack -i payload.bin -o partitions/ -p system -p vendor
+  imgkit_scuti unpack -i super.img -o partitions/ -p mi_ext_a
+  imgkit_scuti unpack -i system.img -o output/ --clean
+
+================================================================================
+                              Pack Command
+================================================================================
+
+Usage: imgkit_scuti pack --type <TYPE> [OPTIONS] -o <OUTPUT>
+
+Supported types: super, f2fs, ext4, erofs
+
+--------------------------------------------------------------------------------
+                            Super Partition Packing
+--------------------------------------------------------------------------------
+
+Usage: imgkit_scuti pack --type super [OPTIONS] -o <OUTPUT>
+
+Required:
+  -o, --output <FILE>             Path to the output image file
+  -d, --device-size <SIZE|auto>   Device size in bytes, or 'auto' to calculate
+  -g, --group <name:max_size>     Partition group definition, repeatable
+  -p, --partition <name:attrs:size:group>  Partition definition, repeatable
+  -i, --image <name=path>         Partition image mapping, repeatable
+
+Optional:
+      --metadata-size <SIZE>      Maximum metadata size [default: 65536]
+      --slots <NUM>               Number of metadata slots [default: 2]
+  -n, --name <NAME>               Block device name [default: super]
+  -b, --block-size <SIZE>         Logical block size [default: 4096]
+  -a, --alignment <SIZE>          Partition alignment size [default: 1048576]
+  -O, --alignment-offset <SIZE>   Alignment offset [default: 0]
+  -x, --auto-slot-suffixing       Enable automatic slot suffixing (A/B)
+      --virtual-ab                Enable Virtual A/B flag
+  -F, --force-full-image          Force full (non-sparse) image output
+  -S, --sparse                    Output in sparse image format
+
+Examples:
+  # VAB mode + sparse format
+  imgkit_scuti pack --type super -o super.img -d auto \
+    -g qti_dynamic_partitions:8589934592 \
+    -p system:readonly:2147483648:qti_dynamic_partitions \
+    -p vendor:readonly:524288000:qti_dynamic_partitions \
+    -i system=system.img -i vendor=vendor.img \
+    --virtual-ab -x -S
+
+  # Fixed device size + raw format
+  imgkit_scuti pack --type super -o super.img -d 8589934592 \
+    -g main:8589934592 -p system:readonly:2147483648:main \
+    -i system=system.img -F
+
+--------------------------------------------------------------------------------
+                            F2FS Filesystem Packing
+--------------------------------------------------------------------------------
+
+Usage: imgkit_scuti pack --type f2fs [OPTIONS] -s <SOURCE> -o <OUTPUT> -z <SIZE>
+
+Required:
+  -s, --source <DIR>              Source directory path
+  -o, --output <FILE>             Path to the output image file
+  -z, --size <SIZE>               Image size in bytes
+
+Optional:
+  -m, --mount-point <PATH>        Mount point path [default: /]
+      --file-contexts <FILE>      file_contexts file path (SELinux)
+      --fs-config <FILE>          fs_config file path (permissions)
+      --label <NAME>              Volume label
+      --timestamp <UNIX_TIME>     Fixed timestamp (Unix epoch)
+      --root-uid <UID>            Root user UID [default: 0]
+      --root-gid <GID>            Root user GID [default: 0]
+      --readonly                  Enable read-only mode
+      --project-quota             Enable project quota
+      --casefold                  Enable case folding
+      --compression               Enable compression
+  -S, --sparse                    Output in sparse image format
+
+Examples:
+  imgkit_scuti pack --type f2fs -s system/ -o system.img -z 2147483648
+  imgkit_scuti pack --type f2fs -s system/ -o system.img -z 2147483648 \
+    --file-contexts file_contexts --fs-config fs_config \
+    -m /system --readonly
+
+--------------------------------------------------------------------------------
+                            EXT4 Filesystem Packing
+--------------------------------------------------------------------------------
+
+Usage: imgkit_scuti pack --type ext4 [OPTIONS] -s <SOURCE> -o <OUTPUT> -z <SIZE>
+
+Required:
+  -s, --source <DIR>              Source directory path
+  -o, --output <FILE>             Path to the output image file
+  -z, --size <SIZE>               Image size in bytes
+
+Optional:
+  -m, --mount-point <PATH>        Mount point path [default: /]
+      --file-contexts <FILE>      file_contexts file path (SELinux)
+      --fs-config <FILE>          fs_config file path (permissions)
+      --label <NAME>              Volume label
+      --timestamp <UNIX_TIME>     Fixed timestamp (Unix epoch)
+      --root-uid <UID>            Root user UID [default: 0]
+      --root-gid <GID>            Root user GID [default: 0]
+
+Examples:
+  imgkit_scuti pack --type ext4 -s system/ -o system.img -z 2147483648
+  imgkit_scuti pack --type ext4 -s system/ -o system.img -z 2147483648 \
+    --file-contexts file_contexts --fs-config fs_config \
+    -m /system --label system
+
+--------------------------------------------------------------------------------
+                            EROFS Filesystem Packing
+--------------------------------------------------------------------------------
+
+Usage: imgkit_scuti pack --type erofs [OPTIONS] -s <SOURCE> -o <OUTPUT>
+
+Required:
+  -s, --source <DIR>              Source directory path
+  -o, --output <FILE>             Path to the output image file
+
+Optional:
+  -m, --mount-point <PATH>        Mount point path [default: /]
+      --file-contexts <FILE>      file_contexts file path (SELinux)
+      --fs-config <FILE>          fs_config file path (permissions)
+      --label <NAME>              Volume label
+  -b, --block-size <SIZE>         Block size [default: 4096]
+      --timestamp <UNIX_TIME>     Fixed timestamp (Unix epoch)
+      --uuid <UUID>               UUID (format: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx)
+      --root-uid <UID>            Root user UID [default: 0]
+      --root-gid <GID>            Root user GID [default: 0]
+      --compress <ALGO>           Compression algorithm: lz4, lz4hc, lzma, deflate, zstd
+      --compress-level <LEVEL>    Compression level (range varies by algorithm, see below)
+
+Compression level notes:
+  lz4:     no level parameter
+  lz4hc:   0-12 [default: 9]
+  lzma:    0-9 (normal) or 100-109 (extreme) [default: 6]
+  deflate: 0-9 [default: 1]
+  zstd:    0-22 [default: 3]
+
+Examples:
+  imgkit_scuti pack --type erofs -s system/ -o system.img
+  imgkit_scuti pack --type erofs -s system/ -o system.img \
+    --compress lz4hc --compress-level 9 \
+    --file-contexts file_contexts --fs-config fs_config \
+    -m /system
+
+================================================================================
+end in ~/android-tools/bin λ cd ~
+end in ~ λ git clone --depth 1 https://github.com/Rprop/aosp15_partition_tools.git \
+  ~/android-tools/aosp15_partition_tools
+
+cp ~/android-tools/aosp15_partition_tools/linux_glibc_x86_64/* \
+  ~/android-tools/bin/
+chmod +x ~/android-tools/bin/*
+Cloning into '/home/end/android-tools/aosp15_partition_tools'...
+remote: Enumerating objects: 24, done.
+remote: Counting objects: 100% (24/24), done.
+remote: Compressing objects: 100% (18/18), done.
+remote: Total 24 (delta 6), reused 24 (delta 6), pack-reused 0 (from 0)
+Receiving objects: 100% (24/24), 18.92 MiB | 4.34 MiB/s, done.
+Resolving deltas: 100% (6/6), done.
+end in ~ λ cd android-tools/
+end in ~/android-tools λ cd bin/
+end in ~/android-tools/bin λ ls
+append2simg  img2simg      lpadd    lpmake    simg2img
+ext2simg     imgkit_scuti  lpdumps  lpunpack
+end in ~/android-tools/bin λ lpdumps --help
+lpmake --help
+lpunpack --help
+lpdumps: command not found
+Command 'lpmake' not found, did you mean:
+  command 'pmake' from deb bmake (20200710-17)
+Try: sudo apt install <deb name>
+lpunpack: command not found
+end in ~/android-tools/bin λ ./lpdumps --help
+Modified version from android-15.0.0_r25 built by Rprop (https://github.com/Rprop)
+
+./lpdumps - command-line tool for dumping Android Logical Partition images.
+
+Usage:
+  ./lpdumps [-s <SLOT#>|--slot=<SLOT#>] [-j|--json] [FILE|DEVICE]
+
+Options:
+  -s, --slot=N     Slot number or suffix.
+  -j, --json       Print in JSON format.
+  -d, --dump-metadata-size
+                   Print the space reserved for metadata to stdout
+                   in bytes.
+  -a, --all        Dump all slots (not available in JSON mode).
+end in ~/android-tools/bin λ ./lpmake --help
+Modified version from android-15.0.0_r25 built by Rprop (https://github.com/Rprop)
+
+./lpmake - command-line tool for creating Android Logical Partition images.
+
+Usage:
+  ./lpmake [options]
+
+Required options:
+  -d,--device-size=[SIZE|auto]  Size of the block device for logical partitions.
+                                Can be set to auto to automatically calculate the
+                                minimum size, the sum of partition sizes plus
+                                metadata-size times the number of partitions.
+  -m,--metadata-size=SIZE       Maximum size to reserve for partition metadata.
+  -s,--metadata-slots=COUNT     Number of slots to store metadata copies.
+  -p,--partition=DATA           Add a partition given the data, see below.
+  -o,--output=FILE              Output file.
+
+Optional:
+  -b,--block-size=SIZE          Physical block size, defaults to 4096.
+  -a,--alignment=N              Optimal partition alignment in bytes.
+  -O,--alignment-offset=N       Alignment offset in bytes to device parent.
+  -S,--sparse                   Output a sparse image for fastboot.
+  -i,--image=PARTITION=FILE     If building a sparse image for fastboot, include
+                                the given file (or sparse file) as initial data for
+                                the named partition.
+  -g,--group=GROUP:SIZE         Define a named partition group with the given
+                                maximum size.
+  -D,--device=DATA              Add a block device that the super partition
+                                spans over. If specified, then -d/--device-size
+                                and alignments must not be specified. The format
+                                for DATA is listed below.
+  -n,--super-name=NAME          Specify the name of the block device that will
+                                house the super partition.
+  -x,--auto-slot-suffixing      Mark the block device and partition names needing
+                                slot suffixes before being used.
+  -F,--force-full-image         Force a full image to be written even if no
+                                partition images were specified. Normally, this
+                                would produce a minimal super_empty.img which
+                                cannot be flashed; force-full-image will produce
+                                a flashable image.
+  --virtual-ab                  Add the VIRTUAL_AB_DEVICE flag to the metadata
+                                header. Note that the resulting super.img will
+                                require a liblp capable of parsing a v1.2 header.
+
+Partition data format:
+  <name>:<attributes>:<size>[:group]
+  Attrs must be 'none' or 'readonly'.
+
+Device data format:
+  <partition_name>:<size>[:<alignment>:<alignment_offset>]
+  The partition name is the basename of the /dev/block/by-name/ path of the
+  block device. The size is the device size in bytes. The alignment and
+  alignment offset parameters are the same as -a/--alignment and
+  -O/--alignment-offset.
+end in ~/android-tools/bin λ ./lpunpack --help
+./lpunpack: unrecognized option '--help'
+Unrecognized argument.
+Modified version from android-15.0.0_r25 built by Rprop (https://github.com/Rprop)
+
+./lpunpack - command-line tool for extracting partition images from super
+
+Usage:
+  ./lpunpack [options...] SUPER_IMAGE [OUTPUT_DIR]
+
+The SUPER_IMAGE argument is mandatory and expected to contain
+the metadata. Additional super images are referenced with '-i' as needed to extract
+the desired partition[s].
+Default OUTPUT_DIR is '.'.
+
+Options:
+  -i, --image=IMAGE        Use the given file as an additional super image.
+                           This can be specified multiple times.
+  -p, --partition=NAME     Extract the named partition. This can
+                           be specified multiple times.
+  -S, --slot=NUM           Slot number (default is 0).
+end in ~/android-tools/bin λ cd ~
+end in ~ λ git clone --depth 1 https://github.com/1ndevelopment/dfe_ro2rw.git \
+  ~/android-tools/dfe_ro2rw
+
+chmod +x ~/android-tools/dfe_ro2rw/dfe_ro2rw.sh
+Cloning into '/home/end/android-tools/dfe_ro2rw'...
+remote: Enumerating objects: 13, done.
+remote: Counting objects: 100% (13/13), done.
+remote: Compressing objects: 100% (9/9), done.
+remote: Total 13 (delta 0), reused 11 (delta 0), pack-reused 0 (from 0)
+Receiving objects: 100% (13/13), 19.09 MiB | 3.87 MiB/s, done.
+end in ~ λ git clone --depth 1 https://android.googlesource.com/platform/external/avb \
+  ~/android-tools/avb
+
+chmod +x ~/android-tools/avb/avbtool
+ln -sf ~/android-tools/avb/avbtool ~/android-tools/bin/avbtool
+Cloning into '/home/end/android-tools/avb'...
+remote: Counting objects: 203, done
+remote: Finding sources: 100% (203/203)
+remote: Total 203 (delta 16), reused 123 (delta 16)
+Receiving objects: 100% (203/203), 960.19 KiB | 2.28 MiB/s, done.
+Resolving deltas: 100% (16/16), done.
+chmod: cannot access '/home/end/android-tools/avb/avbtool': No such file or directory
+end in ~ λ cd android-tools/
+end in ~/android-tools λ cd avb/
+end in ~/android-tools/avb on main-kernel λ ls
+Android.bp  MODULE_LICENSE_APACHE2  OWNERS         avbtool.py    examples   libavb_cert  rust
+LICENSE     MODULE_LICENSE_BSD      PREUPLOAD.cfg  boot_control  libavb     libavb_user  test
+METADATA    MODULE_LICENSE_MIT      README.md      docs          libavb_ab  pylintrc     tools
+end in ~/android-tools/avb on main-kernel λ ln -s ./avbtool.py ./avbtool
+end in ~/android-tools/avb on main-kernel ● ?1 λ ls
+Android.bp  MODULE_LICENSE_APACHE2  OWNERS         avbtool       docs      libavb_ab    pylintrc  tools
+LICENSE     MODULE_LICENSE_BSD      PREUPLOAD.cfg  avbtool.py    examples  libavb_cert  rust
+METADATA    MODULE_LICENSE_MIT      README.md      boot_control  libavb    libavb_user  test
+end in ~/android-tools/avb on main-kernel ● ?1 λ chmod 755 avbtool
+end in ~/android-tools/avb on main-kernel ● ?1 λ ls
+Android.bp  MODULE_LICENSE_APACHE2  OWNERS         avbtool       docs      libavb_ab    pylintrc  tools
+LICENSE     MODULE_LICENSE_BSD      PREUPLOAD.cfg  avbtool.py    examples  libavb_cert  rust
+METADATA    MODULE_LICENSE_MIT      README.md      boot_control  libavb    libavb_user  test
+end in ~/android-tools/avb on main-kernel ● ?1 λ ./avbtool
+usage: avbtool [-h]
+               {generate_test_image,version,check_mldsa_support,extract_public_key,extract_public_key_digest,make_vbmeta_image,add_hash_footer,append_vbmeta_image,add_hashtree_footer,erase_footer,zero_hashtree,extract_vbmeta_image,resize_image,info_image,verify_image,print_partition_digests,calculate_vbmeta_digest,calculate_kernel_cmdline,set_ab_metadata,make_certificate,make_atx_certificate,make_cert_permanent_attributes,make_atx_permanent_attributes,make_cert_metadata,make_atx_metadata,make_cert_unlock_credential,make_atx_unlock_credential,update_partition_descriptor,resign_image} ...
+avbtool: error: too few arguments
+end in ~/android-tools/avb on main-kernel ● ?1 λ sudo nano -w ~/.bashrc
+end in ~/android-tools/avb on main-kernel ● ?1 λ source ~/.bashrc
+end in ~/android-tools/avb on main-kernel ● ?1 λ avbtool
+usage: avbtool [-h]
+               {generate_test_image,version,check_mldsa_support,extract_public_key,extract_public_key_digest,make_vbmeta_image,add_hash_footer,append_vbmeta_image,add_hashtree_footer,erase_footer,zero_hashtree,extract_vbmeta_image,resize_image,info_image,verify_image,print_partition_digests,calculate_vbmeta_digest,calculate_kernel_cmdline,set_ab_metadata,make_certificate,make_atx_certificate,make_cert_permanent_attributes,make_atx_permanent_attributes,make_cert_metadata,make_atx_metadata,make_cert_unlock_credential,make_atx_unlock_credential,update_partition_descriptor,resign_image} ...
+avbtool: error: too few arguments
+end in ~/android-tools/avb on main-kernel ● ?1 λ which imgkit_scuti lpdumps lpmake lpunpack avbtool
+/home/end/android-tools/bin/imgkit_scuti
+/home/end/android-tools/bin/lpdumps
+/home/end/android-tools/bin/lpmake
+/home/end/android-tools/bin/lpunpack
+/home/end/android-tools/bin/avbtool
+end in ~/android-tools/avb on main-kernel ● ?1 λ cd /mnt
+end in /mnt λ ls
+c  d  e  f  wsl  wslg
+end in /mnt λ cd c
+end in /mnt/c λ ls
+ '$Recycle.Bin'             Downloads           OneDriveTemp            'System Volume Information'   _ejor
+ '$WinREAgent'              DumpStack.log       'Program Files'         Temp                          bootmgr
+ BOOTNXT                    DumpStack.log.tmp   'Program Files (x86)'   UnlockTool                    hiberfil.sys
+ Config.Msi                 Games               ProgramData             Users                         pagefile.sys
+ 'Documents and Settings'   MSOCache            Recovery                Windows                       swapfile.sys
+end in /mnt/c λ cd _ejor/
+end in /mnt/c/_ejor λ ls
+ Android_Multi_Tool_v1.3.5.2.exe                 Rufus
+ 'Cheetah Tool PRO'                              SP_Flash_Tool_Selector_exe_Windows_v1.2216.00.000_V6
+ DFTPRO                                          SP_Flash_Tool_Selector_exe_Windows_v1.2216.00.000_V6.rar
+ Hybrid-Mount-6.2.6-2168.zip                     SP_Flash_Tool_V5
+ MT6877_DA_File                                  SP_Flash_Tool_V5.rar
+ MT6877_DA_File.zip                              SP_Flash_Tool_V6.2404_Win
+ MTK_AllInOne_DA_2148.bin                        SP_Flash_Tool_V6.2404_Win.zip
+ MTK_AllInOne_DA_5.2136.bin                      Throne-1.4.6-windows-universal-installer.exe
+ MTK_AllInOne_DA_5.2152.bin                      Throne-backup-20261206-092431_thrbackup.thrbackup
+ MTK_AllInOne_DA_5.2228.bin                      dfe_ro2rw-main.zip
+ MTK_AllInOne_DA_mifixpro                        gnirehtet-rust-win64-v2.5.1
+ MTK_AllInOne_DA_mifixpro.7z                     gnirehtet-rust-win64-v2.5.1.zip
+ MTK_AllInOne_DA_mt6873.bin                      logo.bin
+ MTK_AllInOne_DA_v1648.bin                       rufus-4.13p.exe
+ MTK_AllInOne_DA_v1904.bin                       rufus.ini
+ P759_OQ_P07C_8791_V0_EEA_V1.9.1.5_S250910.zip   settings.ini
+ P759_OQ_P07C_8791_V0_EEA_V2.0.4_S251213         xiaomi
+ P759_OQ_P07C_8791_V0_EEA_V2.0.4_S251213.zip
+end in /mnt/c/_ejor λ cd DFTPRO/
+end in /mnt/c/_ejor/DFTPRO λ cd Backup/
+end in /mnt/c/_ejor/DFTPRO/Backup λ ls
+ 'g2502tmc_v1_gb_yj_a7_b(P2 Plus)2026_12_11_23_14_28'   mtk_xiaomi
+ init_boot_a.img
+end in /mnt/c/_ejor/DFTPRO/Backup λ cd g2502tmc_v1_gb_yj_a7_b\(P2\ Plus\)2026_12_11_23_14_28/
+end in /mnt/c/_ejor/DFTPRO/Backup/g2502tmc_v1_gb_yj_a7_b(P2 Plus)2026_12_11_23_14_28 λ ls
+backup_partition_2.img  frp.img          md_sec.img       persist.img      sec1.img      vbmeta_b.img
+boot_a.img              gz_a.img         metadata.img     pi_img_a.img     seccfg.img    vbmeta_system_a.img
+boot_b.img              gz_b.img         misc.img         pi_img_b.img     spmfw_a.img   vbmeta_system_b.img
+boot_para.img           init_boot_a.img  modem_a.img      preloader_0.img  spmfw_b.img   vbmeta_vendor_a.img
+dpm_a.img               init_boot_b.img  modem_b.img      preloader_1.img  sspm_a.img    vbmeta_vendor_b.img
+dpm_b.img               lk_a.img         nvcfg.img        proinfo.img      sspm_b.img    vendor_boot_a.img
+dram_para.img           lk_b.img         nvdata.img       protect1.img     super.img     vendor_boot_b.img
+dtbo_a.img              logo_a.img       nvram.img        protect2.img     tee_a.img
+dtbo_b.img              logo_b.img       otp.img          pstore.img       tee_b.img
+expdb.img               mcupm_a.img      para.img         scp_a.img        vb.img
+flashinfo.img           mcupm_b.img      partition_2.img  scp_b.img        vbmeta_a.img
+end in /mnt/c/_ejor/DFTPRO/Backup/g2502tmc_v1_gb_yj_a7_b(P2 Plus)2026_12_11_23_14_28 λ apt-get autoremove
+E: Could not open lock file /var/lib/dpkg/lock-frontend - open (13: Permission denied)
+E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), are you root?
+end in /mnt/c/_ejor/DFTPRO/Backup/g2502tmc_v1_gb_yj_a7_b(P2 Plus)2026_12_11_23_14_28 λ sudo apt-get autoremove
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+Solving dependencies... Done
+0 upgraded, 0 newly installed, 0 to remove and 131 not upgraded.
+end in /mnt/c/_ejor/DFTPRO/Backup/g2502tmc_v1_gb_yj_a7_b(P2 Plus)2026_12_11_23_14_28 λ du -sh /var/cache/apt
+du: cannot read directory '/var/cache/apt/archives/partial': Permission denied
+176M    /var/cache/apt
+end in /mnt/c/_ejor/DFTPRO/Backup/g2502tmc_v1_gb_yj_a7_b(P2 Plus)2026_12_11_23_14_28 λ sudo du -sh /var/cache/apt
+176M    /var/cache/apt
+end in /mnt/c/_ejor/DFTPRO/Backup/g2502tmc_v1_gb_yj_a7_b(P2 Plus)2026_12_11_23_14_28 λ sudo apt-get clean
+end in /mnt/c/_ejor/DFTPRO/Backup/g2502tmc_v1_gb_yj_a7_b(P2 Plus)2026_12_11_23_14_28 λ sudo apt-get autoremove
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+Solving dependencies... Done
+0 upgraded, 0 newly installed, 0 to remove and 16 not upgraded.
+end in /mnt/c/_ejor/DFTPRO/Backup/g2502tmc_v1_gb_yj_a7_b(P2 Plus)2026_12_11_23_14_28 λ umame -sr
+Command 'umame' not found, did you mean:
+  command 'mame' from snap mame (mame0289)
+  command 'umake' from snap ubuntu-make (master)
+  command 'umami' from snap umami (0.9.11)
+  command 'uname' from deb coreutils-from-gnu (0.0.0~ubuntu24)
+  command 'uname' from deb coreutils-from-uutils (0.0.0~ubuntu24)
+  command 'uname' from deb coreutils-from-busybox (0.0.0~ubuntu24)
+  command 'uname' from deb coreutils-from-toybox (0.0.0~ubuntu24)
+  command 'mame' from deb mame (0.277+dfsg.1-4)
+See 'snap info <snapname>' for additional versions.
+end in /mnt/c/_ejor/DFTPRO/Backup/g2502tmc_v1_gb_yj_a7_b(P2 Plus)2026_12_11_23_14_28 λ uname -sr
+Linux 6.18.58.1-microsoft-standard-WSL2
+end in /mnt/c/_ejor/DFTPRO/Backup/g2502tmc_v1_gb_yj_a7_b(P2 Plus)2026_12_11_23_14_28 λ dpkg -l | grep linux-image | awk'{print$2}' | wc -l
+0
+end in /mnt/c/_ejor/DFTPRO/Backup/g2502tmc_v1_gb_yj_a7_b(P2 Plus)2026_12_11_23_14_28 λ lpdumps -j super.img > lpdump.json
+end in /mnt/c/_ejor/DFTPRO/Backup/g2502tmc_v1_gb_yj_a7_b(P2 Plus)2026_12_11_23_14_28 λ cat lpdump.json
+{
+ "partitions": [
+  {
+   "name": "odm_dlkm_a",
+   "group_name": "main_a",
+   "is_dynamic": true,
+   "size": "348160"
+  },
+  {
+   "name": "product_a",
+   "group_name": "main_a",
+   "is_dynamic": true,
+   "size": "1704591360"
+  },
+  {
+   "name": "system_a",
+   "group_name": "main_a",
+   "is_dynamic": true,
+   "size": "1819189248"
+  },
+  {
+   "name": "system_dlkm_a",
+   "group_name": "main_a",
+   "is_dynamic": true,
+   "size": "8069120"
+  },
+  {
+   "name": "system_ext_a",
+   "group_name": "main_a",
+   "is_dynamic": true,
+   "size": "707665920"
+  },
+  {
+   "name": "vendor_a",
+   "group_name": "main_a",
+   "is_dynamic": true,
+   "size": "541003776"
+  },
+  {
+   "name": "vendor_dlkm_a",
+   "group_name": "main_a",
+   "is_dynamic": true,
+   "size": "14565376"
+  },
+  {
+   "name": "odm_dlkm_b",
+   "group_name": "main_b",
+   "is_dynamic": true
+  },
+  {
+   "name": "product_b",
+   "group_name": "main_b",
+   "is_dynamic": true
+  },
+  {
+   "name": "system_b",
+   "group_name": "main_b",
+   "is_dynamic": true,
+   "size": "580173824"
+  },
+  {
+   "name": "system_dlkm_b",
+   "group_name": "main_b",
+   "is_dynamic": true
+  },
+  {
+   "name": "system_ext_b",
+   "group_name": "main_b",
+   "is_dynamic": true
+  },
+  {
+   "name": "vendor_b",
+   "group_name": "main_b",
+   "is_dynamic": true
+  },
+  {
+   "name": "vendor_dlkm_b",
+   "group_name": "main_b",
+   "is_dynamic": true
+  }
+ ],
+ "groups": [
+  {
+   "name": "default"
+  },
+  {
+   "name": "main_a",
+   "maximum_size": "9661579264"
+  },
+  {
+   "name": "main_b",
+   "maximum_size": "9661579264"
+  }
+ ],
+ "block_devices": [
+  {
+   "name": "super",
+   "size": "12884901888",
+   "block_size": "4096",
+   "alignment": "1048576"
+  }
+ ],
+ "super_device": {
+  "name": "super",
+  "used_size": "5375606784",
+  "total_size": "12884901888"
+ }
+}
+end in /mnt/c/_ejor/DFTPRO/Backup/g2502tmc_v1_gb_yj_a7_b(P2 Plus)2026_12_11_23_14_28 λ lpdumps -d super.img
+1048576
+end in /mnt/c/_ejor/DFTPRO/Backup/g2502tmc_v1_gb_yj_a7_b(P2 Plus)2026_12_11_23_14_28 λ ls -la
+total 14189300
+drwxrwxrwx 1 end end        4096 Dec 16 00:51 .
+drwxrwxrwx 1 end end        4096 Dec 16 00:23 ..
+-rwxrwxrwx 1 end end       32768 Dec 11 23:14 backup_partition_2.img
+-rwxrwxrwx 1 end end    67108864 Dec 11 23:15 boot_a.img
+-rwxrwxrwx 1 end end    67108864 Dec 11 23:15 boot_b.img
+-rwxrwxrwx 1 end end     1048576 Dec 11 23:15 boot_para.img
+-rwxrwxrwx 1 end end     4194304 Dec 11 23:15 dpm_a.img
+-rwxrwxrwx 1 end end     4194304 Dec 11 23:15 dpm_b.img
+-rwxrwxrwx 1 end end    35651584 Dec 11 23:15 dram_para.img
+-rwxrwxrwx 1 end end     8388608 Dec 11 23:15 dtbo_a.img
+-rwxrwxrwx 1 end end     8388608 Dec 11 23:15 dtbo_b.img
+-rwxrwxrwx 1 end end   134217728 Dec 11 23:14 expdb.img
+-rwxrwxrwx 1 end end    16777216 Dec 11 23:31 flashinfo.img
+-rwxrwxrwx 1 end end     1048576 Dec 11 23:14 frp.img
+-rwxrwxrwx 1 end end    33554432 Dec 11 23:15 gz_a.img
+-rwxrwxrwx 1 end end    33554432 Dec 11 23:15 gz_b.img
+-rwxrwxrwx 1 end end     8388608 Dec 11 23:15 init_boot_a.img
+-rwxrwxrwx 1 end end     8388608 Dec 11 23:15 init_boot_b.img
+-rwxrwxrwx 1 end end     4194304 Dec 11 23:15 lk_a.img
+-rwxrwxrwx 1 end end     4194304 Dec 11 23:15 lk_b.img
+-rwxrwxrwx 1 end end    25165824 Dec 11 23:15 logo_a.img
+-rwxrwxrwx 1 end end    25165824 Dec 11 23:15 logo_b.img
+-rwxrwxrwx 1 end end        1779 Dec 16 00:51 lpdump.json
+-rwxrwxrwx 1 end end     1048576 Dec 11 23:15 mcupm_a.img
+-rwxrwxrwx 1 end end     1048576 Dec 11 23:15 mcupm_b.img
+-rwxrwxrwx 1 end end     8388608 Dec 11 23:14 md_sec.img
+-rwxrwxrwx 1 end end    67108864 Dec 11 23:14 metadata.img
+-rwxrwxrwx 1 end end      524288 Dec 11 23:14 misc.img
+-rwxrwxrwx 1 end end   209715200 Dec 11 23:14 modem_a.img
+-rwxrwxrwx 1 end end   209715200 Dec 11 23:15 modem_b.img
+-rwxrwxrwx 1 end end    33554432 Dec 11 23:14 nvcfg.img
+-rwxrwxrwx 1 end end    67108864 Dec 11 23:14 nvdata.img
+-rwxrwxrwx 1 end end    67108864 Dec 11 23:15 nvram.img
+-rwxrwxrwx 1 end end    45088768 Dec 11 23:14 otp.img
+-rwxrwxrwx 1 end end      524288 Dec 11 23:14 para.img
+-rwxrwxrwx 1 end end       32768 Dec 11 23:14 partition_2.img
+-rwxrwxrwx 1 end end    50331648 Dec 11 23:14 persist.img
+-rwxrwxrwx 1 end end     1048576 Dec 11 23:15 pi_img_a.img
+-rwxrwxrwx 1 end end     1048576 Dec 11 23:15 pi_img_b.img
+-rwxrwxrwx 1 end end      367428 Dec 11 23:14 preloader_0.img
+-rwxrwxrwx 1 end end      367428 Dec 11 23:14 preloader_1.img
+-rwxrwxrwx 1 end end     3145728 Dec 11 23:15 proinfo.img
+-rwxrwxrwx 1 end end     8388608 Dec 11 23:14 protect1.img
+-rwxrwxrwx 1 end end    10452992 Dec 11 23:14 protect2.img
+-rwxrwxrwx 1 end end   139460608 Dec 11 23:14 pstore.img
+-rwxrwxrwx 1 end end     6291456 Dec 11 23:15 scp_a.img
+-rwxrwxrwx 1 end end     6291456 Dec 11 23:15 scp_b.img
+-rwxrwxrwx 1 end end     2097152 Dec 11 23:15 sec1.img
+-rwxrwxrwx 1 end end     8388608 Dec 11 23:14 seccfg.img
+-rwxrwxrwx 1 end end     1048576 Dec 11 23:15 spmfw_a.img
+-rwxrwxrwx 1 end end     1048576 Dec 11 23:15 spmfw_b.img
+-rwxrwxrwx 1 end end     1048576 Dec 11 23:15 sspm_a.img
+-rwxrwxrwx 1 end end     1048576 Dec 11 23:15 sspm_b.img
+-rwxrwxrwx 1 end end 12884901888 Dec 11 23:15 super.img
+-rwxrwxrwx 1 end end     6291456 Dec 11 23:15 tee_a.img
+-rwxrwxrwx 1 end end     6291456 Dec 11 23:15 tee_b.img
+-rwxrwxrwx 1 end end     4194304 Dec 11 23:14 vb.img
+-rwxrwxrwx 1 end end     8388608 Dec 11 23:14 vbmeta_a.img
+-rwxrwxrwx 1 end end     8388608 Dec 11 23:14 vbmeta_b.img
+-rwxrwxrwx 1 end end     8388608 Dec 11 23:14 vbmeta_system_a.img
+-rwxrwxrwx 1 end end     8388608 Dec 11 23:14 vbmeta_system_b.img
+-rwxrwxrwx 1 end end     8388608 Dec 11 23:14 vbmeta_vendor_a.img
+-rwxrwxrwx 1 end end     8388608 Dec 11 23:14 vbmeta_vendor_b.img
+-rwxrwxrwx 1 end end    67108864 Dec 11 23:15 vendor_boot_a.img
+-rwxrwxrwx 1 end end    67108864 Dec 11 23:15 vendor_boot_b.img
+end in /mnt/c/_ejor/DFTPRO/Backup/g2502tmc_v1_gb_yj_a7_b(P2 Plus)2026_12_11_23_14_28 λ file super.img
+super.img: data
+end in /mnt/c/_ejor/DFTPRO/Backup/g2502tmc_v1_gb_yj_a7_b(P2 Plus)2026_12_11_23_14_28 λ file metadata.img
+metadata.img: F2FS filesystem, UUID=0b07e7ae-869d-410c-aa0a-7da9afbe88db, volume name ""
+end in /mnt/c/_ejor/DFTPRO/Backup/g2502tmc_v1_gb_yj_a7_b(P2 Plus)2026_12_11_23_14_28 λ file misc.img
+misc.img: data
+end in /mnt/c/_ejor/DFTPRO/Backup/g2502tmc_v1_gb_yj_a7_b(P2 Plus)2026_12_11_23_14_28 λ file par
+para.img         partition_2.img
+end in /mnt/c/_ejor/DFTPRO/Backup/g2502tmc_v1_gb_yj_a7_b(P2 Plus)2026_12_11_23_14_28 λ file partition_2.img
+partition_2.img: DOS/MBR boot sector; partition 1 : ID=0xee, start-CHS (0x0,0,0), end-CHS (0x0,0,0), startsector 1, 62480383 sectors, extended partition table (last)
+end in /mnt/c/_ejor/DFTPRO/Backup/g2502tmc_v1_gb_yj_a7_b(P2 Plus)2026_12_11_23_14_28 λ sudo -i
+Welcome to Ubuntu 25.10 (GNU/Linux 6.18.58.1-microsoft-standard-WSL2 x86_64)
+
+ * Documentation:  https://docs.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Wed Dec 16 00:58:06 MSK 2026
+
+  System load:  0.12                Processes:             38
+  Usage of /:   0.6% of 1006.85GB   Users logged in:       0
+  Memory usage: 12%                 IPv4 address for eth0: 172.19.190.18
+  Swap usage:   0%
+
+  => /usr/src/linux-headers-6.18.58.1-microsoft-standard-WSL2 is using 100.0%
+     of 96MB
+
+ * Due to a now-resolved bug in the date command, this system may be unable
+   to automatically check for updates. Manually install the update using:
+
+     sudo apt install --update rust-coreutils
+
+   https://discourse.ubuntu.com/t/enabling-updates-on-ubuntu-25-10-systems/
+
+This message is shown once a day. To disable it please create the
+/root/.hushlogin file.
+root@DESKTOP-39I9LT1:~# cd ~
+root@DESKTOP-39I9LT1:~# pwd
+/root
+root@DESKTOP-39I9LT1:~# cd /home/end/
+root@DESKTOP-39I9LT1:/home/end# mkdir -p work_oukitel_p2/{src,extracted,trees,meta,new,super}
+root@DESKTOP-39I9LT1:/home/end# cd work_oukitel_p2
+root@DESKTOP-39I9LT1:/home/end/work_oukitel_p2# df -h ~
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  6.3G  950G   1% /
+root@DESKTOP-39I9LT1:/home/end/work_oukitel_p2# SRC="/mnt/c/_ejor/DFTPRO/Backup/g2502tmc_v1_gb_yj_a7_b(P2 Plus)2026_12_11_23_14_28"
+
+mv "$SRC/super.img"            src/
+mv "$SRC/vbmeta_a.img"         src/ 2>/dev/null || true
+mv "$SRC/vbmeta_system_a.img"  src/ 2>/dev/null || true
+mv "$SRC/vbmeta_vendor_a.img"  src/ 2>/dev/null || true
+mv "$SRC/lpdump.json"          meta/ 2>/dev/null || true
+
+root@DESKTOP-39I9LT1:/home/end/work_oukitel_p2#
+root@DESKTOP-39I9LT1:/home/end/work_oukitel_p2# xxd -l 4 src/super.img
+00000000: 0000 0000                                ....
+root@DESKTOP-39I9LT1:/home/end/work_oukitel_p2# hexdump -C -s 4096 -n 16 src/super.img
+00001000  67 44 6c 61 34 00 00 00  12 ff 55 f0 ab a7 b5 06  |gDla4.....U.....|
+00001010
+root@DESKTOP-39I9LT1:/home/end/work_oukitel_p2# hexdump -C -s 8192 -n 16 src/super.img
+00002000  67 44 6c 61 34 00 00 00  12 ff 55 f0 ab a7 b5 06  |gDla4.....U.....|
+00002010
+root@DESKTOP-39I9LT1:/home/end/work_oukitel_p2# lpdumps src/super.img > meta/super_lpdump.txt
+lpdumps: command not found
+root@DESKTOP-39I9LT1:/home/end/work_oukitel_p2# source /home/end/.bashrc
+ root   work_oukitel_p2    CONFIG NOT FOUND  lpdumps
+lpdumps: command not found
+ root   work_oukitel_p2    CONFIG NOT FOUND  ls -s /home/end/android-tools ~/android-tools
+ls: cannot access '/root/android-tools': No such file or directory
+/home/end/android-tools:
+total 16
+4 aosp15_partition_tools  4 avb  4 bin  4 dfe_ro2rw
+ root   work_oukitel_p2    CONFIG NOT FOUND  ln -s /home/end/android-tools ~/android-tools
+ root   work_oukitel_p2    CONFIG NOT FOUND  lpdumps
+Must specify a super partition image.
+Modified version from android-15.0.0_r25 built by Rprop (https://github.com/Rprop)
+
+lpdumps - command-line tool for dumping Android Logical Partition images.
+
+Usage:
+  lpdumps [-s <SLOT#>|--slot=<SLOT#>] [-j|--json] [FILE|DEVICE]
+
+Options:
+  -s, --slot=N     Slot number or suffix.
+  -j, --json       Print in JSON format.
+  -d, --dump-metadata-size
+                   Print the space reserved for metadata to stdout
+                   in bytes.
+  -a, --all        Dump all slots (not available in JSON mode).
+ root   work_oukitel_p2    CONFIG NOT FOUND  lpdumps src/super.img > meta/super_lpdump.txt
+ root   work_oukitel_p2    CONFIG NOT FOUND  head -80 meta/super_lpdump.txt
+Slot 0:
+Metadata version: 10.2
+Metadata size: 1384 bytes
+Metadata max size: 65536 bytes
+Metadata slot count: 3
+Header flags: virtual_ab_device
+Partition table:
+------------------------
+  Name: odm_dlkm_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 679 linear super 2048
+------------------------
+  Name: odm_dlkm_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: product_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 3329279 linear super 4096
+------------------------
+  Name: product_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: system_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 3553103 linear super 3334144
+------------------------
+  Name: system_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+    0 .. 1133151 linear super 6887424
+------------------------
+  Name: system_dlkm_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 15759 linear super 8022016
+------------------------
+  Name: system_dlkm_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: system_ext_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 1382159 linear super 8038400
+------------------------
+  Name: system_ext_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: vendor_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 1056647 linear super 9420800
+------------------------
+  Name: vendor_b
+  Group: main_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: vendor_dlkm_a
+  Group: main_a
+  Attributes: readonly
+  Extents:
+    0 .. 28447 linear super 10477568
+ root   work_oukitel_p2    CONFIG NOT FOUND  grep -iE 'Metadata|slot|Attributes' meta/super_lpdump.txt | head -60
+Slot 0:
+Metadata version: 10.2
+Metadata size: 1384 bytes
+Metadata max size: 65536 bytes
+Metadata slot count: 3
+  Attributes: readonly
+  Attributes: readonly
+  Attributes: readonly
+  Attributes: readonly
+  Attributes: readonly
+  Attributes: readonly
+  Attributes: readonly
+  Attributes: readonly
+  Attributes: readonly
+  Attributes: readonly
+  Attributes: readonly
+  Attributes: readonly
+  Attributes: readonly
+  Attributes: readonly
+ root   work_oukitel_p2    CONFIG NOT FOUND  lpunpack src/super.img extracted/
+Attempting to extract partition 'vendor_dlkm_a'...
+  Dealing with extent 0 from target source 0...
+Attempting to extract partition 'vendor_b'...
+Attempting to extract partition 'vendor_dlkm_b'...
+Attempting to extract partition 'vendor_a'...
+  Dealing with extent 0 from target source 0...
+Attempting to extract partition 'system_ext_b'...
+Attempting to extract partition 'odm_dlkm_b'...
+Attempting to extract partition 'system_ext_a'...
+  Dealing with extent 0 from target source 0...
+Attempting to extract partition 'system_dlkm_a'...
+  Dealing with extent 0 from target source 0...
+Attempting to extract partition 'system_dlkm_b'...
+Attempting to extract partition 'product_b'...
+Attempting to extract partition 'system_b'...
+  Dealing with extent 0 from target source 0...
+Attempting to extract partition 'odm_dlkm_a'...
+  Dealing with extent 0 from target source 0...
+Attempting to extract partition 'product_a'...
+  Dealing with extent 0 from target source 0...
+Attempting to extract partition 'system_a'...
+  Dealing with extent 0 from target source 0...
+ root   work_oukitel_p2    CONFIG NOT FOUND  ls -lh extracted/
+total 5.0G
+-rw-r--r-- 1 root root 340K Dec 16 01:11 odm_dlkm_a.img
+-rw-r--r-- 1 root root    0 Dec 16 01:11 odm_dlkm_b.img
+-rw-r--r-- 1 root root 1.6G Dec 16 01:12 product_a.img
+-rw-r--r-- 1 root root    0 Dec 16 01:11 product_b.img
+-rw-r--r-- 1 root root 1.7G Dec 16 01:12 system_a.img
+-rw-r--r-- 1 root root 554M Dec 16 01:11 system_b.img
+-rw-r--r-- 1 root root 7.7M Dec 16 01:11 system_dlkm_a.img
+-rw-r--r-- 1 root root    0 Dec 16 01:11 system_dlkm_b.img
+-rw-r--r-- 1 root root 675M Dec 16 01:11 system_ext_a.img
+-rw-r--r-- 1 root root    0 Dec 16 01:11 system_ext_b.img
+-rw-r--r-- 1 root root 516M Dec 16 01:11 vendor_a.img
+-rw-r--r-- 1 root root    0 Dec 16 01:11 vendor_b.img
+-rw-r--r-- 1 root root  14M Dec 16 01:11 vendor_dlkm_a.img
+-rw-r--r-- 1 root root    0 Dec 16 01:11 vendor_dlkm_b.img
+ root   work_oukitel_p2    CONFIG NOT FOUND  stat -c '%n %s' extracted/*.img
+extracted/odm_dlkm_a.img 348160
+extracted/odm_dlkm_b.img 0
+extracted/product_a.img 1704591360
+extracted/product_b.img 0
+extracted/system_a.img 1819189248
+extracted/system_b.img 580173824
+extracted/system_dlkm_a.img 8069120
+extracted/system_dlkm_b.img 0
+extracted/system_ext_a.img 707665920
+extracted/system_ext_b.img 0
+extracted/vendor_a.img 541003776
+extracted/vendor_b.img 0
+extracted/vendor_dlkm_a.img 14565376
+extracted/vendor_dlkm_b.img 0
+ root   work_oukitel_p2    CONFIG NOT FOUND  for f in extracted/*.img; do
+  [ -s "$f" ] || continue
+  printf "%-45s " "$f"
+  xxd -s 1024 -l 4 -p "$f"
+done
+extracted/odm_dlkm_a.img                      e2e1f5e0
+extracted/product_a.img                       e2e1f5e0
+extracted/system_a.img                        e2e1f5e0
+extracted/system_b.img                        e2e1f5e0
+extracted/system_dlkm_a.img                   e2e1f5e0
+extracted/system_ext_a.img                    e2e1f5e0
+extracted/vendor_a.img                        e2e1f5e0
+extracted/vendor_dlkm_a.img                   e2e1f5e0
+ root   work_oukitel_p2    CONFIG NOT FOUND  file extracted/*.img
+extracted/odm_dlkm_a.img:    EROFS filesystem, compat: SB_CHKSUM MTIME, blocksize=12, exslots=0, uuid=B08D3A06-A8C5-735E-8302-DAC8C93C36FF, incompat: LZ4_0PADDING
+extracted/odm_dlkm_b.img:    empty
+extracted/product_a.img:     EROFS filesystem, compat: SB_CHKSUM MTIME, blocksize=12, exslots=0, uuid=0111BE0C-1FCF-5F5A-B7D3-B71D0C7E9E6C, incompat: LZ4_0PADDING
+extracted/product_b.img:     empty
+extracted/system_a.img:      EROFS filesystem, compat: SB_CHKSUM MTIME, blocksize=12, exslots=0, uuid=5D4DB0D0-7A5C-E753-96A2-4B7652745777, incompat: LZ4_0PADDING
+extracted/system_b.img:      EROFS filesystem, compat: SB_CHKSUM MTIME, blocksize=12, exslots=0, uuid=A2F35D4C-4938-2251-A345-183ABC118977, incompat: LZ4_0PADDING
+extracted/system_dlkm_a.img: EROFS filesystem, compat: SB_CHKSUM MTIME, blocksize=12, exslots=0, uuid=CA9C1EB0-BE8B-6356-A03A-9BCA300DC191, incompat: LZ4_0PADDING
+extracted/system_dlkm_b.img: empty
+extracted/system_ext_a.img:  EROFS filesystem, compat: SB_CHKSUM MTIME, blocksize=12, exslots=0, uuid=6F8C2D54-86D4-AD54-93B0-64AEA4190397, incompat: LZ4_0PADDING
+extracted/system_ext_b.img:  empty
+extracted/vendor_a.img:      EROFS filesystem, compat: SB_CHKSUM MTIME, blocksize=12, exslots=0, uuid=76094C22-63A3-3856-B70D-DDD873A95B7C, incompat: LZ4_0PADDING
+extracted/vendor_b.img:      empty
+extracted/vendor_dlkm_a.img: EROFS filesystem, compat: SB_CHKSUM MTIME, blocksize=12, exslots=0, uuid=EE4F897A-B449-2253-9BE9-F31AB6F1ED94, incompat: LZ4_0PADDING
+extracted/vendor_dlkm_b.img: empty
+ root   work_oukitel_p2    CONFIG NOT FOUND  dump.erofs --help | head -30
+Usage: dump.erofs [OPTIONS] IMAGE
+Dump erofs layout from IMAGE.
+
+General options:
+ -V, --version   print the version number of dump.erofs and exit
+ -h, --help      display this help and exit
+
+ -S              show statistic information of the image
+ -e              show extent info (INODE required)
+ -s              show information about superblock
+ --blkid-udev    print block device attributes for easy import into the udev environment
+ --device=X      specify an extra device to be used together
+ --ls            show directory contents (INODE required)
+ --cat           show file contents (INODE required)
+ --nid=#         show the target inode info of nid #
+ --offset=#      skip # bytes at the beginning of IMAGE
+ --path=X        show the target inode info of path X
+ root   work_oukitel_p2    CONFIG NOT FOUND  for p in system_a product_a system_ext_a vendor_a system_dlkm_a vendor_dlkm_a odm_dlkm_a system_b; do
+  [ -s "extracted/${p}.img" ] || continue
+  dump.erofs "extracted/${p}.img" > "meta/${p}.erofs_sb.txt" 2>&1 || \
+  dump.erofs -s "extracted/${p}.img" > "meta/${p}.erofs_sb.txt" 2>&1 || true
+done
+ root   work_oukitel_p2    CONFIG NOT FOUND  cat meta/system_a.erofs_sb.txt
+Filesystem magic number:                      0xE0F5E1E2
+Filesystem blocksize:                         4096
+Filesystem blocks:                            435801
+Filesystem inode metadata start block:        0
+Filesystem shared xattr metadata start block: 0
+Filesystem root nid:                          56
+Filesystem lz4_max_distance:                  65535
+Filesystem sb_size:                           128
+Filesystem inode count:                       4963
+Filesystem created:                           Thu Jan  1 03:00:00 2009
+Filesystem features:                          sb_csum mtime xattr_filter lz4_0padding
+Filesystem UUID:                              d0b04d5d-5c7a-53e7-96a2-4b7652745777
+Required upstream Linux kernel version:       5.4
+ root   work_oukitel_p2    CONFIG NOT FOUND  avbtool info_image --image extracted/system_a.img | head -30
+Footer version:           1.0
+Image size:               1819189248 bytes
+Original image size:      1785040896 bytes
+VBMeta offset:            1813331968
+VBMeta size:              832 bytes
+--
+Minimum libavb version:   1.0
+Header Block:             256 bytes
+Authentication Block:     0 bytes
+Auxiliary Block:          576 bytes
+Algorithm:                NONE
+Rollback Index:           0
+Flags:                    0
+Rollback Index Location:  0
+Release String:           'avbtool 1.3.0'
+Descriptors:
+    Hashtree descriptor:
+      Version of dm-verity:  1
+      Image Size:            1785040896 bytes
+      Tree Offset:           1785040896
+      Tree Size:             14061568 bytes
+      Data Block Size:       4096 bytes
+      Hash Block Size:       4096 bytes
+      FEC num roots:         2
+      FEC offset:            1799102464
+      FEC size:              14229504 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        system
+      Salt:                  c0b996f966309f31274ccd016f09af000e133d337c2f3418981609c4c4b1959b
+      Root Digest:           c002f9e4e10c4cfeffd28e76edc1b81df1a3731c371ea14e440028b158aa9c54
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND  echo padding
+padding
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND  for p in system_a product_a system_ext_a vendor_a system_dlkm_a vendor_dlkm_a odm_dlkm_a system_b; do
+  echo "=== $p ==="
+  avbtool info_image --image "extracted/${p}.img" 2>&1 | \
+    grep -E 'Image size|Original image size|Algorithm|Partition Name|Flags|Salt|Root Digest' || true
+done
+=== system_a ===
+Image size:               1819189248 bytes
+Original image size:      1785040896 bytes
+Algorithm:                NONE
+Flags:                    0
+      Hash Algorithm:        sha256
+      Partition Name:        system
+      Salt:                  c0b996f966309f31274ccd016f09af000e133d337c2f3418981609c4c4b1959b
+      Root Digest:           c002f9e4e10c4cfeffd28e76edc1b81df1a3731c371ea14e440028b158aa9c54
+      Flags:                 0
+=== product_a ===
+Image size:               1704591360 bytes
+Original image size:      1672589312 bytes
+Algorithm:                NONE
+Flags:                    0
+      Hash Algorithm:        sha256
+      Partition Name:        product
+      Salt:                  c0b996f966309f31274ccd016f09af000e133d337c2f3418981609c4c4b1959b
+      Root Digest:           9ec04f2a573cf1fb9acd9fd95f1e3bbbb0d65ddb2911d8d097f0f01dbd747440
+      Flags:                 0
+=== system_ext_a ===
+Image size:               707665920 bytes
+Original image size:      694333440 bytes
+Algorithm:                NONE
+Flags:                    0
+      Hash Algorithm:        sha256
+      Partition Name:        system_ext
+      Salt:                  c0b996f966309f31274ccd016f09af000e133d337c2f3418981609c4c4b1959b
+      Root Digest:           045623d2fa954b264661f706c6d22f32fe9f8b4797fecb0c41ffac6981731c45
+      Flags:                 0
+=== vendor_a ===
+Image size:               541003776 bytes
+Original image size:      530784256 bytes
+Algorithm:                NONE
+Flags:                    0
+      Hash Algorithm:        sha256
+      Partition Name:        vendor
+      Salt:                  c0b996f966309f31274ccd016f09af000e133d337c2f3418981609c4c4b1959b
+      Root Digest:           bdd6b7e09f495a264a75f60942798d17738f330b3c1e89342505f9397f6ad38d
+      Flags:                 0
+=== system_dlkm_a ===
+Image size:               8069120 bytes
+Original image size:      7835648 bytes
+Algorithm:                NONE
+Flags:                    0
+      Hash Algorithm:        sha256
+      Partition Name:        system_dlkm
+      Salt:                  c0b996f966309f31274ccd016f09af000e133d337c2f3418981609c4c4b1959b
+      Root Digest:           9194ceba09d188e9ad57430343241d3e92295ce9202e4db1bdd108a755718f44
+      Flags:                 0
+=== vendor_dlkm_a ===
+Image size:               14565376 bytes
+Original image size:      14204928 bytes
+Algorithm:                NONE
+Flags:                    0
+      Hash Algorithm:        sha256
+      Partition Name:        vendor_dlkm
+      Salt:                  c0b996f966309f31274ccd016f09af000e133d337c2f3418981609c4c4b1959b
+      Root Digest:           b12489a5adf3527f33ddc4f3a08e0aee792ab34aa4fe4d46f2cfd515b43172cb
+      Flags:                 0
+=== odm_dlkm_a ===
+Image size:               348160 bytes
+Original image size:      40960 bytes
+Algorithm:                NONE
+Flags:                    0
+      Hash Algorithm:        sha256
+      Partition Name:        odm_dlkm
+      Salt:                  c0b996f966309f31274ccd016f09af000e133d337c2f3418981609c4c4b1959b
+      Root Digest:           cc9be90aea7346e33a800e001b3ff30ccda54e11149db6da0198eba464dde8b4
+      Flags:                 0
+=== system_b ===
+Image size:               580173824 bytes
+Original image size:      569229312 bytes
+Algorithm:                NONE
+Flags:                    0
+      Hash Algorithm:        sha1
+      Partition Name:        system_other
+      Salt:                  c0b996f966309f31274ccd016f09af000e133d337c2f3418981609c4c4b1959b
+      Root Digest:           8c576712c3077565622f2333183118923c8eaa10
+      Flags:                 0
+ root   work_oukitel_p2    CONFIG NOT FOUND  for v in vbmeta_a vbmeta_system_a vbmeta_vendor_a; do
+  echo "=== $v ==="
+  avbtool info_image --image "src/${v}.img" 2>&1 | head -80
+done
+=== vbmeta_a ===
+Minimum libavb version:   1.0
+Header Block:             256 bytes
+Authentication Block:     320 bytes
+Auxiliary Block:          6272 bytes
+Public key (sha1):        acc0d3fafac37863e1a550f263a9063f3751419c
+Algorithm:                SHA256_RSA2048
+Rollback Index:           0
+Flags:                    0
+Rollback Index Location:  0
+Release String:           'avbtool 1.3.0'
+Descriptors:
+    Chain Partition descriptor:
+      Partition Name:          boot
+      Rollback Index Location: 3
+      Public key (sha1):       65cc00d5879302af5aea1cbb074a02ead58fc70c
+      Flags:                   0
+    Chain Partition descriptor:
+      Partition Name:          vbmeta_system
+      Rollback Index Location: 2
+      Public key (sha1):       8442e906bc761b577097d9ed7bdfd6815c7ede1d
+      Flags:                   0
+    Chain Partition descriptor:
+      Partition Name:          vbmeta_vendor
+      Rollback Index Location: 4
+      Public key (sha1):       2d4387eef13f47e4e6ae1e392fd06a01bc81b23d
+      Flags:                   0
+    Prop: com.android.build.dtbo.fingerprint -> 'OUKITEL/P2_Plus_EEA/P2_Plus:16/BP2A.250605.031.A3/2026356:user/release-keys'
+    Prop: com.android.build.init_boot.os_version -> '16'
+    Prop: com.android.build.init_boot.fingerprint -> 'OUKITEL/P2_Plus_EEA/P2_Plus:16/BP2A.250605.031.A3/2026356:user/release-keys'
+    Prop: com.android.build.init_boot.security_patch -> '2026-08-05'
+    Prop: com.android.build.odm_dlkm.os_version -> '16'
+    Prop: com.android.build.odm_dlkm.fingerprint -> 'OUKITEL/P2_Plus_EEA/P2_Plus:16/BP2A.250605.031.A3/2026356:user/release-keys'
+    Prop: com.android.build.product.os_version -> '16'
+    Prop: com.android.build.product.fingerprint -> 'OUKITEL/P2_Plus_EEA/P2_Plus:16/BP2A.250605.031.A3/2026356:user/release-keys'
+    Prop: com.android.build.product.security_patch -> '2026-08-05'
+    Prop: com.android.build.system_dlkm.os_version -> '16'
+    Prop: com.android.build.system_dlkm.fingerprint -> 'OUKITEL/P2_Plus_EEA/P2_Plus:16/BP2A.250605.031.A3/2026356:user/release-keys'
+    Prop: com.android.build.system_ext.os_version -> '16'
+    Prop: com.android.build.system_ext.fingerprint -> 'OUKITEL/P2_Plus_EEA/P2_Plus:16/BP2A.250605.031.A3/2026356:user/release-keys'
+    Prop: com.android.build.system_ext.security_patch -> '2026-08-05'
+    Prop: com.android.build.vendor_boot.fingerprint -> 'OUKITEL/P2_Plus_EEA/P2_Plus:16/BP2A.250605.031.A3/2026356:user/release-keys'
+    Prop: com.android.build.vendor_dlkm.os_version -> '16'
+    Prop: com.android.build.vendor_dlkm.fingerprint -> 'OUKITEL/P2_Plus_EEA/P2_Plus:16/BP2A.250605.031.A3/2026356:user/release-keys'
+    Hash descriptor:
+      Image Size:            48016 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        dtbo
+      Salt:                  3015da92e192c6e60dcd6ec683572d842e50ffc70795c00d806f5d233a1672ab
+      Digest:                5e15fa6f1ef9841b818a4996632a27f010d6a2e8d6976a547336c7165c8c66f2
+      Flags:                 0
+    Hash descriptor:
+      Image Size:            3096576 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        init_boot
+      Salt:                  3015da92e192c6e60dcd6ec683572d842e50ffc70795c00d806f5d233a1672ab
+      Digest:                dd062022db1d5843c359f78997d814ad48cdeb83e617b483e4e87a6b26ce0497
+      Flags:                 0
+    Hash descriptor:
+      Image Size:            26796032 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        vendor_boot
+      Salt:                  3015da92e192c6e60dcd6ec683572d842e50ffc70795c00d806f5d233a1672ab
+      Digest:                8d2acb8be5f980dccb842570d47cb9f52d1d2c4031d2eb7a3c6ba119823daa73
+      Flags:                 0
+    Hashtree descriptor:
+      Version of dm-verity:  1
+      Image Size:            40960 bytes
+      Tree Offset:           40960
+      Tree Size:             4096 bytes
+      Data Block Size:       4096 bytes
+      Hash Block Size:       4096 bytes
+      FEC num roots:         2
+      FEC offset:            45056
+      FEC size:              8192 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        odm_dlkm
+      Salt:                  c0b996f966309f31274ccd016f09af000e133d337c2f3418981609c4c4b1959b
+      Root Digest:           cc9be90aea7346e33a800e001b3ff30ccda54e11149db6da0198eba464dde8b4
+      Flags:                 0
+    Hashtree descriptor:
+=== vbmeta_system_a ===
+Minimum libavb version:   1.0
+Header Block:             256 bytes
+Authentication Block:     320 bytes
+Auxiliary Block:          1088 bytes
+Public key (sha1):        8442e906bc761b577097d9ed7bdfd6815c7ede1d
+Algorithm:                SHA256_RSA2048
+Rollback Index:           0
+Flags:                    0
+Rollback Index Location:  0
+Release String:           'avbtool 1.3.0'
+Descriptors:
+    Prop: com.android.build.system.os_version -> '16'
+    Prop: com.android.build.system.fingerprint -> 'OUKITEL/P2_Plus_EEA/P2_Plus:16/BP2A.250605.031.A3/2026356:user/release-keys'
+    Prop: com.android.build.system.security_patch -> '2026-08-05'
+    Hashtree descriptor:
+      Version of dm-verity:  1
+      Image Size:            1785040896 bytes
+      Tree Offset:           1785040896
+      Tree Size:             14061568 bytes
+      Data Block Size:       4096 bytes
+      Hash Block Size:       4096 bytes
+      FEC num roots:         2
+      FEC offset:            1799102464
+      FEC size:              14229504 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        system
+      Salt:                  c0b996f966309f31274ccd016f09af000e133d337c2f3418981609c4c4b1959b
+      Root Digest:           c002f9e4e10c4cfeffd28e76edc1b81df1a3731c371ea14e440028b158aa9c54
+      Flags:                 0
+=== vbmeta_vendor_a ===
+Minimum libavb version:   1.0
+Header Block:             256 bytes
+Authentication Block:     320 bytes
+Auxiliary Block:          1088 bytes
+Public key (sha1):        2d4387eef13f47e4e6ae1e392fd06a01bc81b23d
+Algorithm:                SHA256_RSA2048
+Rollback Index:           0
+Flags:                    0
+Rollback Index Location:  0
+Release String:           'avbtool 1.3.0'
+Descriptors:
+    Prop: com.android.build.vendor.os_version -> '16'
+    Prop: com.android.build.vendor.fingerprint -> 'OUKITEL/P2_Plus_EEA/P2_Plus:16/BP2A.250605.031.A3/2026356:user/release-keys'
+    Prop: com.android.build.vendor.security_patch -> '2026-08-05'
+    Hashtree descriptor:
+      Version of dm-verity:  1
+      Image Size:            530784256 bytes
+      Tree Offset:           530784256
+      Tree Size:             4186112 bytes
+      Data Block Size:       4096 bytes
+      Hash Block Size:       4096 bytes
+      FEC num roots:         2
+      FEC offset:            534970368
+      FEC size:              4235264 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        vendor
+      Salt:                  c0b996f966309f31274ccd016f09af000e133d337c2f3418981609c4c4b1959b
+      Root Digest:           bdd6b7e09f495a264a75f60942798d17738f330b3c1e89342505f9397f6ad38d
+      Flags:                 0
+ root   work_oukitel_p2    CONFIG NOT FOUND  echo "--- imgkit_scuti ---"
+imgkit_scuti --version
+imgkit_scuti unpack --help
+imgkit_scuti pack --help
+
+echo "--- mkfs.erofs ---"
+mkfs.erofs --version
+mkfs.erofs --help | grep -iE 'context|config|compress|cluster|block|mount|uuid|xattr|lz4'
+
+echo "--- lpmake ---"
+lpmake --help 2>&1 | head -80
+--- imgkit_scuti ---
+error: unexpected argument '--version' found
+
+Usage: imgkit_scuti <COMMAND>
+
+For more information, try '--help'.
+Unpack an image file (supports Super/F2FS/EXT4/EROFS/Payload)
+
+Usage: imgkit_scuti unpack [OPTIONS] --input <INPUT>
+
+Options:
+  -i, --input <INPUT>
+          Path to the input image file
+  -o, --output <OUTPUT>
+          Path to the output directory
+      --fs-config-path <FS_CONFIG_PATH>
+          Custom fs_config file path (optional)
+      --file-contexts-path <FILE_CONTEXTS_PATH>
+          Custom file_contexts file path (optional)
+  -p, --partition <PARTITION>
+          Extract only the named partition (super/payload), repeatable
+      --list
+          List partition names without extracting (super/payload)
+  -l, --level <LEVEL>
+          Log level: 0=silent 1=basic 2=verbose 3=debug [default: 1]
+  -c, --clean
+          Remove existing files in the output directory
+  -h, --help
+          Print help
+Pack an image (supports Super/F2FS/EXT4/EROFS)
+
+Usage: imgkit_scuti pack [OPTIONS] --type <TYPE> --output <OUTPUT>
+
+Options:
+  -t, --type <TYPE>
+          Image type: super, f2fs, ext4, erofs
+  -o, --output <OUTPUT>
+          Path to the output image file
+  -s, --source <SOURCE>
+          Source directory path (required for f2fs/ext4)
+  -z, --size <SIZE>
+          Image size in bytes (required for f2fs/ext4)
+  -m, --mount-point <MOUNT_POINT>
+          Mount point path (f2fs/ext4) [default: /]
+      --file-contexts <FILE_CONTEXTS>
+          file_contexts file path (SELinux contexts)
+      --fs-config <FS_CONFIG>
+          fs_config file path (permission config)
+      --label <LABEL>
+          Volume label
+      --timestamp <TIMESTAMP>
+          Fixed timestamp (Unix epoch)
+      --root-uid <ROOT_UID>
+          Root user UID [default: 0]
+      --root-gid <ROOT_GID>
+          Root user GID [default: 0]
+      --readonly
+          Enable read-only mode (f2fs)
+      --project-quota
+          Enable project quota (f2fs)
+      --casefold
+          Enable case folding (f2fs)
+      --compression
+          Enable compression (f2fs)
+      --compress <COMPRESS>
+          Compression algorithm (erofs): lz4, lz4hc, lzma, deflate, zstd
+      --compress-level <COMPRESS_LEVEL>
+          Compression level (erofs): lz4hc=0-12, lzma=0-9/100-109, deflate=0-9, zstd=0-22
+      --uuid <UUID>
+          UUID (erofs, format: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx)
+  -d, --device-size <DEVICE_SIZE>
+          Device size in bytes, or 'auto' (super)
+      --metadata-size <METADATA_SIZE>
+          Maximum metadata size in bytes (super) [default: 65536]
+      --slots <SLOTS>
+          Number of metadata slots (super, usually 2) [default: 2]
+  -n, --name <NAME>
+          Block device name (super) [default: super]
+  -b, --block-size <BLOCK_SIZE>
+          Logical block size in bytes [default: 4096]
+  -a, --alignment <ALIGNMENT>
+          Partition alignment size in bytes (super) [default: 1048576]
+  -O, --alignment-offset <ALIGNMENT_OFFSET>
+          Alignment offset in bytes (super) [default: 0]
+  -g, --group <GROUP>
+          Partition group definition (super, format: name:max_size), repeatable
+  -p, --partition <PARTITION>
+          Partition definition (super, format: name:attrs:size:group), repeatable
+  -i, --image <IMAGE>
+          Partition image mapping (super, format: name=path), repeatable
+  -x, --auto-slot-suffixing
+          Enable automatic slot suffixing (super, A/B)
+      --virtual-ab
+          Enable Virtual A/B flag (super)
+  -F, --force-full-image
+          Force full (non-sparse) image output (super)
+  -S, --sparse
+          Output in sparse image format
+  -l, --level <LEVEL>
+          Log level: 0=silent 1=basic 2=verbose 3=debug [default: 1]
+  -h, --help
+          Print help
+--- mkfs.erofs ---
+mkfs.erofs (erofs-utils) 1.9-g7c24c409-dirty
+available compressors: lz4, lz4hc, deflate, zstd
+ -b#                   set block size to # (# = page size by default)
+ -x#                   set xattr tolerance to # (< 0, disable xattrs; default 2)
+ -zX[,level=Y]         X=compressor (Y=compression level, Z=dictionary size, optional)
+    [,dictsize=Z]      alternative compressors can be separated by colons(:)
+    [:...]             supported compressors and their option ranges are:
+                         lz4
+                         lz4hc
+ -C#                    specify the size of compress physical cluster in bytes
+ -m#[:X]                enable metadata compression (# = physical cluster size in bytes;
+                                                     X = another compression algorithm for metadata)
+ -UX                    use a given filesystem UUID
+ --zD[=<0|1>]           specify directory compression: 0=disable [default], 1=enable
+ --compress-hints=X     specify a file to configure per-file compression strategy
+ --dsunit=#             align all data block addresses to multiples of #
+ --fsalignblks=#        specify the alignment of the primary device size in blocks
+ --max-extent-bytes=#   set maximum decompressed extent size # in bytes
+ --mount-point=X        X=prefix of target fs path (default: /)
+ --root-xattr-isize=#   ensure the inline xattr size of the root directory is # bytes at least
+ --xattr-inode-digest=X specify extended attribute name X to record inode digests
+ --xattr-prefix=X       X=extra xattr name prefix
+ --zfeature-bits=#      toggle filesystem compression features according to given bits #
+--- lpmake ---
+Modified version from android-15.0.0_r25 built by Rprop (https://github.com/Rprop)
+
+lpmake - command-line tool for creating Android Logical Partition images.
+
+Usage:
+  lpmake [options]
+
+Required options:
+  -d,--device-size=[SIZE|auto]  Size of the block device for logical partitions.
+                                Can be set to auto to automatically calculate the
+                                minimum size, the sum of partition sizes plus
+                                metadata-size times the number of partitions.
+  -m,--metadata-size=SIZE       Maximum size to reserve for partition metadata.
+  -s,--metadata-slots=COUNT     Number of slots to store metadata copies.
+  -p,--partition=DATA           Add a partition given the data, see below.
+  -o,--output=FILE              Output file.
+
+Optional:
+  -b,--block-size=SIZE          Physical block size, defaults to 4096.
+  -a,--alignment=N              Optimal partition alignment in bytes.
+  -O,--alignment-offset=N       Alignment offset in bytes to device parent.
+  -S,--sparse                   Output a sparse image for fastboot.
+  -i,--image=PARTITION=FILE     If building a sparse image for fastboot, include
+                                the given file (or sparse file) as initial data for
+                                the named partition.
+  -g,--group=GROUP:SIZE         Define a named partition group with the given
+                                maximum size.
+  -D,--device=DATA              Add a block device that the super partition
+                                spans over. If specified, then -d/--device-size
+                                and alignments must not be specified. The format
+                                for DATA is listed below.
+  -n,--super-name=NAME          Specify the name of the block device that will
+                                house the super partition.
+  -x,--auto-slot-suffixing      Mark the block device and partition names needing
+                                slot suffixes before being used.
+  -F,--force-full-image         Force a full image to be written even if no
+                                partition images were specified. Normally, this
+                                would produce a minimal super_empty.img which
+                                cannot be flashed; force-full-image will produce
+                                a flashable image.
+  --virtual-ab                  Add the VIRTUAL_AB_DEVICE flag to the metadata
+                                header. Note that the resulting super.img will
+                                require a liblp capable of parsing a v1.2 header.
+
+Partition data format:
+  <name>:<attributes>:<size>[:group]
+  Attrs must be 'none' or 'readonly'.
+
+Device data format:
+  <partition_name>:<size>[:<alignment>:<alignment_offset>]
+  The partition name is the basename of the /dev/block/by-name/ path of the
+  block device. The size is the device size in bytes. The alignment and
+  alignment offset parameters are the same as -a/--alignment and
+  -O/--alignment-offset.
+ root   work_oukitel_p2    CONFIG NOT FOUND  for p in system_a product_a system_ext_a vendor_a system_dlkm_a vendor_dlkm_a odm_dlkm_a system_b; do
+  [ -s "extracted/${p}.img" ] || continue
+  blocks=$(dump.erofs -s "extracted/${p}.img" 2>/dev/null | awk '/Filesystem blocks:/{print $2; exit}')
+  [ -n "$blocks" ] || continue
+  sz=$((blocks * 4096))
+  cp --reflink=auto "extracted/${p}.img" "meta/${p}.fs.img" 2>/dev/null || cp "extracted/${p}.img" "meta/${p}.fs.img"
+  truncate -s "$sz" "meta/${p}.fs.img"
+  echo "$p pure EROFS size: $sz"
+done
+-bash: blocks:: expression recursion level exceeded (error token is "blocks:")
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND  echo retry
+retry
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND  for p in system_a product_a system_ext_a vendor_a system_dlkm_a vendor_dlkm_a odm_dlkm_a system_b; do
+  [ -s "extracted/${p}.img" ] || continue
+  blocks=$(dump.erofs -s "extracted/${p}.img" 2>/dev/null | awk '/Filesystem blocks:/{print $NF; exit}')
+  [ -n "$blocks" ] || { echo "WARN: no blocks for $p"; continue; }
+  sz=$((blocks * 4096))
+  cp --reflink=auto "extracted/${p}.img" "meta/${p}.fs.img" 2>/dev/null \
+    || cp "extracted/${p}.img" "meta/${p}.fs.img"
+  truncate -s "$sz" "meta/${p}.fs.img"
+  echo "$p pure EROFS size: $sz"
+done
+system_a pure EROFS size: 1785040896
+product_a pure EROFS size: 1672589312
+system_ext_a pure EROFS size: 694333440
+vendor_a pure EROFS size: 530784256
+system_dlkm_a pure EROFS size: 7835648
+vendor_dlkm_a pure EROFS size: 14204928
+odm_dlkm_a pure EROFS size: 40960
+system_b pure EROFS size: 569229312
+ root   work_oukitel_p2    CONFIG NOT FOUND  cd /root/work_oukitel_p2
+export PATH="/root/android-tools/bin:$PATH"
+
+for p in system_a product_a system_ext_a vendor_a; do
+  rm -rf "trees/${p}"
+  imgkit_scuti unpack -i "meta/${p}.fs.img" -o "trees/${p}" -c -l 2
+done
+-bash: cd: /root/work_oukitel_p2: No such file or directory
+[INFO] 2026/12/16 01:25:29 detected filesystem type: erofs
+[INFO] 2026/12/16 01:25:29 clean complete
+system_a.fs.img extracting... 100.0% [4679/4679]
+elapsed 8.25s
+[INFO] 2026/12/16 01:25:37 detected filesystem type: erofs
+[INFO] 2026/12/16 01:25:37 clean complete
+product_a.fs.img extracting... 100.0% [440/440]
+elapsed 11.77s
+[INFO] 2026/12/16 01:25:50 detected filesystem type: erofs
+[INFO] 2026/12/16 01:25:50 clean complete
+system_ext_a.fs.img extracting... 100.0% [555/555]
+elapsed 5.65s
+[INFO] 2026/12/16 01:25:55 detected filesystem type: erofs
+[INFO] 2026/12/16 01:25:55 clean complete
+vendor_a.fs.img extracting... 100.0% [2530/2530]
+elapsed 6.77s
+ root   work_oukitel_p2    CONFIG NOT FOUND  for p in system_a product_a system_ext_a vendor_a; do
+  echo "=== ${p} root ==="
+  ls -la "trees/${p}" | head -30
+  echo "=== ${p} metadata ==="
+  find "trees/${p}" -maxdepth 4 \( \
+    -name '*file_contexts' -o \
+    -name 'fs_config_files' -o \
+    -name 'fs_config_dirs' \
+  \) -print
+done
+=== system_a root ===
+total 16
+drwxr-xr-x  4 root root 4096 Dec 16 01:25 .
+drwxr-xr-x  6 root root 4096 Dec 16 01:25 ..
+drwxr-xr-x  2 root root 4096 Dec 16 01:25 config
+drwxr-xr-x 27 root root 4096 Dec 16 01:25 system_a.fs
+=== system_a metadata ===
+trees/system_a/config/system_a.fs_file_contexts
+trees/system_a/system_a.fs/system/etc/fs_config_dirs
+trees/system_a/system_a.fs/system/etc/fs_config_files
+=== product_a root ===
+total 16
+drwxr-xr-x 4 root root 4096 Dec 16 01:25 .
+drwxr-xr-x 6 root root 4096 Dec 16 01:25 ..
+drwxr-xr-x 2 root root 4096 Dec 16 01:25 config
+drwxr-xr-x 9 root root 4096 Dec 16 01:25 product_a.fs
+=== product_a metadata ===
+trees/product_a/config/product_a.fs_file_contexts
+trees/product_a/product_a.fs/etc/fs_config_dirs
+trees/product_a/product_a.fs/etc/fs_config_files
+trees/product_a/product_a.fs/etc/selinux/product_file_contexts
+=== system_ext_a root ===
+total 16
+drwxr-xr-x  4 root root 4096 Dec 16 01:25 .
+drwxr-xr-x  6 root root 4096 Dec 16 01:25 ..
+drwxr-xr-x  2 root root 4096 Dec 16 01:25 config
+drwxr-xr-x 11 root root 4096 Dec 16 01:25 system_ext_a.fs
+=== system_ext_a metadata ===
+trees/system_ext_a/config/system_ext_a.fs_file_contexts
+trees/system_ext_a/system_ext_a.fs/etc/fs_config_dirs
+trees/system_ext_a/system_ext_a.fs/etc/fs_config_files
+trees/system_ext_a/system_ext_a.fs/etc/selinux/system_ext_file_contexts
+=== vendor_a root ===
+total 16
+drwxr-xr-x  4 root root 4096 Dec 16 01:25 .
+drwxr-xr-x  6 root root 4096 Dec 16 01:25 ..
+drwxr-xr-x  2 root root 4096 Dec 16 01:26 config
+drwxr-xr-x 12 root root 4096 Dec 16 01:25 vendor_a.fs
+=== vendor_a metadata ===
+trees/vendor_a/config/vendor_a.fs_file_contexts
+trees/vendor_a/vendor_a.fs/etc/fs_config_dirs
+trees/vendor_a/vendor_a.fs/etc/fs_config_files
+trees/vendor_a/vendor_a.fs/etc/selinux/vendor_file_contexts
+ root   work_oukitel_p2    CONFIG NOT FOUND  head -10 trees/system_a/etc/fs/fs_config_files 2>/dev/null
+head -10 trees/system_a/etc/fs/fs_config_dirs 2>/dev/null
+head -10 trees/system_a/etc/selinux/plat_file_contexts 2>/dev/null
+ root   work_oukitel_p2    CONFIG NOT FOUND  ls
+extracted  meta  new  src  super  trees
+ root   work_oukitel_p2    CONFIG NOT FOUND  head -10 trees/system_a/etc/selinux/plat_file_contexts
+head: cannot open 'trees/system_a/etc/selinux/plat_file_contexts' for reading: No such file or directory
+ root   work_oukitel_p2    CONFIG NOT FOUND  ls trees/system_a/etc/selinux/
+ls: cannot access 'trees/system_a/etc/selinux/': No such file or directory
+ root   work_oukitel_p2    CONFIG NOT FOUND  ls trees/system_a/etc/
+ls: cannot access 'trees/system_a/etc/': No such file or directory
+ root   work_oukitel_p2    CONFIG NOT FOUND  ls trees/system_a/
+config  system_a.fs
+ root   work_oukitel_p2    CONFIG NOT FOUND  head -10 trees/system_a.fs/etc/selinux/plat_file_contexts
+head: cannot open 'trees/system_a.fs/etc/selinux/plat_file_contexts' for reading: No such file or directory
+ root   work_oukitel_p2    CONFIG NOT FOUND  head -10 trees/system_a.fs/etc/selinux/
+head: cannot open 'trees/system_a.fs/etc/selinux/' for reading: No such file or directory
+ root   work_oukitel_p2    CONFIG NOT FOUND  ls trees/system_a.fs/etc/selinux/
+ls: cannot access 'trees/system_a.fs/etc/selinux/': No such file or directory
+ root   work_oukitel_p2    CONFIG NOT FOUND  ls trees/system_a.fs/etc/
+ls: cannot access 'trees/system_a.fs/etc/': No such file or directory
+ root   work_oukitel_p2    CONFIG NOT FOUND  ls trees/system_a.fs/
+ls: cannot access 'trees/system_a.fs/': No such file or directory
+ root   work_oukitel_p2    CONFIG NOT FOUND  ls trees/system_a
+config  system_a.fs
+ root   work_oukitel_p2    CONFIG NOT FOUND  ls trees/system_a/system_a.fs
+adb_keys        cache        debug_ramdisk    linkerconfig  oem          second_stage_resources  system_ext
+apex            config       dev              metadata      postinstall  storage                 tmp
+bin             d            etc              mnt           proc         sys                     vendor
+bootstrap-apex  data         init             odm           product      system                  vendor_dlkm
+bugreports      data_mirror  init.environ.rc  odm_dlkm      sdcard       system_dlkm
+ root   work_oukitel_p2    CONFIG NOT FOUND  head -10 trees/system_a/system_a.fs/etc/selinux/plat_file_contexts
+
+head: cannot open 'trees/system_a/system_a.fs/etc/selinux/plat_file_contexts' for reading: No such file or directory
+ root   work_oukitel_p2    CONFIG NOT FOUND  ls trees/system_a/system_a.fs/etc/selinux/
+ls: cannot access 'trees/system_a/system_a.fs/etc/selinux/': No such file or directory
+ root   work_oukitel_p2    CONFIG NOT FOUND  ls trees/system_a/system_a.fs/etc/
+ls: cannot access 'trees/system_a/system_a.fs/etc/': No such file or directory
+ root   work_oukitel_p2    CONFIG NOT FOUND  ls trees/system_a/system_a.fs/
+adb_keys        cache        debug_ramdisk    linkerconfig  oem          second_stage_resources  system_ext
+apex            config       dev              metadata      postinstall  storage                 tmp
+bin             d            etc              mnt           proc         sys                     vendor
+bootstrap-apex  data         init             odm           product      system                  vendor_dlkm
+bugreports      data_mirror  init.environ.rc  odm_dlkm      sdcard       system_dlkm
+ root   work_oukitel_p2    CONFIG NOT FOUND  head -10 trees/system_a/system_a.fs/system/etc/selinux/plat_file_c
+ontexts
+/                   u:object_r:rootfs:s0
+/adb_keys           u:object_r:system_file:s0
+/build\.prop        u:object_r:rootfs:s0
+/default\.prop      u:object_r:rootfs:s0
+/fstab\..*          u:object_r:rootfs:s0
+/init\..*           u:object_r:rootfs:s0
+/res(/.*)?          u:object_r:rootfs:s0
+/selinux_version    u:object_r:rootfs:s0
+/ueventd\..*        u:object_r:rootfs:s0
+/verity_key         u:object_r:rootfs:s0
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND  echo unexpected against guidelines
+unexpected against guidelines
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+
+ root   work_oukitel_p2    CONFIG NOT FOUND 
+ root   work_oukitel_p2    CONFIG NOT FOUND  for p in system_a product_a system_ext_a vendor_a; do
+  echo "================ $p ================"
+  ls -la "trees/$p/config/"
+  echo "--- head config/*_file_contexts ---"
+  head -15 "trees/$p/config/${p}.fs_file_contexts" 2>/dev/null || true
+  echo "--- top level of .fs ---"
+  ls -la "trees/$p/${p}.fs/" | head -40
+done
+================ system_a ================
+total 740
+drwxr-xr-x 2 root root   4096 Dec 16 01:25 .
+drwxr-xr-x 4 root root   4096 Dec 16 01:25 ..
+-rw-r--r-- 1 root root 424118 Dec 16 01:25 system_a.fs_file_contexts
+-rw-r--r-- 1 root root 323372 Dec 16 01:25 system_a.fs_fs_config
+--- head config/*_file_contexts ---
+/ u:object_r:rootfs:s0
+/system_a.fs(/.*)? u:object_r:rootfs:s0
+/system_a.fs/lost\+found u:object_r:rootfs:s0
+/system_a\.fs/adb_keys u:object_r:system_file:s0
+/system_a\.fs/apex u:object_r:apex_mnt_dir:s0
+/system_a\.fs/bin u:object_r:rootfs:s0
+/system_a\.fs/bootstrap-apex u:object_r:apex_mnt_dir:s0
+/system_a\.fs/bugreports u:object_r:rootfs:s0
+/system_a\.fs/cache u:object_r:cache_file:s0
+/system_a\.fs/config u:object_r:rootfs:s0
+/system_a\.fs/d u:object_r:rootfs:s0
+/system_a\.fs/data u:object_r:system_data_root_file:s0
+/system_a\.fs/data_mirror u:object_r:mirror_data_file:s0
+/system_a\.fs/debug_ramdisk u:object_r:tmpfs:s0
+/system_a\.fs/dev u:object_r:device:s0
+--- top level of .fs ---
+total 112
+drwxr-xr-x 27 root root 4096 Dec 16 01:25 .
+drwxr-xr-x  4 root root 4096 Dec 16 01:25 ..
+lrwxrwxrwx  1 root root   30 Dec 16 01:25 adb_keys -> /product/etc/security/adb_keys
+drwxr-xr-x  2 root root 4096 Dec 16 01:25 apex
+lrwxrwxrwx  1 root root   11 Dec 16 01:25 bin -> /system/bin
+drwxr-xr-x  2 root root 4096 Dec 16 01:25 bootstrap-apex
+lrwxrwxrwx  1 root root   50 Dec 16 01:25 bugreports -> /data/user_de/0/com.android.shell/files/bugreports
+lrwxrwxrwx  1 root root   11 Dec 16 01:25 cache -> /data/cache
+drwxr-xr-x  2 root root 4096 Dec 16 01:25 config
+lrwxrwxrwx  1 root root   17 Dec 16 01:25 d -> /sys/kernel/debug
+drwxr-xr-x  2 root root 4096 Dec 16 01:25 data
+drwxr-xr-x  2 root root 4096 Dec 16 01:25 data_mirror
+drwxr-xr-x  2 root root 4096 Dec 16 01:25 debug_ramdisk
+drwxr-xr-x  2 root root 4096 Dec 16 01:25 dev
+lrwxrwxrwx  1 root root   11 Dec 16 01:25 etc -> /system/etc
+lrwxrwxrwx  1 root root   16 Dec 16 01:25 init -> /system/bin/init
+-rw-r--r--  1 root root  621 Dec 16 01:25 init.environ.rc
+drwxr-xr-x  2 root root 4096 Dec 16 01:25 linkerconfig
+drwxr-xr-x  2 root root 4096 Dec 16 01:25 metadata
+drwxr-xr-x  2 root root 4096 Dec 16 01:25 mnt
+drwxr-xr-x  2 root root 4096 Dec 16 01:25 odm
+drwxr-xr-x  2 root root 4096 Dec 16 01:25 odm_dlkm
+drwxr-xr-x  2 root root 4096 Dec 16 01:25 oem
+drwxr-xr-x  2 root root 4096 Dec 16 01:25 postinstall
+drwxr-xr-x  2 root root 4096 Dec 16 01:25 proc
+drwxr-xr-x  2 root root 4096 Dec 16 01:25 product
+lrwxrwxrwx  1 root root   21 Dec 16 01:25 sdcard -> /storage/self/primary
+drwxr-xr-x  2 root root 4096 Dec 16 01:25 second_stage_resources
+drwxr-xr-x  2 root root 4096 Dec 16 01:25 storage
+drwxr-xr-x  2 root root 4096 Dec 16 01:25 sys
+drwxr-xr-x 14 root root 4096 Dec 16 01:25 system
+drwxr-xr-x  2 root root 4096 Dec 16 01:25 system_dlkm
+drwxr-xr-x  2 root root 4096 Dec 16 01:25 system_ext
+drwxr-xr-x  2 root root 4096 Dec 16 01:25 tmp
+drwxr-xr-x  2 root root 4096 Dec 16 01:25 vendor
+drwxr-xr-x  2 root root 4096 Dec 16 01:25 vendor_dlkm
+================ product_a ================
+total 84
+drwxr-xr-x 2 root root  4096 Dec 16 01:25 .
+drwxr-xr-x 4 root root  4096 Dec 16 01:25 ..
+-rw-r--r-- 1 root root 41670 Dec 16 01:25 product_a.fs_file_contexts
+-rw-r--r-- 1 root root 30772 Dec 16 01:25 product_a.fs_fs_config
+--- head config/*_file_contexts ---
+/ u:object_r:system_file:s0
+/product_a.fs(/.*)? u:object_r:system_file:s0
+/product_a.fs/lost\+found u:object_r:system_file:s0
+/product_a\.fs/app u:object_r:system_file:s0
+/product_a\.fs/app/CalculatorGoogle u:object_r:system_file:s0
+/product_a\.fs/app/CalculatorGoogle/CalculatorGoogle\.apk u:object_r:system_file:s0
+/product_a\.fs/app/CalendarGoogle u:object_r:system_file:s0
+/product_a\.fs/app/CalendarGoogle/CalendarGoogle\.apk u:object_r:system_file:s0
+/product_a\.fs/app/Chrome64 u:object_r:system_file:s0
+/product_a\.fs/app/Chrome64/Chrome64\.apk u:object_r:system_file:s0
+/product_a\.fs/app/DeskClockGoogle u:object_r:system_file:s0
+/product_a\.fs/app/DeskClockGoogle/DeskClockGoogle\.apk u:object_r:system_file:s0
+/product_a\.fs/app/Drive u:object_r:system_file:s0
+/product_a\.fs/app/Drive/Drive\.apk u:object_r:system_file:s0
+/product_a\.fs/app/FindMyDevice u:object_r:system_file:s0
+--- top level of .fs ---
+total 36
+drwxr-xr-x  9 root root 4096 Dec 16 01:25 .
+drwxr-xr-x  4 root root 4096 Dec 16 01:25 ..
+drwxr-xr-x 31 root root 4096 Dec 16 01:25 app
+drwxr-xr-x  9 root root 4096 Dec 16 01:25 etc
+drwxr-xr-x  2 root root 4096 Dec 16 01:25 framework
+drwxr-xr-x  3 root root 4096 Dec 16 01:25 media
+drwxr-xr-x 16 root root 4096 Dec 16 01:25 overlay
+drwxr-xr-x 26 root root 4096 Dec 16 01:25 priv-app
+drwxr-xr-x  3 root root 4096 Dec 16 01:25 usr
+================ system_ext_a ================
+total 100
+drwxr-xr-x 2 root root  4096 Dec 16 01:25 .
+drwxr-xr-x 4 root root  4096 Dec 16 01:25 ..
+-rw-r--r-- 1 root root 51672 Dec 16 01:25 system_ext_a.fs_file_contexts
+-rw-r--r-- 1 root root 37528 Dec 16 01:25 system_ext_a.fs_fs_config
+--- head config/*_file_contexts ---
+/ u:object_r:system_file:s0
+/system_ext_a.fs(/.*)? u:object_r:system_file:s0
+/system_ext_a.fs/lost\+found u:object_r:system_file:s0
+/system_ext_a\.fs/apex u:object_r:system_file:s0
+/system_ext_a\.fs/apex/com\.android\.compos\.apex u:object_r:system_file:s0
+/system_ext_a\.fs/apex/com\.android\.vndk\.v31\.apex u:object_r:system_file:s0
+/system_ext_a\.fs/apex/com\.android\.vndk\.v33\.apex u:object_r:system_file:s0
+/system_ext_a\.fs/apex/com\.android\.vndk\.v34\.apex u:object_r:system_file:s0
+/system_ext_a\.fs/app u:object_r:system_file:s0
+/system_ext_a\.fs/app/ATMWifiMeta u:object_r:system_file:s0
+/system_ext_a\.fs/app/ATMWifiMeta/ATMWifiMeta\.apk u:object_r:system_file:s0
+/system_ext_a\.fs/app/AccessibilityMenu u:object_r:system_file:s0
+/system_ext_a\.fs/app/AccessibilityMenu/AccessibilityMenu\.apk u:object_r:system_file:s0
+/system_ext_a\.fs/app/AlwaysOnDisplay u:object_r:system_file:s0
+/system_ext_a\.fs/app/AlwaysOnDisplay/AlwaysOnDisplay\.apk u:object_r:system_file:s0
+--- top level of .fs ---
+total 56
+drwxr-xr-x 11 root root  4096 Dec 16 01:25 .
+drwxr-xr-x  4 root root  4096 Dec 16 01:25 ..
+drwxr-xr-x  2 root root  4096 Dec 16 01:25 apex
+drwxr-xr-x 18 root root  4096 Dec 16 01:25 app
+drwxr-xr-x  3 root root  4096 Dec 16 01:25 bin
+drwxr-xr-x  9 root root  4096 Dec 16 01:25 etc
+drwxr-xr-x  3 root root  4096 Dec 16 01:25 framework
+drwxr-xr-x  3 root root 16384 Dec 16 01:25 lib64
+drwxr-xr-x  2 root root  4096 Dec 16 01:25 overlay
+drwxr-xr-x 31 root root  4096 Dec 16 01:25 priv-app
+drwxr-xr-x  2 root root  4096 Dec 16 01:25 usp
+================ vendor_a ================
+total 380
+drwxr-xr-x 2 root root   4096 Dec 16 01:26 .
+drwxr-xr-x 4 root root   4096 Dec 16 01:25 ..
+-rw-r--r-- 1 root root 212581 Dec 16 01:26 vendor_a.fs_file_contexts
+-rw-r--r-- 1 root root 164423 Dec 16 01:26 vendor_a.fs_fs_config
+--- head config/*_file_contexts ---
+/ u:object_r:vendor_file:s0
+/vendor_a.fs(/.*)? u:object_r:vendor_file:s0
+/vendor_a.fs/lost\+found u:object_r:vendor_file:s0
+/vendor_a\.fs/apex u:object_r:vendor_apex_file:s0
+/vendor_a\.fs/apex/com\.android\.hardware\.cas\.apex u:object_r:vendor_apex_file:s0
+/vendor_a\.fs/apex/com\.google\.android\.widevine\.nonupdatable\.apex u:object_r:vendor_apex_file:s0
+/vendor_a\.fs/apex/com\.mediatek\.oemcrypto\.apex u:object_r:vendor_apex_file:s0
+/vendor_a\.fs/app u:object_r:vendor_app_file:s0
+/vendor_a\.fs/app/NetworkStackGoogleGoResOverlay u:object_r:vendor_app_file:s0
+/vendor_a\.fs/app/NetworkStackGoogleGoResOverlay/NetworkStackGoogleGoResOverlay\.apk u:object_r:vendor_app_file:s0
+/vendor_a\.fs/app/NetworkStackGoogleResOverlay u:object_r:vendor_app_file:s0
+/vendor_a\.fs/app/NetworkStackGoogleResOverlay/NetworkStackGoogleResOverlay\.apk u:object_r:vendor_app_file:s0
+/vendor_a\.fs/app/NetworkStackResOverlay u:object_r:vendor_app_file:s0
+/vendor_a\.fs/app/NetworkStackResOverlay/NetworkStackResOverlay\.apk u:object_r:vendor_app_file:s0
+/vendor_a\.fs/app/TetheringGoogleResOverlay u:object_r:vendor_app_file:s0
+--- top level of .fs ---
+total 152
+drwxr-xr-x 12 root root  4096 Dec 16 01:25 .
+drwxr-xr-x  4 root root  4096 Dec 16 01:25 ..
+drwxr-xr-x  2 root root  4096 Dec 16 01:25 apex
+drwxr-xr-x  8 root root  4096 Dec 16 01:25 app
+drwxr-xr-x  8 root root 12288 Dec 16 01:25 bin
+-rw-r--r--  1 root root 30583 Dec 16 01:25 build.prop
+drwxr-xr-x 21 root root  4096 Dec 16 01:25 etc
+drwxr-xr-x  2 root root  4096 Dec 16 01:25 firmware
+drwxr-xr-x  3 root root  4096 Dec 16 01:25 lib
+drwxr-xr-x 12 root root 61440 Dec 16 01:26 lib64
+drwxr-xr-x  3 root root  4096 Dec 16 01:25 odm
+drwxr-xr-x 11 root root  4096 Dec 16 01:25 overlay
+drwxr-xr-x  4 root root  4096 Dec 16 01:25 res
+-rw-r--r--  1 root root   146 Dec 16 01:25 ro.prop
+-rw-r--r--  1 root root     0 Dec 16 01:25 rw.prop
+ root   work_oukitel_p2    CONFIG NOT FOUND  echo "=== system fs_config_files head ==="
+head -10 trees/system_a/system_a.fs/system/etc/fs_config_files
+echo "=== system fs_config_dirs head ==="
+head -10 trees/system_a/system_a.fs/system/etc/fs_config_dirs
+echo "=== product fs_config_files head ==="
+head -10 trees/product_a/product_a.fs/etc/fs_config_files
+echo "=== product fs_config_dirs head ==="
+head -10 trees/product_a/product_a.fs/etc/fs_config_dirs
+=== system fs_config_files head ===
+=== system fs_config_dirs head ===
+=== product fs_config_files head ===
+=== product fs_config_dirs head ===
+ root   work_oukitel_p2    CONFIG NOT FOUND 
