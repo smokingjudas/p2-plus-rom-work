@@ -22,13 +22,15 @@
 - Added `scripts/apk_audit.py` for offline static APK inventory with optional bounded `aapt` and `apksigner` parsing.
 - Added staged stock preparation with LP cross-checks, explicit config inputs, trimmed EROFS working copies, `system_b` verification, and DrvFS/workspace refusal.
 - Canonicalized executable tool paths so symlinked tool directories work without weakening ROM data-path symlink checks.
-- Added a validated `system_b` LP-extent fallback for imgkit_scuti layouts that omit populated B-slot partitions; it copies only the exact staged extent and verifies its size.
+- Added a validated `system_b` LP-extent fallback for imgkit_scuti layouts that omit populated B-slot partitions; it copies exact staged extents, including multiple extents, and verifies their size.
+- Added recursive output-path inventory and unique partition-file detection, plus per-partition imgkit extraction to avoid ambiguous multi-partition output.
+- Reviewed CRB Kitchen and MIO-KITCHEN-SOURCE read-only: their workflows favor LP-aware extraction, explicit metadata/checksum capture, and root-preserved ownership, permissions, and contexts.
 
 ## Verification completed here
 
 - `bash -n` passed for all shell entry points and the payload shell script.
 - `python3 -m py_compile scripts/*.py` passed.
-- `python3 -m unittest discover -s tests -v` passed all 28 fixture tests.
+- `python3 -m unittest discover -s tests -v` passed all 30 fixture tests.
 - The repack fixtures use fake tools; they prove planner and transaction behavior, not imgkit_scuti or EROFS compatibility.
 - Debloat/install fixtures explicitly set `allow_unsupported_xattrs` because the sandbox `/tmp` filesystem does not support xattrs. ROM manifests default to strict xattr preservation.
 

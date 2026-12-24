@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from prepare_stock import CONFIG_FILES, copy_lp_extent, is_drvfs, parse_superblock
+from prepare_stock import CONFIG_FILES, copy_lp_extent, is_drvfs, locate_image, parse_superblock
 from common import PlanError, require_executable
 from super_layout import analyze
 
@@ -115,6 +115,40 @@ Filesystem blocks:                            10
             with self.assertRaises(FileExistsError):
                 copy_lp_extent(super_img, report, "system_b", size, existing)
             self.assertEqual(existing.read_bytes(), b"keep")
+
+    def test_nested_image_path_detection(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            images = Path(temporary) / "images"
+            nested = images / "nested"
+            nested.mkdir(parents=True)
+            image = nested / "odm_dlkm_a.img"
+            image.write_bytes(b"x" * 512)
+            self.assertEqual(locate_image(images, "odm_dlkm_a", 512), image)
+            with self.assertRaisesRegex(PlanError, "output files"):
+                locate_image(images, "product_a", 512)
+
+    def test_multiple_lp_extents(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            payload = bytes(index % 251 for index in range(40 * 512))
+            super_img = root / "super.img"
+            super_img.write_bytes(payload)
+            report = {
+                "text_partitions": {
+                    "system_b": {
+                        "extents": [
+                            {"first": 0, "last": 1, "linear_sector": 10},
+                            {"first": 2, "last": 3, "linear_sector": 20},
+                        ],
+                        "extent_sectors": 4,
+                    }
+                },
+                "super_layout": {},
+            }
+            destination = root / "system_b.img"
+            copy_lp_extent(super_img, report, "system_b", 4 * 512, destination)
+            expected = payload[10 * 512:12 * 512] + payload[20 * 512:22 * 512]
+            self.assertEqual(destination.read_bytes(), expected)
 
     def test_full_dry_run_plan(self):
         with tempfile.TemporaryDirectory() as temporary:

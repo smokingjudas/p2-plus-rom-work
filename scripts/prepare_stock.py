@@ -75,34 +75,52 @@ def copy_lp_extent(super_img, report, partition_name, expected_size, destination
     text_partition = report["text_partitions"].get(partition_name)
     if not text_partition:
         raise PlanError(f"LP text dump has no partition entry for {partition_name}")
+    if expected_size <= 0 or expected_size % LP_SECTOR_SIZE:
+        raise PlanError(f"LP partition size is not sector-aligned for {partition_name}")
+    expected_sectors = expected_size // LP_SECTOR_SIZE
     extents = text_partition["extents"]
-    if len(extents) != 1 or extents[0]["first"] != 0:
-        raise PlanError(f"LP fallback requires one extent starting at zero for {partition_name}")
-    extent = extents[0]
-    sectors = extent["last"] - extent["first"] + 1
-    if sectors <= 0 or sectors * LP_SECTOR_SIZE != expected_size:
-        raise PlanError(f"LP extent size does not match {partition_name}")
-    if text_partition["extent_sectors"] != sectors:
+    if not extents:
+        raise PlanError(f"LP partition has no extents for {partition_name}")
+    ranges = []
+    for extent in extents:
+        first, last = extent["first"], extent["last"]
+        if first < 0 or last < first or last >= expected_sectors:
+            raise PlanError(f"LP extent is outside the partition for {partition_name}")
+        sectors = last - first + 1
+        start = extent["linear_sector"] * LP_SECTOR_SIZE
+        length = sectors * LP_SECTOR_SIZE
+        if start < 0 or start + length > super_img.stat().st_size:
+            raise PlanError(f"LP extent is outside the super image for {partition_name}")
+        ranges.append((first, last, start, length))
+    if sum(last - first + 1 for first, last, _, _ in ranges) != expected_sectors:
         raise PlanError(f"LP extent count mismatch for {partition_name}")
-    layout = report["super_layout"].get(partition_name)
-    if not layout or layout["start_sector"] != extent["linear_sector"] or layout["sectors"] != sectors:
-        raise PlanError(f"LP layout mismatch for {partition_name}")
-    start = extent["linear_sector"] * LP_SECTOR_SIZE
-    if start < 0 or start + expected_size > super_img.stat().st_size:
-        raise PlanError(f"LP extent is outside the super image for {partition_name}")
+    ranges.sort()
+    previous_last = -1
+    for first, last, _, _ in ranges:
+        if first <= previous_last:
+            raise PlanError(f"overlapping LP extents for {partition_name}")
+        previous_last = last
+    if len(ranges) == 1:
+        layout = report["super_layout"].get(partition_name)
+        extent = extents[0]
+        if not layout or layout["start_sector"] != extent["linear_sector"] or layout["sectors"] != expected_sectors:
+            raise PlanError(f"LP layout mismatch for {partition_name}")
     created = False
     try:
         with super_img.open("rb") as source:
             with destination.open("xb") as output:
                 created = True
-                source.seek(start)
-                remaining = expected_size
-                while remaining:
-                    chunk = source.read(min(1024 * 1024, remaining))
-                    if not chunk:
-                        raise PlanError(f"unexpected end of super image for {partition_name}")
-                    output.write(chunk)
-                    remaining -= len(chunk)
+                output.truncate(expected_size)
+                for first, _, start, length in ranges:
+                    source.seek(start)
+                    output.seek(first * LP_SECTOR_SIZE)
+                    remaining = length
+                    while remaining:
+                        chunk = source.read(min(1024 * 1024, remaining))
+                        if not chunk:
+                            raise PlanError(f"unexpected end of super image for {partition_name}")
+                        output.write(chunk)
+                        remaining -= len(chunk)
                 output.flush()
                 os.fsync(output.fileno())
     except Exception:
@@ -111,7 +129,38 @@ def copy_lp_extent(super_img, report, partition_name, expected_size, destination
         raise
     if destination.stat().st_size != expected_size:
         raise PlanError(f"LP fallback produced the wrong size for {partition_name}")
-    print(f"LP extent fallback: {partition_name} at sector {extent['linear_sector']} ({sectors} sectors)")
+    print(f"LP extent fallback: {partition_name} ({len(ranges)} extent(s), {expected_size} bytes)")
+
+
+def inventory_images(images):
+    entries = []
+    for directory, dirnames, filenames in os.walk(images, followlinks=False):
+        directory_path = Path(directory)
+        for dirname in dirnames:
+            if (directory_path / dirname).is_symlink():
+                raise PlanError(f"symlink in image output is refused: {directory_path / dirname}")
+        for filename in filenames:
+            path = directory_path / filename
+            if path.is_symlink():
+                raise PlanError(f"symlink in image output is refused: {path}")
+            if path.is_file():
+                entries.append((path, path.relative_to(images).as_posix(), path.stat().st_size))
+    return sorted(entries, key=lambda entry: entry[1])
+
+
+def locate_image(images, partition_name, expected_size):
+    entries = inventory_images(images)
+    accepted_names = {partition_name, partition_name + ".img", partition_name + ".fs.img"}
+    candidates = [entry for entry in entries if entry[0].name in accepted_names]
+    details = ", ".join(f"{relative} ({size} bytes)" for _, relative, size in entries) or "none"
+    if not candidates:
+        raise PlanError(f"image not found for {partition_name}; output files: {details}")
+    if len(candidates) != 1:
+        raise PlanError(f"ambiguous image paths for {partition_name}; output files: {details}")
+    path, _, actual_size = candidates[0]
+    if actual_size != expected_size:
+        raise PlanError(f"image size mismatch for {partition_name}: {path} has {actual_size}, expected {expected_size}")
+    return path
 
 
 class PrepareStock:
@@ -220,37 +269,45 @@ class PrepareStock:
     def unpack_images(self, staging):
         images = staging / "images"
         images.mkdir()
+        image_paths = {}
         standard_names = sorted(set(self.populated) - LP_FALLBACK_PARTITIONS)
-        if standard_names:
-            command = [self.tool, "unpack", "-i", self.super_img, "-o", images, "-l", "1"]
-            for name in standard_names:
-                command += ["-p", name]
+        for name in standard_names:
+            command = [self.tool, "unpack", "-i", self.super_img, "-o", images, "-l", "1", "-p", name]
             result = self.run(command)
-            (staging / "logs/imgkit_unpack.log").write_text(result.stdout + result.stderr, encoding="utf-8")
+            (staging / f"logs/imgkit_{name}.log").write_text(result.stdout + result.stderr, encoding="utf-8")
+            image_paths[name] = locate_image(images, name, self.populated[name]["size"])
         for name in sorted(set(self.populated) & LP_FALLBACK_PARTITIONS):
-            image = images / f"{name}.img"
-            if not image.exists():
-                command = [self.tool, "unpack", "-i", self.super_img, "-o", images, "-l", "1", "-p", name]
-                try:
-                    result = self.run(command)
-                    (staging / f"logs/imgkit_{name}.log").write_text(result.stdout + result.stderr, encoding="utf-8")
-                except PlanError as exc:
-                    if "not found in super image" not in str(exc):
-                        raise
-                    print(f"WARNING: {exc}")
-                if not image.exists():
-                    copy_lp_extent(self.super_img, self.report, name, self.populated[name]["size"], image)
+            command = [self.tool, "unpack", "-i", self.super_img, "-o", images, "-l", "1", "-p", name]
+            try:
+                result = self.run(command)
+                (staging / f"logs/imgkit_{name}.log").write_text(result.stdout + result.stderr, encoding="utf-8")
+                image_paths[name] = locate_image(images, name, self.populated[name]["size"])
+            except PlanError as exc:
+                message = str(exc)
+                fallback_allowed = "not found in super image" in message or message.startswith("image not found")
+                if not fallback_allowed:
+                    raise
+                print(f"WARNING: {exc}")
+                destination = images / f"{name}.img"
+                copy_lp_extent(self.super_img, self.report, name, self.populated[name]["size"], destination)
+                image_paths[name] = destination
         for name, item in self.populated.items():
-            image = images / f"{name}.img"
-            require_regular_file(image)
-            actual = image.stat().st_size
-            if actual != item["size"]:
-                raise PlanError(f"extracted {name} size {actual} != LP size {item['size']}")
-        return images
+            path = image_paths.get(name) or locate_image(images, name, item["size"])
+            if path.stat().st_size != item["size"]:
+                raise PlanError(f"extracted {name} size {path.stat().st_size} != LP size {item['size']}")
+            image_paths[name] = path
+        inventory = [
+            {"partition": name, "path": path.relative_to(images).as_posix(), "size": path.stat().st_size}
+            for name, path in sorted(image_paths.items())
+        ]
+        (staging / "logs/image_inventory.json").write_text(
+            json.dumps(inventory, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
+        return image_paths
 
-    def copy_base_images(self, staging, images):
+    def copy_base_images(self, staging, image_paths):
         for source_name, destination_name in BASE_IMAGES.items():
-            source = images / f"{source_name}.img"
+            source = image_paths[source_name]
             destination = staging / destination_name
             shutil.copy2(source, destination)
             if sha256_file(source) != sha256_file(destination):
@@ -265,12 +322,12 @@ class PrepareStock:
             if sha256_file(source) != sha256_file(destination):
                 raise PlanError(f"hash mismatch while copying {filename}")
 
-    def extract_trees(self, staging, images):
+    def extract_trees(self, staging, image_paths):
         inventory = []
         temporary = staging / "tmp"
         temporary.mkdir()
         for tree_name, image_name in TREE_IMAGES.items():
-            full_image = images / f"{image_name}.img"
+            full_image = image_paths[image_name]
             superblock = self.run([self.dump_erofs, "-s", full_image], timeout=120)
             superblock_text = superblock.stdout + superblock.stderr
             (staging / f"logs/{image_name}.superblock.txt").write_text(superblock_text, encoding="utf-8")
@@ -316,10 +373,10 @@ class PrepareStock:
         try:
             stock_hash = sha256_file(self.super_img)
             self.write_logs(staging)
-            images = self.unpack_images(staging)
-            self.copy_base_images(staging, images)
+            image_paths = self.unpack_images(staging)
+            self.copy_base_images(staging, image_paths)
             self.copy_configs(staging)
-            self.extract_trees(staging, images)
+            self.extract_trees(staging, image_paths)
             (staging / "logs/stock_super.sha256").write_text(
                 f"{stock_hash}  {self.super_img.name}\n", encoding="utf-8"
             )
