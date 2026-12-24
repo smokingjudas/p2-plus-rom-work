@@ -1,0 +1,46 @@
+# Script review and remaining limitations
+
+## Corrections made in this iteration
+
+- Replaced ad hoc path handling with absolute, normalized, symlink-refusing path checks and explicit relative-path validation.
+- Fixed shell wrappers that could read a missing `--manifest` value under `set -u`.
+- Fixed `extract_uuids.sh` and setup checks so non-executable `.img` files are not required to be executable.
+- Made setup dry runs non-mutating and changed writable-tree copying to use pristine `src/` trees instead of copying directly from the dump.
+- Added the missing fstab backup-root argument and kept `02_dfe.sh` scoped to fstab option editing.
+- Corrected airgap init comments to produce normal indented `# start ...` lines and made repeated edits idempotent.
+- Removed an incorrect metadata rule that treated normal parent/child fs_config entries as conflicts.
+- Added explicit SELinux label validation and fail-closed file_contexts regex conflict handling.
+- Added debloat and reviewed-file planning before mutation, source hashes, APK package checks, destination overwrite refusal, config backups, and repeat-apply fixtures.
+- Made the firstboot payload disabled with no init triggers; installation does not activate runtime commands.
+- Replaced the repack size-check approach with explicit fixed `slot_size` and `max_size` values, group-total checks, and source-backed super partition sizing.
+- Made repack outputs transactional at the image level: pack and inspect in a temporary directory, check the super listing, then replace final outputs.
+- Added explicit serial selection and per-command timeouts to the PowerShell collector.
+- Added offline fixtures for traversal, symlinks, metadata, airgap, fstab, debloat, installation, UUID mismatches, and repack transaction behavior.
+
+## Verification completed here
+
+- `bash -n` passed for all shell entry points and the payload shell script.
+- `python3 -m py_compile scripts/*.py` passed.
+- `python3 -m unittest discover -s tests -v` passed all 13 fixture tests.
+- The repack fixtures use fake tools; they prove planner and transaction behavior, not imgkit_scuti or EROFS compatibility.
+- Debloat/install fixtures explicitly set `allow_unsupported_xattrs` because the sandbox `/tmp` filesystem does not support xattrs. ROM manifests default to strict xattr preservation.
+
+## Remaining limitations
+
+1. **No real ROM repack passed.** The prior small EROFS test had matching extracted file content but different block count, root NID, creation time, features, and compression statistics. It is not a valid ROM image.
+2. **UUID byte order is not fully verified.** The tools display UUIDs differently. The scripts preserve the manifested string and compare both display forms; they do not automatically reverse bytes or prove raw superblock UUID equality.
+3. **Metadata equivalence is incomplete.** xattrs, timestamps, ownership, modes, symlink targets, SELinux labels, capabilities, and complete superblock state still require a real no-change comparison.
+4. **LP/super fidelity is incomplete.** Original LP metadata was not fully captured. Slot sizes and group totals are checked arithmetically, but extents, offsets, and tool-specific super metadata are not proven equivalent.
+5. **Tool options are manifest-driven.** Compression level, dedupe, cluster size, zstd, and similar flags must be checked against the local `imgkit_scuti pack --help`. No optional flag is assumed.
+6. **PowerShell was not parser-tested.** `pwsh`, `powershell`, and .NET tooling were unavailable in the sandbox. Test the collector on a diagnostic device before relying on its JSON output.
+7. **ShellCheck was unavailable.** Shell syntax was checked with `bash -n`; shellcheck diagnostics remain pending.
+8. **No real content tree was modified.** Airgap, fstab, debloat, and firstboot fixtures use temporary directories. Actual stock trees still need reviewed manifests and dry-run inspection.
+9. **No flashing or runtime validation.** There is no boot test, clean-data test, DFE/Ro2RW verification, or production root/vbmeta removal in this repository.
+
+## Review rules for the next iteration
+
+- Start with a fresh pure-stock manifest; do not copy values from the earlier status document.
+- Run every content wrapper without `--apply` first and inspect the planned paths and metadata.
+- Preserve original images and backups. Never use broad `rm -rf` cleanup on a source or work tree.
+- Require a successful real no-change round trip before using `--apply` on a repack manifest.
+- Keep firstboot triggers disabled until a separate, explicit clean-data boot review.

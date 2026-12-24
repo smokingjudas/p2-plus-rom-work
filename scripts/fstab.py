@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+import argparse
+import os
+import re
+import sys
+
+from common import (
+    PlanError,
+    absolute,
+    backup_file,
+    disjoint,
+    load_json,
+    read_text_file,
+    require_regular_file,
+    resolve_under,
+    write_text_atomic,
+)
+
+
+OPTION_NAME = re.compile(r"[A-Za-z0-9_.-]+")
+FSTAB_LINE = re.compile(r"^(\s*\S+\s+\S+\s+\S+\s+)(\S+)(.*)$")
+
+
+def discover_fstabs(root):
+    result = []
+    for directory, dirnames, filenames in os.walk(root, followlinks=False):
+        dirnames[:] = sorted(name for name in dirnames if not os.path.islink(os.path.join(directory, name)))
+        for filename in sorted(filenames):
+            if filename != "fstab" and not filename.startswith("fstab."):
+                continue
+            if re.search(r"\.(bak|orig|rej|tmp)$", filename) or filename.endswith("~"):
+                continue
+            path = os.path.join(directory, filename)
+            if not os.path.islink(path) and os.path.isfile(path):
+                result.append(path)
+    return sorted(result)
+
+
+def edit_fstab(text, options):
+    output = []
+    for line in text.splitlines(keepends=True):
+        stripped = line.lstrip()
+        if not stripped or stripped.startswith("#"):
+            output.append(line)
+            continue
+        ending = "\r\n" if line.endswith("\r\n") else "\n" if line.endswith("\n") else ""
+        body = line.rstrip("\r\n")
+        match = FSTAB_LINE.match(body)
+        if not match:
+            raise PlanError(f"invalid fstab line: {body!r}")
+        if len(match.group(1).split()) != 3:
+            raise PlanError(f"invalid fstab line: {body!r}")
+        tokens = match.group(2).split(",")
+        kept = []
+        changed = False
+        for token in tokens:
+            remove = any(token == option or token.startswith(option + "=") for option in options)
+            changed = changed or remove
+            if not remove:
+                kept.append(token)
+        if not changed:
+            output.append(line)
+            continue
+        if not kept:
+            raise PlanError(f"refusing to leave empty mount options: {body!r}")
+        output.append(match.group(1) + ",".join(kept) + match.group(3) + ending)
+    return "".join(output)
+
+
+def run(args):
+    work_root = absolute(args.work_root)
+    backup_root = absolute(args.backup_root)
+    if not disjoint(work_root, backup_root):
+        raise PlanError("backup directory must be disjoint from the work tree")
+
+    if args.manifest:
+        manifest = load_json(args.manifest)
+        files = manifest.get("files")
+        options = manifest.get("remove_options")
+        if not isinstance(files, list) or not files or not all(isinstance(item, str) for item in files):
+            raise PlanError("manifest files must be a non-empty array of paths")
+        if len(set(files)) != len(files):
+            raise PlanError("manifest files contains duplicates")
+        if not isinstance(options, list) or not options or not all(isinstance(item, str) and OPTION_NAME.fullmatch(item) for item in options):
+            raise PlanError("manifest remove_options must be a non-empty array of option names")
+        if len(set(options)) != len(options):
+            raise PlanError("manifest remove_options contains duplicates")
+        paths = []
+        for relative in files:
+            path = resolve_under(work_root, relative)
+            require_regular_file(path)
+            paths.append((path, relative))
+    else:
+        if args.apply:
+            raise PlanError("--apply requires a manifest with exact fstab files and options")
+        paths = [(path, os.path.relpath(path, work_root)) for path in discover_fstabs(work_root)]
+        options = []
+
+    changes = []
+    for path, relative in paths:
+        text = read_text_file(path)
+        if args.manifest:
+            updated = edit_fstab(text, options)
+            if updated != text:
+                changes.append((path, relative, updated))
+        else:
+            for number, line in enumerate(text.splitlines(), 1):
+                if re.search(r"fileencryption|forceencrypt|encryptable|avb|verity", line, re.I):
+                    print(f"{path}:{number}:{line}")
+
+    for path, relative, updated in changes:
+        print(f"{'UPDATE' if args.apply else 'WOULD UPDATE'}: {path}")
+        if args.apply:
+            backup_file(path, backup_root, relative)
+            write_text_atomic(path, updated)
+
+    if args.apply:
+        print("Fstab options changed only. This does not disable AVB/verity or implement DFE/Ro2RW.")
+    elif not args.manifest:
+        print("Audit only; no files were changed.")
+    elif not changes:
+        print("No fstab changes required.")
+    else:
+        print("Dry run only; pass --apply to make these changes.")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--work-root", required=True)
+    parser.add_argument("--manifest")
+    parser.add_argument("--backup-root", required=True)
+    parser.add_argument("--apply", action="store_true")
+    args = parser.parse_args()
+    try:
+        run(args)
+    except (PlanError, OSError, ValueError, TypeError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

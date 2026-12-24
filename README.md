@@ -1,2 +1,79 @@
 # p2-plus-rom-work
-Oukitel P2 Plus custom ROM build scripts and verification notes
+
+Offline, manifest-driven helpers for the Oukitel P2 Plus custom ROM workspace. The repository contains planners and reviewed-file installers, not a flashing tool.
+
+## Safety boundary
+
+- No script in this repository flashes a device, formats data, patches vbmeta, writes a raw disk, or enables firstboot triggers.
+- Start from a verified pure-stock image set. The rooted/modified phone audit is not a pure-stock source.
+- Keep the original images read-only. Use a Linux-native, metadata-preserving workspace with enough free space; DrvFs extraction has not passed a complete EROFS round trip.
+- Every content script defaults to a dry run. `--apply` is required for changes. Backups are created outside the work tree.
+- `fs_config` and `file_contexts` must be supplied explicitly for every modified tree. Do not guess ownership, modes, capabilities, symlink targets, or SELinux labels.
+- Do not reuse sizes, UUIDs, or layout values from old chat scripts. Populate manifests from fresh inspection of the stock images.
+- The EROFS test round trip in the prior work preserved extracted file content but did not preserve the complete superblock/metadata state. Do not use that test image for a ROM.
+
+## Quickstart
+
+Set the environment before invoking the wrappers:
+
+```bash
+export W=/absolute/path/to/workspace
+export DUMP=/absolute/path/to/pure-stock-dump
+export SUPER_IMG="$DUMP/super.img"
+export IMG=/absolute/path/to/imgkit_scuti
+export PYTHON=python3
+```
+
+Then, from this repository:
+
+```bash
+./setup_2nd.sh
+./extract_uuids.sh
+./01_airgap.sh --manifest /absolute/path/to/airgap_manifest.json
+./02_dfe.sh --manifest /absolute/path/to/dfe_manifest.json
+./03_debloat.sh --manifest /absolute/path/to/debloat_manifest.json
+./03b_firstboot.sh --manifest /absolute/path/to/firstboot_manifest.json
+./04_repack.sh --manifest /absolute/path/to/repack_manifest.json
+```
+
+Add `--apply` only after reviewing the dry-run plan and completing the stock/metadata verification described in [docs/ROADMAP.md](docs/ROADMAP.md). `04_repack.sh --apply` is an offline image-building operation only; it does not authorize flashing.
+
+## Files
+
+| Path | Purpose |
+|---|---|
+| `00_env.sh` | Shared environment and safety checks |
+| `setup_2nd.sh` | Workspace initialization; dry run by default |
+| `01_airgap.sh`, `scripts/airgap.py` | Explicit build-property and init-service edits |
+| `02_dfe.sh`, `scripts/fstab.py` | Fstab audit and exact option removal; not a complete DFE implementation |
+| `03_debloat.sh`, `scripts/debloat.py` | Hash- and package-verified product debloat/install planner |
+| `03b_firstboot.sh`, `scripts/install_files.py` | Reviewed-file installer with exact metadata |
+| `payload/` | Disabled firstboot payload template; no init triggers |
+| `04_repack.sh`, `scripts/repack.py` | Staged offline EROFS/super pack planner |
+| `extract_uuids.sh`, `scripts/image_info.py` | Partition inventory using both UUID display forms |
+| `collect-radio-airgap.ps1` | Read-only PowerShell 7 ADB collector |
+| `config/examples/` | Placeholder manifests and field guide |
+| `tests/` | Offline fixture tests |
+| `docs/ROADMAP.md` | Achieved, implemented, reported, and not-achieved work |
+| `docs/SCRIPT_REVIEW.md` | Corrections and remaining limitations |
+
+## Collector
+
+PowerShell 7 is required. Select the device explicitly and optionally enable `UseSu` only when needed:
+
+```powershell
+pwsh -File ./collect-radio-airgap.ps1 -Serial '<adb-serial>' -OutFile ./snapshot.json
+pwsh -File ./collect-radio-airgap.ps1 -Serial '<adb-serial>' -IncludeLogcat -UseSu
+```
+
+The collector uses per-command timeouts and read-only shell commands. It does not change device settings. PowerShell parsing was not available in the development sandbox, so run it first on a diagnostic device.
+
+## Verification
+
+```bash
+for file in *.sh payload/*.sh; do bash -n "$file" || exit 1; done
+python3 -m py_compile scripts/*.py
+python3 -m unittest discover -s tests -v
+```
+
+The fixtures use fake tools and temporary directories. They do not pack or flash a real ROM image. See [docs/SCRIPT_REVIEW.md](docs/SCRIPT_REVIEW.md) for the remaining verification gaps.
