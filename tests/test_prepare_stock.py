@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from prepare_stock import CONFIG_FILES, is_drvfs, parse_superblock
-from common import PlanError
+from common import PlanError, require_executable
 
 PARTITION_SIZES = {
     "odm_dlkm_a": 512,
@@ -82,6 +82,17 @@ Filesystem blocks:                            10
         self.assertTrue(is_drvfs(Path("/mnt/c/Users/Example/work")))
         self.assertTrue(is_drvfs(Path("/mnt/f/stock")))
         self.assertFalse(is_drvfs(Path("/home/end/work")))
+
+    def test_executable_symlink_is_resolved(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            real_dir = root / "real-tools"
+            real_dir.mkdir()
+            tool = real_dir / "tool"
+            executable(tool, "#!/bin/sh\nexit 0\n")
+            link = root / "linked-tools"
+            link.symlink_to(real_dir, target_is_directory=True)
+            self.assertEqual(require_executable(link / "tool"), tool.resolve())
 
     def test_full_dry_run_plan(self):
         with tempfile.TemporaryDirectory() as temporary:

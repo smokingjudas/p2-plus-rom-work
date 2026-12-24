@@ -21,12 +21,13 @@
 - Updated repack handling for zero-sized default groups and explicit `expected_listing` requirements.
 - Added `scripts/apk_audit.py` for offline static APK inventory with optional bounded `aapt` and `apksigner` parsing.
 - Added staged stock preparation with LP cross-checks, explicit config inputs, trimmed EROFS working copies, `system_b` verification, and DrvFS/workspace refusal.
+- Canonicalized executable tool paths so symlinked tool directories work without weakening ROM data-path symlink checks.
 
 ## Verification completed here
 
 - `bash -n` passed for all shell entry points and the payload shell script.
 - `python3 -m py_compile scripts/*.py` passed.
-- `python3 -m unittest discover -s tests -v` passed all 26 fixture tests.
+- `python3 -m unittest discover -s tests -v` passed all 27 fixture tests.
 - The repack fixtures use fake tools; they prove planner and transaction behavior, not imgkit_scuti or EROFS compatibility.
 - Debloat/install fixtures explicitly set `allow_unsupported_xattrs` because the sandbox `/tmp` filesystem does not support xattrs. ROM manifests default to strict xattr preservation.
 
