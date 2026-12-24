@@ -103,6 +103,29 @@ class EditorTests(unittest.TestCase):
         with self.assertRaises(PlanError):
             edit_fstab("/dev/x /data f2fs fileencryption=ice 0 0\n", ["fileencryption"])
 
+    def test_fstab_removes_trailing_option_fields(self):
+        text = (
+            "/dev/x /data f2fs noatime,inlinecrypt 0 0 fileencryption=ice\n"
+            "/dev/y /metadata ext4 defaults 0 0 forceencrypt=footer,errors=panic # fileencryption=ice\n"
+            "/dev/z /data f2fs defaults 0 0 fileencryption=ice errors=panic\n"
+        )
+        options = ["fileencryption", "forceencrypt"]
+        updated = edit_fstab(text, options)
+        self.assertEqual(
+            updated,
+            "/dev/x /data f2fs noatime,inlinecrypt 0 0\n"
+            "/dev/y /metadata ext4 defaults 0 0 errors=panic # fileencryption=ice\n"
+            "/dev/z /data f2fs defaults 0 0 errors=panic\n",
+        )
+        self.assertEqual(edit_fstab(updated, options), updated)
+
+    def test_fstab_option_removal_does_not_interpret_escapes(self):
+        text = "/dev/x /data f2fs defaults 0 0 fileencryption=ice\\s\n"
+        self.assertEqual(
+            edit_fstab(text, ["fileencryption"]),
+            "/dev/x /data f2fs defaults 0 0\n",
+        )
+
 
 class DebloatTests(unittest.TestCase):
     def make_fixture(self, temporary):
