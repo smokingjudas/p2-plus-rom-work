@@ -10,8 +10,9 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from prepare_stock import CONFIG_FILES, TREE_PACK_PATHS, PrepareStock, copy_lp_extent, is_drvfs, locate_image, parse_superblock
+from prepare_stock import CONFIG_FILES, PrepareStock, copy_lp_extent, is_drvfs, locate_image, parse_superblock
 from common import PlanError, require_executable
+from layout import detect_layout
 from super_layout import analyze
 
 PARTITION_SIZES = {
@@ -163,17 +164,39 @@ Filesystem blocks:                            10
         with tempfile.TemporaryDirectory() as temporary:
             staging = Path(temporary) / "staging"
             staging.mkdir()
-            for source_relative, _ in TREE_PACK_PATHS.values():
-                (staging / source_relative).mkdir(parents=True, exist_ok=True)
+            for name in ("product", "system", "system_ext", "vendor"):
+                (staging / name).mkdir(parents=True, exist_ok=True)
+            (staging / "system/etc").mkdir(parents=True, exist_ok=True)
+            layout = detect_layout(staging)
             plan = PrepareStock.__new__(PrepareStock)
             plan.config_paths = {}
             with patch("prepare_stock.generate_metadata", return_value=("# fs\\n", "# fc\\n", [])) as generate:
                 plan.prepare_configs(staging)
-            self.assertEqual(generate.call_count, len(TREE_PACK_PATHS))
-            for tree_name, (source_relative, mount_point) in TREE_PACK_PATHS.items():
+            self.assertEqual(generate.call_count, len(layout.pack_entries()))
+            for tree_name, source_relative, mount_point in layout.pack_entries():
                 generate.assert_any_call(staging / source_relative, mount_point)
                 self.assertEqual((staging / "config" / f"{tree_name}_fs_config").read_text(), "# fs\\n")
                 self.assertEqual((staging / "config" / f"{tree_name}_file_contexts").read_text(), "# fc\\n")
+
+    def test_sar_configs_use_whole_system_root(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            staging = Path(temporary) / "staging"
+            for name in ("product", "system_ext", "vendor"):
+                (staging / name).mkdir(parents=True, exist_ok=True)
+            (staging / "system/system/etc").mkdir(parents=True, exist_ok=True)
+            (staging / "system/init.environ.rc").write_text("# root\n", encoding="utf-8")
+            for name in ("product", "system_ext", "vendor"):
+                (staging / "system" / name).mkdir(parents=True, exist_ok=True)
+            plan = PrepareStock.__new__(PrepareStock)
+            plan.config_paths = {}
+            plan.layout_value = None
+            with patch("prepare_stock.generate_metadata", return_value=("# fs\\n", "# fc\\n", [])) as generate:
+                plan.prepare_configs(staging)
+            generate.assert_any_call(staging / "system", "/")
+            self.assertIn(
+                '"kind": "sar"',
+                (staging / "config/layout.json").read_text(encoding="utf-8"),
+            )
 
     def test_full_dry_run_plan(self):
         with tempfile.TemporaryDirectory() as temporary:

@@ -24,6 +24,7 @@ from common import (
     safe_relative,
     sha256_file,
 )
+from layout import join_android, layout_from_manifest, layout_request
 from metadata import (
     add_fc_entry,
     add_fs_entry,
@@ -81,8 +82,16 @@ class Debloat:
         self.backup_root = absolute(args.backup_root)
         if not disjoint(self.work_root, self.backup_root):
             raise PlanError("backup directory must be disjoint from the work tree")
-        product_relative = normalized_relative(self.manifest.get("product_tree", "product"))
-        self.product_tree = resolve_under(self.work_root, product_relative)
+        product_value = self.manifest.get("product_tree", "product")
+        _layout_value, layout_requested = layout_request(self.manifest, getattr(args, "layout", None))
+        self.layout = None
+        if layout_requested or (isinstance(product_value, str) and product_value.startswith("/")):
+            self.layout = layout_from_manifest(self.work_root, self.manifest, getattr(args, "layout", None))
+        if self.layout is not None:
+            self.product_tree = self.layout.resolve(product_value)
+        else:
+            product_relative = normalized_relative(product_value)
+            self.product_tree = resolve_under(self.work_root, product_relative)
         require_directory(self.product_tree)
         self.fs_config = absolute(self.manifest.get("fs_config"))
         self.fc_config = absolute(self.manifest.get("file_contexts"))
@@ -92,9 +101,15 @@ class Debloat:
             raise PlanError("fs_config and file_contexts must be different files")
         if not disjoint(self.product_tree, self.fs_config) or not disjoint(self.product_tree, self.fc_config):
             raise PlanError("metadata configs must be outside the product tree")
+        android_root_mode = self.layout is not None and isinstance(product_value, str) and product_value.startswith("/")
+        prefix_fields = ("fs_prefix", "fc_prefix")
+        if android_root_mode and any(field in self.manifest for field in prefix_fields) and not all(field in self.manifest for field in prefix_fields):
+            raise PlanError("fs_prefix and fc_prefix must be provided together in explicit metadata mode")
+        self.derive_metadata = android_root_mode and not any(field in self.manifest for field in prefix_fields)
+        self.product_android = self.layout.android_path(self.product_tree) if self.derive_metadata else None
         self.fs_prefix = self.manifest.get("fs_prefix", "product/")
         self.fc_prefix = self.manifest.get("fc_prefix", "/product")
-        if not isinstance(self.fs_prefix, str) or not self.fs_prefix or not isinstance(self.fc_prefix, str) or not self.fc_prefix:
+        if not self.derive_metadata and (not isinstance(self.fs_prefix, str) or not self.fs_prefix or not isinstance(self.fc_prefix, str) or not self.fc_prefix):
             raise PlanError("fs_prefix and fc_prefix must be non-empty strings")
         self.allow_regex_coverage = self.manifest.get("allow_regex_coverage", False)
         self.allow_unsupported_xattrs = self.manifest.get("allow_unsupported_xattrs", False)
@@ -208,12 +223,23 @@ class Debloat:
         fc_lines, fc_entries = load_fc(self.fc_config)
         original_fs = list(fs_lines)
         original_fc = list(fc_lines)
+        fs_paths = {}
+        fc_paths = {}
+
+        def paths_for(relative):
+            if self.derive_metadata:
+                return self.layout.metadata_paths(join_android(self.product_android, relative), fs_entries)
+            return join_prefix(self.fs_prefix, relative), join_prefix(self.fc_prefix, relative)
+
         removed_fs = 0
         removed_fc = 0
         for removal in self.removals:
             relative = removal["path"]
-            removed_fs += remove_fs_path(fs_lines, fs_entries, join_prefix(self.fs_prefix, relative))
-            removed_fc += remove_fc_path(fc_lines, fc_entries, join_prefix(self.fc_prefix, relative))
+            fs_path, fc_path = paths_for(relative)
+            fs_paths[relative] = fs_path
+            fc_paths[relative] = fc_path
+            removed_fs += remove_fs_path(fs_lines, fs_entries, fs_path)
+            removed_fc += remove_fc_path(fc_lines, fc_entries, fc_path)
 
         required = {}
         for item in self.installs:
@@ -230,15 +256,20 @@ class Debloat:
             item = required[relative]
             is_destination = relative == item["destination"]
             mode = item["mode"] if is_destination else item["directory_mode"]
-            fs_path = join_prefix(self.fs_prefix, relative)
-            fc_path = join_prefix(self.fc_prefix, relative)
+            fs_path, fc_path = paths_for(relative)
+            fs_paths[relative] = fs_path
+            fc_paths[relative] = fc_path
             add_fs_entry(fs_lines, fs_entries, fs_path, item["uid"], item["gid"], mode)
             add_fc_entry(fc_lines, fc_entries, fc_path, item["label"], self.allow_regex_coverage)
 
         for item in self.installs:
             top = PurePosixPath(item["destination"]).parts[0]
-            fs_top = join_prefix(self.fs_prefix, top)
-            fc_top = join_prefix(self.fc_prefix, top)
+            if top not in fs_paths:
+                fs_top, fc_top = paths_for(top)
+                fs_paths[top] = fs_top
+                fc_paths[top] = fc_top
+            fs_top = fs_paths[top]
+            fc_top = fc_paths[top]
             if not any(entry[0].rstrip("/") == fs_top.rstrip("/") for entry in fs_entries):
                 raise PlanError(f"top-level fs_config entry is required: {fs_top}")
             if not fc_covers_path(fc_entries, fc_top):
@@ -251,6 +282,8 @@ class Debloat:
             "original_fs": original_fs,
             "original_fc": original_fc,
             "fs_by_path": fs_by_path,
+            "fs_paths": fs_paths,
+            "fc_paths": fc_paths,
             "removed_fs": removed_fs,
             "removed_fc": removed_fc,
             "required": required,
@@ -298,7 +331,7 @@ class Debloat:
             if not item["target"].exists():
                 if sha256_file(item["source"]) != item["sha256"]:
                     raise PlanError(f"source changed after preflight: {item['source']}")
-                fs_path = join_prefix(self.fs_prefix, item["destination"])
+                fs_path = self.plan["fs_paths"][item["destination"]]
                 copy_file_atomic(item["source"], item["target"], [self.plan["fs_by_path"][fs_path]], self.allow_unsupported_xattrs)
                 print(f"installed: {item['target']}")
             else:
@@ -309,7 +342,7 @@ class Debloat:
             save_fc(self.fc_config, self.plan["fc_lines"], self.allow_unsupported_xattrs)
         for relative in sorted(self.plan["required"]):
             target = resolve_under(self.product_tree, relative)
-            fs_path = join_prefix(self.fs_prefix, relative)
+            fs_path = self.plan["fs_paths"][relative]
             apply_fs_metadata(target, [self.plan["fs_by_path"][fs_path]])
         print(json.dumps({
             "removed": [item["path"] for item in self.removals],
@@ -324,6 +357,7 @@ def main():
     parser.add_argument("--manifest", required=True)
     parser.add_argument("--work-root", required=True)
     parser.add_argument("--backup-root", required=True)
+    parser.add_argument("--layout", help="layout JSON file, or auto/flat/nested/sar")
     parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()
     try:

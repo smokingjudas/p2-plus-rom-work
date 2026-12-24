@@ -12,6 +12,7 @@ from pathlib import Path
 
 from common import PlanError, absolute, disjoint, require_directory, require_executable, require_regular_file, reject_symlink_path, sha256_file, under, write_text_atomic
 from gen_metadata import generate_metadata
+from layout import parse_layout
 from super_layout import LP_SECTOR_SIZE, analyze
 
 CONFIG_FILES = (
@@ -35,12 +36,6 @@ TREE_IMAGES = {
     "system": "system_a",
     "system_ext": "system_ext_a",
     "vendor": "vendor_a",
-}
-TREE_PACK_PATHS = {
-    "product": ("product", "/product"),
-    "system": ("system/system", "/system"),
-    "system_ext": ("system_ext", "/system_ext"),
-    "vendor": ("vendor", "/vendor"),
 }
 NAME_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*")
 LP_FALLBACK_PARTITIONS = {"system_b"}
@@ -192,6 +187,7 @@ class PrepareStock:
         if self.dump.exists():
             raise PlanError(f"DUMP already exists; choose a new path: {self.dump}")
         self.config_src = absolute(args.config_src) if args.config_src else None
+        self.layout_value = args.layout
         self.config_paths = {}
         if self.config_src is not None:
             self.config_src = require_directory(self.config_src)
@@ -332,6 +328,9 @@ class PrepareStock:
     def prepare_configs(self, staging):
         destination_dir = staging / "config"
         destination_dir.mkdir()
+        layout = parse_layout(staging, getattr(self, "layout_value", None))
+        layout.write(destination_dir / "layout.json")
+        print(f"detected {layout.kind} extraction layout")
         if self.config_paths:
             for filename, source in self.config_paths.items():
                 destination = destination_dir / filename
@@ -339,7 +338,7 @@ class PrepareStock:
                 if sha256_file(source) != sha256_file(destination):
                     raise PlanError(f"hash mismatch while copying {filename}")
             return
-        for tree_name, (source_relative, mount_point) in TREE_PACK_PATHS.items():
+        for tree_name, source_relative, mount_point in layout.pack_entries():
             source = staging / source_relative
             if not source.is_dir():
                 raise PlanError(f"metadata source is missing for {tree_name}: {source}")
@@ -431,6 +430,7 @@ def main():
     parser.add_argument("--super-img", required=True)
     parser.add_argument("--dump", required=True)
     parser.add_argument("--config-src")
+    parser.add_argument("--layout", help="layout JSON file, or auto/flat/nested/sar")
     parser.add_argument("--tool", required=True)
     parser.add_argument("--lp-dump", required=True)
     parser.add_argument("--fsck-erofs", required=True)

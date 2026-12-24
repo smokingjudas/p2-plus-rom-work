@@ -8,6 +8,12 @@ export W
 export WORK="${WORK:-$W/work}"
 export SRC="${SRC:-$W/src}"
 export CFG="${CFG:-$W/cfg}"
+export P2_LAYOUT="${P2_LAYOUT:-}"
+export P2_WORK_LAYOUT="${P2_WORK_LAYOUT:-$P2_LAYOUT}"
+if [[ -z "$P2_WORK_LAYOUT" && -f "$CFG/layout.json" ]]; then
+    P2_WORK_LAYOUT="$CFG/layout.json"
+fi
+export P2_WORK_LAYOUT
 export BASE="${BASE:-$W/base}"
 export OUT="${OUT:-$W/out}"
 export LOGS="${LOGS:-$W/logs}"

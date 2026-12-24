@@ -15,6 +15,7 @@ from common import (
     resolve_under,
     write_text_atomic,
 )
+from layout import layout_from_manifest, layout_request
 
 
 OPTION_NAME = re.compile(r"[A-Za-z0-9_.-]+")
@@ -73,6 +74,7 @@ def run(args):
     if not disjoint(work_root, backup_root):
         raise PlanError("backup directory must be disjoint from the work tree")
 
+    layout = None
     if args.manifest:
         manifest = load_json(args.manifest)
         files = manifest.get("files")
@@ -85,10 +87,14 @@ def run(args):
             raise PlanError("manifest remove_options must be a non-empty array of option names")
         if len(set(options)) != len(options):
             raise PlanError("manifest remove_options contains duplicates")
+        _layout_value, layout_requested = layout_request(manifest, getattr(args, "layout", None))
+        if layout_requested or any(value.startswith("/") for value in files):
+            layout = layout_from_manifest(work_root, manifest, getattr(args, "layout", None))
         paths = []
         for relative in files:
-            path = resolve_under(work_root, relative)
+            path = layout.resolve(relative) if layout is not None else resolve_under(work_root, relative)
             require_regular_file(path)
+            relative = layout.workspace_relative(path) if layout is not None else relative
             paths.append((path, relative))
     else:
         if args.apply:
@@ -129,6 +135,7 @@ def main():
     parser.add_argument("--work-root", required=True)
     parser.add_argument("--manifest")
     parser.add_argument("--backup-root", required=True)
+    parser.add_argument("--layout", help="layout JSON file, or auto/flat/nested/sar")
     parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()
     try:

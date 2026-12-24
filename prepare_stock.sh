@@ -5,6 +5,7 @@ source ./envsetup.sh
 
 APPLY=0
 CONFIG_SRC="${CONFIG_SRC:-}"
+LAYOUT="${P2_LAYOUT:-}"
 if [[ -z "$LPDUMP" ]] && command -v lpdumps >/dev/null 2>&1; then
     LPDUMP="$(command -v lpdumps)"
     export LPDUMP
@@ -26,7 +27,12 @@ while [[ $# -gt 0 ]]; do
             CONFIG_SRC=$2
             shift 2
             ;;
-        -h|--help) printf 'usage: %s [--config-src DIR] [--apply]\n' "$0"; exit 0 ;;
+        --layout)
+            [[ $# -ge 2 ]] || p2_die "--layout requires a path or layout name"
+            LAYOUT=$2
+            shift 2
+            ;;
+        -h|--help) printf 'usage: %s [--config-src DIR] [--layout FILE|auto|flat|nested|sar] [--apply]\n' "$0"; exit 0 ;;
         *) p2_die "unknown option: $1" ;;
     esac
 done
@@ -46,6 +52,9 @@ ARGS=(
 )
 if [[ -n "$CONFIG_SRC" ]]; then
     ARGS+=(--config-src "$CONFIG_SRC")
+fi
+if [[ -n "$LAYOUT" ]]; then
+    ARGS+=(--layout "$LAYOUT")
 fi
 [[ $APPLY -eq 1 ]] && ARGS+=(--apply)
 "$PYTHON" "$P2_REPO_ROOT/scripts/prepare_stock.py" "${ARGS[@]}"

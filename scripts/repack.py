@@ -24,6 +24,7 @@ from common import (
     under,
 )
 from image_info import ALLOWED_EXPECTED, UUID_PATTERN, compare_expected, inspect_image
+from layout import PARTITION_NAMES, layout_from_manifest, layout_request, normalize_android_path
 
 
 NAME_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*")
@@ -99,6 +100,8 @@ class Repack:
         self.manifest = load_json(args.manifest)
         self.work_root = absolute(self.manifest.get("work_root"))
         require_directory(self.work_root)
+        _layout_value, layout_requested = layout_request(self.manifest, getattr(self.args, "layout", None))
+        self.layout = layout_from_manifest(self.work_root, self.manifest, getattr(self.args, "layout", None)) if layout_requested else None
         self.output_root = absolute(self.manifest.get("output_root"))
         if not disjoint(self.work_root, self.output_root):
             raise PlanError("work_root and output_root must be disjoint")
@@ -146,6 +149,14 @@ class Repack:
                 raise PlanError(f"base image cannot be inside output_root: {item['image']}")
         self.validate_group_sizes()
 
+    def layout_partition(self, name):
+        if self.layout is None:
+            return None
+        base_name = name[:-2] if name.endswith(("_a", "_b")) else name
+        if base_name not in PARTITION_NAMES:
+            return None
+        return self.layout.partition(base_name)
+
     def parse_partitions(self, values):
         if not isinstance(values, list):
             raise PlanError("partitions must be an array")
@@ -158,10 +169,19 @@ class Repack:
             if not isinstance(name, str) or not NAME_PATTERN.fullmatch(name) or name in seen:
                 raise PlanError(f"invalid or duplicate partition name: {name!r}")
             seen.add(name)
-            mount = item.get("mount")
-            if not isinstance(mount, str) or not mount.startswith("/") or any(character.isspace() for character in mount):
-                raise PlanError(f"invalid mount point for {name}")
-            tree_relative = safe_relative(item.get("tree")).as_posix()
+            layout_item = self.layout_partition(name)
+            if layout_item is not None:
+                if "tree" in item and safe_relative(item.get("tree")).as_posix() != layout_item.tree:
+                    raise PlanError(f"tree for {name} does not match the declared layout: {layout_item.tree}")
+                if "mount" in item and normalize_android_path(item.get("mount"), f"mount point for {name}") != layout_item.mount:
+                    raise PlanError(f"mount for {name} does not match the declared layout: {layout_item.mount}")
+                mount = layout_item.mount
+                tree_relative = layout_item.tree
+            else:
+                mount = normalize_android_path(item.get("mount"), f"mount point for {name}")
+                if "tree" not in item:
+                    raise PlanError(f"tree is required for {name} without a matching layout entry")
+                tree_relative = safe_relative(item.get("tree")).as_posix()
             tree = resolve_under(self.work_root, tree_relative)
             require_directory(tree)
             fs_config = require_regular_file(absolute(item.get("fs_config")))
@@ -469,6 +489,7 @@ class Repack:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--manifest", required=True)
+    parser.add_argument("--layout", help="layout JSON file, or auto/flat/nested/sar")
     parser.add_argument("--apply", action="store_true")
     parser.add_argument("--replace", action="store_true")
     args = parser.parse_args()

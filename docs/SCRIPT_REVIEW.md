@@ -38,12 +38,13 @@
 - Added `scripts/gen_metadata.py` for strict metadata generation from extracted trees, including exact mount-relative paths, real ownership/modes, symlink handling, SELinux labels, and representable capabilities.
 - Made `CONFIG_SRC` optional reference input; without it, stock preparation generates configs after tree extraction instead of depending on another kitchen.
 - Removed implicit raw-stock path defaults and made `STOCK_ROM`/`SUPER_IMG` explicit requirements.
+- Added fail-closed flat, legacy nested, and SAR layout mapping. SAR preparation packs the whole system root, content scripts accept logical Android paths, and init manifest generation preserves `etc` in paths such as `/vendor/etc/init/...`.
 
 ## Verification completed here
 
 - `bash -n` passed for all shell entry points and the payload shell script.
 - `python3 -m py_compile scripts/*.py` passed.
-- `python3 -m unittest discover -s tests -v` passed all 40 fixture tests.
+- `python3 -m unittest discover -s tests -v` passed all 70 fixture tests.
 - The repack fixtures use fake tools; they prove planner and transaction behavior, not imgkit_scuti or EROFS compatibility.
 - Debloat/install fixtures explicitly set `allow_unsupported_xattrs` because the sandbox `/tmp` filesystem does not support xattrs. ROM manifests default to strict xattr preservation.
 

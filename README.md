@@ -31,7 +31,7 @@ p2_env_check
 
 `STOCK_ROM` is the read-only raw image folder. `DUMP` defaults to `$W/stock_dump` and is the separate prepared extraction directory expected by `setup_2nd.sh`; it must contain the extracted partition trees, `config/`, and base images before that script is applied. The helper does not unpack or copy anything.
 
-Prepare the stock extraction directory first. The command is a dry run by default. With no `CONFIG_SRC`, it generates `fs_config` and `file_contexts` from the extracted trees using their actual metadata and the pack source/mount pairs. `CONFIG_SRC` is optional and is used only to copy reference configs for comparison. Apply mode requires root, a Linux-native `W`/`DUMP`, and `P2_SPACE_CONFIRMED=1` after checking physical free space:
+Prepare the stock extraction directory first. The command is a dry run by default. With no `CONFIG_SRC`, it detects the flat, legacy nested, or SAR layout, generates `fs_config` and `file_contexts` from the extracted trees using their actual metadata and pack source/mount pairs, and writes `config/layout.json`. Use `./prepare_stock.sh --layout /absolute/path/to/reviewed-layout.json` when automatic detection finds ambiguous content. `CONFIG_SRC` is optional and is used only to copy reference configs for comparison. Apply mode requires root, a Linux-native `W`/`DUMP`, and `P2_SPACE_CONFIRMED=1` after checking physical free space:
 
 ```bash
 ./prepare_stock.sh
@@ -56,6 +56,7 @@ Add `--apply` only after reviewing the dry-run plan and completing the stock/met
 | `00_env.sh` | Shared environment and safety checks |
 | `prepare_stock.sh`, `scripts/prepare_stock.py` | Staged stock extraction with output-path inventory, LP checks, validated `system_b` extent fallback, and optional reference configs |
 | `scripts/gen_metadata.py` | Strict generation of exact fs_config/file_contexts entries from extracted ownership, modes, symlinks, and xattrs |
+| `scripts/layout.py`, `scripts/init_manifest.py` | Fail-closed flat/nested/SAR path mapping and absolute-Android-path init manifest generation |
 | `setup_2nd.sh` | Workspace initialization; dry run by default |
 | `setup_upstream_tools.sh`, `docs/UPSTREAM_TOOLS.md` | Dry-run upstream EROFS/Android-tools source build environment and generated tool paths |
 | `setup_advisory_tools.sh`, `docs/ADVISORY_TOOLS.md` | Opt-in, hash-pinned advisory EROFS/LP/ImgKit environment in `$W/advisory-tools` |
@@ -77,6 +78,7 @@ Add `--apply` only after reviewing the dry-run plan and completing the stock/met
 | `docs/THOUGHTS_SYNTHESIS.md` | Privacy-safe technical synthesis; raw branch logs are not copied |
 | `docs/SCRIPT_REVIEW.md` | Corrections and remaining limitations |
 | `docs/CONTENT_TOOLS.md` | Offline content inventory, app/startup review, and pinned hosts workflow |
+| `docs/LAYOUTS.md` | Flat, legacy nested, and SAR path/pack mappings and ambiguous-layout handling |
 | `docs/ADVISORY_TOOLS.md` | Exact advisory release/commit pins, asset hashes, WSL setup, and compatibility limits |
 
 ## Upstream toolchain

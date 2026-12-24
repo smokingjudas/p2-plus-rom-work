@@ -1,5 +1,6 @@
 {
   "work_root": "/absolute/path/to/work",
+  "layout": "auto",
   "output_root": "/absolute/path/to/out",
   "tool": "/absolute/path/to/imgkit_scuti",
   "file_tool": "file",

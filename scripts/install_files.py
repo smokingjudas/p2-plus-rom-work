@@ -21,6 +21,7 @@ from common import (
     safe_relative,
     sha256_file,
 )
+from layout import join_android, layout_from_manifest, layout_request
 from metadata import (
     add_fc_entry,
     add_fs_entry,
@@ -74,8 +75,16 @@ class Installer:
         self.backup_root = absolute(args.backup_root)
         if not disjoint(self.work_root, self.backup_root):
             raise PlanError("backup directory must be disjoint from the work tree")
-        root_relative = normalized_relative(self.manifest.get("root"))
-        self.root = resolve_under(self.work_root, root_relative)
+        root_value = self.manifest.get("root")
+        _layout_value, layout_requested = layout_request(self.manifest, getattr(args, "layout", None))
+        self.layout = None
+        if layout_requested or (isinstance(root_value, str) and root_value.startswith("/")):
+            self.layout = layout_from_manifest(self.work_root, self.manifest, getattr(args, "layout", None))
+        if self.layout is not None:
+            self.root = self.layout.resolve(root_value)
+        else:
+            root_relative = normalized_relative(root_value)
+            self.root = resolve_under(self.work_root, root_relative)
         require_directory(self.root)
         self.fs_config = absolute(self.manifest.get("fs_config"))
         self.fc_config = absolute(self.manifest.get("file_contexts"))
@@ -85,17 +94,25 @@ class Installer:
             raise PlanError("fs_config and file_contexts must be different files")
         if not disjoint(self.root, self.fs_config) or not disjoint(self.root, self.fc_config):
             raise PlanError("metadata configs must be outside the installation root")
+        self.root_value = root_value
+        metadata_fields = ("fs_prefix", "fc_prefix", "root_fs_path", "root_fc_path")
+        android_root_mode = self.layout is not None and isinstance(root_value, str) and root_value.startswith("/")
+        if android_root_mode and any(field in self.manifest for field in metadata_fields) and not all(field in self.manifest for field in metadata_fields):
+            raise PlanError("explicit metadata mode requires fs_prefix, fc_prefix, root_fs_path, and root_fc_path together")
+        self.derive_metadata = android_root_mode and not any(field in self.manifest for field in metadata_fields)
         self.fs_prefix = self.manifest.get("fs_prefix", "system/system/")
         self.fc_prefix = self.manifest.get("fc_prefix", "/system")
         self.root_fs_path = self.manifest.get("root_fs_path")
         self.root_fc_path = self.manifest.get("root_fc_path")
-        if not isinstance(self.fs_prefix, str) or not self.fs_prefix or not isinstance(self.fc_prefix, str) or not self.fc_prefix:
-            raise PlanError("fs_prefix and fc_prefix must be non-empty strings")
-        if not isinstance(self.root_fs_path, str) or not self.root_fs_path or self.root_fs_path.startswith("/"):
-            raise PlanError("root_fs_path must be a non-empty relative fs_config path")
-        safe_relative(self.root_fs_path)
-        if not isinstance(self.root_fc_path, str) or not self.root_fc_path.startswith("/") or any(character.isspace() for character in self.root_fc_path) or ".." in self.root_fc_path.split("/"):
-            raise PlanError("root_fc_path must be an absolute literal file_contexts path")
+        if not self.derive_metadata:
+            if not isinstance(self.fs_prefix, str) or not self.fs_prefix or not isinstance(self.fc_prefix, str) or not self.fc_prefix:
+                raise PlanError("fs_prefix and fc_prefix must be non-empty strings")
+            if not isinstance(self.root_fs_path, str) or not self.root_fs_path or self.root_fs_path.startswith("/"):
+                raise PlanError("root_fs_path must be a non-empty relative fs_config path")
+            safe_relative(self.root_fs_path)
+            if not isinstance(self.root_fc_path, str) or not self.root_fc_path.startswith("/") or any(character.isspace() for character in self.root_fc_path) or ".." in self.root_fc_path.split("/"):
+                raise PlanError("root_fc_path must be an absolute literal file_contexts path")
+        self.root_android = self.layout.android_path(self.root) if self.derive_metadata else None
         self.allow_regex_coverage = self.manifest.get("allow_regex_coverage", False)
         self.allow_unsupported_xattrs = self.manifest.get("allow_unsupported_xattrs", False)
         if not isinstance(self.allow_regex_coverage, bool) or not isinstance(self.allow_unsupported_xattrs, bool):
@@ -189,12 +206,24 @@ class Installer:
                         raise PlanError(f"conflicting metadata requirements for shared path {relative}")
                 else:
                     required[relative] = item
+        fs_paths = {}
+        fc_paths = {}
+        if self.derive_metadata:
+            self.root_fs_path, self.root_fc_path = self.layout.metadata_paths(self.root_android, fs_entries)
         for relative in sorted(required, key=lambda value: (len(PurePosixPath(value).parts), value)):
             item = required[relative]
             is_destination = relative == item["destination"]
             mode = item["mode"] if is_destination else item["directory_mode"]
-            add_fs_entry(fs_lines, fs_entries, join_prefix(self.fs_prefix, relative), item["uid"], item["gid"], mode)
-            add_fc_entry(fc_lines, fc_entries, join_prefix(self.fc_prefix, relative), item["label"], self.allow_regex_coverage)
+            if self.derive_metadata:
+                android_path = join_android(self.root_android, relative)
+                fs_path, fc_path = self.layout.metadata_paths(android_path, fs_entries)
+            else:
+                fs_path = join_prefix(self.fs_prefix, relative)
+                fc_path = join_prefix(self.fc_prefix, relative)
+            fs_paths[relative] = fs_path
+            fc_paths[relative] = fc_path
+            add_fs_entry(fs_lines, fs_entries, fs_path, item["uid"], item["gid"], mode)
+            add_fc_entry(fc_lines, fc_entries, fc_path, item["label"], self.allow_regex_coverage)
         if not any(entry[0].rstrip("/") == self.root_fs_path.rstrip("/") for entry in fs_entries):
             raise PlanError(f"installation root fs_config entry is required: {self.root_fs_path}")
         if not fc_covers_path(fc_entries, self.root_fc_path):
@@ -206,6 +235,8 @@ class Installer:
             "original_fs": original_fs,
             "original_fc": original_fc,
             "fs_by_path": fs_by_path,
+            "fs_paths": fs_paths,
+            "fc_paths": fc_paths,
             "required": required,
         }
         print(f"metadata plan: install paths={len(required)}")
@@ -237,7 +268,7 @@ class Installer:
                 raise PlanError(f"target changed after preflight: {target}")
             item["target"].parent.mkdir(parents=True, exist_ok=True)
             if current_hash is None:
-                fs_path = join_prefix(self.fs_prefix, item["destination"])
+                fs_path = self.plan["fs_paths"][item["destination"]]
                 copy_file_atomic(item["source"], target, [self.plan["fs_by_path"][fs_path]], self.allow_unsupported_xattrs)
                 print(f"installed: {target}")
             elif current_hash == item["sha256"]:
@@ -246,7 +277,7 @@ class Installer:
                 if not item["replace"]:
                     raise PlanError(f"refusing to overwrite different file: {target}")
                 backup_file(target, self.backup_root, "root/" + item["destination"], self.allow_unsupported_xattrs)
-                fs_path = join_prefix(self.fs_prefix, item["destination"])
+                fs_path = self.plan["fs_paths"][item["destination"]]
                 copy_file_atomic(item["source"], target, [self.plan["fs_by_path"][fs_path]], self.allow_unsupported_xattrs)
                 replaced.append(item["destination"])
                 print(f"replaced: {target}; backup={self.backup_root / 'root' / item['destination']}")
@@ -256,7 +287,7 @@ class Installer:
             save_fc(self.fc_config, self.plan["fc_lines"], self.allow_unsupported_xattrs)
         for relative in sorted(self.plan["required"]):
             target = resolve_under(self.root, relative)
-            fs_path = join_prefix(self.fs_prefix, relative)
+            fs_path = self.plan["fs_paths"][relative]
             apply_fs_metadata(target, [self.plan["fs_by_path"][fs_path]])
         print(json.dumps({
             "installed": [item["destination"] for item in self.files],
@@ -269,6 +300,7 @@ def main():
     parser.add_argument("--manifest", required=True)
     parser.add_argument("--work-root", required=True)
     parser.add_argument("--backup-root", required=True)
+    parser.add_argument("--layout", help="layout JSON file, or auto/flat/nested/sar")
     parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()
     try:
