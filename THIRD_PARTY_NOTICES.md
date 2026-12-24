@@ -15,6 +15,7 @@ No third-party binaries are bundled by this change. Each project remains under i
 | [f2fsUnpack](https://github.com/thka2016/f2fsUnpack) | Not detected | F2FS extraction reference only; verify before redistribution |
 | [payload-dumper-go](https://github.com/ssut/payload-dumper-go) | Apache-2.0 | OTA payload extraction reference |
 | [erofs-utils](https://github.com/sekaiacg/erofs-utils) | GPL-2.0 | EROFS extraction and inspection reference; external tools are not bundled here |
+| [kernel.org `xiang/erofs-utils`](https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git) | MIT; GPL-2.0+ OR MIT for `lib`/`include` in the inspected upstream | Optional source-build input; upstream license and source notices must be retained |
 | [7-Zip](https://github.com/ip7z/7zip) | Not detected in repository metadata | Archive-format reference only; verify the official license before redistribution |
 | [Apktool](https://github.com/iBotPeaches/Apktool) | Apache-2.0 | Optional APK inspection reference |
 | [OmcTextDecoder](https://github.com/fei-ke/OmcTextDecoder) | Apache-2.0 | Samsung CSC format reference; not required by the P2 Plus workflow |

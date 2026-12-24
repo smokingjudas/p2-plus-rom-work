@@ -40,6 +40,11 @@ if [[ -z "$DUMP_EROFS" ]] && command -v dump.erofs >/dev/null 2>&1; then
     DUMP_EROFS="$(command -v dump.erofs)"
 fi
 export DUMP_EROFS
+export FSCK_EROFS="${FSCK_EROFS:-}"
+if [[ -z "$FSCK_EROFS" ]] && command -v fsck.erofs >/dev/null 2>&1; then
+    FSCK_EROFS="$(command -v fsck.erofs)"
+fi
+export FSCK_EROFS
 export FILE_TOOL="${FILE_TOOL:-file}"
 
 p2_die() {

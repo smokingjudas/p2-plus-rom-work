@@ -49,6 +49,7 @@ Add `--apply` only after reviewing the dry-run plan and completing the stock/met
 | `00_env.sh` | Shared environment and safety checks |
 | `prepare_stock.sh`, `scripts/prepare_stock.py` | Staged stock extraction with output-path inventory, LP checks, and validated `system_b` extent fallback |
 | `setup_2nd.sh` | Workspace initialization; dry run by default |
+| `setup_upstream_tools.sh`, `docs/UPSTREAM_TOOLS.md` | Dry-run upstream EROFS/Android-tools source build environment and generated tool paths |
 | `01_airgap.sh`, `scripts/airgap.py` | Explicit build-property and init-service edits |
 | `02_dfe.sh`, `scripts/fstab.py` | Fstab audit and exact option removal; not a complete DFE implementation |
 | `03_debloat.sh`, `scripts/debloat.py` | Hash- and package-verified product debloat/install planner |
@@ -65,6 +66,10 @@ Add `--apply` only after reviewing the dry-run plan and completing the stock/met
 | `docs/SUPER_LAYOUT.md` | Redacted stock LP geometry and imgkit listing discrepancy |
 | `docs/THOUGHTS_SYNTHESIS.md` | Privacy-safe technical synthesis; raw branch logs are not copied |
 | `docs/SCRIPT_REVIEW.md` | Corrections and remaining limitations |
+
+## Upstream toolchain
+
+See [docs/UPSTREAM_TOOLS.md](docs/UPSTREAM_TOOLS.md) for the dry-run source-build environment. It builds generic upstream EROFS and Android command-line tools into `$W/upstream-tools`; AOSP `WITH_ANDROID` fs-config support remains a separate Soong build.
 
 ## Third-party notices
 

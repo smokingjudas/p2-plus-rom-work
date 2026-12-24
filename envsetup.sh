@@ -15,6 +15,11 @@ export SUPER_IMG="${SUPER_IMG:-$STOCK_ROM/super.img}"
 
 source "$P2_ENVSETUP_ROOT/00_env.sh"
 
+P2_UPSTREAM_ENV="${P2_UPSTREAM_ENV:-$W/upstream-tools/env.sh}"
+if [[ -f "$P2_UPSTREAM_ENV" && ! -L "$P2_UPSTREAM_ENV" ]]; then
+    source "$P2_UPSTREAM_ENV"
+fi
+
 p2_env_check() {
     p2_require_workspace
     p2_require_dir "$STOCK_ROM"
