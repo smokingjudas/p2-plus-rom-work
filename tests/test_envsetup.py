@@ -1,0 +1,62 @@
+import os
+import shlex
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class EnvSetupTests(unittest.TestCase):
+    def run_envsetup(self, root, dump, stock):
+        workspace = root / "workspace"
+        super_img = stock / "super.img"
+        command = f"""
+set -euo pipefail
+source {shlex.quote(str(ROOT / 'envsetup.sh'))}
+p2_env_check
+printf 'DUMP=%s\\nSUPER_IMG=%s\\n' "$DUMP" "$SUPER_IMG"
+"""
+        environment = os.environ.copy()
+        environment.update({
+            "W": str(workspace),
+            "STOCK_ROM": str(stock),
+            "DUMP": str(dump),
+            "SUPER_IMG": str(super_img),
+        })
+        return subprocess.run(
+            ["bash", "-c", command],
+            env=environment,
+            capture_output=True,
+            text=True,
+            check=False,
+        ), workspace
+
+    def test_source_separates_raw_stock_and_prepared_dump(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            stock = root / "stock"
+            stock.mkdir()
+            (stock / "super.img").write_bytes(b"stock")
+            dump = root / "prepared"
+            result, workspace = self.run_envsetup(root, dump, stock)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn(f"DUMP={dump}", result.stdout)
+            self.assertIn(f"SUPER_IMG={stock / 'super.img'}", result.stdout)
+            self.assertFalse(workspace.exists())
+            self.assertFalse(dump.exists())
+
+    def test_raw_stock_cannot_be_used_as_prepared_dump(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            stock = root / "stock"
+            stock.mkdir()
+            (stock / "super.img").write_bytes(b"stock")
+            result, _ = self.run_envsetup(root, stock, stock)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("prepared extraction directory", result.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

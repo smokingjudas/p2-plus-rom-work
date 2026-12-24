@@ -14,15 +14,16 @@ Offline, manifest-driven helpers for the Oukitel P2 Plus custom ROM workspace. T
 
 ## Quickstart
 
-Set the environment before invoking the wrappers:
+Source the environment helper from this repository. It defaults to the Oukitel workspace and raw stock folder, but every path can be overridden:
 
 ```bash
-export W=/absolute/path/to/workspace
-export DUMP=/absolute/path/to/pure-stock-dump
-export SUPER_IMG="$DUMP/super.img"
+source ./envsetup.sh
+p2_env_check
 export IMG=/absolute/path/to/imgkit_scuti
 export PYTHON=python3
 ```
+
+`STOCK_ROM` is the read-only raw image folder. `DUMP` is the separate prepared extraction directory expected by `setup_2nd.sh`; it must contain the extracted partition trees, `config/`, and base images before that script is applied. The helper does not unpack or copy anything.
 
 Then, from this repository:
 
@@ -42,6 +43,7 @@ Add `--apply` only after reviewing the dry-run plan and completing the stock/met
 
 | Path | Purpose |
 |---|---|
+| `envsetup.sh` | Sourceable path defaults and raw-stock/prepared-dump separation |
 | `00_env.sh` | Shared environment and safety checks |
 | `setup_2nd.sh` | Workspace initialization; dry run by default |
 | `01_airgap.sh`, `scripts/airgap.py` | Explicit build-property and init-service edits |
