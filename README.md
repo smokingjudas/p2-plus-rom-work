@@ -15,13 +15,16 @@ Offline, manifest-driven helpers for the Oukitel P2 Plus custom ROM workspace. T
 
 ## Quickstart
 
-Source the environment helper from this repository. It defaults to the Oukitel workspace and raw stock folder, but every path can be overridden:
+Set the workspace and read-only stock paths explicitly, then source the environment helper. No other kitchen's directory layout is required:
 
 ```bash
-source ./envsetup.sh
-p2_env_check
+export W=/home/end/work/p2_plus_2026
+export STOCK_ROM=/absolute/path/to/read-only/stock/images
+export SUPER_IMG="$STOCK_ROM/super.img"
 export IMG=/absolute/path/to/imgkit_scuti
 export PYTHON=python3
+source ./envsetup.sh
+p2_env_check
 ```
 
 `STOCK_ROM` is the read-only raw image folder. `DUMP` is the separate prepared extraction directory expected by `setup_2nd.sh`; it must contain the extracted partition trees, `config/`, and base images before that script is applied. The helper does not unpack or copy anything.
@@ -69,7 +72,7 @@ Add `--apply` only after reviewing the dry-run plan and completing the stock/met
 
 ## Upstream toolchain
 
-See [docs/UPSTREAM_TOOLS.md](docs/UPSTREAM_TOOLS.md) for the dry-run source-build environment. It builds generic upstream EROFS and Android command-line tools into `$W/upstream-tools`; AOSP `WITH_ANDROID` fs-config support remains a separate Soong build.
+See [docs/UPSTREAM_TOOLS.md](docs/UPSTREAM_TOOLS.md) for the complete tool matrix, source pins, Ubuntu installation commands, license limits, and verification steps. The dry-run source-build environment builds generic upstream EROFS and Android command-line tools into `$W/upstream-tools`; AOSP `WITH_ANDROID` fs-config support remains a separate Soong build. ImgKit-Scuti is an external prerequisite with no detected license and is not bundled.
 
 ## Third-party notices
 
