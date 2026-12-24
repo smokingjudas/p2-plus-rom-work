@@ -2,6 +2,8 @@
 
 The repository contains scripts and text payloads, not a self-contained Android ROM toolchain. Install the required tools on the Linux-native WSL workspace, or build the pinned upstream sources below. No third-party binary is bundled or relicensed here.
 
+For the alternate advisory versions requested for the WSL workspace, see [docs/ADVISORY_TOOLS.md](ADVISORY_TOOLS.md). That opt-in path uses `setup_advisory_tools.sh` and `$W/advisory-tools`; it does not change the defaults of this document.
+
 The offline planners need Bash, Python 3, and ordinary Linux file utilities. Image extraction and repacking additionally need EROFS, LP/sparse, and ImgKit-Scuti tools. APK inspection optionally uses Android SDK tools. The PowerShell collector is optional and is not needed for offline planning.
 
 ## Tool matrix

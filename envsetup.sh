@@ -20,6 +20,17 @@ if [[ -f "$P2_UPSTREAM_ENV" && ! -L "$P2_UPSTREAM_ENV" ]]; then
     source "$P2_UPSTREAM_ENV"
 fi
 
+export P2_TOOLCHAIN="${P2_TOOLCHAIN:-upstream}"
+P2_ADVISORY_ENV="${P2_ADVISORY_ENV:-$W/advisory-tools/env.sh}"
+case "$P2_TOOLCHAIN" in
+    upstream) ;;
+    advisory)
+        [[ -f "$P2_ADVISORY_ENV" && ! -L "$P2_ADVISORY_ENV" ]] || p2_die "advisory toolchain environment not found: $P2_ADVISORY_ENV; run ./setup_advisory_tools.sh --apply"
+        source "$P2_ADVISORY_ENV"
+        ;;
+    *) p2_die "unknown P2_TOOLCHAIN: $P2_TOOLCHAIN" ;;
+esac
+
 p2_env_check() {
     p2_require_workspace
     [[ -n "$STOCK_ROM" ]] || p2_die "STOCK_ROM must point at a directory containing the raw stock images"
