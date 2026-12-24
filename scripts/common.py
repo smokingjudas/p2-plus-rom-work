@@ -57,7 +57,8 @@ def require_directory(value: str | os.PathLike[str]) -> Path:
 
 
 def require_executable(value: str | os.PathLike[str]) -> Path:
-    path = require_regular_file(value)
+    path = absolute(value).resolve()
+    require_regular_file(path)
     if not os.access(path, os.X_OK):
         raise PlanError(f"not executable: {path}")
     return path

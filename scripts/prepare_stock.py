@@ -10,7 +10,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from common import PlanError, absolute, disjoint, require_directory, require_regular_file, reject_symlink_path, sha256_file, under
+from common import PlanError, absolute, disjoint, require_directory, require_executable, require_regular_file, reject_symlink_path, sha256_file, under
 from super_layout import analyze
 
 CONFIG_FILES = (
@@ -52,10 +52,7 @@ def executable(value, field):
         if resolved is None:
             raise PlanError(f"{field} was not found on PATH: {value}")
         path = absolute(resolved)
-    require_regular_file(path)
-    if not os.access(path, os.X_OK):
-        raise PlanError(f"{field} is not executable: {path}")
-    return path
+    return require_executable(path)
 
 
 def parse_superblock(text):
