@@ -10,7 +10,7 @@ Run the read-only scanner against an extracted workspace:
 cd /absolute/path/to/p2-plus-rom-work
 export W=/absolute/path/to/workspace
 source ./envsetup.sh
-python3 scripts/content_inventory.py "$WORK/work" \
+python3 scripts/content_inventory.py "$WORK" \
   --aapt /absolute/path/to/aapt \
   --output "$W/logs/content_inventory.json"
 ```
@@ -20,7 +20,7 @@ python3 scripts/content_inventory.py "$WORK/work" \
 For an air-gap manifest, generate service entries with absolute Android paths instead of manually stripping the extracted prefix:
 
 ```bash
-python3 scripts/init_manifest.py --work-root "$WORK/work" \
+python3 scripts/init_manifest.py --work-root "$WORK" \
   --output "$W/cfg/init_services.json"
 ```
 
