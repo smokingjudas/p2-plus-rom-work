@@ -1,5 +1,13 @@
 # Script review and remaining limitations
 
+## Review corrections for this iteration
+
+- Do not copy UY-Scuti or ImgKit-Scuti binaries into this repository without a verified license and corresponding source terms. Attribution alone is not redistribution permission, and a non-commercial notice is not interchangeable with GPL or MIT licensing.
+- Do not apply the proposed metadata generator unchanged. It hard-codes root ownership/mode, invents a fallback SELinux label, ignores capabilities, and uses prefixes that may not match the packer's mount-point lookup. Generated metadata must come from actual `lstat`/xattr data and fail closed on missing or unsupported metadata.
+- Keep the validated LP-extent fallback until an alternative `lpunpack` path has been tested successfully on this exact super image. The fallback derives extents from fresh LP output; it does not use a guessed hard-coded offset.
+- Preserve every untouched partition as its original image in the super manifest. Only edited trees should be packed again. In particular, retain `system_b`, DLKM images, and any unchanged product/system/system_ext/vendor image verbatim.
+- The recorded stock SHA-256 is provenance for the specific inspected image, not a universal value for every stock dump. Keep it with that image's inventory rather than treating it as a layout constant.
+
 ## Corrections made in this iteration
 
 - Replaced ad hoc path handling with absolute, normalized, symlink-refusing path checks and explicit relative-path validation.

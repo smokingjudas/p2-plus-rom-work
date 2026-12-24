@@ -31,6 +31,8 @@ These files are templates, not device-specific configuration. Replace every plac
 
 `repack_manifest.json` shows the complete planner shape. `slot_size` is the fixed LP allocation used in the super partition spec. `max_size` is the maximum packed EROFS file size and cannot exceed `slot_size`. Base images use `size` for their fixed LP allocation. A source-backed super partition cannot override its source size; a partition without a source must have size zero.
 
+An untouched partition must be represented as a `base_images` entry and referenced by its super partition's `source`; it must not also be listed under `partitions` for EROFS repacking. This preserves the original image bytes instead of recompressing or rewriting metadata. Edited partitions are the only partitions that should be packed again.
+
 Every EROFS partition requires `uuid` plus `expected.file_uuid`, `expected.dump_uuid`, `expected.block_size`, `expected.features`, and `expected.created`. Optional expected fields include `blocks`, `root_nid`, `inode_count`, `lz4_max_distance`, `sb_size`, and `magic`. UUID strings are passed to the packer exactly as manifested; the scripts do not reverse UUID bytes. Both `file` and lowercase `dump.erofs -s` are checked after packing. Raw UUID-byte and complete superblock equivalence still require a separate no-change round-trip verification.
 
 `erofs.extra_args` and `super.extra_args` are explicit argument arrays. Verify all tool-specific option names against the local `imgkit_scuti pack --help`; the scripts do not assume support for compression levels, dedupe, zstd, or other optional flags.
