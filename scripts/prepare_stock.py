@@ -11,7 +11,7 @@ import tempfile
 from pathlib import Path
 
 from common import PlanError, absolute, disjoint, require_directory, require_executable, require_regular_file, reject_symlink_path, sha256_file, under
-from super_layout import analyze
+from super_layout import LP_SECTOR_SIZE, analyze
 
 CONFIG_FILES = (
     "product_fs_config",
@@ -36,6 +36,7 @@ TREE_IMAGES = {
     "vendor": "vendor_a",
 }
 NAME_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*")
+LP_FALLBACK_PARTITIONS = {"system_b"}
 
 
 def is_drvfs(path):
@@ -68,6 +69,49 @@ def parse_superblock(text):
     if block_size_value <= 0 or blocks_value <= 0:
         raise PlanError("EROFS block size and block count must be positive")
     return block_size_value, blocks_value, block_size_value * blocks_value
+
+
+def copy_lp_extent(super_img, report, partition_name, expected_size, destination):
+    text_partition = report["text_partitions"].get(partition_name)
+    if not text_partition:
+        raise PlanError(f"LP text dump has no partition entry for {partition_name}")
+    extents = text_partition["extents"]
+    if len(extents) != 1 or extents[0]["first"] != 0:
+        raise PlanError(f"LP fallback requires one extent starting at zero for {partition_name}")
+    extent = extents[0]
+    sectors = extent["last"] - extent["first"] + 1
+    if sectors <= 0 or sectors * LP_SECTOR_SIZE != expected_size:
+        raise PlanError(f"LP extent size does not match {partition_name}")
+    if text_partition["extent_sectors"] != sectors:
+        raise PlanError(f"LP extent count mismatch for {partition_name}")
+    layout = report["super_layout"].get(partition_name)
+    if not layout or layout["start_sector"] != extent["linear_sector"] or layout["sectors"] != sectors:
+        raise PlanError(f"LP layout mismatch for {partition_name}")
+    start = extent["linear_sector"] * LP_SECTOR_SIZE
+    if start < 0 or start + expected_size > super_img.stat().st_size:
+        raise PlanError(f"LP extent is outside the super image for {partition_name}")
+    created = False
+    try:
+        with super_img.open("rb") as source:
+            with destination.open("xb") as output:
+                created = True
+                source.seek(start)
+                remaining = expected_size
+                while remaining:
+                    chunk = source.read(min(1024 * 1024, remaining))
+                    if not chunk:
+                        raise PlanError(f"unexpected end of super image for {partition_name}")
+                    output.write(chunk)
+                    remaining -= len(chunk)
+                output.flush()
+                os.fsync(output.fileno())
+    except Exception:
+        if created:
+            destination.unlink(missing_ok=True)
+        raise
+    if destination.stat().st_size != expected_size:
+        raise PlanError(f"LP fallback produced the wrong size for {partition_name}")
+    print(f"LP extent fallback: {partition_name} at sector {extent['linear_sector']} ({sectors} sectors)")
 
 
 class PrepareStock:
@@ -176,11 +220,26 @@ class PrepareStock:
     def unpack_images(self, staging):
         images = staging / "images"
         images.mkdir()
-        command = [self.tool, "unpack", "-i", self.super_img, "-o", images, "-l", "1"]
-        for name in sorted(self.populated):
-            command += ["-p", name]
-        result = self.run(command)
-        (staging / "logs/imgkit_unpack.log").write_text(result.stdout + result.stderr, encoding="utf-8")
+        standard_names = sorted(set(self.populated) - LP_FALLBACK_PARTITIONS)
+        if standard_names:
+            command = [self.tool, "unpack", "-i", self.super_img, "-o", images, "-l", "1"]
+            for name in standard_names:
+                command += ["-p", name]
+            result = self.run(command)
+            (staging / "logs/imgkit_unpack.log").write_text(result.stdout + result.stderr, encoding="utf-8")
+        for name in sorted(set(self.populated) & LP_FALLBACK_PARTITIONS):
+            image = images / f"{name}.img"
+            if not image.exists():
+                command = [self.tool, "unpack", "-i", self.super_img, "-o", images, "-l", "1", "-p", name]
+                try:
+                    result = self.run(command)
+                    (staging / f"logs/imgkit_{name}.log").write_text(result.stdout + result.stderr, encoding="utf-8")
+                except PlanError as exc:
+                    if "not found in super image" not in str(exc):
+                        raise
+                    print(f"WARNING: {exc}")
+                if not image.exists():
+                    copy_lp_extent(self.super_img, self.report, name, self.populated[name]["size"], image)
         for name, item in self.populated.items():
             image = images / f"{name}.img"
             require_regular_file(image)
