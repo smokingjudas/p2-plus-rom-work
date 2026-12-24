@@ -219,15 +219,26 @@ class WorkspaceLayout:
                 break
         if link is None or link_index == len(parts) - 1:
             raise original_error
-        system_root = resolve_under(self.work_root, self.partition("system").tree)
+        system = self.partition("system")
+        if system.mount != "/" or system.android_root != "/":
+            raise original_error
         try:
-            target = link.resolve()
-            target.relative_to(system_root.resolve())
-        except (OSError, RuntimeError, ValueError):
+            raw_target = os.readlink(link)
+            if "\\" in raw_target or "\x00" in raw_target or any(character.isspace() for character in raw_target):
+                raise original_error
+            parent_android = join_android(system.mount, "/".join(parts[1:link_index]))
+            if raw_target.startswith("/"):
+                target_android = normalize_android_path(raw_target, "SAR symlink target")
+            else:
+                target_android = join_android(parent_android, raw_target)
+            intended_android = "/" + "/".join(parts[:link_index + 1])
+            if target_android != intended_android:
+                raise original_error
+            target = self.resolve_android(target_android)
+            require_directory(target)
+            candidate = self.resolve_android("/" + relative.as_posix())
+        except (OSError, RuntimeError, ValueError, PlanError):
             raise original_error
-        if target == system_root.resolve() or not target.is_dir():
-            raise original_error
-        candidate = self.resolve_android("/" + relative.as_posix())
         if candidate != target.joinpath(*parts[link_index + 1:]):
             raise original_error
         if candidate == absolute(self.work_root / relative):

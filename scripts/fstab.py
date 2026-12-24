@@ -37,6 +37,49 @@ def discover_fstabs(root):
     return sorted(result)
 
 
+def _option_matches(token, options):
+    return any(token == option or token.startswith(option + "=") for option in options)
+
+
+def _remove_field_options(field, options):
+    tokens = field.split(",")
+    if not any(_option_matches(token, options) for token in tokens):
+        return field, False
+    kept = [token for token in tokens if token and not _option_matches(token, options)]
+    return ",".join(kept), True
+
+
+def _remove_tail_options(text, options):
+    comment_match = re.search(r"(?:^|\s)#", text)
+    if comment_match:
+        code = text[:comment_match.start()]
+        comment = text[comment_match.start():]
+    else:
+        code = text
+        comment = ""
+    matches = list(re.finditer(r"(\s*)(\S+)", code))
+    if len(matches) < 2:
+        return text, False
+    records = [(index, match.group(1), match.group(2)) for index, match in enumerate(matches)]
+    if any(_option_matches(field, options) for _index, _separator, field in records[:2]):
+        raise PlanError("encryption option in non-option fstab field")
+    kept_records = records[:2]
+    changed = False
+    for index, separator, field in records[2:]:
+        new_field, field_changed = _remove_field_options(field, options)
+        changed = changed or field_changed
+        if new_field:
+            kept_records.append((index, separator, new_field))
+    if not changed:
+        return text, False
+    pieces = []
+    for _index, separator, field in kept_records:
+        pieces.extend((separator, field))
+    if kept_records[-1][0] == len(records) - 1:
+        pieces.append(code[matches[-1].end():])
+    return "".join(pieces) + comment, True
+
+
 def edit_fstab(text, options):
     output = []
     for line in text.splitlines(keepends=True):
@@ -55,16 +98,18 @@ def edit_fstab(text, options):
         kept = []
         changed = False
         for token in tokens:
-            remove = any(token == option or token.startswith(option + "=") for option in options)
+            remove = _option_matches(token, options)
             changed = changed or remove
             if not remove:
                 kept.append(token)
+        tail, tail_changed = _remove_tail_options(match.group(3), options)
+        changed = changed or tail_changed
         if not changed:
             output.append(line)
             continue
         if not kept:
             raise PlanError(f"refusing to leave empty mount options: {body!r}")
-        output.append(match.group(1) + ",".join(kept) + match.group(3) + ending)
+        output.append(match.group(1) + ",".join(kept) + tail + ending)
     return "".join(output)
 
 

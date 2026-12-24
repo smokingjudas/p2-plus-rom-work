@@ -329,10 +329,20 @@ class LayoutTests(unittest.TestCase):
                 work / "system/system/etc/init/system.rc",
             )
 
-    def test_sar_alias_rejects_outside_symlink(self):
+    def test_sar_absolute_android_alias_uses_canonical_file(self):
         with tempfile.TemporaryDirectory() as temporary:
             work = make_work(Path(temporary), "sar")
             sar_etc_symlink(work, "/system/etc")
+            layout = detect_layout(work)
+            self.assertEqual(
+                layout.resolve("system/etc/init/system.rc"),
+                work / "system/system/etc/init/system.rc",
+            )
+
+    def test_sar_alias_rejects_outside_symlink(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            work = make_work(Path(temporary), "sar")
+            sar_etc_symlink(work, "/outside/etc")
             layout = detect_layout(work)
             with self.assertRaisesRegex(PlanError, "symlink in path is refused"):
                 layout.resolve("system/etc/init/system.rc")
@@ -360,10 +370,10 @@ class LayoutTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             work = make_work(root, "sar")
-            sar_etc_symlink(work, "system/etc")
+            sar_etc_symlink(work, "/system/etc")
             fstab = write(
                 work / "system/system/etc/fstab.test",
-                "/dev/x /data f2fs defaults,fileencryption=ice 0 0\n",
+                "/dev/x /data f2fs defaults 0 0 fileencryption=ice\n",
             )
             manifest = write(
                 root / "dfe.json",
