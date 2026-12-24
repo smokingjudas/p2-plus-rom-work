@@ -34,6 +34,7 @@
 - Added recursive output-path inventory and unique partition-file detection, plus per-partition imgkit extraction to avoid ambiguous multi-partition output.
 - Reviewed CRB Kitchen and MIO-KITCHEN-SOURCE read-only: their workflows favor LP-aware extraction, explicit metadata/checksum capture, and root-preserved ownership, permissions, and contexts.
 - Handle imgkit_scuti slot-stripped output names such as `odm_dlkm.img` using isolated per-partition output directories and alias validation.
+- Added a dry-run upstream source-build environment for kernel EROFS utilities and Android command-line tools, with pinned refs, workspace-local outputs, and generated tool-path exports.
 - Added `scripts/gen_metadata.py` for strict metadata generation from extracted trees, including exact mount-relative paths, real ownership/modes, symlink handling, SELinux labels, and representable capabilities.
 - Made `CONFIG_SRC` optional reference input; without it, stock preparation generates configs after tree extraction instead of depending on another kitchen.
 - Removed implicit raw-stock path defaults and made `STOCK_ROM`/`SUPER_IMG` explicit requirements.
