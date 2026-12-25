@@ -29,16 +29,28 @@ This roadmap is an execution plan for producing a reviewed, offline-built ROM fo
 
 | Workstream | Status | Evidence and boundary |
 |---|---|---|
-| Offline planning and fixture tests | **Complete** | Shell entry points, Python planners, and temporary-directory fixtures are present; 31 fixture tests pass. |
+| Offline planning and fixture tests | **Complete** | Shell entry points, Python planners, and temporary-directory fixtures are present; 90 fixture tests pass in the current checkout. |
 | Stock provenance | **Blocked** | The stock super image hash is known, but provenance and a fresh image set must still be verified. |
-| Workspace and stock extraction | **In progress** | Planning and wrapper tooling exist; real Linux-native extraction and workspace checks have not run. |
-| Metadata-preserving no-change repack | **Blocked** | Fake-tool fixtures pass, but no real EROFS or super round trip passes. |
+| Workspace and stock extraction | **In progress** | Planning and wrapper tooling exist. A WSL extraction was reported in chat, but its outputs and workspace consistency are not verified in this checkout. |
+| Metadata-preserving no-change repack | **Blocked** | Stock-derived manifest generation and an Android-aware EROFS repacker are implemented; no real EROFS or super round trip passes. |
 | Cellular air-gap | **In progress** | Manifest-driven property and init edits are fixture-tested; no real stock service list or hardware review has passed. |
 | Fstab and DFE | **In progress** | Exact fstab option removal is fixture-tested; AVB/verity and DFE/Ro2RW implementation are incomplete. |
 | Debloat and FOSS replacement | **In progress** | Planner, backup, hash, package, metadata, and destination checks are fixture-tested; real APK and partition inventories are incomplete. |
 | Firstboot | **In progress** | Hash-verified file planning exists. The payload is intentionally disabled and has no activation trigger. |
 | Real image build | **Blocked** | Requires stock provenance, metadata-safe round trip, reviewed manifests, and successful offline inspection. |
 | Flash and boot verification | **Blocked** | Not approved and not automated in this repository. |
+
+### Workspace recovery handoff
+
+The following are user-reported WSL results from the conversation, not repository-verified evidence:
+
+- `prepare_stock.sh --apply` reportedly extracted fresh stock trees and generated metadata. `setup_2nd.sh --apply` skipped existing `src/`, `work/`, and `cfg/` directories, so those copies may be stale. Preserve the old directories, refresh from the fresh stock dump, and verify the actual tree layout, `build.prop` path, generated metadata prefixes, and `layout.json` before using any manifest.
+- UUID extraction reportedly ran out of space in `/tmp` and succeeded with workspace-backed temporary storage. Set `TMPDIR_P2` to the Linux-native workspace for large temporary extraction and verify the extraction tool honors it.
+- An earlier repack manifest was manually edited to remove `expected.created` and `expected.features`, which are required. Regenerate it from fresh stock inventories with `generate_repack_manifest.sh`; review every generated field rather than carrying forward stale values.
+- The reported EROFS creation time differed between stock (2009) and a packed image (2048). Treat this as an unresolved metadata mismatch: verify timestamp interpretation and the selected packer inputs before deliberately changing expectations. Never silently rewrite the manifest or downgrade metadata failures.
+- A prior system image reportedly exceeded its original slot while product fit. Recalculate sizes from the refreshed trees and original LP layout; do not treat those reported sizes as current measurements.
+
+An optional metadata-difference report may help review repacked images, but it must be report-only: it must not mutate expected values or bypass hard failures for packing, missing metadata, invalid SELinux metadata, slot overflow, or LP/super construction.
 
 ## Phase 1 — Establish a trusted baseline
 
@@ -64,7 +76,8 @@ This roadmap is an execution plan for producing a reviewed, offline-built ROM fo
 - Complete a real no-change EROFS round trip on the Linux-native workspace.
 - Compare raw super and partition UUID bytes, not only display strings.
 - Compare xattrs, timestamps, ownership, modes, capabilities, symlink targets, SELinux labels, features, block counts, root NIDs, and compression layout.
-- Verify tool options from local `imgkit_scuti pack --help`; do not assume zstd, dedupe, clusters, or other flags.
+- For Android fs_config/file_contexts support, use the Android-aware repack path and verify the selected `mkfs.erofs` exposes its required options. Generic Ubuntu `mkfs.erofs` may not support them.
+- Verify tool options from local packer help; do not assume zstd, dedupe, clusters, or other flags.
 - Confirm staged output replacement, inspection, and super-listing checks.
 - Preserve `system_b`, DLKM images, and every unchanged partition as original images.
 
@@ -116,6 +129,7 @@ This roadmap is an execution plan for producing a reviewed, offline-built ROM fo
 - Recalculate LP sizes, extents, offsets, group headroom, slot sizes, and super metadata together.
 - Repack only partitions with reviewed edits.
 - Inspect every output image and verify the final super listing.
+- Treat metadata differences as explicit review findings; packing, metadata-input, size, and super-construction failures remain fatal.
 - Replace final outputs transactionally.
 - Produce a build report with source hashes, tool versions, manifest hashes, and output hashes.
 
@@ -144,7 +158,6 @@ Required runtime checks include slot, boot, property, service, SELinux, mount, a
 ## Optional work
 
 Optional work is not on the critical path.
-
 
 - Samsung Tab S7 Lite spoofing.
 - Twelve-minute MAC randomization.
